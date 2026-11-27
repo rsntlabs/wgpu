@@ -15,7 +15,7 @@ inline __host__ __device__ float4 fabs(float4 value)
 }
 
 __device__ Sample absolute(Sample value) {
-    return fabs(value);
+    return __nv_fabsf(value);
 }
 
 __device__ float converted_absolute(int value) {
@@ -60,14 +60,14 @@ __global__ void absolutes(Bits *out) {
     out[6] = __float_as_uint(converted_absolute(true));
     out[7] = __float_as_uint(converted_absolute(false));
     out[8] = __float_as_uint(fabsf(__uint_as_float(1u)));
-    out[9] = __float_as_uint(fabs(__uint_as_float(0x80000001u)));
+    out[9] = __float_as_uint(__nv_fabsf(__uint_as_float(0x80000001u)));
     out[10] = __float_as_uint(fabsf(__uint_as_float(0x007fffffu)));
     out[11] = __float_as_uint(fabs(__uint_as_float(0x807fffffu)));
     out[12] = __float_as_uint(fabsf(3.402823466e38f));
     out[13] = __float_as_uint(fabs(-3.402823466e38f));
     out[14] = __float_as_uint(fabsf(__uint_as_float(0x7f800000u)));
     out[15] = __float_as_uint(fabs(__uint_as_float(0xff800000u)));
-    out[16] = __float_as_uint(fabsf(__uint_as_float(0x7fc12345u)));
+    out[16] = __float_as_uint(__nv_fabsf(__uint_as_float(0x7fc12345u)));
     out[17] = __float_as_uint(fabs(__uint_as_float(0x7f800001u)));
     float value = -2.75f;
     out[18] = __float_as_uint(fabsf(value++));

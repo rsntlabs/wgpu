@@ -854,12 +854,13 @@ const BITCAST_BUILTINS: &[(&str, Scalar, Scalar)] = &[
     ("__nv_uint_as_float", Scalar::U32, Scalar::F32),
 ];
 
-const FLOAT_MATH_BUILTINS: [(&str, FloatMathFunction); 14] = [
+const FLOAT_MATH_BUILTINS: [(&str, FloatMathFunction); 15] = [
     ("floorf", FloatMathFunction::Floor),
     ("__nv_floorf", FloatMathFunction::Floor),
     ("ceilf", FloatMathFunction::Ceil),
     ("__nv_ceilf", FloatMathFunction::Ceil),
     ("fabsf", FloatMathFunction::AbsoluteValue),
+    ("__nv_fabsf", FloatMathFunction::AbsoluteValue),
     ("fabs", FloatMathFunction::AbsoluteValue),
     ("roundf", FloatMathFunction::Round),
     ("__nv_roundf", FloatMathFunction::Round),
@@ -887,7 +888,7 @@ const FLOAT_CLASSIFICATION_BUILTINS: &[(&str, FunctionCandidate)] = {
     ]
 };
 
-const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 14] = [
+const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 15] = [
     (
         "__clz",
         MathFunction::CountLeadingZeros,
@@ -948,6 +949,12 @@ const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 14] = [
     ),
     (
         "__saturatef",
+        MathFunction::Saturate,
+        Scalar::F32,
+        Scalar::F32,
+    ),
+    (
+        "__nv_saturatef",
         MathFunction::Saturate,
         Scalar::F32,
         Scalar::F32,

@@ -4,7 +4,7 @@ using Bits = unsigned;
 __device__ float __saturatef(Sample value);
 
 __device__ Sample saturate_scalar(Sample value) {
-    return __saturatef(value);
+    return __nv_saturatef(value);
 }
 
 __host__ __device__ float saturate_reference(const float &value) {

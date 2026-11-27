@@ -47,13 +47,14 @@ const BIT_PATTERNS: [(u32, u32); 40] = [
 
 pub(super) fn cases() -> Vec<ShaderTest> {
     vec![
-        bit_patterns(),
+        bit_patterns("__saturatef"),
+        bit_patterns("__nv_saturatef"),
         conversions_and_side_effects(),
         selected_calls(),
     ]
 }
 
-fn bit_patterns() -> ShaderTest {
+fn bit_patterns(name: &str) -> ShaderTest {
     let mut input = [0x0123_4567_u32; 64];
     let mut expected = [SENTINEL; 64];
     for (index, &(input_bits, output_bits)) in BIT_PATTERNS.iter().enumerate() {
@@ -61,12 +62,14 @@ fn bit_patterns() -> ShaderTest {
         expected[index] = output_bits;
     }
     module_case(
-        "__saturatef exact boundaries, signed zeros, subnormals, infinities and NaN classes",
-        "__global__ void saturate_bits(const unsigned *input, unsigned *out) {
+        &format!("{name} exact boundaries, signed zeros, subnormals, infinities and NaN classes"),
+        &format!(
+            "__global__ void saturate_bits(const unsigned *input, unsigned *out) {{
             unsigned index = blockIdx.x * blockDim.x + threadIdx.x;
             if (index >= 40u) return;
-            out[index] = __float_as_uint(__saturatef(__uint_as_float(input[index])));
-        }",
+            out[index] = __float_as_uint({name}(__uint_as_float(input[index])));
+        }}"
+        ),
         [8, 1, 1],
         &expected,
     )

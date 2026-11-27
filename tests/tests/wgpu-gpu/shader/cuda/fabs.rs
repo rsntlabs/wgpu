@@ -30,12 +30,12 @@ fn absolute_results() -> ShaderTest {
         expected[index * 2 + 1] = expected_bits(input);
     }
     module_case(
-        "fabsf and fabs across both signs, all exponent bands, subnormals and exceptional classes",
+        "__nv_fabsf and fabs across both signs, all exponent bands, subnormals and exceptional classes",
         "__global__ void absolutes(const unsigned *input, unsigned *out) {
             unsigned index = blockIdx.x * blockDim.x + threadIdx.x;
             if (index >= 3037u) return;
             float value = __uint_as_float(input[index]);
-            out[index * 2u] = __float_as_uint(fabsf(value));
+            out[index * 2u] = __float_as_uint(__nv_fabsf(value));
             out[index * 2u + 1u] = __float_as_uint(fabs(value));
         }",
         [64, 1, 1],

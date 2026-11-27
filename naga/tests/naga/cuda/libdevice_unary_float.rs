@@ -1,12 +1,20 @@
 use super::helpers::validate;
 use naga::front::cuda::{parse_str, Options};
 
-const ROUNDING: [&str; 6] = ["floorf", "ceilf", "roundf", "truncf", "rintf", "nearbyintf"];
+const SPELLINGS: [(&str, &str); 8] = [
+    ("__nv_floorf", "floorf"),
+    ("__nv_ceilf", "ceilf"),
+    ("__nv_roundf", "roundf"),
+    ("__nv_truncf", "truncf"),
+    ("__nv_rintf", "rintf"),
+    ("__nv_nearbyintf", "nearbyintf"),
+    ("__nv_fabsf", "fabsf"),
+    ("__nv_saturatef", "__saturatef"),
+];
 
 #[test]
-fn cuda_libdevice_rounding_matches_cuda_spellings() {
-    for original in ROUNDING {
-        let alias = format!("__nv_{original}");
+fn cuda_libdevice_unary_float_matches_cuda_spellings() {
+    for (alias, original) in SPELLINGS {
         let source = format!(
             "using Sample = float;
             __host__ __device__ Sample {alias}(const Sample);
@@ -18,7 +26,7 @@ fn cuda_libdevice_rounding_matches_cuda_spellings() {
             }}"
         );
         let (libdevice, libdevice_info) = validate(&source);
-        let (cuda, cuda_info) = validate(&source.replace(&alias, original));
+        let (cuda, cuda_info) = validate(&source.replace(alias, original));
         assert_eq!(libdevice.functions.len(), cuda.functions.len(), "{alias}");
         assert_eq!(
             libdevice.entry_points[0]
@@ -49,9 +57,8 @@ fn cuda_libdevice_rounding_matches_cuda_spellings() {
 }
 
 #[test]
-fn cuda_libdevice_rounding_rejects_invalid_signatures_and_calls() {
-    for original in ROUNDING {
-        let name = format!("__nv_{original}");
+fn cuda_libdevice_unary_float_rejects_invalid_signatures_and_calls() {
+    for (name, _) in SPELLINGS {
         for source in [
             format!("__device__ int {name}(float); __global__ void kernel() {{}}"),
             format!(

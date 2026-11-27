@@ -533,6 +533,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support CUDA scalar `__saturatef`, including NaNs, signed zeros, and subnormal inputs.
 - Support CUDA scalar `sinf` and `cosf` across the full finite input range.
 - Support CUDA `fabsf` and the `fabs(float)` overload, preserving scalar conversions and overload selection.
+- Support CUDA libdevice spellings `__nv_fabsf` and `__nv_saturatef`.
 - Support CUDA compute builtin component reads inside device helpers.
 - Support source-defined CUDA nonmember binary `operator+` for vector values.
 - Support source-defined CUDA arithmetic, bitwise, shift, and prefix unary operators for vector and struct values.
