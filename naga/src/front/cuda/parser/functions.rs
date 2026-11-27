@@ -888,7 +888,7 @@ const FLOAT_CLASSIFICATION_BUILTINS: &[(&str, FunctionCandidate)] = {
     ]
 };
 
-const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 15] = [
+const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 16] = [
     (
         "__clz",
         MathFunction::CountLeadingZeros,
@@ -948,6 +948,12 @@ const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 15] = [
         Scalar::F32,
     ),
     (
+        "__nv_rsqrtf",
+        MathFunction::InverseSqrt,
+        Scalar::F32,
+        Scalar::F32,
+    ),
+    (
         "__saturatef",
         MathFunction::Saturate,
         Scalar::F32,
@@ -961,7 +967,7 @@ const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 15] = [
     ),
 ];
 
-const SQRT_BUILTINS: [&str; 3] = ["sqrtf", "sqrt", "__fsqrt_rn"];
+const SQRT_BUILTINS: [&str; 4] = ["sqrtf", "sqrt", "__fsqrt_rn", "__nv_sqrtf"];
 const FMA_BUILTINS: [(&str, FunctionCandidate); 13] = {
     use FunctionCandidate::{
         FusedMultiplyAddRoundDown, FusedMultiplyAddRoundNearest, FusedMultiplyAddRoundUp,

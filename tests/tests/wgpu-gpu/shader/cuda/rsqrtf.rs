@@ -117,11 +117,11 @@ fn rounded_results() -> ShaderTest {
         "__global__ void inverse_roots(const unsigned *input, unsigned *output) {{
             unsigned index = blockIdx.x * blockDim.x + threadIdx.x;
             if (index >= {count}u) return;
-            output[index] = __float_as_uint(rsqrtf(__uint_as_float(input[index])));
+            output[index] = __float_as_uint(__nv_rsqrtf(__uint_as_float(input[index])));
         }}"
     );
     module_case(
-        "rsqrtf reciprocal of rounded sqrt across exponent bands, inverse-root boundaries, signed inputs and exceptional classes",
+        "__nv_rsqrtf reciprocal of rounded sqrt across exponent bands, inverse-root boundaries, signed inputs and exceptional classes",
         &source,
         [64, 1, 1],
         &expected,

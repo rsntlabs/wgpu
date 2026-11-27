@@ -31,11 +31,11 @@ fn rounded_results() -> ShaderTest {
         *output = expected_bits(input);
     }
     module_case(
-        "sqrtf all exponent bands, subnormal normalization, rounding boundaries and exceptional classes",
+        "__nv_sqrtf all exponent bands, subnormal normalization, rounding boundaries and exceptional classes",
         "__global__ void roots(const unsigned *input, unsigned *out) {
             unsigned index = blockIdx.x * blockDim.x + threadIdx.x;
             if (index >= 1732u) return;
-            out[index] = __float_as_uint(sqrtf(__uint_as_float(input[index])));
+            out[index] = __float_as_uint(__nv_sqrtf(__uint_as_float(input[index])));
         }",
         [64, 1, 1],
         &expected,

@@ -2,7 +2,7 @@ using Sample = const float;
 using Bits = unsigned;
 
 __device__ Sample root(Sample value) {
-    return sqrtf(value);
+    return __nv_sqrtf(value);
 }
 
 __device__ float root(int value) {

@@ -1,7 +1,7 @@
 use super::helpers::validate;
 use naga::front::cuda::{parse_str, Options};
 
-const SPELLINGS: [(&str, &str); 8] = [
+const SPELLINGS: [(&str, &str); 10] = [
     ("__nv_floorf", "floorf"),
     ("__nv_ceilf", "ceilf"),
     ("__nv_roundf", "roundf"),
@@ -10,6 +10,8 @@ const SPELLINGS: [(&str, &str); 8] = [
     ("__nv_nearbyintf", "nearbyintf"),
     ("__nv_fabsf", "fabsf"),
     ("__nv_saturatef", "__saturatef"),
+    ("__nv_sqrtf", "sqrtf"),
+    ("__nv_rsqrtf", "rsqrtf"),
 ];
 
 #[test]
