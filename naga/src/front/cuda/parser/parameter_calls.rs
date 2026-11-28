@@ -381,8 +381,11 @@ impl Parser<'_> {
         order: ArgumentEvaluationOrder,
     ) -> Result<ExpressionResult, ParseError> {
         self.check_float_classification_argument(candidate, &arguments, span)?;
-        if candidate == functions::FunctionCandidate::Frexp {
-            return self.lower_frexpf_call(arguments, span, order);
+        if matches!(
+            candidate,
+            functions::FunctionCandidate::Frexp | functions::FunctionCandidate::Modf
+        ) {
+            return self.lower_float_parts_call(candidate, arguments, span, order);
         }
         if let functions::FunctionCandidate::SinCos { flush_subnormals } = candidate {
             return self.lower_sincos_call(arguments, span, order, flush_subnormals);

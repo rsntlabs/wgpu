@@ -1,15 +1,21 @@
 use super::*;
 
 impl Parser<'_> {
-    pub(super) fn lower_frexpf_call(
+    pub(super) fn lower_float_parts_call(
         &mut self,
+        candidate: functions::FunctionCandidate,
         arguments: Vec<CapturedArgument>,
         span: Span,
         order: parameter_calls::ArgumentEvaluationOrder,
     ) -> Result<ExpressionResult, ParseError> {
+        let (name, output_name) = match candidate {
+            functions::FunctionCandidate::Frexp => ("frexpf", "int"),
+            functions::FunctionCandidate::Modf => ("modff", "float"),
+            _ => unreachable!(),
+        };
         if arguments.len() != 2 {
             return Err(ParseError {
-                message: String::from("invalid frexpf argument count"),
+                message: format!("invalid {name} argument count"),
                 span,
             });
         }
@@ -18,14 +24,24 @@ impl Parser<'_> {
         let converts_input = arguments[0].ty().and_then(|ty| self.source_scalar(ty))
             != Some(SourceScalar::Scalar(Scalar::F32));
         self.parameter_expansion_budget.preflight(|budget| {
-            budget.charge_expressions(
-                float_exponent::FREXPF_EXPRESSIONS + usize::from(converts_input),
-                span,
-            )?;
-            // The mantissa uses a temporary and a store. The exponent uses one store.
+            let expressions = match candidate {
+                functions::FunctionCandidate::Frexp => float_exponent::FREXPF_EXPRESSIONS,
+                functions::FunctionCandidate::Modf => modff::MODFF_EXPRESSIONS,
+                _ => unreachable!(),
+            };
+            budget.charge_expressions(expressions + usize::from(converts_input), span)?;
             budget.charge_nodes(3, span)?;
-            budget.charge_slice::<LocalVariable>(1, span)?;
-            budget.charge_slice::<(Statement, Span)>(2, span)
+            match candidate {
+                functions::FunctionCandidate::Frexp => {
+                    budget.charge_slice::<LocalVariable>(1, span)?;
+                    budget.charge_slice::<(Statement, Span)>(2, span)
+                }
+                functions::FunctionCandidate::Modf => {
+                    budget.charge_slice::<Handle<Expression>>(3, span)?;
+                    budget.charge_slice::<(Statement, Span)>(3, span)
+                }
+                _ => unreachable!(),
+            }
         })?;
         self.parameter_expansion_budget.charge_nodes(1, span)?;
         self.parameter_expansion_budget
@@ -44,16 +60,16 @@ impl Parser<'_> {
                 input = Some(self.convert_scalar(value, Scalar::F32)?.handle);
             } else {
                 let target = self
-                    .candidate_type(functions::FunctionCandidate::Frexp, index)
+                    .candidate_type(candidate, index)
                     .ok_or_else(|| ParseError {
-                        message: String::from("invalid frexpf output pointer type"),
+                        message: format!("invalid {name} output pointer type"),
                         span,
                     })?;
                 let pointer = self.convert_pointer(value, &target, Qualifiers::NONE, span)?;
                 let reference = self.pointer_reference(pointer)?;
                 if !reference.writable() {
                     return Err(ParseError {
-                        message: String::from("frexpf requires a writable int output pointer"),
+                        message: format!("{name} requires a writable {output_name} output pointer"),
                         span,
                     });
                 }
@@ -61,19 +77,23 @@ impl Parser<'_> {
             }
         }
         let input = input.ok_or_else(|| ParseError {
-            message: String::from("invalid frexpf argument count"),
+            message: format!("invalid {name} argument count"),
             span,
         })?;
         let mut output = output.ok_or_else(|| ParseError {
-            message: String::from("invalid frexpf argument count"),
+            message: format!("invalid {name} argument count"),
             span,
         })?;
-        let [fraction, exponent] = self.frexpf_parts(input, span)?;
+        let [fraction, stored] = match candidate {
+            functions::FunctionCandidate::Frexp => self.frexpf_parts(input, span)?,
+            functions::FunctionCandidate::Modf => self.modff_parts(input, span)?,
+            _ => unreachable!(),
+        };
         self.decorate_reference(&mut output, &mut |parser, pointer, _, _| {
             parser.push_statement(
                 Statement::Store {
                     pointer,
-                    value: exponent,
+                    value: stored,
                 },
                 span,
             );

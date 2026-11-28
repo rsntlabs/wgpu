@@ -420,6 +420,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support CUDA `ilogbf` with exact exponents for finite and subnormal inputs.
 - Support CUDA `logbf` with exact single-precision exponents and special values.
 - Support CUDA `frexpf` with an exact mantissa and a writable integer exponent output.
+- Support CUDA `modff` with exact signed fractional and integral parts.
 - Support CUDA `ldexpf` with exact power-of-two scaling and ties-to-even underflow.
 - Support CUDA `scalbnf` using the same correctly rounded power-of-two scaling as `ldexpf`.
 - Support CUDA libdevice spellings `__nv_ilogbf`, `__nv_logbf`, `__nv_ldexpf`, and `__nv_scalbnf`.

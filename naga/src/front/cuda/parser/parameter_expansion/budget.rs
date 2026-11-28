@@ -182,7 +182,8 @@ mod tests {
             let addresses = parser.function.bound_addresses.len();
             let statements = parser.function.ir.body.len();
             let error = parser
-                .lower_frexpf_call(
+                .lower_float_parts_call(
+                    functions::FunctionCandidate::Frexp,
                     alloc::vec![input, output],
                     span,
                     parameter_calls::ArgumentEvaluationOrder::LeftToRight,

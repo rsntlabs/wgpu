@@ -1408,6 +1408,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__sincosf",
         "__nv_fast_sincosf",
         "frexpf",
+        "modff",
         "__fadd2_rn",
         "__fadd2_rz",
         "__fadd2_rd",
@@ -1555,6 +1556,7 @@ pub(super) enum FunctionCandidate {
         flush_subnormals: bool,
     },
     Frexp,
+    Modf,
     DivideRoundZero,
     DivideRoundDown,
     DivideRoundUp,
@@ -2160,6 +2162,7 @@ impl<'a> Parser<'a> {
                         | FunctionCandidate::FastTrigonometry { .. }
                         | FunctionCandidate::SinCos { .. }
                         | FunctionCandidate::Frexp
+                        | FunctionCandidate::Modf
                         | FunctionCandidate::FloatClassification(_)
                         | FunctionCandidate::FixedFloatClassification(_)
                         | FunctionCandidate::FloatExponent(_)
@@ -2495,6 +2498,7 @@ impl<'a> Parser<'a> {
             FunctionCandidate::FloatMath(_)
             | FunctionCandidate::FastTrigonometry { .. }
             | FunctionCandidate::Frexp
+            | FunctionCandidate::Modf
             | FunctionCandidate::IntegerToFloat { .. }
             | FunctionCandidate::SqrtRoundZero
             | FunctionCandidate::SqrtRoundUp
@@ -3701,6 +3705,7 @@ impl<'a> Parser<'a> {
                     flush_subnormals: true,
                 }),
                 (true, "frexpf") => Some(FunctionCandidate::Frexp),
+                (true, "modff") => Some(FunctionCandidate::Modf),
                 (true, "__fadd2_rn") => {
                     Some(FunctionCandidate::VectorAdd(AddRounding::NearestEven))
                 }
@@ -3919,6 +3924,7 @@ impl<'a> Parser<'a> {
             | FunctionCandidate::DivideRoundZero
             | FunctionCandidate::DivideRoundNearest
             | FunctionCandidate::Frexp
+            | FunctionCandidate::Modf
             | FunctionCandidate::DivideApproximate => 2,
             FunctionCandidate::AtomicCompareExchange(_)
             | FunctionCandidate::FunnelShift(_)
@@ -4004,7 +4010,9 @@ impl<'a> Parser<'a> {
             FunctionCandidate::ScaleByPowerOfTwo => {
                 return Some(scalar_resolution([Scalar::F32, Scalar::I32][logical_index]))
             }
-            FunctionCandidate::SinCos { .. } | FunctionCandidate::Frexp => {
+            FunctionCandidate::SinCos { .. }
+            | FunctionCandidate::Frexp
+            | FunctionCandidate::Modf => {
                 return if logical_index == 0 {
                     Some(scalar_resolution(Scalar::F32))
                 } else {
@@ -4143,7 +4151,11 @@ impl<'a> Parser<'a> {
             FunctionCandidate::LoadReadOnly { .. } => ParameterMode::Pointer {
                 qualifiers: Qualifiers::CONST,
             },
-            FunctionCandidate::SinCos { .. } | FunctionCandidate::Frexp if logical_index != 0 => {
+            FunctionCandidate::SinCos { .. }
+            | FunctionCandidate::Frexp
+            | FunctionCandidate::Modf
+                if logical_index != 0 =>
+            {
                 ParameterMode::Pointer {
                     qualifiers: Qualifiers::NONE,
                 }
@@ -4169,7 +4181,7 @@ impl<'a> Parser<'a> {
     ) -> Option<u8> {
         if logical_index != 0 {
             let output_scalar = match candidate {
-                FunctionCandidate::SinCos { .. } => Some(Scalar::F32),
+                FunctionCandidate::SinCos { .. } | FunctionCandidate::Modf => Some(Scalar::F32),
                 FunctionCandidate::Frexp => Some(Scalar::I32),
                 _ => None,
             };

@@ -133,6 +133,7 @@ mod local_pointers;
 mod logbf;
 mod logical_operators;
 mod long_types;
+mod modff;
 mod multidimensional_arrays;
 mod multidimensional_parameters;
 mod multiple_kernels;
@@ -268,6 +269,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_FDIV_RD,
         CUDA_FDIMF,
         CUDA_FREXPF,
+        CUDA_MODFF,
         CUDA_ILOGBF,
         CUDA_LDEXPF,
         CUDA_LOGBF,
@@ -1477,3 +1479,6 @@ static CUDA_FDIV_RD: GpuTestConfiguration = configuration(fdiv_rd::cases);
 
 #[apply(gpu_test!)]
 static CUDA_FREXPF: GpuTestConfiguration = configuration(frexpf::cases);
+
+#[apply(gpu_test!)]
+static CUDA_MODFF: GpuTestConfiguration = configuration(modff::cases);
