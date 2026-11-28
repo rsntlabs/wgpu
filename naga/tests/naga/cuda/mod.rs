@@ -542,3 +542,5 @@ mod fast_trigonometry;
 mod sincosf;
 
 mod fast_sincosf;
+
+mod frexpf;

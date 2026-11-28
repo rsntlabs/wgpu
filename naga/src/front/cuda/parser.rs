@@ -26,6 +26,7 @@ mod fmaf_rn;
 mod fmodf;
 mod fmul_rn;
 mod fns;
+mod frexpf;
 mod frsqrt_rn;
 mod function_declarations;
 mod functions;

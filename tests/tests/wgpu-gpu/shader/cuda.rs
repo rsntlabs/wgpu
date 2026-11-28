@@ -81,6 +81,7 @@ mod fns;
 mod for_declaration_conditions;
 mod frcp_rn;
 mod frcp_rz;
+mod frexpf;
 mod frsqrt_rn;
 mod fsqrt_rn;
 mod fsqrt_rz;
@@ -266,6 +267,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_COPYSIGNF,
         CUDA_FDIV_RD,
         CUDA_FDIMF,
+        CUDA_FREXPF,
         CUDA_ILOGBF,
         CUDA_LDEXPF,
         CUDA_LOGBF,
@@ -1472,3 +1474,6 @@ static CUDA_LDEXPF: GpuTestConfiguration = configuration(ldexpf::cases);
 
 #[apply(gpu_test!)]
 static CUDA_FDIV_RD: GpuTestConfiguration = configuration(fdiv_rd::cases);
+
+#[apply(gpu_test!)]
+static CUDA_FREXPF: GpuTestConfiguration = configuration(frexpf::cases);

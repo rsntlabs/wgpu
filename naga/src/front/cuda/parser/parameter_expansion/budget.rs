@@ -29,9 +29,16 @@ impl ExpansionBudget {
         count: usize,
         span: Span,
     ) -> Result<(), ParseError> {
-        let (nodes, bytes) = (self.nodes, self.bytes);
-        let result = self.charge_expressions(count, span);
-        (self.nodes, self.bytes) = (nodes, bytes);
+        self.preflight(|budget| budget.charge_expressions(count, span))
+    }
+
+    pub(in super::super) fn preflight(
+        &mut self,
+        charges: impl FnOnce(&mut Self) -> Result<(), ParseError>,
+    ) -> Result<(), ParseError> {
+        let (nodes, work, bytes) = (self.nodes, self.work, self.bytes);
+        let result = charges(self);
+        (self.nodes, self.work, self.bytes) = (nodes, work, bytes);
         result
     }
 
@@ -144,6 +151,57 @@ pub(super) fn limit_error(span: Span) -> ParseError {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn frexpf_preflights_conversion_and_both_stores_before_publishing_ir() {
+        for exhaust_bytes in [false, true] {
+            let source = "int exponent; 1, &exponent";
+            let span = Span::new(0, source.len() as u32);
+            let mut parser = Parser::new(Lexer::new(source).unwrap(), &Options::default());
+            parser.statement().unwrap();
+            let input = parser.capture_call_argument().unwrap();
+            parser.lexer.expect_span(Token::Separator(',')).unwrap();
+            let output = parser.capture_call_argument().unwrap();
+            parser.activate_parameter_expansion(span).unwrap();
+            parser.prepare_parameter_bindings(span).unwrap();
+            let budget = &mut parser.parameter_expansion_budget;
+            if exhaust_bytes {
+                let available = 41 * (size_of::<Expression>() + size_of::<u32>());
+                budget
+                    .charge_bytes(BYTE_LIMIT - budget.bytes - available, span)
+                    .unwrap();
+            } else {
+                budget
+                    .charge_nodes(NODE_LIMIT - budget.nodes - 41, span)
+                    .unwrap();
+            }
+            let expressions = parser.function.ir.expressions.len();
+            let locals = parser.function.ir.local_variables.len();
+            let types = parser.module.types.len();
+            let accesses = parser.function.pointers.accesses.len();
+            let addresses = parser.function.bound_addresses.len();
+            let statements = parser.function.ir.body.len();
+            let error = parser
+                .lower_frexpf_call(
+                    alloc::vec![input, output],
+                    span,
+                    parameter_calls::ArgumentEvaluationOrder::LeftToRight,
+                )
+                .unwrap_err();
+            assert_eq!(error.message, limit_error(span).message);
+            assert_eq!(error.span, span);
+            assert!(parser.parameter_expansion_budget.is_exhausted());
+            assert_eq!(parser.function.ir.expressions.len(), expressions);
+            assert_eq!(parser.function.expression_graph_depths.len(), expressions);
+            assert_eq!(parser.function.ir.local_variables.len(), locals);
+            assert_eq!(parser.module.types.len(), types);
+            assert_eq!(parser.function.pointers.accesses.len(), accesses);
+            assert_eq!(parser.function.bound_addresses.len(), addresses);
+            assert_eq!(parser.function.ir.body.len(), statements);
+            assert!(parser.module.functions.is_empty());
+            assert!(parser.module.global_variables.is_empty());
+        }
+    }
 
     #[test]
     fn cuda_kernel_aggregate_values_preflight_before_publishing_parameters() {
