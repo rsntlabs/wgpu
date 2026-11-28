@@ -1,7 +1,7 @@
 use super::helpers::validate;
 use naga::front::cuda::{parse_str, Options};
 
-const SPELLINGS: [(&str, &str); 10] = [
+const SPELLINGS: [(&str, &str); 14] = [
     ("__nv_floorf", "floorf"),
     ("__nv_ceilf", "ceilf"),
     ("__nv_roundf", "roundf"),
@@ -12,6 +12,10 @@ const SPELLINGS: [(&str, &str); 10] = [
     ("__nv_saturatef", "__saturatef"),
     ("__nv_sqrtf", "sqrtf"),
     ("__nv_rsqrtf", "rsqrtf"),
+    ("__nv_frcp_rn", "__frcp_rn"),
+    ("__nv_frcp_rz", "__frcp_rz"),
+    ("__nv_frcp_rd", "__frcp_rd"),
+    ("__nv_frcp_ru", "__frcp_ru"),
 ];
 
 #[test]
@@ -25,6 +29,7 @@ fn cuda_libdevice_unary_float_matches_cuda_spellings() {
                 out[1] = {alias}(count++);
                 out[2] = value;
                 out[3] = float(count);
+                out[4] = {original}(value);
             }}"
         );
         let (libdevice, libdevice_info) = validate(&source);

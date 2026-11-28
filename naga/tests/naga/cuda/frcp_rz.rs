@@ -387,7 +387,7 @@ fn cuda_frcp_rz_shares_only_the_rz_division_cache_through_forward_helper_remappi
             out[0] = x / y; out[1] = __fdiv_rn(x, y); out[2] = __frcp_rn(x);
             out[3] = __fdiv_rz(x, y); out[4] = __frcp_rz(x); out[5] = reciprocal(y); out[6] = float(count);
         }
-        __device__ float reciprocal(float renamed) { return __frcp_rz(renamed); }
+        __device__ float reciprocal(float renamed) { return __nv_frcp_rz(renamed); }
         __global__ void second(float *out, float x) { out[0] = __frcp_rz(x); out[1] = __frcp_rn(x); }",
     );
     let rn = module

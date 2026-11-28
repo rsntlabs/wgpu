@@ -12,7 +12,7 @@ __global__ void divide_values(const uint2 *input, unsigned *output, unsigned cou
     output[base + 1u] = __float_as_uint(__nv_fdiv_rd(counted(x, counter), counted(y, counter)));
     output[base + 2u] = counter;
     output[base + 3u] = __float_as_uint(__frcp_rd(y));
-    output[base + 4u] = __float_as_uint(__frcp_rd(counted(y, counter)));
+    output[base + 4u] = __float_as_uint(__nv_frcp_rd(counted(y, counter)));
     output[base + 5u] = counter;
     output[base + 6u] = kind(__fdiv_rd(x, y));
     output[base + 7u] = kind(__frcp_rd(y));
@@ -20,7 +20,7 @@ __global__ void divide_values(const uint2 *input, unsigned *output, unsigned cou
     output[base + 9u] = __float_as_uint(__nv_fdiv_ru(counted(x, counter), counted(y, counter)));
     output[base + 10u] = counter;
     output[base + 11u] = __float_as_uint(__frcp_ru(y));
-    output[base + 12u] = __float_as_uint(__frcp_ru(counted(y, counter)));
+    output[base + 12u] = __float_as_uint(__nv_frcp_ru(counted(y, counter)));
     output[base + 13u] = counter;
     output[base + 14u] = kind(__fdiv_ru(x, y));
     output[base + 15u] = kind(__frcp_ru(y));

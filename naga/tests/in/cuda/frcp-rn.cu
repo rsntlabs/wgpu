@@ -1,4 +1,4 @@
-__device__ float reciprocal_value(float value) { return __frcp_rn(value); }
+__device__ float reciprocal_value(float value) { return __nv_frcp_rn(value); }
 __device__ int __frcp_rn(bool value) { return value ? 7 : 9; }
 __global__ void reciprocal_round_nearest(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

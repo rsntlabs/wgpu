@@ -1,4 +1,4 @@
-__device__ float truncated_reciprocal(float value) { return __frcp_rz(value); }
+__device__ float truncated_reciprocal(float value) { return __nv_frcp_rz(value); }
 __device__ int __frcp_rz(bool value) { return value ? 7 : 9; }
 __global__ void reciprocal_round_zero(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

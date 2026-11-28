@@ -1013,8 +1013,11 @@ const FMUL_BUILTINS: [(&str, FunctionCandidate); 8] = {
     ]
 };
 
-const FDIV_BUILTINS: [(&str, FunctionCandidate); 8] = {
-    use FunctionCandidate::{DivideRoundDown, DivideRoundNearest, DivideRoundUp, DivideRoundZero};
+const FDIV_FRCP_BUILTINS: [(&str, FunctionCandidate); 16] = {
+    use FunctionCandidate::{
+        DivideRoundDown, DivideRoundNearest, DivideRoundUp, DivideRoundZero, ReciprocalRoundDown,
+        ReciprocalRoundNearest, ReciprocalRoundUp, ReciprocalRoundZero,
+    };
 
     [
         ("__fdiv_rn", DivideRoundNearest),
@@ -1025,6 +1028,14 @@ const FDIV_BUILTINS: [(&str, FunctionCandidate); 8] = {
         ("__nv_fdiv_rd", DivideRoundDown),
         ("__fdiv_ru", DivideRoundUp),
         ("__nv_fdiv_ru", DivideRoundUp),
+        ("__frcp_rn", ReciprocalRoundNearest),
+        ("__nv_frcp_rn", ReciprocalRoundNearest),
+        ("__frcp_rz", ReciprocalRoundZero),
+        ("__nv_frcp_rz", ReciprocalRoundZero),
+        ("__frcp_rd", ReciprocalRoundDown),
+        ("__nv_frcp_rd", ReciprocalRoundDown),
+        ("__frcp_ru", ReciprocalRoundUp),
+        ("__nv_frcp_ru", ReciprocalRoundUp),
     ]
 };
 
@@ -1392,10 +1403,6 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__fsqrt_rd",
         "__fsqrt_ru",
         "__fdividef",
-        "__frcp_rn",
-        "__frcp_rz",
-        "__frcp_rd",
-        "__frcp_ru",
     ] {
         declarations.insert(
             name,
@@ -1406,7 +1413,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         FADD_SUB_BUILTINS
             .iter()
             .chain(&FMUL_BUILTINS)
-            .chain(&FDIV_BUILTINS)
+            .chain(&FDIV_FRCP_BUILTINS)
             .chain(&FMA_BUILTINS)
             .map(|&(name, _)| {
                 (
@@ -3701,8 +3708,6 @@ impl<'a> Parser<'a> {
                 )),
                 (true, "__fsqrt_ru") => Some(FunctionCandidate::SqrtRoundUp),
                 (true, "__fdividef") => Some(FunctionCandidate::DivideApproximate),
-                (true, "__frcp_rd") => Some(FunctionCandidate::ReciprocalRoundDown),
-                (true, "__frcp_ru") => Some(FunctionCandidate::ReciprocalRoundUp),
                 (true, "copysignf" | "__nv_copysignf") => Some(FunctionCandidate::CopySign),
                 (true, "nextafterf" | "__nv_nextafterf") => Some(FunctionCandidate::NextAfter),
                 (true, "fdimf" | "__nv_fdimf") => Some(FunctionCandidate::PositiveDifference),
@@ -3780,18 +3785,10 @@ impl<'a> Parser<'a> {
                 _ => None,
             })
             .chain(
-                (builtin_visible && name == "__frcp_rn")
-                    .then_some(FunctionCandidate::ReciprocalRoundNearest),
-            )
-            .chain(
-                (builtin_visible && name == "__frcp_rz")
-                    .then_some(FunctionCandidate::ReciprocalRoundZero),
-            )
-            .chain(
                 FADD_SUB_BUILTINS
                     .iter()
                     .chain(&FMUL_BUILTINS)
-                    .chain(&FDIV_BUILTINS)
+                    .chain(&FDIV_FRCP_BUILTINS)
                     .chain(&FMA_BUILTINS)
                     .find(|&&(candidate, _)| candidate == name)
                     .filter(move |_| builtin_visible)
