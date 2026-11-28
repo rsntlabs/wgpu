@@ -1,4 +1,4 @@
-__device__ float add_value(float first, float second) { return __fadd_rn(first, second); }
+__device__ float add_value(float first, float second) { return __nv_fadd_rn(first, second); }
 __device__ int __fadd_rn(bool first, bool second) { return first ? 7 : 9; }
 __global__ void add_round_nearest(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

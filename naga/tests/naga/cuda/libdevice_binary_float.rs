@@ -1,12 +1,16 @@
 use super::helpers::validate;
 use naga::front::cuda::{parse_str, Options};
 
-const SPELLINGS: [(&str, &str); 5] = [
+const SPELLINGS: [(&str, &str); 9] = [
     ("__nv_copysignf", "copysignf"),
     ("__nv_fdimf", "fdimf"),
     ("__nv_nextafterf", "nextafterf"),
     ("__nv_fminf", "fminf"),
     ("__nv_fmaxf", "fmaxf"),
+    ("__nv_fadd_rn", "__fadd_rn"),
+    ("__nv_fadd_rz", "__fadd_rz"),
+    ("__nv_fadd_rd", "__fadd_rd"),
+    ("__nv_fadd_ru", "__fadd_ru"),
 ];
 
 #[test]
@@ -19,6 +23,7 @@ fn cuda_libdevice_binary_float_matches_cuda_spellings() {
                 out[0] = {alias}(x++, y++);
                 out[1] = x;
                 out[2] = float(y);
+                out[3] = {original}(x, y);
             }}"
         );
         let source_cuda = source.replace(alias, original);
