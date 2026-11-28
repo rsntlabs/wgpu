@@ -1,5 +1,5 @@
 __device__ float2 counted_pair(float2 value, int &counter) { ++counter; return value; }
-__device__ float truncate_product(float first, float second) { return __fmul_rz(first, second); }
+__device__ float truncate_product(float first, float second) { return __nv_fmul_rz(first, second); }
 __device__ int __fmul_rz(bool first, bool second) { return first ? 7 : 9; }
 __global__ void multiply_round_zero(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;
@@ -21,10 +21,10 @@ __global__ void multiply_round_zero(const unsigned *input, unsigned *output) {
     output[base + 8u] = __float_as_uint(__fmul_rz(second, first));
     output[base + 9u] = __float_as_uint(__fmul_rn(first, second));
     int directed_cursor = 0;
-    output[base + 10u] = __float_as_uint(__fmul_rd(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
+    output[base + 10u] = __float_as_uint(__nv_fmul_rd(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
     output[base + 11u] = unsigned(directed_cursor);
     directed_cursor = 0;
-    output[base + 12u] = __float_as_uint(__fmul_ru(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
+    output[base + 12u] = __float_as_uint(__nv_fmul_ru(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
     output[base + 13u] = unsigned(directed_cursor);
     unsigned other = index ^ 1u;
     float2 pair_first = make_float2(first, __uint_as_float(input[other * 2u]));

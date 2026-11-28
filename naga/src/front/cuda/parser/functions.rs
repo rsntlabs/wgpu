@@ -996,6 +996,23 @@ const FADD_SUB_BUILTINS: [(&str, FunctionCandidate); 16] = {
     ]
 };
 
+const FMUL_BUILTINS: [(&str, FunctionCandidate); 8] = {
+    use FunctionCandidate::{
+        MultiplyRoundDown, MultiplyRoundNearest, MultiplyRoundUp, MultiplyRoundZero,
+    };
+
+    [
+        ("__fmul_rn", MultiplyRoundNearest),
+        ("__nv_fmul_rn", MultiplyRoundNearest),
+        ("__fmul_rz", MultiplyRoundZero),
+        ("__nv_fmul_rz", MultiplyRoundZero),
+        ("__fmul_rd", MultiplyRoundDown),
+        ("__nv_fmul_rd", MultiplyRoundDown),
+        ("__fmul_ru", MultiplyRoundUp),
+        ("__nv_fmul_ru", MultiplyRoundUp),
+    ]
+};
+
 const FMA_BUILTINS: [(&str, FunctionCandidate); 13] = {
     use FunctionCandidate::{
         FusedMultiplyAddRoundDown, FusedMultiplyAddRoundNearest, FusedMultiplyAddRoundUp,
@@ -1144,7 +1161,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
                 GlobalDeclaration::Functions(FunctionOverloads::default()),
             )
         }))
-        .chain(UNARY_BUILTINS.into_iter().map(|(name, _, _, _)| {
+        .chain(UNARY_BUILTINS.iter().map(|&(name, _, _, _)| {
             (
                 name,
                 GlobalDeclaration::Functions(FunctionOverloads::default()),
@@ -1352,10 +1369,6 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__fadd2_rz",
         "__fadd2_rd",
         "__fadd2_ru",
-        "__fmul_rz",
-        "__fmul_rn",
-        "__fmul_rd",
-        "__fmul_ru",
         "__fmul2_rn",
         "__fmul2_rz",
         "__fmul2_rd",
@@ -1381,6 +1394,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
     declarations.extend(
         FADD_SUB_BUILTINS
             .iter()
+            .chain(&FMUL_BUILTINS)
             .chain(&FMA_BUILTINS)
             .map(|&(name, _)| {
                 (
@@ -3673,8 +3687,6 @@ impl<'a> Parser<'a> {
                 (true, "__fmul2_ru") => Some(FunctionCandidate::VectorMultiply(
                     MultiplyRounding::TowardPositive,
                 )),
-                (true, "__fmul_rd") => Some(FunctionCandidate::MultiplyRoundDown),
-                (true, "__fmul_ru") => Some(FunctionCandidate::MultiplyRoundUp),
                 (true, "__fsqrt_ru") => Some(FunctionCandidate::SqrtRoundUp),
                 (true, "__fdividef") => Some(FunctionCandidate::DivideApproximate),
                 (true, "__fdiv_rd") => Some(FunctionCandidate::DivideRoundDown),
@@ -3758,14 +3770,6 @@ impl<'a> Parser<'a> {
                 _ => None,
             })
             .chain(
-                (builtin_visible && name == "__fmul_rz")
-                    .then_some(FunctionCandidate::MultiplyRoundZero),
-            )
-            .chain(
-                (builtin_visible && name == "__fmul_rn")
-                    .then_some(FunctionCandidate::MultiplyRoundNearest),
-            )
-            .chain(
                 (builtin_visible && name == "__fdiv_rz")
                     .then_some(FunctionCandidate::DivideRoundZero),
             )
@@ -3784,6 +3788,7 @@ impl<'a> Parser<'a> {
             .chain(
                 FADD_SUB_BUILTINS
                     .iter()
+                    .chain(&FMUL_BUILTINS)
                     .chain(&FMA_BUILTINS)
                     .find(|&&(candidate, _)| candidate == name)
                     .filter(move |_| builtin_visible)

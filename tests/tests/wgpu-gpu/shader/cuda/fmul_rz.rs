@@ -28,6 +28,16 @@ pub(super) fn cases() -> Vec<ShaderTest> {
                 .collect()
         })
         .collect();
+    for (first, second, downward, upward) in [
+        (0x0000_0001, 0x3f00_0000, 0x0000_0000, 0x0000_0001),
+        (0x8000_0001, 0x3f00_0000, 0x8000_0001, 0x8000_0000),
+        (0x7f7f_ffff, 0x4000_0000, 0x7f7f_ffff, 0x7f80_0000),
+        (0xff7f_ffff, 0x4000_0000, 0xff80_0000, 0xff7f_ffff),
+    ] {
+        assert!(rows.iter().any(|row| row[0] == first && row[1] == second));
+        assert_eq!(directed_product(first, second, false), downward);
+        assert_eq!(directed_product(first, second, true), upward);
+    }
     assert!(rows
         .iter()
         .enumerate()

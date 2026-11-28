@@ -1,4 +1,4 @@
-__device__ float product_value(float first, float second) { return __fmul_rn(first, second); }
+__device__ float product_value(float first, float second) { return __nv_fmul_rn(first, second); }
 __device__ int __fmul_rn(bool first, bool second) { return first ? 7 : 9; }
 __global__ void multiply_round_nearest(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;
@@ -18,5 +18,5 @@ __global__ void multiply_round_nearest(const unsigned *input, unsigned *output) 
     output[base + 6u] = __float_as_uint(product_value(2, 3u));
     output[base + 7u] = unsigned(__fmul_rn(true, false));
     output[base + 8u] = __float_as_uint(__fmul_rn(second, first));
-    output[base + 9u] = __float_as_uint(__fmul_rn(__uint_as_float(0x3f800001u), __uint_as_float(0x3f7ffffeu)) - 1.0f);
+    output[base + 9u] = __float_as_uint(__nv_fmul_rn(__uint_as_float(0x3f800001u), __uint_as_float(0x3f7ffffeu)) - 1.0f);
 }
