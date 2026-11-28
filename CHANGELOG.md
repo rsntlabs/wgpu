@@ -526,6 +526,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support the CUDA `sqrt(float)` overload with shared square-root lowering and integral overload selection.
 - Support CUDA scalar `rsqrtf` across the finite input range, including subnormals and exceptional values.
 - Support CUDA libdevice spellings `__nv_sqrtf` and `__nv_rsqrtf`.
+- Support CUDA libdevice spellings `__nv_fminf` and `__nv_fmaxf`.
 - Support CUDA scalar `floorf`, including negative subnormals and large integral values.
 - Support CUDA scalar `ceilf`, including subnormal inputs and signed zero results.
 - Preserve CUDA `floorf`, `ceilf`, and small `sinf` signed-zero results across shader compiler optimizations.

@@ -1,10 +1,12 @@
 use super::helpers::validate;
 use naga::front::cuda::{parse_str, Options};
 
-const SPELLINGS: [(&str, &str); 3] = [
+const SPELLINGS: [(&str, &str); 5] = [
     ("__nv_copysignf", "copysignf"),
     ("__nv_fdimf", "fdimf"),
     ("__nv_nextafterf", "nextafterf"),
+    ("__nv_fminf", "fminf"),
+    ("__nv_fmaxf", "fmaxf"),
 ];
 
 #[test]

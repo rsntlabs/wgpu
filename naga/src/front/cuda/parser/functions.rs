@@ -19,11 +19,13 @@ use super::launch_bounds::LaunchBounds;
 use super::types::{IntegerSpecifiers, VECTOR_TYPES};
 use crate::MathFunction;
 
-const MATH_BUILTINS: [(&str, MathFunction); 4] = [
+const MATH_BUILTINS: [(&str, MathFunction); 6] = [
     ("min", MathFunction::Min),
     ("max", MathFunction::Max),
     ("fminf", MathFunction::Min),
     ("fmaxf", MathFunction::Max),
+    ("__nv_fminf", MathFunction::Min),
+    ("__nv_fmaxf", MathFunction::Max),
 ];
 
 const MATH_SIGNATURES: [([SourceScalar; 2], SourceScalar); 13] = [
@@ -1015,7 +1017,7 @@ fn math_builtins(name: &str) -> impl Iterator<Item = MathBuiltin> + Clone {
     let function = MATH_BUILTINS
         .into_iter()
         .find_map(|(candidate, function)| (candidate == name).then_some(function));
-    let signatures = if matches!(name, "fminf" | "fmaxf") {
+    let signatures = if matches!(name, "fminf" | "fmaxf" | "__nv_fminf" | "__nv_fmaxf") {
         &MATH_SIGNATURES[12..]
     } else {
         &MATH_SIGNATURES[..]

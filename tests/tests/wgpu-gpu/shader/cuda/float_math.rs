@@ -90,6 +90,8 @@ pub(super) fn cases() -> Vec<ShaderTest> {
         ("max", true),
         ("fminf", false),
         ("fmaxf", true),
+        ("__nv_fminf", false),
+        ("__nv_fmaxf", true),
     ] {
         let source = format!(
             "__global__ void float_pairs(float *out) {{

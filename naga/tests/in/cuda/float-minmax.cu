@@ -16,7 +16,7 @@ __global__ void float_minmax(float *out) {
     out[1] = max(seed, -7.5f);
     out[2] = fminf(seed, 1.5f);
     out[3] = fmaxf(-2.25f, seed);
-    out[4] = fminf(Whole(-3), Natural(5u));
+    out[4] = __nv_fminf(Whole(-3), Natural(5u));
     out[5] = fmaxf(Natural(5u), Whole(-3));
     out[6] = fminf(true, false);
     out[7] = fmaxf(false, true);
@@ -25,7 +25,7 @@ __global__ void float_minmax(float *out) {
     out[10] = bounded(seed);
     Real first = 1.25f;
     Real second = 2.5f;
-    out[11] = fmaxf(first++, second++);
+    out[11] = __nv_fmaxf(first++, second++);
     out[12] = first;
     out[13] = second;
     Real value = seed;
