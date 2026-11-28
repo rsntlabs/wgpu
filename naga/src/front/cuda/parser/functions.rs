@@ -970,8 +970,11 @@ const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 16] = [
 ];
 
 const SQRT_BUILTINS: [&str; 4] = ["sqrtf", "sqrt", "__fsqrt_rn", "__nv_sqrtf"];
-const FADD_BUILTINS: [(&str, FunctionCandidate); 8] = {
-    use FunctionCandidate::{AddRoundDown, AddRoundNearest, AddRoundUp, AddRoundZero};
+const FADD_SUB_BUILTINS: [(&str, FunctionCandidate); 16] = {
+    use FunctionCandidate::{
+        AddRoundDown, AddRoundNearest, AddRoundUp, AddRoundZero, SubtractRoundDown,
+        SubtractRoundNearest, SubtractRoundUp, SubtractRoundZero,
+    };
 
     [
         ("__fadd_rn", AddRoundNearest),
@@ -982,6 +985,14 @@ const FADD_BUILTINS: [(&str, FunctionCandidate); 8] = {
         ("__nv_fadd_rd", AddRoundDown),
         ("__fadd_ru", AddRoundUp),
         ("__nv_fadd_ru", AddRoundUp),
+        ("__fsub_rn", SubtractRoundNearest),
+        ("__nv_fsub_rn", SubtractRoundNearest),
+        ("__fsub_rz", SubtractRoundZero),
+        ("__nv_fsub_rz", SubtractRoundZero),
+        ("__fsub_rd", SubtractRoundDown),
+        ("__nv_fsub_rd", SubtractRoundDown),
+        ("__fsub_ru", SubtractRoundUp),
+        ("__nv_fsub_ru", SubtractRoundUp),
     ]
 };
 
@@ -1337,14 +1348,10 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__nv_sincosf",
         "__sincosf",
         "__nv_fast_sincosf",
-        "__fsub_rn",
-        "__fsub_rz",
         "__fadd2_rn",
         "__fadd2_rz",
         "__fadd2_rd",
         "__fadd2_ru",
-        "__fsub_rd",
-        "__fsub_ru",
         "__fmul_rz",
         "__fmul_rn",
         "__fmul_rd",
@@ -1371,12 +1378,17 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
             GlobalDeclaration::Functions(FunctionOverloads::default()),
         );
     }
-    declarations.extend(FADD_BUILTINS.iter().chain(&FMA_BUILTINS).map(|&(name, _)| {
-        (
-            name,
-            GlobalDeclaration::Functions(FunctionOverloads::default()),
-        )
-    }));
+    declarations.extend(
+        FADD_SUB_BUILTINS
+            .iter()
+            .chain(&FMA_BUILTINS)
+            .map(|&(name, _)| {
+                (
+                    name,
+                    GlobalDeclaration::Functions(FunctionOverloads::default()),
+                )
+            }),
+    );
     declarations.insert(
         "__frsqrt_rn",
         GlobalDeclaration::Functions(FunctionOverloads::default()),
@@ -3649,8 +3661,6 @@ impl<'a> Parser<'a> {
                 (true, "__fadd2_ru") => {
                     Some(FunctionCandidate::VectorAdd(AddRounding::TowardPositive))
                 }
-                (true, "__fsub_rd") => Some(FunctionCandidate::SubtractRoundDown),
-                (true, "__fsub_ru") => Some(FunctionCandidate::SubtractRoundUp),
                 (true, "__fmul2_rn") => Some(FunctionCandidate::VectorMultiply(
                     MultiplyRounding::NearestEven,
                 )),
@@ -3748,14 +3758,6 @@ impl<'a> Parser<'a> {
                 _ => None,
             })
             .chain(
-                (builtin_visible && name == "__fsub_rn")
-                    .then_some(FunctionCandidate::SubtractRoundNearest),
-            )
-            .chain(
-                (builtin_visible && name == "__fsub_rz")
-                    .then_some(FunctionCandidate::SubtractRoundZero),
-            )
-            .chain(
                 (builtin_visible && name == "__fmul_rz")
                     .then_some(FunctionCandidate::MultiplyRoundZero),
             )
@@ -3780,7 +3782,7 @@ impl<'a> Parser<'a> {
                     .then_some(FunctionCandidate::ReciprocalRoundZero),
             )
             .chain(
-                FADD_BUILTINS
+                FADD_SUB_BUILTINS
                     .iter()
                     .chain(&FMA_BUILTINS)
                     .find(|&&(candidate, _)| candidate == name)

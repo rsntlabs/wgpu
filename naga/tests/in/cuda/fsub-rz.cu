@@ -1,4 +1,4 @@
-__device__ float subtract_value(float first, float second) { return __fsub_rz(first, second); }
+__device__ float subtract_value(float first, float second) { return __nv_fsub_rz(first, second); }
 __device__ int __fsub_rz(bool first, bool second) { return first ? 7 : 9; }
 __global__ void subtract_round_zero(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;
@@ -17,6 +17,6 @@ __global__ void subtract_round_zero(const unsigned *input, unsigned *output) {
     output[base + 5u] = __float_as_uint(__fsub_rz(-0.0f, 0.0f));
     output[base + 6u] = __float_as_uint(subtract_value(1, 2u));
     output[base + 7u] = unsigned(__fsub_rz(true, false));
-    output[base + 8u] = __float_as_uint(true ? __fsub_rz(first, second) : __fsub_rz(float(cursor++), first));
+    output[base + 8u] = __float_as_uint(true ? __nv_fsub_rz(first, second) : __fsub_rz(float(cursor++), first));
     output[base + 9u] = __float_as_uint(__fsub_rn(first, second));
 }

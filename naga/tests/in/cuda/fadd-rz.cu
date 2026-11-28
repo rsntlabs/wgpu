@@ -27,10 +27,10 @@ __global__ void add_round_zero(const unsigned *input, unsigned *output) {
     output[base + 12u] = __float_as_uint(__nv_fadd_ru(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
     output[base + 13u] = unsigned(directed_cursor);
     directed_cursor = 0;
-    output[base + 14u] = __float_as_uint(__fsub_rd(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
+    output[base + 14u] = __float_as_uint(__nv_fsub_rd(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
     output[base + 15u] = unsigned(directed_cursor);
     directed_cursor = 0;
-    output[base + 16u] = __float_as_uint(__fsub_ru(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
+    output[base + 16u] = __float_as_uint(__nv_fsub_ru(__uint_as_float(input[index * 2u + unsigned(directed_cursor++)]), __uint_as_float(input[index * 2u + unsigned(directed_cursor++)])));
     output[base + 17u] = unsigned(directed_cursor);
     unsigned other = index ^ 1u;
     float2 pair_first = make_float2(first, __uint_as_float(input[other * 2u]));

@@ -1,7 +1,7 @@
 use super::helpers::validate;
 use naga::front::cuda::{parse_str, Options};
 
-const SPELLINGS: [(&str, &str); 9] = [
+const SPELLINGS: [(&str, &str); 13] = [
     ("__nv_copysignf", "copysignf"),
     ("__nv_fdimf", "fdimf"),
     ("__nv_nextafterf", "nextafterf"),
@@ -11,6 +11,10 @@ const SPELLINGS: [(&str, &str); 9] = [
     ("__nv_fadd_rz", "__fadd_rz"),
     ("__nv_fadd_rd", "__fadd_rd"),
     ("__nv_fadd_ru", "__fadd_ru"),
+    ("__nv_fsub_rn", "__fsub_rn"),
+    ("__nv_fsub_rz", "__fsub_rz"),
+    ("__nv_fsub_rd", "__fsub_rd"),
+    ("__nv_fsub_ru", "__fsub_ru"),
 ];
 
 #[test]
