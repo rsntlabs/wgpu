@@ -969,7 +969,23 @@ const UNARY_BUILTINS: [(&str, MathFunction, Scalar, Scalar); 16] = [
     ),
 ];
 
-const SQRT_BUILTINS: [&str; 4] = ["sqrtf", "sqrt", "__fsqrt_rn", "__nv_sqrtf"];
+const SQRT_BUILTINS: [(&str, FunctionCandidate); 11] = {
+    use FunctionCandidate::{Sqrt, SqrtRoundUp, SqrtRoundZero};
+
+    [
+        ("sqrtf", Sqrt),
+        ("sqrt", Sqrt),
+        ("__nv_sqrtf", Sqrt),
+        ("__fsqrt_rn", Sqrt),
+        ("__nv_fsqrt_rn", Sqrt),
+        ("__fsqrt_rz", SqrtRoundZero),
+        ("__nv_fsqrt_rz", SqrtRoundZero),
+        ("__fsqrt_rd", SqrtRoundZero),
+        ("__nv_fsqrt_rd", SqrtRoundZero),
+        ("__fsqrt_ru", SqrtRoundUp),
+        ("__nv_fsqrt_ru", SqrtRoundUp),
+    ]
+};
 const FADD_SUB_BUILTINS: [(&str, FunctionCandidate); 16] = {
     use FunctionCandidate::{
         AddRoundDown, AddRoundNearest, AddRoundUp, AddRoundZero, SubtractRoundDown,
@@ -1199,7 +1215,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
                 GlobalDeclaration::Functions(FunctionOverloads::default()),
             )
         }))
-        .chain(SQRT_BUILTINS.into_iter().map(|name| {
+        .chain(SQRT_BUILTINS.iter().map(|&(name, _)| {
             (
                 name,
                 GlobalDeclaration::Functions(FunctionOverloads::default()),
@@ -1399,9 +1415,6 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__fmul2_rz",
         "__fmul2_rd",
         "__fmul2_ru",
-        "__fsqrt_rz",
-        "__fsqrt_rd",
-        "__fsqrt_ru",
         "__fdividef",
     ] {
         declarations.insert(
@@ -3654,12 +3667,11 @@ impl<'a> Parser<'a> {
                     .map(|&(_, candidate)| candidate),
             )
             .chain(
-                (builtin_visible && matches!(name, "__fsqrt_rz" | "__fsqrt_rd"))
-                    .then_some(FunctionCandidate::SqrtRoundZero),
-            )
-            .chain(
-                (builtin_visible && SQRT_BUILTINS.contains(&name))
-                    .then_some(FunctionCandidate::Sqrt),
+                SQRT_BUILTINS
+                    .iter()
+                    .find(|&&(candidate, _)| candidate == name)
+                    .filter(move |_| builtin_visible)
+                    .map(|&(_, candidate)| candidate),
             )
             .chain(match (builtin_visible, name) {
                 (true, "fmodf" | "__nv_fmodf") => {
@@ -3706,7 +3718,6 @@ impl<'a> Parser<'a> {
                 (true, "__fmul2_ru") => Some(FunctionCandidate::VectorMultiply(
                     MultiplyRounding::TowardPositive,
                 )),
-                (true, "__fsqrt_ru") => Some(FunctionCandidate::SqrtRoundUp),
                 (true, "__fdividef") => Some(FunctionCandidate::DivideApproximate),
                 (true, "copysignf" | "__nv_copysignf") => Some(FunctionCandidate::CopySign),
                 (true, "nextafterf" | "__nv_nextafterf") => Some(FunctionCandidate::NextAfter),

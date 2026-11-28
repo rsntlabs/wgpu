@@ -1,4 +1,4 @@
-__device__ float sqrt_value(float value) { return __fsqrt_rn(value); }
+__device__ float sqrt_value(float value) { return __nv_fsqrt_rn(value); }
 __device__ int __fsqrt_rn(bool value) { return value ? 7 : 9; }
 __global__ void sqrt_round_nearest(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

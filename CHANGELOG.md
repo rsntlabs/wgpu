@@ -394,6 +394,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support CUDA libdevice spellings `__nv_fdiv_rn`, `__nv_fdiv_rz`, `__nv_fdiv_rd`, and `__nv_fdiv_ru`.
 - Support CUDA libdevice spellings `__nv_frcp_rn`, `__nv_frcp_rz`, `__nv_frcp_rd`, and `__nv_frcp_ru`.
 - Support CUDA `__fsqrt_rd` and `__fsqrt_ru` with correctly rounded directed square roots.
+- Support CUDA libdevice spellings `__nv_fsqrt_rn`, `__nv_fsqrt_rz`, `__nv_fsqrt_rd`, and `__nv_fsqrt_ru`.
 - Support CUDA `__fmul_rd` and `__fmul_ru` with correctly rounded directed single-precision multiplication.
 - Support CUDA libdevice spellings `__nv_fmul_rn`, `__nv_fmul_rz`, `__nv_fmul_rd`, and `__nv_fmul_ru`.
 - Support CUDA `__fadd_rd`, `__fadd_ru`, `__fsub_rd`, and `__fsub_ru` with correctly rounded directed single-precision addition and subtraction.

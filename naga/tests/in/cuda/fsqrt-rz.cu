@@ -1,4 +1,4 @@
-__device__ float truncated_sqrt(float value) { return __fsqrt_rz(value); }
+__device__ float truncated_sqrt(float value) { return __nv_fsqrt_rz(value); }
 __device__ int __fsqrt_rz(bool value) { return value ? 7 : 9; }
 __global__ void sqrt_round_zero(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;
@@ -19,9 +19,9 @@ __global__ void sqrt_round_zero(const unsigned *input, unsigned *output) {
     output[base + 8u] = __float_as_uint(true ? __fsqrt_rz(value) : __fsqrt_rz(float(cursor++)));
     output[base + 9u] = __float_as_uint(__fsqrt_rn(value));
     int directed_cursor = 0;
-    output[base + 10u] = __float_as_uint(__fsqrt_rd(__uint_as_float(input[index + unsigned(directed_cursor++)])));
+    output[base + 10u] = __float_as_uint(__nv_fsqrt_rd(__uint_as_float(input[index + unsigned(directed_cursor++)])));
     output[base + 11u] = unsigned(directed_cursor);
     directed_cursor = 0;
-    output[base + 12u] = __float_as_uint(__fsqrt_ru(__uint_as_float(input[index + unsigned(directed_cursor++)])));
+    output[base + 12u] = __float_as_uint(__nv_fsqrt_ru(__uint_as_float(input[index + unsigned(directed_cursor++)])));
     output[base + 13u] = unsigned(directed_cursor);
 }

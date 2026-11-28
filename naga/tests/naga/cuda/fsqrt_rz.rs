@@ -399,7 +399,7 @@ fn cuda_fsqrt_rz_keeps_rounding_caches_distinct_after_forward_helper_remapping()
             out[0] = sqrtf(value); out[1] = sqrt(value); out[2] = __fsqrt_rn(value);
             out[3] = __fsqrt_rz(value); out[4] = root(value); out[5] = float(count);
         }
-        __device__ float root(float renamed) { return __fsqrt_rz(renamed); }
+        __device__ float root(float renamed) { return __nv_fsqrt_rd(renamed); }
         __global__ void second(float *out, float value) { out[0] = __fsqrt_rz(value); out[1] = rsqrtf(value); }",
     );
     let rn = module
