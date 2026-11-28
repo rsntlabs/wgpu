@@ -1,4 +1,4 @@
-__device__ float quotient_value(float first, float second) { return __fdiv_rn(first, second); }
+__device__ float quotient_value(float first, float second) { return __nv_fdiv_rn(first, second); }
 __device__ int __fdiv_rn(bool first, bool second) { return first ? 7 : 9; }
 __global__ void divide_round_nearest(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

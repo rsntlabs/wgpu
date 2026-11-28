@@ -1,4 +1,4 @@
-__device__ float truncated_quotient(float first, float second) { return __fdiv_rz(first, second); }
+__device__ float truncated_quotient(float first, float second) { return __nv_fdiv_rz(first, second); }
 __device__ int __fdiv_rz(bool first, bool second) { return first ? 7 : 9; }
 __global__ void divide_round_zero(const unsigned *input, unsigned *output) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

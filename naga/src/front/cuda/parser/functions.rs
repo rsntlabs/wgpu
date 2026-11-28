@@ -1013,6 +1013,21 @@ const FMUL_BUILTINS: [(&str, FunctionCandidate); 8] = {
     ]
 };
 
+const FDIV_BUILTINS: [(&str, FunctionCandidate); 8] = {
+    use FunctionCandidate::{DivideRoundDown, DivideRoundNearest, DivideRoundUp, DivideRoundZero};
+
+    [
+        ("__fdiv_rn", DivideRoundNearest),
+        ("__nv_fdiv_rn", DivideRoundNearest),
+        ("__fdiv_rz", DivideRoundZero),
+        ("__nv_fdiv_rz", DivideRoundZero),
+        ("__fdiv_rd", DivideRoundDown),
+        ("__nv_fdiv_rd", DivideRoundDown),
+        ("__fdiv_ru", DivideRoundUp),
+        ("__nv_fdiv_ru", DivideRoundUp),
+    ]
+};
+
 const FMA_BUILTINS: [(&str, FunctionCandidate); 13] = {
     use FunctionCandidate::{
         FusedMultiplyAddRoundDown, FusedMultiplyAddRoundNearest, FusedMultiplyAddRoundUp,
@@ -1376,13 +1391,9 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__fsqrt_rz",
         "__fsqrt_rd",
         "__fsqrt_ru",
-        "__fdiv_rz",
-        "__fdiv_rn",
         "__fdividef",
         "__frcp_rn",
         "__frcp_rz",
-        "__fdiv_rd",
-        "__fdiv_ru",
         "__frcp_rd",
         "__frcp_ru",
     ] {
@@ -1395,6 +1406,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         FADD_SUB_BUILTINS
             .iter()
             .chain(&FMUL_BUILTINS)
+            .chain(&FDIV_BUILTINS)
             .chain(&FMA_BUILTINS)
             .map(|&(name, _)| {
                 (
@@ -3689,8 +3701,6 @@ impl<'a> Parser<'a> {
                 )),
                 (true, "__fsqrt_ru") => Some(FunctionCandidate::SqrtRoundUp),
                 (true, "__fdividef") => Some(FunctionCandidate::DivideApproximate),
-                (true, "__fdiv_rd") => Some(FunctionCandidate::DivideRoundDown),
-                (true, "__fdiv_ru") => Some(FunctionCandidate::DivideRoundUp),
                 (true, "__frcp_rd") => Some(FunctionCandidate::ReciprocalRoundDown),
                 (true, "__frcp_ru") => Some(FunctionCandidate::ReciprocalRoundUp),
                 (true, "copysignf" | "__nv_copysignf") => Some(FunctionCandidate::CopySign),
@@ -3770,14 +3780,6 @@ impl<'a> Parser<'a> {
                 _ => None,
             })
             .chain(
-                (builtin_visible && name == "__fdiv_rz")
-                    .then_some(FunctionCandidate::DivideRoundZero),
-            )
-            .chain(
-                (builtin_visible && name == "__fdiv_rn")
-                    .then_some(FunctionCandidate::DivideRoundNearest),
-            )
-            .chain(
                 (builtin_visible && name == "__frcp_rn")
                     .then_some(FunctionCandidate::ReciprocalRoundNearest),
             )
@@ -3789,6 +3791,7 @@ impl<'a> Parser<'a> {
                 FADD_SUB_BUILTINS
                     .iter()
                     .chain(&FMUL_BUILTINS)
+                    .chain(&FDIV_BUILTINS)
                     .chain(&FMA_BUILTINS)
                     .find(|&&(candidate, _)| candidate == name)
                     .filter(move |_| builtin_visible)
