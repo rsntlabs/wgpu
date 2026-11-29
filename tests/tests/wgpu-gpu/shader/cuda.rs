@@ -265,6 +265,7 @@ mod uninitialized;
 mod uninitialized_pointers;
 mod unsigned_saturating_arithmetic;
 mod updates;
+mod vector3_braced_return;
 mod vector_braced_return;
 mod vector_resources;
 mod vector_values;
@@ -544,6 +545,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_UNIFORM_MATH_BARRIERS,
         CUDA_UPDATES,
         CUDA_VECTOR_BRACED_RETURN,
+        CUDA_VECTOR3_BRACED_RETURN,
         CUDA_VECTOR_RESOURCES,
         CUDA_VECTOR_VALUES,
         CUDA_VOID_CASTS,
@@ -1130,6 +1132,10 @@ static CUDA_UPDATES: GpuTestConfiguration = configuration(updates::cases);
 
 #[apply(gpu_test!)]
 static CUDA_VECTOR_BRACED_RETURN: GpuTestConfiguration = configuration(vector_braced_return::cases);
+
+#[apply(gpu_test!)]
+static CUDA_VECTOR3_BRACED_RETURN: GpuTestConfiguration =
+    configuration(vector3_braced_return::cases);
 
 #[apply(gpu_test!)]
 static CUDA_VECTOR_RESOURCES: GpuTestConfiguration = configuration(vector_resources::cases);

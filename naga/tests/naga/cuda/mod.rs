@@ -600,3 +600,5 @@ mod scalar16_braced_returns;
 mod scalar64_braced_returns;
 
 mod vector_braced_returns;
+
+mod vector3_braced_returns;
