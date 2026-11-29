@@ -92,6 +92,24 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             add_first_two: true,
         },
     ),
+    (
+        "__viaddmax_s32_relu",
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Maximum,
+            operand_count: 3,
+            clamp_at_zero: true,
+            add_first_two: true,
+        },
+    ),
+    (
+        "__viaddmin_s32_relu",
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Minimum,
+            operand_count: 3,
+            clamp_at_zero: true,
+            add_first_two: true,
+        },
+    ),
 ];
 
 const MATH_BUILTINS: [(&str, MathFunction); 6] = [

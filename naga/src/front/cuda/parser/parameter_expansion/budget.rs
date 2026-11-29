@@ -159,6 +159,7 @@ mod tests {
             (&["1u", "2.75f", "3u"][..], true, false, 6),
             (&["1u", "2.75f", "3u"][..], false, false, 4),
             (&["1u", "2.75f", "3u"][..], false, true, 21),
+            (&["1u", "2.75f", "3u"][..], true, true, 23),
         ] {
             for operation in [
                 integer_intrinsics::SignedMinMaxOperation::Minimum,

@@ -350,6 +350,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support CUDA `__vimax3_s32` and `__vimin3_s32` for exact three-input signed scalar min/max.
 - Support CUDA `__vimax3_s16x2` and `__vimin3_s16x2` for exact three-input signed packed min/max.
 - Support CUDA `__viaddmax_s32` and `__viaddmin_s32` with wrapping addition before signed comparison.
+- Support CUDA `__viaddmax_s32_relu` and `__viaddmin_s32_relu` with wrapping addition, signed comparison, and zero clamping.
 - Support CUDA `__mulhi` and `__umulhi` using portable 32-bit operations.
 - Support CUDA `__funnelshift_lc` and `__funnelshift_rc` with counts clamped to 32 after argument conversion.
 - Support portable CUDA `__funnelshift_l` and `__funnelshift_r` with modulo-32 shift counts.

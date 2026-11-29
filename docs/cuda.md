@@ -1931,6 +1931,8 @@ These predefined functions operate on integer representations:
 | `__vimin3_s32` | `int, int, int` | `int` | Return the minimum of three signed values. |
 | `__viaddmax_s32` | `int, int, int` | `int` | Return the signed maximum of the wrapped sum of the first two values and the third value. |
 | `__viaddmin_s32` | `int, int, int` | `int` | Return the signed minimum of the wrapped sum of the first two values and the third value. |
+| `__viaddmax_s32_relu` | `int, int, int` | `int` | Return the signed maximum of the wrapped sum and the third value, clamped to zero when negative. |
+| `__viaddmin_s32_relu` | `int, int, int` | `int` | Return the signed minimum of the wrapped sum and the third value, clamped to zero when negative. |
 | `__vimax3_s32_relu` | `int, int, int` | `int` | Return the maximum of three signed values, clamped to zero when negative. |
 | `__vimin3_s32_relu` | `int, int, int` | `int` | Return the minimum of three signed values, clamped to zero when negative. |
 | `__clz` | `int` | `int` | Count leading zero bits; zero returns 32. |
@@ -2075,6 +2077,8 @@ modulo `2^32`, then compare the wrapped sum to the third argument as signed
 `int` values. With operands `2147483647`, `1`, and `0`, the maximum form
 returns `0` and the minimum form returns `-2147483648`. NVIDIA specifies
 the wrapping behavior in its [CUDA 13.5 CRT headers](https://developer.download.nvidia.com/compute/cuda/redist/cuda_crt/linux-x86_64/cuda_crt-linux-x86_64-13.5.37-archive.tar.xz).
+The `__viaddmax_s32_relu` and `__viaddmin_s32_relu` forms clamp the
+selected result to zero when negative. With the same operands, both return `0`.
 
 Packed addition and subtraction convert both arguments to `unsigned int`, then
 operate independently on matching lanes. Carries and borrows stay within their

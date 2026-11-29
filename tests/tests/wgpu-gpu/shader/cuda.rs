@@ -200,6 +200,7 @@ mod selection_declaration_conditions;
 mod shared_vectors;
 mod signed;
 mod signed_add_minmax;
+mod signed_add_minmax_relu;
 mod signed_minmax3;
 mod signed_minmax3_relu;
 mod signed_minmax_relu;
@@ -279,6 +280,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_FREXPF,
         CUDA_REMQUOF,
         CUDA_MODFF,
+        CUDA_SIGNED_ADD_MINMAX_RELU,
         CUDA_SIGNED_ADD_MINMAX,
         CUDA_PACKED_MINMAX3,
         CUDA_SIGNED_MINMAX3,
@@ -1522,3 +1524,7 @@ static CUDA_PACKED_MINMAX3: GpuTestConfiguration = configuration(packed_minmax3:
 
 #[apply(gpu_test!)]
 static CUDA_SIGNED_ADD_MINMAX: GpuTestConfiguration = configuration(signed_add_minmax::cases);
+
+#[apply(gpu_test!)]
+static CUDA_SIGNED_ADD_MINMAX_RELU: GpuTestConfiguration =
+    configuration(signed_add_minmax_relu::cases);

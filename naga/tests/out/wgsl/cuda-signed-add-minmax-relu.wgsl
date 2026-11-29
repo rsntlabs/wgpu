@@ -1,0 +1,238 @@
+struct type_4 {
+    value: u32,
+}
+
+@group(0) @binding(0)
+var<storage> input: array<i32>;
+@group(0) @binding(1)
+var<storage, read_write> output: array<u32>;
+@group(0) @binding(2)
+var<uniform> count: type_4;
+
+fn maximum(a: i32, b: i32, c: i32) -> i32 {
+    let _e3 = bitcast<u32>(a);
+    let _e4 = bitcast<u32>(b);
+    let _e8 = ((_e3 & 65535u) + (_e4 & 65535u));
+    return max(max(bitcast<i32>(((((((_e3 >> 16u) + (_e4 >> 16u)) + (_e8 >> 16u)) & 65535u) << 16u) | (_e8 & 65535u))), c), 0i);
+}
+
+fn minimum(a_1: i32, b_1: i32, c_1: i32) -> i32 {
+    let _e3 = bitcast<u32>(a_1);
+    let _e4 = bitcast<u32>(b_1);
+    let _e8 = ((_e3 & 65535u) + (_e4 & 65535u));
+    return max(min(bitcast<i32>(((((((_e3 >> 16u) + (_e4 >> 16u)) + (_e8 >> 16u)) & 65535u) << 16u) | (_e8 & 65535u))), c_1), 0i);
+}
+
+@compute @workgroup_size(4, 1, 1)
+fn select_add_minmax_relu(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
+    var local: u32;
+    var local_1: u32;
+    var local_2: u32;
+    var local_3: u32;
+    var local_4: u32;
+    var local_5: u32;
+    var counter: u32;
+    var local_6: u32;
+    var local_7: i32;
+    var local_8: i32;
+    var local_9: i32;
+    var local_10: u32;
+    var local_11: u32;
+    var local_12: i32;
+    var local_13: i32;
+    var local_14: i32;
+    var local_15: u32;
+    var cursor: u32;
+    var local_16: u32;
+    var local_17: u32;
+    var local_18: u32;
+    var local_19: u32;
+    var local_20: u32;
+    var local_21: u32;
+    var local_22: u32;
+    var local_23: u32;
+    var local_24: u32;
+    var local_25: u32;
+    var local_26: u32;
+    var local_27: u32;
+    var local_28: bool;
+
+    let count_1 = count.value;
+    let index = (threadIdx.x + (blockIdx.x * 4u));
+    if (index >= count_1) {
+        return;
+    }
+    let base = (4u + (index * 20u));
+    local = u32((index * 3u));
+    let _e19 = local;
+    let a_2 = input[_e19];
+    local_1 = u32(((index * 3u) + 1u));
+    let _e29 = local_1;
+    let b_2 = input[_e29];
+    local_2 = u32(((index * 3u) + 2u));
+    let _e38 = local_2;
+    let c_2 = input[_e38];
+    let _e41 = bitcast<u32>(a_2);
+    let _e42 = bitcast<u32>(b_2);
+    let _e46 = ((_e41 & 65535u) + (_e42 & 65535u));
+    output[base] = u32(max(max(bitcast<i32>(((((((_e41 >> 16u) + (_e42 >> 16u)) + (_e46 >> 16u)) & 65535u) << 16u) | (_e46 & 65535u))), c_2), 0i));
+    let _e64 = bitcast<u32>(a_2);
+    let _e65 = bitcast<u32>(b_2);
+    let _e69 = ((_e64 & 65535u) + (_e65 & 65535u));
+    local_3 = u32((base + 1u));
+    let _e89 = local_3;
+    output[_e89] = u32(max(min(bitcast<i32>(((((((_e64 >> 16u) + (_e65 >> 16u)) + (_e69 >> 16u)) & 65535u) << 16u) | (_e69 & 65535u))), c_2), 0i));
+    let _e91 = maximum(a_2, b_2, c_2);
+    local_4 = u32((base + 2u));
+    let _e97 = local_4;
+    output[_e97] = u32(_e91);
+    let _e99 = minimum(a_2, b_2, c_2);
+    local_5 = u32((base + 3u));
+    let _e105 = local_5;
+    output[_e105] = u32(_e99);
+    counter = 0u;
+    let _e109 = counter;
+    counter = (_e109 + u32(1i));
+    local_7 = ((i32(_e109) * 3i) + 1i);
+    let _e119 = local_7;
+    let _e120 = counter;
+    counter = (_e120 + u32(1i));
+    local_8 = (10i - (i32(_e120) * 2i));
+    let _e130 = local_8;
+    let _e131 = counter;
+    counter = (_e131 + u32(1i));
+    local_9 = ((i32(_e131) * 5i) + 2i);
+    let _e141 = local_9;
+    let _e142 = bitcast<u32>(_e119);
+    let _e143 = bitcast<u32>(_e130);
+    let _e147 = ((_e142 & 65535u) + (_e143 & 65535u));
+    local_6 = u32((base + 4u));
+    let _e167 = local_6;
+    output[_e167] = u32(max(max(bitcast<i32>(((((((_e142 >> 16u) + (_e143 >> 16u)) + (_e147 >> 16u)) & 65535u) << 16u) | (_e147 & 65535u))), _e141), 0i));
+    let _e169 = counter;
+    local_10 = u32((base + 6u));
+    let _e174 = local_10;
+    output[_e174] = _e169;
+    counter = 0u;
+    let _e177 = counter;
+    counter = (_e177 + u32(1i));
+    local_12 = ((i32(_e177) * 3i) + 1i);
+    let _e187 = local_12;
+    let _e188 = counter;
+    counter = (_e188 + u32(1i));
+    local_13 = (10i - (i32(_e188) * 2i));
+    let _e198 = local_13;
+    let _e199 = counter;
+    counter = (_e199 + u32(1i));
+    local_14 = ((i32(_e199) * 5i) + 2i);
+    let _e209 = local_14;
+    let _e210 = bitcast<u32>(_e187);
+    let _e211 = bitcast<u32>(_e198);
+    let _e215 = ((_e210 & 65535u) + (_e211 & 65535u));
+    local_11 = u32((base + 5u));
+    let _e235 = local_11;
+    output[_e235] = u32(max(min(bitcast<i32>(((((((_e210 >> 16u) + (_e211 >> 16u)) + (_e215 >> 16u)) & 65535u) << 16u) | (_e215 & 65535u))), _e209), 0i));
+    let _e237 = counter;
+    local_15 = u32((base + 7u));
+    let _e242 = local_15;
+    output[_e242] = _e237;
+    cursor = (index * 3u);
+    let _e247 = cursor;
+    cursor = (_e247 + u32(1i));
+    let _e252 = input[_e247];
+    let _e253 = cursor;
+    cursor = (_e253 + u32(1i));
+    let _e258 = input[_e253];
+    let _e259 = cursor;
+    cursor = (_e259 + u32(1i));
+    let _e264 = input[_e259];
+    let _e265 = bitcast<u32>(_e252);
+    let _e266 = bitcast<u32>(_e258);
+    let _e270 = ((_e265 & 65535u) + (_e266 & 65535u));
+    local_16 = u32((base + 8u));
+    let _e290 = local_16;
+    output[_e290] = u32(max(max(bitcast<i32>(((((((_e265 >> 16u) + (_e266 >> 16u)) + (_e270 >> 16u)) & 65535u) << 16u) | (_e270 & 65535u))), _e264), 0i));
+    cursor = (index * 3u);
+    let _e294 = cursor;
+    cursor = (_e294 + u32(1i));
+    let _e299 = input[_e294];
+    let _e300 = cursor;
+    cursor = (_e300 + u32(1i));
+    let _e305 = input[_e300];
+    let _e306 = cursor;
+    cursor = (_e306 + u32(1i));
+    let _e311 = input[_e306];
+    let _e312 = bitcast<u32>(_e299);
+    let _e313 = bitcast<u32>(_e305);
+    let _e317 = ((_e312 & 65535u) + (_e313 & 65535u));
+    local_17 = u32((base + 9u));
+    let _e337 = local_17;
+    output[_e337] = u32(max(min(bitcast<i32>(((((((_e312 >> 16u) + (_e313 >> 16u)) + (_e317 >> 16u)) & 65535u) << 16u) | (_e317 & 65535u))), _e311), 0i));
+    let _e339 = cursor;
+    local_18 = u32((base + 10u));
+    let _e344 = local_18;
+    output[_e344] = _e339;
+    let _e347 = bitcast<u32>(2147483647i);
+    let _e349 = bitcast<u32>(1i);
+    let _e353 = ((_e347 & 65535u) + (_e349 & 65535u));
+    local_19 = u32((base + 12u));
+    let _e374 = local_19;
+    output[_e374] = u32(max(max(bitcast<i32>(((((((_e347 >> 16u) + (_e349 >> 16u)) + (_e353 >> 16u)) & 65535u) << 16u) | (_e353 & 65535u))), 0i), 0i));
+    let _e377 = bitcast<u32>(2147483647i);
+    let _e379 = bitcast<u32>(1i);
+    let _e383 = ((_e377 & 65535u) + (_e379 & 65535u));
+    local_20 = u32((base + 13u));
+    let _e404 = local_20;
+    output[_e404] = u32(max(min(bitcast<i32>(((((((_e377 >> 16u) + (_e379 >> 16u)) + (_e383 >> 16u)) & 65535u) << 16u) | (_e383 & 65535u))), 0i), 0i));
+    let _e412 = bitcast<u32>((-(2147483647i) - 1i));
+    let _e413 = bitcast<u32>(-(1i));
+    let _e417 = ((_e412 & 65535u) + (_e413 & 65535u));
+    local_21 = u32((base + 14u));
+    let _e438 = local_21;
+    output[_e438] = u32(max(max(bitcast<i32>(((((((_e412 >> 16u) + (_e413 >> 16u)) + (_e417 >> 16u)) & 65535u) << 16u) | (_e417 & 65535u))), 0i), 0i));
+    let _e446 = bitcast<u32>((-(2147483647i) - 1i));
+    let _e447 = bitcast<u32>(-(1i));
+    let _e451 = ((_e446 & 65535u) + (_e447 & 65535u));
+    local_22 = u32((base + 15u));
+    let _e472 = local_22;
+    output[_e472] = u32(max(min(bitcast<i32>(((((((_e446 >> 16u) + (_e447 >> 16u)) + (_e451 >> 16u)) & 65535u) << 16u) | (_e451 & 65535u))), 0i), 0i));
+    let _e477 = bitcast<u32>(3i);
+    let _e478 = bitcast<u32>(-(2i));
+    let _e482 = ((_e477 & 65535u) + (_e478 & 65535u));
+    local_23 = u32((base + 16u));
+    let _e503 = local_23;
+    output[_e503] = u32(max(min(bitcast<i32>(((((((_e477 >> 16u) + (_e478 >> 16u)) + (_e482 >> 16u)) & 65535u) << 16u) | (_e482 & 65535u))), 9i), 0i));
+    let _e509 = bitcast<u32>(-(3i));
+    let _e511 = bitcast<u32>(2i);
+    let _e515 = ((_e509 & 65535u) + (_e511 & 65535u));
+    local_24 = u32((base + 17u));
+    let _e535 = local_24;
+    output[_e535] = u32(max(max(bitcast<i32>(((((((_e509 >> 16u) + (_e511 >> 16u)) + (_e515 >> 16u)) & 65535u) << 16u) | (_e515 & 65535u))), -(9i)), 0i));
+    let _e541 = bitcast<u32>(-(3i));
+    let _e543 = bitcast<u32>(2i);
+    let _e547 = ((_e541 & 65535u) + (_e543 & 65535u));
+    local_25 = u32((base + 18u));
+    let _e567 = local_25;
+    output[_e567] = u32(max(min(bitcast<i32>(((((((_e541 >> 16u) + (_e543 >> 16u)) + (_e547 >> 16u)) & 65535u) << 16u) | (_e547 & 65535u))), -(9i)), 0i));
+    let _e577 = bitcast<u32>((-(2147483647i) - 1i));
+    let _e578 = bitcast<u32>((-(2147483647i) - 1i));
+    let _e582 = ((_e577 & 65535u) + (_e578 & 65535u));
+    local_26 = u32((base + 19u));
+    let _e603 = local_26;
+    output[_e603] = u32(max(max(bitcast<i32>(((((((_e577 >> 16u) + (_e578 >> 16u)) + (_e582 >> 16u)) & 65535u) << 16u) | (_e582 & 65535u))), 1i), 0i));
+    let _e607 = bitcast<u32>(-(1i));
+    let _e609 = bitcast<u32>(3i);
+    let _e613 = ((_e607 & 65535u) + (_e609 & 65535u));
+    let _e630 = (max(min(bitcast<i32>(((((((_e607 >> 16u) + (_e609 >> 16u)) + (_e613 >> 16u)) & 65535u) << 16u) | (_e613 & 65535u))), 7i), 0i) == 2i);
+    local_28 = _e630;
+    if _e630 {
+        let _e634 = bitcast<u32>(-(1i));
+        let _e636 = bitcast<u32>(3i);
+        let _e640 = ((_e634 & 65535u) + (_e636 & 65535u));
+        local_28 = (max(max(bitcast<i32>(((((((_e634 >> 16u) + (_e636 >> 16u)) + (_e640 >> 16u)) & 65535u) << 16u) | (_e640 & 65535u))), 7i), 0i) == 7i);
+    }
+    let _e658 = local_28;
+    local_27 = u32((base + 11u));
+    let _e664 = local_27;
+    output[_e664] = u32(_e658);
+}
