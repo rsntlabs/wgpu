@@ -373,11 +373,13 @@ request `wgpu::Features::SHADER_I16` for native execution. Generated WGSL uses
 Brace conversions from integer to float require a constant expression whose value
 is exactly representable, including 16-bit sources.
 
-The synthetic `<stdint.h>` header supplies `int16_t`, `uint16_t`, `int32_t`, and
-`uint32_t` as aliases of `short`, `unsigned short`, `int`, and `unsigned int`,
-respectively. The first active inclusion introduces the typedefs at that source
-location, and they follow ordinary alias scope and shadowing rules. The 16-bit
-capability requirements apply when the aliases produce 16-bit shader types.
+The synthetic `<stdint.h>` header supplies `int16_t` and `uint16_t` as aliases of
+`short` and `unsigned short`, and `int32_t` and `uint32_t` as aliases of `int`
+and `unsigned int`. In the frontend's LP64 model, `int64_t` and `uint64_t`
+alias `long` and `unsigned long`. The first active inclusion introduces the
+typedefs at that source location, and they follow ordinary alias scope and
+shadowing rules. The 16-bit and 64-bit capability requirements apply when the
+aliases produce shader types of those widths.
 It also defines the object-like macros `INT16_MIN`, `INT16_MAX`,
 `UINT16_MAX`, `INT32_MIN`, `INT32_MAX`, and `UINT32_MAX`.
 The three 16-bit limits have type `int` after integral promotion.
@@ -387,9 +389,8 @@ and `UINT32_C(value)` take in-range unsuffixed integer literals.
 `INT16_C`, `UINT16_C`, and `INT32_C` produce `int` constants.
 `UINT32_C` pastes a `U` suffix onto its argument and produces an
 `unsigned int` constant.
-The synthetic `<cstdint>` shares these declarations and makes `std::int16_t`,
-`std::uint16_t`, `std::int32_t`, and `std::uint32_t` available from its first
-active inclusion in source order.
+The synthetic `<cstdint>` shares these declarations and makes the six aliases
+available in `std` from its first active inclusion in source order.
 Template bodies and pragma arguments use the visibility at their original positions.
 
 The frontend uses an LP64 data model: `long`, `unsigned long`, `long long`, and

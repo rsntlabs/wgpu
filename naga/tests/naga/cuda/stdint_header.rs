@@ -91,5 +91,5 @@ fn cuda_stdint32_header_aliases_are_not_macros_or_a_full_standard_library() {
         assert!(error.message.contains("unsupported"), "{header}: {error}");
     }
     reject("#define HEADER <stdint.h>\n#include HEADER\n__global__ void kernel() {}");
-    reject("#include <stdint.h>\n__global__ void kernel() { int64_t value=0; }");
+    reject("#include <stdint.h>\n__global__ void kernel() { int8_t value=0; }");
 }

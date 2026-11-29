@@ -147,6 +147,22 @@ fn qualified_name(
                         qualifiers: Qualifiers::NONE,
                     })
                 }
+                "int64_t" if !namespace_only && cstdint_visible => {
+                    QualifiedItem::Type(QualifiedType {
+                        ty: TypeSpecifier::Long {
+                            kind: ScalarKind::Sint,
+                        },
+                        qualifiers: Qualifiers::NONE,
+                    })
+                }
+                "uint64_t" if !namespace_only && cstdint_visible => {
+                    QualifiedItem::Type(QualifiedType {
+                        ty: TypeSpecifier::Long {
+                            kind: ScalarKind::Uint,
+                        },
+                        qualifiers: Qualifiers::NONE,
+                    })
+                }
                 _ => {
                     return Err(ParseError {
                         message: format!("unsupported standard name `{name}`"),
