@@ -937,7 +937,7 @@ impl<'a> Parser<'a> {
         matches!(
             specifier,
             TypeSpecifier::Vector {
-                component_count: 2..=4,
+                component_count: 1..=4,
                 scalar: Scalar::I32 | Scalar::U32 | Scalar::F32,
             }
         )
