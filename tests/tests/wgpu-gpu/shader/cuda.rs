@@ -154,6 +154,7 @@ mod noexcept;
 mod nonfinite_constants;
 mod null_pointers;
 mod nullptr;
+mod nullptr_braced_assignment;
 mod nullptr_braced_return;
 mod offsetof_array_indices;
 mod offsetof_member_paths;
@@ -482,6 +483,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_NONFINITE_CONSTANTS,
         CUDA_NULL_POINTERS,
         CUDA_NULLPTR,
+        CUDA_NULLPTR_BRACED_ASSIGNMENT,
         CUDA_NULLPTR_BRACED_RETURN,
         CUDA_NOEXCEPT,
         CUDA_NULLPTR_ASSIGNMENT_ORDER,
@@ -1049,6 +1051,10 @@ static CUDA_MULTIPLY24: GpuTestConfiguration = configuration(multiply24::cases);
 static CUDA_NONFINITE_CONSTANTS: GpuTestConfiguration = configuration(nonfinite_constants::cases);
 #[apply(gpu_test!)]
 static CUDA_NULL_POINTERS: GpuTestConfiguration = configuration(null_pointers::cases);
+#[apply(gpu_test!)]
+static CUDA_NULLPTR_BRACED_ASSIGNMENT: GpuTestConfiguration =
+    configuration(nullptr_braced_assignment::cases);
+
 #[apply(gpu_test!)]
 static CUDA_NULLPTR_BRACED_RETURN: GpuTestConfiguration =
     configuration(nullptr_braced_return::cases);

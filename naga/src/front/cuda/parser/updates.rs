@@ -31,6 +31,11 @@ impl Parser<'_> {
         let operator_span = self.lexer.next()?.1;
         let (right, right_body) = self.capture_block(|parser| {
             let (token, span) = parser.lexer.peek()?;
+            if let (None, Token::Paren('{'), &ExpressionValue::NullPointer(_)) =
+                (operator, token, &left)
+            {
+                return parser.null_pointer_constructor(span)?.require_value();
+            }
             if let (None, Token::Paren('{'), &ExpressionValue::Reference(ref reference)) =
                 (operator, token, &left)
             {

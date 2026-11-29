@@ -616,3 +616,5 @@ mod dim3_braced_assignment;
 mod record_braced_assignment;
 
 mod nullptr_braced_returns;
+
+mod nullptr_braced_assignment;
