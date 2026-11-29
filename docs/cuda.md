@@ -3240,9 +3240,9 @@ Only the first selected group is processed. Inactive groups skip ordinary
 directives and unevaluated conditions while checking conditional structure.
 
 Angle-bracket includes support the synthetic `<cstddef>`, `<stddef.h>`,
-`<cstdint>`, `<stdint.h>`, `<climits>`, and `<limits.h>` headers. Variadic
-macros, stringization, other include forms, predefined macro providers,
-universal character names, and digraphs remain unsupported. No host or device
+`<cstdint>`, `<stdint.h>`, `<climits>`, `<limits.h>`, `<cfloat>`, and `<float.h>`
+headers. Variadic macros, stringization, other include forms, predefined macro
+providers, universal character names, and digraphs remain unsupported. No host or device
 macros are supplied implicitly. Source may
 define compiler-specific names such as `__CUDACC__`. Needed provider use, query,
 definition, or removal of standard predefined names such as `__LINE__`, `__cplusplus`,
@@ -3294,6 +3294,17 @@ separators; exponent digits are decimal and may also contain separators.
 Literals round directly to binary32 using round-to-nearest, ties-to-even,
 including subnormal and signed-zero results. Values that round to infinity
 are rejected. Unsuffixed and long floating literals remain unsupported.
+
+The synthetic `<float.h>` and `<cfloat>` headers provide binary32 representation
+macros. The integer traits `FLT_RADIX`, `FLT_MANT_DIG`, `FLT_DIG`,
+`FLT_DECIMAL_DIG`, `FLT_MIN_EXP`, `FLT_MAX_EXP`, `FLT_MIN_10_EXP`, and
+`FLT_MAX_10_EXP` can be used in preprocessing conditions. `FLT_MAX`, `FLT_MIN`,
+`FLT_EPSILON`, and `FLT_TRUE_MIN` expand to exact `float` literals. `FLT_MIN` is
+the smallest positive normal value, and `FLT_TRUE_MIN` is the smallest positive
+subnormal value. Subnormal arithmetic follows the target backend's floating-point
+behavior. The first active inclusion of either header defines the macros with
+the usual `#undef` and redefinition rules.
+
 Arithmetic promotes `bool`, `short`, and `unsigned short` to `int`. Common
 arithmetic types prefer `float`, then apply integer ranks in the order
 `long long`, `long`, and `int`. Equal-rank signed and unsigned operands use the

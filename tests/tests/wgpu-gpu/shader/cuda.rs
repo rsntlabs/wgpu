@@ -76,6 +76,7 @@ mod float2uint_ru;
 mod float2uint_rz;
 mod float_classification;
 mod float_division;
+mod float_header_runtime;
 mod float_math;
 mod float_separators;
 mod float_truthiness;
@@ -391,6 +392,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_FLOAT2UINT_RU,
         CUDA_FLOAT2UINT_RZ,
         CUDA_FLOAT_CLASSIFICATION,
+        CUDA_FLOAT_HEADER_RUNTIME,
         CUDA_FRSQRT_RN,
         CUDA_FSQRT_RZ,
         CUDA_FSQRT_RN,
@@ -1754,3 +1756,6 @@ static CUDA_INLINE_HINT_RUNTIME: GpuTestConfiguration = configuration(inline_hin
 #[apply(gpu_test!)]
 static CUDA_LIMITS_HEADER_RUNTIME: GpuTestConfiguration =
     configuration(limits_header_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_FLOAT_HEADER_RUNTIME: GpuTestConfiguration = configuration(float_header_runtime::cases);

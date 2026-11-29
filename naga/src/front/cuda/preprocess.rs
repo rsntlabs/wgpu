@@ -216,6 +216,7 @@ struct Preprocessor<'a> {
     included_stddef: bool,
     included_stdint: bool,
     included_limits: bool,
+    included_float: bool,
     definitions: FastHashMap<String, Definition>,
     next_identifier: usize,
     conditionals: Vec<Conditional>,
@@ -270,6 +271,7 @@ pub(super) fn prepare(source: &str) -> Result<Option<PreparedSource>, ParseError
         included_stddef: false,
         included_stdint: false,
         included_limits: false,
+        included_float: false,
         definitions: FastHashMap::default(),
         next_identifier: 0,
         conditionals: Vec::new(),
@@ -504,6 +506,7 @@ impl Preprocessor<'_> {
                 Ok(())
             }
             ("climits", false) | ("limits", true) => self.include_limits(span),
+            ("cfloat", false) | ("float", true) => self.include_float(span),
             _ => Err(unsupported()),
         }
     }
@@ -578,6 +581,31 @@ impl Preprocessor<'_> {
             self.define_header_macro(definition, span)?;
         }
         self.included_limits = true;
+        Ok(())
+    }
+
+    fn include_float(&mut self, span: Span) -> Result<(), ParseError> {
+        if self.included_float {
+            return Ok(());
+        }
+
+        for definition in [
+            "FLT_RADIX 2",
+            "FLT_MANT_DIG 24",
+            "FLT_DIG 6",
+            "FLT_DECIMAL_DIG 9",
+            "FLT_MIN_EXP (-125)",
+            "FLT_MAX_EXP 128",
+            "FLT_MIN_10_EXP (-37)",
+            "FLT_MAX_10_EXP 38",
+            "FLT_MAX 0x1.fffffep+127f",
+            "FLT_MIN 0x1p-126f",
+            "FLT_EPSILON 0x1p-23f",
+            "FLT_TRUE_MIN 0x1p-149f",
+        ] {
+            self.define_header_macro(definition, span)?;
+        }
+        self.included_float = true;
         Ok(())
     }
 
