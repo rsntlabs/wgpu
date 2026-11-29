@@ -630,3 +630,5 @@ mod inline_hint;
 mod limits_header;
 
 mod float_header;
+
+mod grouped_row_pointers;

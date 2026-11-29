@@ -211,6 +211,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Accept the CUDA `__inline_hint__` specifier on device helpers.
 - Provide integer limit macros through synthetic CUDA `<limits.h>` and `<climits>` headers.
 - Provide binary32 representation macros through synthetic CUDA `<float.h>` and `<cfloat>` headers.
+- Support grouped local CUDA pointer-to-array declarations such as `int (*row)[3]`.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

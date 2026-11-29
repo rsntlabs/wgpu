@@ -493,13 +493,47 @@ impl<'a> Parser<'a> {
         if next.0 != Token::Paren('(') {
             return Ok(true);
         }
-        if declarations::parenthesized_declaration(self, lookahead)? {
+        if declarations::parenthesized_declaration(self, lookahead.clone())? {
+            if self.grouped_row_pointer_prefix(&mut lookahead)?.is_some() {
+                return Ok(true);
+            }
             return Err(ParseError {
                 message: String::from("parenthesized declarators are unsupported"),
                 span: next.1,
             });
         }
         Ok(false)
+    }
+
+    fn grouped_row_pointer_prefix(
+        &mut self,
+        lexer: &mut Lexer<'a>,
+    ) -> Result<Option<(&'a str, Span, Qualifiers)>, ParseError> {
+        let (token, start) = lexer.peek()?;
+        if token != Token::Paren('(') {
+            return Ok(None);
+        }
+        lexer.next()?;
+        if !lexer.next_if(Token::Operation('*'))? {
+            return Ok(None);
+        }
+        self.activate_parameter_expansion(start)?;
+        self.parameter_expansion_budget.charge_work(2, start)?;
+        let qualifiers =
+            types::declaration_qualifiers_with_work(lexer, Qualifiers::NONE, true, |span| {
+                self.parameter_expansion_budget.charge_work(1, span)
+            })?;
+        let (Token::Word(name), span) = lexer.next()? else {
+            return Ok(None);
+        };
+        self.parameter_expansion_budget.charge_work(3, span)?;
+        if Self::reserved_name(name)
+            || !lexer.next_if(Token::Paren(')'))?
+            || lexer.peek()?.0 != Token::Paren('[')
+        {
+            return Ok(None);
+        }
+        Ok(Some((name, span, qualifiers)))
     }
 
     pub(super) fn local_declaration(&mut self) -> Result<(), ParseError> {
@@ -539,7 +573,18 @@ impl<'a> Parser<'a> {
             return self.thread_block_declaration();
         }
         loop {
-            let explicit_pointer = self.lexer.next_if(Token::Operation('*'))?;
+            let grouped_pointer = if self.lexer.peek()?.0 == Token::Paren('(') {
+                let mut lookahead = self.lexer.clone();
+                let grouped = self.grouped_row_pointer_prefix(&mut lookahead)?;
+                if grouped.is_some() {
+                    self.lexer = lookahead;
+                }
+                grouped
+            } else {
+                None
+            };
+            let explicit_pointer =
+                grouped_pointer.is_some() || self.lexer.next_if(Token::Operation('*'))?;
             let pointer_alias = match specifier {
                 TypeSpecifier::Pointer {
                     pointee_qualifiers, ..
@@ -556,17 +601,34 @@ impl<'a> Parser<'a> {
                 let (pointee_qualifiers, pointer_qualifiers) =
                     if let Some(pointee_qualifiers) = pointer_alias {
                         (pointee_qualifiers, qualifiers)
+                    } else if let Some((_, _, pointer_qualifiers)) = grouped_pointer {
+                        (qualifiers, pointer_qualifiers)
                     } else {
                         (qualifiers, types::pointer_qualifiers(&mut self.lexer)?)
                     };
                 if pointer_qualifiers.is_volatile {
                     return self.fail("volatile pointer objects are unsupported");
                 }
-                let (span, has_initializer) = self.local_pointer_declaration(
-                    specifier,
-                    pointee_qualifiers,
-                    pointer_qualifiers.is_const,
-                )?;
+                let (span, has_initializer) = if let Some((name, span, _)) = grouped_pointer {
+                    self.check_name(name, span)?;
+                    let ty = self.lower_type(specifier, span)?;
+                    let pointee = self.adjusted_array_pointee(&ty, span)?;
+                    self.insert_symbol(name, Symbol::PendingPointer, span)?;
+                    let has_initializer = self.local_pointer_initializer(
+                        name,
+                        span,
+                        pointee,
+                        pointee_qualifiers,
+                        pointer_qualifiers.is_const,
+                    )?;
+                    (span, has_initializer)
+                } else {
+                    self.local_pointer_declaration(
+                        specifier,
+                        pointee_qualifiers,
+                        pointer_qualifiers.is_const,
+                    )?
+                };
                 if has_initializer {
                     self.function.initialized_declarations.push(span);
                 }

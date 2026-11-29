@@ -446,7 +446,6 @@ fn cuda_direct_borrowed_initializers_keep_expression_and_declaration_depth_bound
         "int value = 3; volatile int *volatile pointer(&value);",
         "Null source; volatile Null &alias(source);",
         "int *pointers[2](nullptr);",
-        "int values[2]{}; int (*pointer)[2](&values);",
     ] {
         rejected(&format!(
             "using Null = decltype(nullptr); __global__ void kernel() {{ {declaration} }}"

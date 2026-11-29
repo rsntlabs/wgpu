@@ -389,7 +389,6 @@ fn cuda_multidimensional_arrays_reject_incomplete_shapes_and_value_copies() {
         "int matrix[2][runtime];",
         "constexpr int matrix[2][2]{};",
         "int *matrix[2][2];",
-        "int (*matrix)[2];",
         "__shared__ int matrix[][2];",
         "__shared__ int matrix[2][];",
         "__shared__ bool matrix[2][2];",

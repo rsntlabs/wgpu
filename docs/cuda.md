@@ -1124,6 +1124,13 @@ prevents writes; top-level pointer `const` prevents modifying the pointer itself
 Generated shaders retain source names for pointers, with backend-specific
 sanitization and suffixes to distinguish overlapping scopes.
 
+Local pointer-to-array declarations accept grouped declarators with fixed
+bounds, as in `int (*row)[3] = values`. The bounds describe the pointee, so
+`row + 1` advances one `int[3]`. Qualifiers inside the group apply to the
+pointer object, as in `int (*const row)[3]`. These declarators use the same
+initializers as other local pointers and can appear in `if`, `switch`, and
+`for` init statements.
+
 Kernel and helper pointer parameters and local pointer declarators accept
 `__restrict__` and `__restrict` after `*`. They can precede or follow top-level
 pointer `const`, as in `T *const __restrict__` or `T *__restrict const`.

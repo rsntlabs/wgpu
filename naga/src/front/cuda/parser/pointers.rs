@@ -171,6 +171,19 @@ impl<'a> Parser<'a> {
                 self.type_handle(&pointee, span)
             }
         };
+        let has_initializer =
+            self.local_pointer_initializer(name, span, pointee, pointee_qualifiers, pointer_const)?;
+        Ok((span, has_initializer))
+    }
+
+    pub(super) fn local_pointer_initializer(
+        &mut self,
+        name: &'a str,
+        span: Span,
+        pointee: Handle<Type>,
+        pointee_qualifiers: Qualifiers,
+        pointer_const: bool,
+    ) -> Result<bool, ParseError> {
         let ty = self.pointer_type(pointee, span)?;
         let has_equals = self.lexer.next_if(Token::Operation('='))?;
         let has_braces = self.lexer.peek()?.0 == Token::Paren('{');
@@ -190,7 +203,7 @@ impl<'a> Parser<'a> {
                 self.convert_pointer(value, &ty, pointee_qualifiers, value_span)?
             };
             self.bind_local_pointer(name, pointer, pointer_const, span)?;
-            return Ok((span, true));
+            return Ok(true);
         } else {
             if pointer_const {
                 return self.fail("pointer declaration requires an initializer");
@@ -201,7 +214,7 @@ impl<'a> Parser<'a> {
         self.function
             .symbol_table
             .add(name, Symbol::Pointer(pointer));
-        Ok((span, has_initializer))
+        Ok(false)
     }
 
     pub(super) fn bind_local_pointer(
