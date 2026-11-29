@@ -3016,8 +3016,11 @@ lvalue with one to four components accepts a bare initializer list, as in
 and finishes evaluation before the destination is evaluated. One- and
 three-component vectors retain packed strides of two and six bytes for
 16-bit elements, and four and 12 bytes for 32-bit elements.
-Bare initializer lists in returns and helper arguments remain
-unsupported, as do designated initializers and shared-storage initializers.
+
+Device functions returning `bool`, `int`, `unsigned`, or `float` accept
+`return {};` and `return {value};` using the same copy-list rules. The single
+element may have a trailing comma. Bare lists as helper arguments, designated
+initializers, and shared-storage initializers remain unsupported.
 
 Supported expressions include indexed buffer reads, scalar locals,
 parentheses, arithmetic and comparisons with scalar conversions, and the logical operators

@@ -397,7 +397,7 @@ fn cuda_lists_reject_empty_inferred_arrays_and_unsupported_initialization_contex
     ] {
         rejected(&format!("__global__ void kernel() {{ {body} }}"));
     }
-    rejected("__device__ int helper() { return {1}; } __global__ void kernel() {}");
+    rejected("__device__ int helper() { return {1, 2}; } __global__ void kernel() {}");
     rejected("__device__ void consume(int value) {} __global__ void kernel() { consume({1}); }");
     validate("__global__ void kernel() { int value = int{1}; int3 point = int3{1, 2, 3}; }");
 }
