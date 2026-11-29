@@ -548,3 +548,5 @@ mod libdevice_float_parts;
 mod modff;
 
 mod remquof;
+
+mod libdevice_remquof;

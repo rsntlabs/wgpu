@@ -389,6 +389,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support CUDA `fmodf` with exact finite remainders and special-value handling.
 - Support CUDA `remainderf` with exact finite remainders and ties-to-even quotient selection.
 - Support CUDA `remquof` with the same exact remainder and a signed quotient output.
+- Support CUDA libdevice spelling `__nv_remquof`.
 - Support CUDA libdevice spellings `__nv_fmodf` and `__nv_remainderf`.
 - Support CUDA `__fdiv_rd` and `__frcp_rd` with correctly rounded downward division and reciprocals.
 - Support CUDA `__fdiv_ru` and `__frcp_ru` with correctly rounded upward division and reciprocals.

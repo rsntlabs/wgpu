@@ -1,4 +1,5 @@
-__device__ float forwarded(float x, float y, int *quotient) { return remquof(x, y, quotient); }
+__device__ float __nv_remquof(float, float, int*);
+__device__ float forwarded(float x, float y, int *quotient) { return __nv_remquof(x, y, quotient); }
 __device__ float counted(float value, unsigned &counter) { ++counter; return value; }
 __global__ void remainder_parts(const uint2 *input, unsigned *output, int *quotients, unsigned count) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;

@@ -1344,6 +1344,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "remainderf",
         "__nv_remainderf",
         "remquof",
+        "__nv_remquof",
         "scalbnf",
         "__nv_scalbnf",
     ] {
@@ -3704,7 +3705,7 @@ impl<'a> Parser<'a> {
                 (true, "remainderf" | "__nv_remainderf") => Some(
                     FunctionCandidate::FloatRemainder(RemainderMode::NearestEven),
                 ),
-                (true, "remquof") => Some(FunctionCandidate::Remquo),
+                (true, "remquof" | "__nv_remquof") => Some(FunctionCandidate::Remquo),
                 (true, "__sinf" | "__cosf") => Some(FunctionCandidate::FastTrigonometry {
                     cosine: name == "__cosf",
                     flush_input_and_output: false,
