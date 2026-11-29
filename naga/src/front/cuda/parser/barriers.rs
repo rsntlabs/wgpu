@@ -410,14 +410,14 @@ impl<'a> UniformControlFlow<'a> {
         &mut self,
         block: &crate::Block,
         uniform: bool,
-        mut returned: bool,
+        mut divergent_return: bool,
         loop_index: &mut usize,
     ) -> Result<bool, ParseError> {
         for statement in block {
             self.budget.charge_work(1, self.span)?;
             match *statement {
                 Statement::Block(ref body) => {
-                    returned = self.stores(body, uniform, returned, loop_index)?
+                    divergent_return = self.stores(body, uniform, divergent_return, loop_index)?
                 }
                 Statement::If {
                     condition,
@@ -425,11 +425,11 @@ impl<'a> UniformControlFlow<'a> {
                     ref reject,
                 } => {
                     let branch_uniform = uniform && self.value(condition);
-                    let accept_returned =
-                        self.stores(accept, branch_uniform, returned, loop_index)?;
-                    let reject_returned =
-                        self.stores(reject, branch_uniform, returned, loop_index)?;
-                    returned |= accept_returned || reject_returned;
+                    let accept_divergent_return =
+                        self.stores(accept, branch_uniform, divergent_return, loop_index)?;
+                    let reject_divergent_return =
+                        self.stores(reject, branch_uniform, divergent_return, loop_index)?;
+                    divergent_return |= accept_divergent_return || reject_divergent_return;
                 }
                 Statement::Switch {
                     selector,
@@ -439,8 +439,8 @@ impl<'a> UniformControlFlow<'a> {
                     let branch_uniform = uniform && self.value(selector) && exits_uniform;
                     for case in cases {
                         self.budget.charge_work(1, self.span)?;
-                        returned |=
-                            self.stores(&case.body, branch_uniform, returned, loop_index)?;
+                        divergent_return |=
+                            self.stores(&case.body, branch_uniform, divergent_return, loop_index)?;
                     }
                 }
                 Statement::Loop {
@@ -450,14 +450,16 @@ impl<'a> UniformControlFlow<'a> {
                 } => {
                     let loop_uniform = uniform && self.loops[*loop_index].uniform;
                     *loop_index += 1;
-                    returned |= self.stores(body, loop_uniform, returned, loop_index)?;
-                    returned |= self.stores(continuing, loop_uniform, returned, loop_index)?;
+                    divergent_return |=
+                        self.stores(body, loop_uniform, divergent_return, loop_index)?;
+                    divergent_return |=
+                        self.stores(continuing, loop_uniform, divergent_return, loop_index)?;
                 }
                 Statement::Store { pointer, value } => {
                     let value_uniform = self.read(value);
                     match self.function.expressions[pointer] {
                         Expression::LocalVariable(local) => {
-                            if !uniform || returned || !value_uniform {
+                            if !uniform || divergent_return || !value_uniform {
                                 self.taint(local);
                             }
                         }
@@ -501,7 +503,7 @@ impl<'a> UniformControlFlow<'a> {
                         self.read(compare);
                     }
                 }
-                Statement::Return { .. } => returned = true,
+                Statement::Return { .. } => divergent_return |= !uniform,
                 Statement::Emit(_)
                 | Statement::Break
                 | Statement::Continue
@@ -510,7 +512,7 @@ impl<'a> UniformControlFlow<'a> {
                 _ => return Err(barrier_error(self.span)),
             }
         }
-        Ok(returned)
+        Ok(divergent_return)
     }
 
     fn analyze(&mut self) -> Result<(), ParseError> {
@@ -543,17 +545,18 @@ impl<'a> UniformControlFlow<'a> {
         &mut self,
         block: &crate::Block,
         conditional: bool,
-        mut returned: bool,
+        mut divergent_return: bool,
         loop_index: &mut usize,
     ) -> Result<bool, ParseError> {
         for (statement, &span) in block.span_iter() {
             self.budget.charge_work(1, span)?;
             match *statement {
-                Statement::ControlBarrier(_) if conditional || returned => {
+                Statement::ControlBarrier(_) if conditional || divergent_return => {
                     return Err(barrier_error(span))
                 }
                 Statement::Block(ref body) => {
-                    returned = self.check(body, conditional, returned, loop_index)?
+                    divergent_return =
+                        self.check(body, conditional, divergent_return, loop_index)?
                 }
                 Statement::If {
                     condition,
@@ -561,9 +564,11 @@ impl<'a> UniformControlFlow<'a> {
                     ref reject,
                 } => {
                     let conditional = conditional || !self.value(condition);
-                    let accept_returned = self.check(accept, conditional, returned, loop_index)?;
-                    let reject_returned = self.check(reject, conditional, returned, loop_index)?;
-                    returned |= accept_returned || reject_returned;
+                    let accept_divergent_return =
+                        self.check(accept, conditional, divergent_return, loop_index)?;
+                    let reject_divergent_return =
+                        self.check(reject, conditional, divergent_return, loop_index)?;
+                    divergent_return |= accept_divergent_return || reject_divergent_return;
                 }
                 Statement::Switch {
                     selector,
@@ -573,7 +578,8 @@ impl<'a> UniformControlFlow<'a> {
                     let conditional = conditional || !self.value(selector) || !exits_uniform;
                     for case in cases {
                         self.budget.charge_work(1, self.span)?;
-                        returned |= self.check(&case.body, conditional, returned, loop_index)?;
+                        divergent_return |=
+                            self.check(&case.body, conditional, divergent_return, loop_index)?;
                     }
                 }
                 Statement::Loop {
@@ -583,10 +589,12 @@ impl<'a> UniformControlFlow<'a> {
                 } => {
                     let conditional = conditional || !self.loops[*loop_index].uniform;
                     *loop_index += 1;
-                    returned |= self.check(body, conditional, returned, loop_index)?;
-                    returned |= self.check(continuing, conditional, returned, loop_index)?;
+                    divergent_return |=
+                        self.check(body, conditional, divergent_return, loop_index)?;
+                    divergent_return |=
+                        self.check(continuing, conditional, divergent_return, loop_index)?;
                 }
-                Statement::Return { .. } => returned = true,
+                Statement::Return { .. } => divergent_return |= conditional,
                 Statement::Call {
                     function,
                     ref arguments,
@@ -595,7 +603,7 @@ impl<'a> UniformControlFlow<'a> {
                     if let Some(calls) = self.calls.as_mut() {
                         if calls.synchronizes(function, span)? {
                             if conditional
-                                || returned
+                                || divergent_return
                                 || arguments.len()
                                     != self.module.functions[function].arguments.len()
                             {
@@ -608,13 +616,13 @@ impl<'a> UniformControlFlow<'a> {
                 _ => {}
             }
         }
-        Ok(returned)
+        Ok(divergent_return)
     }
 }
 
 fn barrier_error(span: Span) -> ParseError {
     ParseError {
-        message: String::from("CUDA barriers require straight-line or proved uniform control flow with no prior possible return"),
+        message: String::from("CUDA barriers require straight-line or proved uniform control flow without a potentially divergent earlier return"),
         span,
     }
 }

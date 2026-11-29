@@ -3348,11 +3348,12 @@ identifiers preserve their uniformity through value arguments. A helper return
 ends that call, so a return after its last barrier does not prevent a later
 kernel barrier.
 
-Barriers after a possible earlier return in the same function remain
-unsupported. Branches and loops containing barriers are rejected when their
-control is unproved or exits diverge. This conservative proof can reject valid
-CUDA programs and does not implement complete WGSL uniformity analysis.
-Synchronization does not extend across workgroups.
+A workgroup-uniform `if` can return early before a later barrier in the same
+kernel or helper. For example, `if (blockIdx.x >= tile_count) return;` lets an
+entire workgroup skip a tile and its barriers. Potentially divergent returns
+and returns inside loops or switches still prevent later barriers in the same
+function. Branches and loops containing barriers require proved uniform control
+and exits. Synchronization applies within each workgroup.
 
 ## Cooperative Groups
 
@@ -3379,9 +3380,8 @@ directives remain unsupported.
 
 `cg::sync(group)`, `group.sync()`, and `Block::sync()` synchronize the whole
 block with the same workgroup and storage-memory barriers as `__syncthreads()`.
-Every spelling uses the same kernel and helper call checks above, including
-proven uniform loops and rejection after a possible earlier return in that
-function. These operations follow CUDA's
+Every spelling uses the same uniformity checks for kernels and helpers,
+including workgroup-uniform early-return guards. These operations follow CUDA's
 [full-block synchronization semantics](https://docs.nvidia.com/cuda/cuda-programming-guide/04-special-topics/cooperative-groups.html#sync).
 
 `thread_rank()`, `num_threads()`, and its alias `size()` return `unsigned int`.

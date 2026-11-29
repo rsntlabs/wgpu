@@ -79,6 +79,7 @@ fn cuda_uniform_branch_barriers_accept_nested_switches_fallthrough_and_uniform_e
     ] {
         for body in [
             format!("switch (count) {{ case 0u: {sync} break; case 1u: {sync} default: {sync} break; }}"),
+            format!("if (count) return; switch (blockIdx.x) {{ case 0u: {sync} break; default: break; }}"),
             format!("if (count) {{ switch (blockIdx.x % 3u) {{ case 0u: {sync} break; default: {sync} break; }} }}"),
             format!("switch (count) {{ case 0u: if (blockIdx.x) break; {sync} break; default: {sync} break; }}"),
             format!("for (unsigned phase = 0u; phase < 3u; ++phase) {{ switch (count) {{ case 0u: continue; default: {sync} break; }} if (phase < 2u) {{ {sync} }} }}"),
@@ -163,7 +164,6 @@ fn cuda_uniform_branch_barriers_reject_escaping_control_flow_and_preserve_safety
         "for (unsigned phase = 0u; phase < 2u; ++phase) { switch (count) { case 0u: if (threadIdx.x) continue; __syncthreads(); break; default: break; } __syncthreads(); }",
         "switch (count) { case 0u: if (threadIdx.x) return; __syncthreads(); break; default: break; }",
         "if (threadIdx.x) return; if (count) __syncthreads();",
-        "if (count) return; switch (blockIdx.x) { case 0u: __syncthreads(); break; default: break; }",
     ] {
         rejected(&kernel(body));
     }

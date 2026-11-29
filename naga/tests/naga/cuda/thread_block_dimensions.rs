@@ -266,12 +266,13 @@ fn cuda_thread_block_dimension_queries_preserve_existing_barrier_restrictions() 
         roundtrip(&format!(
             "namespace cg = cooperative_groups; __global__ void kernel() {{
             auto group = cg::this_thread_block();
+            if (group.group_index().y) return;
             for (unsigned index = 0u; index < group.dim_threads().x; ++index) {{ {sync} }}
         }}"
         ));
         for statement in [
             format!("if (group.thread_index().x) {{ {sync} }}"),
-            format!("if (group.group_index().y) return; {sync}"),
+            format!("if (group.thread_index().y) return; {sync}"),
         ] {
             let error = rejected(&format!(
                 "namespace cg = cooperative_groups; __global__ void kernel() {{

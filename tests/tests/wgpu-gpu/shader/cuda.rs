@@ -244,6 +244,7 @@ mod uint2float_rz;
 mod uniform_branch_barriers;
 mod uniform_loop_barriers;
 mod uniform_math_barriers;
+mod uniform_return_barriers;
 mod uninitialized;
 mod uninitialized_pointers;
 mod unsigned_saturating_arithmetic;
@@ -505,6 +506,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_UNINITIALIZED,
         CUDA_UNINITIALIZED_POINTERS,
         CUDA_UNIFORM_BRANCH_BARRIERS,
+        CUDA_UNIFORM_RETURN_BARRIERS,
         CUDA_UNIFORM_LOOP_BARRIERS,
         CUDA_UNIFORM_MATH_BARRIERS,
         CUDA_UPDATES,
@@ -1025,6 +1027,9 @@ static CUDA_UNINITIALIZED_POINTERS: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_UNIFORM_BRANCH_BARRIERS: GpuTestConfiguration =
     configuration(uniform_branch_barriers::cases);
+#[apply(gpu_test!)]
+static CUDA_UNIFORM_RETURN_BARRIERS: GpuTestConfiguration =
+    configuration(uniform_return_barriers::cases);
 #[apply(gpu_test!)]
 static CUDA_UNIFORM_LOOP_BARRIERS: GpuTestConfiguration =
     configuration(uniform_loop_barriers::cases);

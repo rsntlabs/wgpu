@@ -205,6 +205,7 @@ mod uint2float_rz;
 mod uniform_branch_barriers;
 mod uniform_loop_barriers;
 mod uniform_math_barriers;
+mod uniform_return_barriers;
 mod uninitialized;
 mod uninitialized_pointers;
 mod unsigned_saturating_arithmetic;

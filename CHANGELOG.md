@@ -336,6 +336,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support fixed scalar constant defaults on CUDA device function templates, preserving deduction and overload ordering.
 - Support scalar constant default arguments on CUDA device helpers, including compatible declarations and overload selection.
 - Accept CUDA barriers controlled by uniform predefined arithmetic results, including cached math helpers.
+- Accept CUDA barriers after workgroup-uniform early-return guards in kernels and device helpers.
 - Support CUDA `__fns` inclusive nth-set-bit searches with a bounded portable helper.
 - Support portable CUDA `__nv_bswap32` byte-order reversal with an unsigned result.
 - Support signed and unsigned packed-integer CUDA `__dp2a_lo` and `__dp2a_hi` overloads with wrapping accumulation.
