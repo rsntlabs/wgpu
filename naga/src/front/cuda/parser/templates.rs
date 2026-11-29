@@ -127,21 +127,48 @@ enum PatternType {
     Concrete(Handle<Type>),
     NullPointer,
     Parameter(u32),
-    ArrayParameter { parameter: u32, extent: NonZeroU32 },
+    ArrayParameter {
+        parameter: u32,
+        shape: FixedArrayShape,
+    },
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+struct FixedArrayShape {
+    extent: NonZeroU32,
+    tail: Option<Handle<FixedArrayShape>>,
+    rank: u8,
+}
+
+impl FixedArrayShape {
+    fn next(self, shapes: &crate::UniqueArena<Self>) -> Option<Self> {
+        self.tail.map(|tail| shapes[tail])
+    }
 }
 
 fn fixed_array_base(
     types: &crate::UniqueArena<Type>,
-    row: Handle<Type>,
-    extent: NonZeroU32,
+    shapes: &crate::UniqueArena<FixedArrayShape>,
+    mut row: Handle<Type>,
+    mut shape: FixedArrayShape,
 ) -> Option<Handle<Type>> {
-    match types[row].inner {
-        TypeInner::Array {
+    loop {
+        let TypeInner::Array {
             base,
             size: ArraySize::Constant(size),
             ..
-        } if size == extent => Some(base),
-        _ => None,
+        } = types[row].inner
+        else {
+            return None;
+        };
+        if size != shape.extent {
+            return None;
+        }
+        let Some(next) = shape.next(shapes) else {
+            return Some(base);
+        };
+        row = base;
+        shape = next;
     }
 }
 
@@ -239,6 +266,7 @@ enum PatternTerm {
 #[derive(Default)]
 pub(super) struct Templates<'a> {
     declarations: Vec<FunctionTemplate<'a>>,
+    array_shapes: crate::UniqueArena<FixedArrayShape>,
     instances: Vec<Instance>,
     keys: FastHashMap<InstanceKey, usize>,
     pending: Vec<usize>,
@@ -1083,10 +1111,40 @@ impl<'a> Parser<'a> {
         self.parameter_expansion_budget.charge_work(1, span)?;
         let (extent, _) = self.array_size()?;
         self.lexer.expect_span(Token::Paren(']'))?;
-        if self.lexer.peek()?.0 == Token::Paren('[') {
-            return self.fail("dependent array element types support one retained dimension");
+        let mut extents = Vec::new();
+        while self.lexer.next_if(Token::Paren('['))? {
+            if extents.len() == 63 {
+                return self.fail("CUDA array rank limit exceeded");
+            }
+            self.parameter_expansion_budget.charge_work(2, span)?;
+            self.parameter_expansion_budget
+                .charge_slice::<(NonZeroU32, Span)>(1, span)?;
+            let extent = self.array_size()?;
+            self.lexer.expect_span(Token::Paren(']'))?;
+            extents.push(extent);
         }
-        Ok(PatternType::ArrayParameter { parameter, extent })
+        let rank = 1 + extents.len() as u8;
+        let mut tail = None;
+        for (index, (extent, span)) in extents.into_iter().rev().enumerate() {
+            let shape = FixedArrayShape {
+                extent,
+                tail,
+                rank: index as u8 + 1,
+            };
+            tail = Some(match self.templates.array_shapes.get(&shape) {
+                Some(handle) => handle,
+                None => {
+                    self.parameter_expansion_budget.charge_nodes(1, span)?;
+                    self.parameter_expansion_budget
+                        .charge_slice::<(FixedArrayShape, Span)>(1, span)?;
+                    self.templates.array_shapes.insert(shape, span)
+                }
+            });
+        }
+        Ok(PatternType::ArrayParameter {
+            parameter,
+            shape: FixedArrayShape { extent, tail, rank },
+        })
     }
 
     fn parameter_pattern(
@@ -1885,13 +1943,15 @@ impl<'a> Parser<'a> {
                     .map(|rank| ArgumentConversion { rank, mode }))
             }
             PatternType::Concrete(ty) => (TypeResolution::Handle(ty), mode),
-            PatternType::ArrayParameter { parameter, extent } => {
+            PatternType::ArrayParameter { parameter, shape } => {
                 let ParameterMode::Pointer { qualifiers } = mode else {
                     unreachable!()
                 };
+                self.parameter_expansion_budget
+                    .charge_work(usize::from(shape.rank - 1), span)?;
                 return self.template_array_argument_conversion(
                     values[parameter as usize],
-                    extent,
+                    shape,
                     qualifiers,
                     argument,
                     span,
@@ -2010,7 +2070,7 @@ impl<'a> Parser<'a> {
     fn template_array_argument_conversion(
         &self,
         element: TemplateValue,
-        extent: NonZeroU32,
+        shape: FixedArrayShape,
         qualifiers: Qualifiers,
         argument: &CapturedArgument,
         span: Span,
@@ -2036,7 +2096,12 @@ impl<'a> Parser<'a> {
             let Some(pointer) = argument.pointer_type(&self.module) else {
                 return Ok(None);
             };
-            let Some(base) = fixed_array_base(&self.module.types, pointer.pointee, extent) else {
+            let Some(base) = fixed_array_base(
+                &self.module.types,
+                &self.templates.array_shapes,
+                pointer.pointee,
+                shape,
+            ) else {
                 return Ok(None);
             };
             let source = if matches!(self.module.types[base].inner, TypeInner::Array { .. }) {
@@ -2156,6 +2221,7 @@ impl<'a> Parser<'a> {
             }
         }
         let mut maximum_parameters = 0;
+        let mut maximum_additional_dimensions = 0;
         for id in ids {
             if self.templates.declarations[id].header.kind != FunctionKind::Device {
                 continue;
@@ -2181,6 +2247,19 @@ impl<'a> Parser<'a> {
                 .charge_slice::<CallCandidate>(1, span)?;
             self.parameter_expansion_budget
                 .charge_work(arguments.len() * 3 + 1, span)?;
+            let additional_dimensions = self.templates.declarations[id].signature
+                [..arguments.len()]
+                .iter()
+                .map(|&pattern| match pattern {
+                    ParameterPattern::Shader {
+                        ty: PatternType::ArrayParameter { shape, .. },
+                        ..
+                    } => usize::from(shape.rank - 1),
+                    _ => 0,
+                })
+                .sum();
+            maximum_additional_dimensions =
+                maximum_additional_dimensions.max(additional_dimensions);
             candidates.push(CallCandidate {
                 origin: CandidateOrigin::Template {
                     template: id,
@@ -2195,7 +2274,11 @@ impl<'a> Parser<'a> {
             .len()
             .saturating_sub(1)
             .checked_mul(4)
-            .and_then(|count| count.checked_mul(maximum_parameters + arguments.len()))
+            .and_then(|count| {
+                count.checked_mul(
+                    maximum_parameters + arguments.len() + 2 * maximum_additional_dimensions,
+                )
+            })
             .ok_or_else(|| ParseError {
                 message: String::from("CUDA template ordering limit exceeded"),
                 span,

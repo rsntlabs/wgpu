@@ -103,7 +103,7 @@ fn cuda_template_fixed_rows_keep_dependent_and_incomplete_inner_shapes_unsupport
         "template<int N> __device__ int f(const int values[][N]){return values[0][0];}using Row=int[3];__global__ void kernel(const Row*input,int*out){out[0]=f<3>(input);}",
         "template<int N> __device__ int f(const int values[][false ? N : 3]){return values[0][0];}__global__ void kernel(){}",
         "template<class T> __device__ int f(const int values[][sizeof(T)]){return values[0][0];}__global__ void kernel(){}",
-        "template<class T> __device__ int f(T values[][2][3]){return int(values[0][0][0]);}using Row=int[2][3];__global__ void kernel(const Row*input,int*out){out[0]=f<const int>(input);}",
+        "template<class T,int N> __device__ int f(T values[][2][N]){return int(values[0][0][0]);}using Row=int[2][3];__global__ void kernel(const Row*input,int*out){out[0]=f<const int,3>(input);}",
         "template<int Tag> __device__ int f(const int values[][]){return values[0][0];}__global__ void kernel(){}",
         "template<int Tag> __device__ int f(const int values[][0]){return values[0][0];}__global__ void kernel(){}",
         "template<int Tag> __device__ int f(const int values[][-1]){return values[0][0];}__global__ void kernel(){}",

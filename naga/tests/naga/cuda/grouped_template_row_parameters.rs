@@ -106,7 +106,7 @@ fn cuda_grouped_template_row_parameters_keep_kernel_row_abi_and_canonical_instan
 #[test]
 fn cuda_grouped_template_row_parameters_keep_dependent_inner_and_declarator_exclusions() {
     for source in [
-        "template<class T> __device__ int f(T(*rows)[2][3]){return 1;}__global__ void kernel(){}",
+        "template<class T,int N> __device__ int f(T(*rows)[2][N]){return 1;}__global__ void kernel(){}",
         "template<int N> __device__ int f(int(*rows)[N]){return 1;}__global__ void kernel(){}",
         "template<int N> __global__ void f(int(*rows)[N]){}",
         "template<class T> __device__ int f(int(*rows)[sizeof(T)]){return 1;}__global__ void kernel(){}",

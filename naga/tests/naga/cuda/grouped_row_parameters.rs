@@ -123,6 +123,6 @@ fn cuda_grouped_row_parameters_keep_extent_cv_and_unsupported_declarator_boundar
         "__device__ void f(int(&rows)[3]){}__global__ void kernel(){}",
         "__device__ void f(int(*rows)(int)){}__global__ void kernel(){}",
         "__device__ void f(int((*rows))[3]){}__global__ void kernel(){}",
-        "template<class T> __device__ int f(T(*rows)[2][3]){return 1;}__global__ void kernel(){}",
+        "template<class T,int N> __device__ int f(T(*rows)[2][N]){return 1;}__global__ void kernel(){}",
     ] {reject(source);}
 }
