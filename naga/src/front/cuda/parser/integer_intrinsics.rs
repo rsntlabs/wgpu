@@ -15,11 +15,18 @@ pub(super) struct SignedMinMaxBuiltin {
     pub(super) operation: SignedMinMaxOperation,
     pub(super) operand_count: u8,
     pub(super) clamp_at_zero: bool,
+    pub(super) add_first_two: bool,
 }
 
 impl SignedMinMaxBuiltin {
     pub(super) const fn expressions(self) -> usize {
-        self.operand_count as usize - 1 + if self.clamp_at_zero { 2 } else { 0 }
+        let reduction = if self.add_first_two {
+            // Fourteen limb-add expressions, three bitcasts, and one comparison.
+            18
+        } else {
+            self.operand_count as usize - 1
+        };
+        reduction + if self.clamp_at_zero { 2 } else { 0 }
     }
 }
 
@@ -191,6 +198,39 @@ impl Parser<'_> {
         })
     }
 
+    pub(super) fn preflight_signed_minmax_call(
+        &mut self,
+        builtin: SignedMinMaxBuiltin,
+        conversions: usize,
+        captured_values: usize,
+        span: Span,
+    ) -> Result<(), ParseError> {
+        self.activate_parameter_expansion(span)?;
+        self.prepare_parameter_bindings(span)?;
+        let missing_types = if builtin.add_first_two {
+            [Scalar::I32, Scalar::U32]
+                .into_iter()
+                .filter(|scalar| {
+                    self.module
+                        .types
+                        .get(&Type {
+                            name: None,
+                            inner: TypeInner::Scalar(*scalar),
+                        })
+                        .is_none()
+                })
+                .count()
+        } else {
+            0
+        };
+        self.parameter_expansion_budget.preflight(|budget| {
+            budget.charge_slice::<Value>(captured_values, span)?;
+            budget.charge_expressions(builtin.expressions() + conversions, span)?;
+            budget.charge_nodes(missing_types, span)?;
+            budget.charge_slice::<(Type, Span)>(missing_types, span)
+        })
+    }
+
     pub(super) fn lower_signed_minmax_call(
         &mut self,
         builtin: SignedMinMaxBuiltin,
@@ -203,7 +243,7 @@ impl Parser<'_> {
                 self.source_scalar(&value.ty) != Some(SourceScalar::Scalar(Scalar::I32))
             })
             .count();
-        self.preflight_minmax_call(builtin.expressions() + conversions, 0, span)?;
+        self.preflight_signed_minmax_call(builtin, conversions, 0, span)?;
         let mut arguments = arguments.into_iter();
         let left = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
         let right = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
@@ -219,16 +259,20 @@ impl Parser<'_> {
             SignedMinMaxOperation::Minimum => MathFunction::Min,
             SignedMinMaxOperation::Maximum => MathFunction::Max,
         };
-        let selected = self.append(
-            Expression::Math {
-                fun: function,
-                arg: left.handle,
-                arg1: Some(right.handle),
-                arg2: None,
-                arg3: None,
-            },
-            span,
-        )?;
+        let selected = if builtin.add_first_two {
+            self.accumulate32(Scalar::I32, left.handle, right.handle, span)?
+        } else {
+            self.append(
+                Expression::Math {
+                    fun: function,
+                    arg: left.handle,
+                    arg1: Some(right.handle),
+                    arg2: None,
+                    arg3: None,
+                },
+                span,
+            )?
+        };
         let selected = if let Some(third) = third {
             self.append(
                 Expression::Math {

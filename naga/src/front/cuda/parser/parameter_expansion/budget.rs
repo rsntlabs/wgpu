@@ -154,10 +154,11 @@ mod tests {
 
     #[test]
     fn signed_minmax_preflights_direct_and_captured_conversions() {
-        for (literals, clamp_at_zero, expression_allowance) in [
-            (&["1u", "2.75f"][..], true, 4),
-            (&["1u", "2.75f", "3u"][..], true, 6),
-            (&["1u", "2.75f", "3u"][..], false, 4),
+        for (literals, clamp_at_zero, add_first_two, expression_allowance) in [
+            (&["1u", "2.75f"][..], true, false, 4),
+            (&["1u", "2.75f", "3u"][..], true, false, 6),
+            (&["1u", "2.75f", "3u"][..], false, false, 4),
+            (&["1u", "2.75f", "3u"][..], false, true, 21),
         ] {
             for operation in [
                 integer_intrinsics::SignedMinMaxOperation::Minimum,
@@ -202,6 +203,7 @@ mod tests {
                                     operation,
                                     operand_count: literals.len() as u8,
                                     clamp_at_zero,
+                                    add_first_two,
                                 },
                             );
                             let error = if captured {

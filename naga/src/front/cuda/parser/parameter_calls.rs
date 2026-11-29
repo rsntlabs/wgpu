@@ -400,7 +400,11 @@ impl Parser<'_> {
                         != Some(SourceScalar::Scalar(scalar))
                 })
                 .count();
-            self.preflight_minmax_call(expressions + conversions, arguments.len(), span)?;
+            if let functions::FunctionCandidate::SignedMinMax(builtin) = candidate {
+                self.preflight_signed_minmax_call(builtin, conversions, arguments.len(), span)?;
+            } else {
+                self.preflight_minmax_call(expressions + conversions, arguments.len(), span)?;
+            }
         }
         if matches!(
             candidate,

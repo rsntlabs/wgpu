@@ -26,6 +26,7 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             operation: SignedMinMaxOperation::Maximum,
             operand_count: 2,
             clamp_at_zero: true,
+            add_first_two: false,
         },
     ),
     (
@@ -34,6 +35,7 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             operation: SignedMinMaxOperation::Minimum,
             operand_count: 2,
             clamp_at_zero: true,
+            add_first_two: false,
         },
     ),
     (
@@ -42,6 +44,7 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             operation: SignedMinMaxOperation::Maximum,
             operand_count: 3,
             clamp_at_zero: true,
+            add_first_two: false,
         },
     ),
     (
@@ -50,6 +53,7 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             operation: SignedMinMaxOperation::Minimum,
             operand_count: 3,
             clamp_at_zero: true,
+            add_first_two: false,
         },
     ),
     (
@@ -58,6 +62,7 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             operation: SignedMinMaxOperation::Maximum,
             operand_count: 3,
             clamp_at_zero: false,
+            add_first_two: false,
         },
     ),
     (
@@ -66,6 +71,25 @@ const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
             operation: SignedMinMaxOperation::Minimum,
             operand_count: 3,
             clamp_at_zero: false,
+            add_first_two: false,
+        },
+    ),
+    (
+        "__viaddmax_s32",
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Maximum,
+            operand_count: 3,
+            clamp_at_zero: false,
+            add_first_two: true,
+        },
+    ),
+    (
+        "__viaddmin_s32",
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Minimum,
+            operand_count: 3,
+            clamp_at_zero: false,
+            add_first_two: true,
         },
     ),
 ];
