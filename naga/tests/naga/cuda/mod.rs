@@ -610,3 +610,5 @@ mod vector16_braced_returns;
 mod dim3_braced_returns;
 
 mod record_braced_returns;
+
+mod dim3_braced_assignment;

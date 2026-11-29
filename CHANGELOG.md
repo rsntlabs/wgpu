@@ -201,6 +201,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support subscripting CUDA arrays and array fields selected by conditional expressions.
 - Support braced assignment to CUDA vectors of 16-bit integers, 32-bit integers, and 32-bit floats with one to four components.
 - Support braced assignment to CUDA `bool`, `float`, and signed or unsigned `short`, `int`, `long`, and `long long` lvalues.
+- Support braced assignment to CUDA `dim3` lvalues.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

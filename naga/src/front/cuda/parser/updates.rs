@@ -52,6 +52,9 @@ impl Parser<'_> {
                         .source_scalar_list_initializer(scalar, false)
                         .map(Into::into);
                 }
+                if parser.is_dim3(&reference.ty) {
+                    return parser.dim3_constructor(span).map(Into::into);
+                }
                 if let Some(specifier) = parser.braced_assignment_vector_type(&reference.ty, span) {
                     return parser.aggregate_value(specifier, span).map(Into::into);
                 }
