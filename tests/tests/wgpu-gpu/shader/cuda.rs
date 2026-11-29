@@ -223,6 +223,7 @@ mod specifiers;
 mod sqrt;
 mod sqrtf;
 mod static_assertions;
+mod stdint16_header;
 mod stdint_header;
 mod structures;
 mod switch_initializers;
@@ -491,6 +492,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SQRTF,
         CUDA_STATIC_ASSERTIONS,
         CUDA_STDINT_HEADER,
+        CUDA_STDINT16_HEADER,
         CUDA_STRUCTURES,
         CUDA_SWITCHES,
         CUDA_THREAD_BLOCK,
@@ -1141,6 +1143,9 @@ static CUDA_RECORD_STATIC_ASSERTIONS: GpuTestConfiguration = configuration_with_
 
 #[apply(gpu_test!)]
 static CUDA_STDINT_HEADER: GpuTestConfiguration = configuration(stdint_header::cases);
+#[apply(gpu_test!)]
+static CUDA_STDINT16_HEADER: GpuTestConfiguration =
+    configuration_with_features(stdint16_header::cases, wgpu::Features::SHADER_I16);
 
 #[apply(gpu_test!)]
 static CUDA_STATIC_ASSERTIONS: GpuTestConfiguration =

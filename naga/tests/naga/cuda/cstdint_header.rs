@@ -87,7 +87,7 @@ fn cuda_cstdint32_visibility_uses_the_member_token_position() {
 
 #[test]
 fn cuda_cstdint32_does_not_expose_other_widths_or_namespace_macro_members() {
-    for member in ["int64_t", "uint16_t", "INT32_MAX"] {
+    for member in ["int64_t", "uint8_t", "INT32_MAX"] {
         reject(&format!(
             "#include <cstdint>\n__global__ void kernel() {{ std::{member} value=0; }}"
         ));

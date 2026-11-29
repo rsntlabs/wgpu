@@ -135,6 +135,18 @@ fn qualified_name(
                         qualifiers: Qualifiers::NONE,
                     })
                 }
+                "int16_t" if !namespace_only && cstdint_visible => {
+                    QualifiedItem::Type(QualifiedType {
+                        ty: TypeSpecifier::Scalar(Scalar::I16),
+                        qualifiers: Qualifiers::NONE,
+                    })
+                }
+                "uint16_t" if !namespace_only && cstdint_visible => {
+                    QualifiedItem::Type(QualifiedType {
+                        ty: TypeSpecifier::Scalar(Scalar::U16),
+                        qualifiers: Qualifiers::NONE,
+                    })
+                }
                 _ => {
                     return Err(ParseError {
                         message: format!("unsupported standard name `{name}`"),

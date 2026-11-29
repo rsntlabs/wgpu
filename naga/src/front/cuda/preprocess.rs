@@ -521,7 +521,8 @@ impl Preprocessor<'_> {
         }
 
         Self::append_header_tokens(
-            "typedef int int32_t; typedef unsigned int uint32_t;",
+            "typedef int int32_t; typedef unsigned int uint32_t; \
+             typedef short int16_t; typedef unsigned short uint16_t;",
             &mut self.text,
             &mut self.budget,
             span,

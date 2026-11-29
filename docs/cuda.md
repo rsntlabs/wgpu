@@ -373,16 +373,19 @@ request `wgpu::Features::SHADER_I16` for native execution. Generated WGSL uses
 Brace conversions from integer to float require a constant expression whose value
 is exactly representable, including 16-bit sources.
 
-The synthetic `<stdint.h>` header supplies `int32_t` and `uint32_t` as aliases of
-`int` and `unsigned int`. The first active inclusion introduces the typedefs at
-that source location, and they follow ordinary alias scope and shadowing rules.
+The synthetic `<stdint.h>` header supplies `int16_t`, `uint16_t`, `int32_t`, and
+`uint32_t` as aliases of `short`, `unsigned short`, `int`, and `unsigned int`,
+respectively. The first active inclusion introduces the typedefs at that source
+location, and they follow ordinary alias scope and shadowing rules. The 16-bit
+capability requirements apply when the aliases produce 16-bit shader types.
 It also defines the object-like macros `INT32_MIN`, `INT32_MAX`, and
 `UINT32_MAX`. These macros follow the usual `#undef` and redefinition rules.
 The function-like macros `INT32_C(value)` and `UINT32_C(value)` take
 in-range unsuffixed integer literals and produce `int` and `unsigned int`
 constants, respectively. `UINT32_C` pastes a `U` suffix onto its argument.
-The synthetic `<cstdint>` shares these declarations and makes `std::int32_t`
-and `std::uint32_t` available from its first active inclusion in source order.
+The synthetic `<cstdint>` shares these declarations and makes `std::int16_t`,
+`std::uint16_t`, `std::int32_t`, and `std::uint32_t` available from its first
+active inclusion in source order.
 Template bodies and pragma arguments use the visibility at their original positions.
 
 The frontend uses an LP64 data model: `long`, `unsigned long`, `long long`, and
