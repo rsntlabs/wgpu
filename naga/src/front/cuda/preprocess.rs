@@ -215,6 +215,7 @@ struct Preprocessor<'a> {
     lexer: RawLexer<'a>,
     included_stddef: bool,
     included_stdint: bool,
+    included_limits: bool,
     definitions: FastHashMap<String, Definition>,
     next_identifier: usize,
     conditionals: Vec<Conditional>,
@@ -268,6 +269,7 @@ pub(super) fn prepare(source: &str) -> Result<Option<PreparedSource>, ParseError
         lexer: RawLexer::new(source),
         included_stddef: false,
         included_stdint: false,
+        included_limits: false,
         definitions: FastHashMap::default(),
         next_identifier: 0,
         conditionals: Vec::new(),
@@ -501,6 +503,7 @@ impl Preprocessor<'_> {
                     .get_or_insert(self.output.tokens.len());
                 Ok(())
             }
+            ("climits", false) | ("limits", true) => self.include_limits(span),
             _ => Err(unsupported()),
         }
     }
@@ -550,6 +553,31 @@ impl Preprocessor<'_> {
             self.define_header_macro(definition, span)?;
         }
         self.included_stdint = true;
+        Ok(())
+    }
+
+    fn include_limits(&mut self, span: Span) -> Result<(), ParseError> {
+        if self.included_limits {
+            return Ok(());
+        }
+
+        for definition in [
+            "SHRT_MIN (-32767 - 1)",
+            "SHRT_MAX 32767",
+            "USHRT_MAX 65535",
+            "INT_MIN (-2147483647 - 1)",
+            "INT_MAX 2147483647",
+            "UINT_MAX 4294967295U",
+            "LONG_MIN (-9223372036854775807L - 1L)",
+            "LONG_MAX 9223372036854775807L",
+            "ULONG_MAX 18446744073709551615UL",
+            "LLONG_MIN (-9223372036854775807LL - 1LL)",
+            "LLONG_MAX 9223372036854775807LL",
+            "ULLONG_MAX 18446744073709551615ULL",
+        ] {
+            self.define_header_macro(definition, span)?;
+        }
+        self.included_limits = true;
         Ok(())
     }
 

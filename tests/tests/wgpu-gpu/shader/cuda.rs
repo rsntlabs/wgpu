@@ -137,6 +137,7 @@ mod ldg;
 mod ldg_float2;
 mod ldg_native_vectors;
 mod ldg_signed_float;
+mod limits_header_runtime;
 mod list_initialization;
 mod literals;
 mod local_arrays;
@@ -464,6 +465,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_LIST_INITIALIZATION,
         CUDA_LITERALS,
         CUDA_LOGICAL_OPERATORS,
+        CUDA_LIMITS_HEADER_RUNTIME,
         CUDA_LONG_TYPES,
         CUDA_LONG_TYPES_STORAGE,
         CUDA_LOCAL_ARRAYS,
@@ -1748,3 +1750,7 @@ static CUDA_INLINE_SPELLINGS: GpuTestConfiguration = configuration(inline_spelli
 
 #[apply(gpu_test!)]
 static CUDA_INLINE_HINT_RUNTIME: GpuTestConfiguration = configuration(inline_hint_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_LIMITS_HEADER_RUNTIME: GpuTestConfiguration =
+    configuration(limits_header_runtime::cases);

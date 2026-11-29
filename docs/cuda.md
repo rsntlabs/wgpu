@@ -413,6 +413,15 @@ Validate these modules with `Capabilities::SHADER_INT64` and request
 `i64` and `u64`. HLSL requires Shader Model 6.0 or later, and GLSL uses
 `GL_ARB_gpu_shader_int64`.
 
+The synthetic `<limits.h>` and `<climits>` headers define `SHRT_MIN`,
+`SHRT_MAX`, `USHRT_MAX`, `INT_MIN`, `INT_MAX`, `UINT_MAX`, `LONG_MIN`,
+`LONG_MAX`, `ULONG_MAX`, `LLONG_MIN`, `LLONG_MAX`, and `ULLONG_MAX`.
+The three short limits have type `int` after integral promotion. The long and
+long long limits use their respective source types in the frontend's LP64 model.
+The first active inclusion of either header defines these macros. They follow
+the usual `#undef` and redefinition rules. Using the limits in preprocessing
+directives requires no 64-bit shader capability.
+
 Pointer parameters become storage buffers with runtime arrays of the corresponding
 element type. A `const` pointee produces a read-only buffer; other buffers permit
 reads and writes. Element layouts are:
@@ -3231,9 +3240,10 @@ Only the first selected group is processed. Inactive groups skip ordinary
 directives and unevaluated conditions while checking conditional structure.
 
 Angle-bracket includes support the synthetic `<cstddef>`, `<stddef.h>`,
-`<cstdint>`, and `<stdint.h>` headers. Variadic macros, stringization, other
-include forms, predefined macro providers, universal character names, and digraphs remain
-unsupported. No host or device macros are supplied implicitly. Source may
+`<cstdint>`, `<stdint.h>`, `<climits>`, and `<limits.h>` headers. Variadic
+macros, stringization, other include forms, predefined macro providers,
+universal character names, and digraphs remain unsupported. No host or device
+macros are supplied implicitly. Source may
 define compiler-specific names such as `__CUDACC__`. Needed provider use, query,
 definition, or removal of standard predefined names such as `__LINE__`, `__cplusplus`,
 `__has_include`, and `__has_cpp_attribute` produces a diagnostic, including

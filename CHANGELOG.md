@@ -209,6 +209,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support fixed multidimensional array parameters in CUDA kernel templates and explicit instantiation definitions.
 - Accept `__inline__` and `__inline` as CUDA function specifiers.
 - Accept the CUDA `__inline_hint__` specifier on device helpers.
+- Provide integer limit macros through synthetic CUDA `<limits.h>` and `<climits>` headers.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.
