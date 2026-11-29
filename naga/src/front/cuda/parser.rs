@@ -1322,6 +1322,8 @@ impl<'a> Parser<'a> {
                 | "__global__"
                 | "__device__"
                 | "__constant__"
+                | "__inline__"
+                | "__inline"
                 | "__forceinline__"
                 | "__noinline__"
                 | "__syncthreads"

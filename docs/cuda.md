@@ -1189,13 +1189,14 @@ the addressed type or remove pointee qualifiers, and general pointer declarators
 remain unsupported. Arrays selected from temporary struct values
 cannot supply borrowed pointers.
 
-Both helpers and kernels accept `static` and standard `inline` in the function
-header. `static` cannot be combined with the direct `extern "C"` prefix.
+Both helpers and kernels accept `static` and `inline` in the function header.
+The GNU spellings `__inline__` and `__inline` follow the same rules as `inline`.
+`static` cannot be combined with the direct `extern "C"` prefix.
 A helper first declared `static` retains that linkage when later declarations
 omit the specifier. Adding `static` after an external declaration is rejected.
 Device helpers, including dual-qualified helpers, also accept `__forceinline__`
 or `__noinline__`. These CUDA specifiers cannot be combined with each other or
-with standard `inline`, including across compatible helper redeclarations,
+with any `inline` spelling, including across compatible helper redeclarations,
 and cannot be applied to kernels. Their optimization
 behavior depends on the target backend and compiler; forced inlining or preserved
 calls are not guaranteed. Functions and calls use the existing Naga lowering.

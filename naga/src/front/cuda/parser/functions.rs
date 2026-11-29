@@ -1932,7 +1932,7 @@ impl<'a> Parser<'a> {
                     launch_bounds.get_or_insert(bounds);
                     continue;
                 }
-                Token::Word("inline") => {
+                Token::Word("inline" | "__inline__" | "__inline") => {
                     if inlining == Some(Inlining::Inline) {
                         return self.fail("duplicate inline specifier");
                     }
