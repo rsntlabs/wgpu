@@ -19,6 +19,7 @@ mod atomic_wrap;
 mod auto_declarations;
 mod bitcasts;
 mod boolean_parameters;
+mod braced_vector16_assignment;
 mod braced_vector1_assignment;
 mod braced_vector3_assignment;
 mod braced_vector_assignment;
@@ -280,6 +281,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_BITCASTS,
         CUDA_BRACED_VECTOR_ASSIGNMENT,
         CUDA_BRACED_VECTOR1_ASSIGNMENT,
+        CUDA_BRACED_VECTOR16_ASSIGNMENT,
         CUDA_BRACED_VECTOR3_ASSIGNMENT,
         CUDA_BOOLEAN_PARAMETERS,
         CUDA_BREVLL,
@@ -844,6 +846,12 @@ static CUDA_BRACED_VECTOR_ASSIGNMENT: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_BRACED_VECTOR1_ASSIGNMENT: GpuTestConfiguration =
     configuration(braced_vector1_assignment::cases);
+
+#[apply(gpu_test!)]
+static CUDA_BRACED_VECTOR16_ASSIGNMENT: GpuTestConfiguration = configuration_with_features(
+    braced_vector16_assignment::cases,
+    wgpu::Features::SHADER_I16,
+);
 
 #[apply(gpu_test!)]
 static CUDA_BRACED_VECTOR3_ASSIGNMENT: GpuTestConfiguration =

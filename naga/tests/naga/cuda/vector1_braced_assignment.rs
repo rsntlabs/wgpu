@@ -64,7 +64,6 @@ fn cuda_vector1_braced_assignment_keeps_narrowing_and_builtin_identity_checks() 
         "uint1 a{};a={-1};",
         "const int1 a{1};a={2};",
         "int1 a{};a+={1};",
-        "short1 a{};a={1};",
         "struct Fake{int x;};Fake a{1};a={2};",
         "dim3 a;a={1u};",
         "int a=0;a={1};",
