@@ -1,6 +1,10 @@
 #include <cstdint>
 #include <cstdint>
 
+#if INT16_C(0x7fff) != INT16_MAX || UINT16_C(0xffff) != UINT16_MAX
+#error bad 16-bit integer constructor
+#endif
+
 __device__ std::uint32_t kind(std::int32_t value) { return 1u; }
 __device__ std::uint32_t kind(std::uint32_t value) { return 2u; }
 __device__ std::int32_t signed_word(std::uint32_t value) { return std::int32_t(value); }
@@ -20,7 +24,7 @@ __global__ void stdint_words(const std::uint32_t *input, std::uint32_t *output, 
     output[base + 4u] = std::uint32_t(signed_value >> 31);
     output[base + 5u] = bits >> 31u;
     constexpr std::uint32_t complement_mask =
-        (std::uint32_t(UINT16_MAX) << 16u) | std::uint32_t(INT16_MAX - INT16_MIN);
+        (std::uint32_t(UINT16_C(0xffff)) << 16u) | std::uint32_t(INT16_C(0x7fff) - INT16_MIN);
     output[base + 6u] = bits ^ complement_mask;
     output[base + 7u] = cursor;
 }

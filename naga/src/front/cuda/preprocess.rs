@@ -536,6 +536,8 @@ impl Preprocessor<'_> {
             "INT32_MIN (-2147483647 - 1)",
             "INT32_MAX 2147483647",
             "UINT32_MAX 4294967295U",
+            "INT16_C(value) value",
+            "UINT16_C(value) value",
             "INT32_C(value) value",
             "UINT32_C(value) value ## U",
         ] {

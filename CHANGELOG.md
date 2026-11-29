@@ -229,6 +229,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Define CUDA `INT32_C` and `UINT32_C` in the synthetic `<stdint.h>` and `<cstdint>` headers.
 - Support CUDA 16-bit integer aliases from the synthetic `<stdint.h>` and `<cstdint>` headers.
 - Define CUDA `INT16_MIN`, `INT16_MAX`, and `UINT16_MAX` in the synthetic `<stdint.h>` and `<cstdint>` headers.
+- Define CUDA `INT16_C` and `UINT16_C` in the synthetic `<stdint.h>` and `<cstdint>` headers.
 - Support nested record member paths in CUDA `offsetof` queries.
 - Support literal fixed-array indices in CUDA `offsetof` queries.
 - Support named integral constants as CUDA `offsetof` array indices.

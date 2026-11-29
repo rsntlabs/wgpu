@@ -382,9 +382,11 @@ It also defines the object-like macros `INT16_MIN`, `INT16_MAX`,
 `UINT16_MAX`, `INT32_MIN`, `INT32_MAX`, and `UINT32_MAX`.
 The three 16-bit limits have type `int` after integral promotion.
 These macros follow the usual `#undef` and redefinition rules.
-The function-like macros `INT32_C(value)` and `UINT32_C(value)` take
-in-range unsuffixed integer literals and produce `int` and `unsigned int`
-constants, respectively. `UINT32_C` pastes a `U` suffix onto its argument.
+The function-like macros `INT16_C(value)`, `UINT16_C(value)`, `INT32_C(value)`,
+and `UINT32_C(value)` take in-range unsuffixed integer literals.
+`INT16_C`, `UINT16_C`, and `INT32_C` produce `int` constants.
+`UINT32_C` pastes a `U` suffix onto its argument and produces an
+`unsigned int` constant.
 The synthetic `<cstdint>` shares these declarations and makes `std::int16_t`,
 `std::uint16_t`, `std::int32_t`, and `std::uint32_t` available from its first
 active inclusion in source order.
