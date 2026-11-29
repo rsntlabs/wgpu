@@ -201,6 +201,7 @@ mod rounding_zero_signs;
 mod rsqrtf;
 mod sad;
 mod saturate;
+mod scalar_braced_assignment;
 mod scalar_braces;
 mod scalar_promotion;
 mod selection_declaration_conditions;
@@ -501,6 +502,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SPECIFIERS,
         CUDA_SQRT,
         CUDA_SQRTF,
+        CUDA_SCALAR_BRACED_ASSIGNMENT,
         CUDA_STATIC_ASSERTIONS,
         CUDA_STDINT_HEADER,
         CUDA_STDINT16_HEADER,
@@ -1181,6 +1183,10 @@ static CUDA_STDINT16_HEADER: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_STDINT64_HEADER: GpuTestConfiguration =
     configuration_with_features(stdint64_header::cases, wgpu::Features::SHADER_INT64);
+
+#[apply(gpu_test!)]
+static CUDA_SCALAR_BRACED_ASSIGNMENT: GpuTestConfiguration =
+    configuration(scalar_braced_assignment::cases);
 
 #[apply(gpu_test!)]
 static CUDA_STATIC_ASSERTIONS: GpuTestConfiguration =

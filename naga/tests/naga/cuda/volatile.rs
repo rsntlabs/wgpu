@@ -157,11 +157,16 @@ fn cuda_volatile_discarded_reads_stores_and_updates_have_exact_access_sequences(
         ("(*values);", vec![false]),
         ("values[0] = 5u;", vec![true]),
         ("(values[0] = 5u);", vec![true]),
+        ("values[0] = {5u};", vec![true]),
         ("++values[0];", vec![false, true]),
         ("values[0]++;", vec![false, true]),
         ("values[0] += 2u;", vec![false, true]),
         (
             "unsigned saved = (values[0] = 5u); output[0] = saved;",
+            vec![true, false],
+        ),
+        (
+            "unsigned saved = (values[0] = {5u}); output[0] = saved;",
             vec![true, false],
         ),
         (

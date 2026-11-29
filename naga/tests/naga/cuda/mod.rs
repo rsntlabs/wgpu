@@ -586,3 +586,5 @@ mod vector1_braced_assignment;
 mod vector3_braced_assignment;
 
 mod vector16_braced_assignment;
+
+mod scalar_braced_assignment;

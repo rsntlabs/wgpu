@@ -391,7 +391,7 @@ fn cuda_lists_reject_empty_inferred_arrays_and_unsupported_initialization_contex
         "__shared__ int3 point{1};",
         "int3 point{.x = 1};",
         "int value = int{1, 2};",
-        "int value = 0; value = {1};",
+        "int value = 0; value = {1, 2};",
         "constexpr int values[2]{1};",
         "constexpr int3 point{1};",
     ] {

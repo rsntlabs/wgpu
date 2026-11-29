@@ -34,6 +34,16 @@ impl Parser<'_> {
             if let (None, Token::Paren('{'), &ExpressionValue::Reference(ref reference)) =
                 (operator, token, &left)
             {
+                if let Some(
+                    scalar @ SourceScalar::Scalar(
+                        Scalar::BOOL | Scalar::I32 | Scalar::U32 | Scalar::F32,
+                    ),
+                ) = parser.source_scalar(&reference.ty)
+                {
+                    return parser
+                        .source_scalar_list_initializer(scalar, false)
+                        .map(Into::into);
+                }
                 if let Some(specifier) = parser.braced_assignment_vector_type(&reference.ty, span) {
                     return parser.aggregate_value(specifier, span).map(Into::into);
                 }
