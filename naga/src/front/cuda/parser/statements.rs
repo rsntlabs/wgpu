@@ -301,8 +301,12 @@ impl<'a> Parser<'a> {
             let value = if self.function.source_result
                 == ReturnType::Value(TypeSpecifier::NullPointer)
             {
-                let value = self.comma_expression()?;
-                self.require_null_pointer_value(value)?;
+                if let (Token::Paren('{'), span) = self.lexer.peek()? {
+                    self.null_pointer_constructor(span)?;
+                } else {
+                    let value = self.comma_expression()?;
+                    self.require_null_pointer_value(value)?;
+                }
                 None
             } else if let Some(ref result) = self.function.ir.result {
                 let ty = TypeResolution::Handle(result.ty);

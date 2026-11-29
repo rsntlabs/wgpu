@@ -1073,7 +1073,9 @@ the initializer and calls still execute where written.
 
 The source type has no shader storage representation. Null-valued helper
 parameters and results are erased from the shader signature while calls,
-side effects, barriers, and source return checks remain effective. Kernel
+side effects, barriers, and source return checks remain effective. A helper
+returning `nullptr_t` can use `return {};` or return a braced list containing
+a `nullptr_t` expression or an integer literal zero. Kernel
 parameters, arrays, object addresses, shared storage, and volatile objects or
 references of this type remain unsupported.
 Parenthesized initializers follow the C++ [declaration ambiguity rules](https://timsong-cpp.github.io/cppwp/n4659/dcl.ambig.res):
