@@ -285,6 +285,10 @@ Adding `const` or `volatile` is allowed; dropping either qualifier is rejected.
 Top-level qualification of a pointer object remains distinct from qualification
 of its pointee.
 
+The GNU spellings `__volatile__` and `__volatile` follow the same qualification
+rules as `volatile` in CUDA source. Preprocessing preserves the original
+spellings of macro names and replacement tokens.
+
 An actual volatile read or write marks its existing backing allocation as
 volatile without changing its binding or layout. Forming an address, binding a
 reference, or decaying an array does not itself read the contents. Discarded

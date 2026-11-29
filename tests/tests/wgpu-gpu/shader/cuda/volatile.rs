@@ -34,30 +34,37 @@ pub(super) fn storage_cases() -> Vec<ShaderTest> {
             output[6] = watched[1];
         }";
     let expected = [6u32, 907, 1, 13, 13, 13, 17, SENTINEL];
-    let case = module_case_with_options_and_capabilities(
-        "volatile storage snapshots, aliases, discarded reads and helper argument order",
-        source,
-        &Options::default(),
-        &expected,
-        Capabilities::MEMORY_DECORATION_VOLATILE,
-    )
-    .module_buffers(
-        vec![
-            ShaderBuffer::new(
-                0,
-                wgpu::BufferBindingType::Storage { read_only: false },
-                &[3u32, 17, SENTINEL, SENTINEL],
+    let mut cases = Vec::new();
+    for spelling in ["volatile", "__volatile__", "__volatile"] {
+        let source = source.replace("volatile", spelling);
+        let case = module_case_with_options_and_capabilities(
+            &format!(
+                "{spelling} storage snapshots, aliases, discarded reads and helper argument order"
             ),
-            ShaderBuffer::new(
-                1,
-                wgpu::BufferBindingType::Storage { read_only: false },
-                &[SENTINEL; 8],
-            ),
-        ],
-        1,
-        [1, 1, 1],
-    );
-    vec![case]
+            &source,
+            &Options::default(),
+            &expected,
+            Capabilities::MEMORY_DECORATION_VOLATILE,
+        )
+        .module_buffers(
+            vec![
+                ShaderBuffer::new(
+                    0,
+                    wgpu::BufferBindingType::Storage { read_only: false },
+                    &[3u32, 17, SENTINEL, SENTINEL],
+                ),
+                ShaderBuffer::new(
+                    1,
+                    wgpu::BufferBindingType::Storage { read_only: false },
+                    &[SENTINEL; 8],
+                ),
+            ],
+            1,
+            [1, 1, 1],
+        );
+        cases.push(case);
+    }
+    cases
 }
 
 pub(super) fn workgroup_cases() -> Vec<ShaderTest> {

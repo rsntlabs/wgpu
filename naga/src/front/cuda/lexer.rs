@@ -389,6 +389,7 @@ fn consume_token(input: &str) -> Result<(Token<'_>, &str), ParseError> {
         let (word, rest) = consume_any(input, |c| c.is_ascii_alphanumeric() || c == '_');
         let word = match word {
             "__const__" | "__const" => "const",
+            "__volatile__" | "__volatile" => "volatile",
             _ => word,
         };
         return Ok((Token::Word(word), rest));
@@ -511,48 +512,72 @@ fn consume_token(input: &str) -> Result<(Token<'_>, &str), ParseError> {
 
 #[cfg(test)]
 mod tests {
+    use alloc::format;
+
     use super::{Lexer, ParseError, Token, TokenSpan};
 
     #[test]
     fn cuda_scanner_alternate_const_spellings_normalize_only_semantic_tokens() {
-        let source = "/* 漢 */ __const__ __const const";
-        let mut lexer = Lexer::new(source).unwrap();
-        for spelling in ["__const__", "__const", "const"] {
+        check_alternate_qualifier_spellings("const", "__const__", "__const", "__con", "st__");
+    }
+
+    #[test]
+    fn cuda_scanner_alternate_volatile_spellings_normalize_only_semantic_tokens() {
+        check_alternate_qualifier_spellings(
+            "volatile",
+            "__volatile__",
+            "__volatile",
+            "__vola",
+            "tile__",
+        );
+    }
+
+    fn check_alternate_qualifier_spellings(
+        keyword: &str,
+        alias: &str,
+        short_alias: &str,
+        paste_left: &str,
+        paste_right: &str,
+    ) {
+        let source = format!("/* 漢 */ {alias} {short_alias} {keyword}");
+        let mut lexer = Lexer::new(&source).unwrap();
+        for spelling in [alias, short_alias, keyword] {
             let token = lexer.next().unwrap();
-            assert_eq!(token.0, Token::Word("const"));
+            assert_eq!(token.0, Token::Word(keyword));
             assert_eq!(&source[token.1.to_range().unwrap()], spelling);
         }
         assert_eq!(lexer.next().unwrap().0, Token::End);
 
+        let pasted = format!("JOIN({paste_left},{paste_right})");
         let source =
-            "#define QUAL __const__\n#define JOIN(a,b) a ## b\nQUAL __const JOIN(__con,st__)";
-        let prepared = super::super::preprocess::prepare(source).unwrap().unwrap();
+            format!("#define QUAL {alias}\n#define JOIN(a,b) a ## b\nQUAL {short_alias} {pasted}");
+        let prepared = super::super::preprocess::prepare(&source).unwrap().unwrap();
         let raw_spellings: alloc::vec::Vec<_> = prepared
             .tokens
             .iter()
             .map(|token| &prepared.spelling[token.spelling.clone()])
             .collect();
-        assert_eq!(raw_spellings, ["__const__", "__const", "__const__"]);
-        let mut lexer = Lexer::from_prepared(source, &prepared);
-        for spelling in ["QUAL", "__const", "JOIN(__con,st__)"] {
+        assert_eq!(raw_spellings, [alias, short_alias, alias]);
+        let mut lexer = Lexer::from_prepared(&source, &prepared);
+        for spelling in ["QUAL", short_alias, &pasted] {
             let token = lexer.next().unwrap();
-            assert_eq!(token.0, Token::Word("const"));
+            assert_eq!(token.0, Token::Word(keyword));
             assert_eq!(&source[token.1.to_range().unwrap()], spelling);
         }
         assert_eq!(lexer.next().unwrap().0, Token::End);
 
-        let source = "#pragma unroll sizeof(__const int)\nfor";
-        let prepared = super::super::preprocess::prepare(source).unwrap().unwrap();
-        let lexer = Lexer::from_prepared(source, &prepared);
+        let source = format!("#pragma unroll sizeof({short_alias} int)\nfor");
+        let prepared = super::super::preprocess::prepare(&source).unwrap().unwrap();
+        let lexer = Lexer::from_prepared(&source, &prepared);
         let mut payload = lexer.pragma_payload(&lexer.pragmas_before()[0]);
         assert_eq!(payload.next().unwrap().0, Token::Word("sizeof"));
         assert_eq!(payload.next().unwrap().0, Token::Paren('('));
         let token = payload.next().unwrap();
-        assert_eq!(token.0, Token::Word("const"));
-        assert_eq!(&source[token.1.to_range().unwrap()], "__const");
+        assert_eq!(token.0, Token::Word(keyword));
+        assert_eq!(&source[token.1.to_range().unwrap()], short_alias);
 
-        let source = "#define __const__ 7\n#define __const 9\n__const__ __const";
-        let prepared = super::super::preprocess::prepare(source).unwrap().unwrap();
+        let source = format!("#define {alias} 7\n#define {short_alias} 9\n{alias} {short_alias}");
+        let prepared = super::super::preprocess::prepare(&source).unwrap().unwrap();
         let raw_spellings: alloc::vec::Vec<_> = prepared
             .tokens
             .iter()
