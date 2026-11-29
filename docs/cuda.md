@@ -2648,6 +2648,8 @@ Default construction produces `(1, 1, 1)`, including `dim3 shape;`,
 omitted components are one. For example, `dim3 shape = 2u;` produces `(2, 1, 1)`.
 Parenthesized arguments use the existing scalar conversions; explicit
 `dim3{...}` arguments enforce list-initialization narrowing checks.
+Device functions returning `dim3` can use `return {};` or `return {x, y};`
+with the same constructor defaults and narrowing checks.
 Local declarations follow the usual function-declaration rules:
 `dim3 copied(dim3(source));` declares an unsupported function;
 `dim3 copied((dim3(source)));` initializes a value.

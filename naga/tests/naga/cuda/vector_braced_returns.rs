@@ -87,7 +87,6 @@ fn cuda_vector_braced_returns_keep_narrowing_arity_and_source_scope() {
         "__device__ int3 f(){return {1,2,3,4};}",
         "__device__ short2 f(){return {1,2,3};}",
         "struct Fake{int x;int y;};__device__ Fake f(){return {1,2};}",
-        "__device__ dim3 f(){return {1u,2u,3u};}",
     ] {
         let source = format!("{helper} __global__ void kernel(){{}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

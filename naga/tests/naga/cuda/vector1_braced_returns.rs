@@ -114,7 +114,6 @@ fn cuda_vector1_braced_returns_keep_list_and_builtin_scope_restrictions() {
         "__device__ float1 f(int input){return {input};}",
         "__device__ short1 f(){return {1,2};}",
         "struct Fake{int x;};__device__ Fake f(){return {1};}",
-        "__device__ dim3 f(){return {1u};}",
     ] {
         let source = format!("{helper} __global__ void kernel(){{}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

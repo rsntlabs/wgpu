@@ -132,7 +132,6 @@ fn cuda_vector16_braced_returns_keep_narrowing_counts_and_non_vector_boundaries(
         "__device__ short1 f(){return {1,2};}",
         "__device__ short3 f(){return {1,2,3,4};}",
         "struct Fake{short x;short y;short z;};__device__ Fake f(){return {1,2,3};}",
-        "__device__ dim3 f(){return {1u,2u,3u};}",
     ] {
         let source = format!("{helper} __global__ void kernel(){{}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

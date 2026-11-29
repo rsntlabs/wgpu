@@ -340,6 +340,9 @@ impl<'a> Parser<'a> {
                             },
                         ),
                     ) => self.aggregate_value(specifier, span)?.into(),
+                    (Token::Paren('{'), _, ReturnType::Value(TypeSpecifier::Dim3)) => {
+                        self.dim3_constructor(span)?.into()
+                    }
                     _ => self.comma_expression()?,
                 };
                 Some(self.convert_value(value, &ty)?.handle)
