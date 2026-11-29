@@ -3002,10 +3002,11 @@ Scalar expressions accept empty braces, one element, and a trailing comma:
 `float{}`, `unsigned{3}`, and `bool{1,}`. Aliases and template `Value{value}`
 expressions use the same rules. `bool{nullptr}` is direct list initialization
 and produces `false`. Typed expressions can nest, as in `int{int{3}}`.
-Simple assignment to an `int2`, `int4`, `uint2`, `uint4`, `float2`, or
-`float4` lvalue accepts a bare initializer list, as in
+Simple assignment to a two-, three-, or four-component `int`, `uint`, or
+`float` vector lvalue accepts a bare initializer list, as in
 `value = {value.y, value.x}`. The list uses the same initialization rules
-and finishes evaluation before the destination is evaluated.
+and finishes evaluation before the destination is evaluated. Three-component
+vectors retain their 12-byte storage layout.
 Bare initializer lists in returns and helper arguments remain
 unsupported, as do designated initializers and shared-storage initializers.
 

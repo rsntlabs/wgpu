@@ -909,6 +909,41 @@ impl<'a> Parser<'a> {
         }
     }
 
+    pub(super) fn braced_assignment_vector_type(
+        &self,
+        ty: &TypeResolution,
+        span: Span,
+    ) -> Option<TypeSpecifier> {
+        // Source three-component vectors have a packed struct representation.
+        if matches!(
+            *ty.inner_with(&self.module.types),
+            TypeInner::Vector {
+                size: VectorSize::Tri,
+                ..
+            }
+        ) {
+            return None;
+        }
+        let specifier = TypeContext {
+            types: &self.module.types,
+            global_variables: &self.module.global_variables,
+            function: &self.function,
+            long_types: &self.long_types,
+            dim3_type: self.dim3_type,
+            structures: &self.structures,
+        }
+        .object_type(ty, span)
+        .ok()?;
+        matches!(
+            specifier,
+            TypeSpecifier::Vector {
+                component_count: 2..=4,
+                scalar: Scalar::I32 | Scalar::U32 | Scalar::F32,
+            }
+        )
+        .then_some(specifier)
+    }
+
     pub(super) fn type_name(&self, name: &str) -> Option<QualifiedType> {
         type_name(name, &self.function.symbol_table, &self.global_declarations)
     }

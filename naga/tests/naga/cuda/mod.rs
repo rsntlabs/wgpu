@@ -581,3 +581,5 @@ mod stdint64_header;
 mod stdint64_limits;
 
 mod vector_braced_assignment;
+
+mod vector3_braced_assignment;

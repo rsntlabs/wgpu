@@ -93,7 +93,6 @@ fn cuda_vector_braced_assignment_keeps_scope_const_and_count_restrictions() {
         "const int2 value{1,2};value={3,4};",
         "int2 value{};value+={1,2};",
         "int1 value{};value={1};",
-        "int3 value{};value={1,2,3};",
         "short2 value{};value={1,2};",
         "struct R{int x;};R value{1};value={2};",
         "int values[2]={1,2};values={3,4};",

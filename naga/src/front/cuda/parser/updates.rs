@@ -34,20 +34,8 @@ impl Parser<'_> {
             if let (None, Token::Paren('{'), &ExpressionValue::Reference(ref reference)) =
                 (operator, token, &left)
             {
-                if let TypeInner::Vector {
-                    size: size @ (VectorSize::Bi | VectorSize::Quad),
-                    scalar: scalar @ (Scalar::I32 | Scalar::U32 | Scalar::F32),
-                } = *reference.ty.inner_with(&parser.module.types)
-                {
-                    return parser
-                        .aggregate_value(
-                            TypeSpecifier::Vector {
-                                component_count: u8::from(size),
-                                scalar,
-                            },
-                            span,
-                        )
-                        .map(Into::into);
+                if let Some(specifier) = parser.braced_assignment_vector_type(&reference.ty, span) {
+                    return parser.aggregate_value(specifier, span).map(Into::into);
                 }
             }
             parser.expression(0)

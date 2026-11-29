@@ -199,7 +199,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support CUDA `decltype` queries of directly named pointer and complete array objects.
 - Support ordinary CUDA multidimensional array parameters and raw kernel array declarators, preserving row types and storage strides.
 - Support subscripting CUDA arrays and array fields selected by conditional expressions.
-- Support braced assignment to CUDA two- and four-component vectors of 32-bit integers and floats.
+- Support braced assignment to CUDA two-, three-, and four-component vectors of 32-bit integers and floats.
 - Support unevaluated scalar binary CUDA `sizeof` operands and integral binary subscript indices.
 - Support C++17 initialization statements in CUDA `switch` constructs.
 - Support CUDA `truncf` with portable rounding toward zero that preserves signed zero.
