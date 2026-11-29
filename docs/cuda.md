@@ -3020,12 +3020,13 @@ three-component vectors retain packed strides of two and six bytes for
 Device functions returning `bool`, `float`, or signed or unsigned `short`,
 `int`, `long`, or `long long` accept `return {};` and `return {value};` using
 the same copy-list rules. The single element may have a trailing comma.
-Functions returning `int`, `uint`, or `float` vectors with one to four
-components accept lists such as `return {x};`. The clauses are evaluated
-in order, and omitted components are zero-initialized. One- and
-three-component results retain their packed sizes of four and 12 bytes,
-respectively. Bare lists as helper arguments, designated initializers, and
-shared-storage initializers remain unsupported.
+Functions returning `short`, `ushort`, `int`, `uint`, or `float` vectors with
+one to four components accept lists such as `return {x};`. The clauses are
+evaluated in order, and omitted components are zero-initialized. One- and
+three-component results retain packed sizes of two and six bytes for 16-bit
+elements, and four and 12 bytes for 32-bit elements. Bare lists as helper
+arguments, designated initializers, and shared-storage initializers remain
+unsupported.
 
 Supported expressions include indexed buffer reads, scalar locals,
 parentheses, arithmetic and comparisons with scalar conversions, and the logical operators

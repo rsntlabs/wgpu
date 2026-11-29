@@ -604,3 +604,5 @@ mod vector_braced_returns;
 mod vector3_braced_returns;
 
 mod vector1_braced_returns;
+
+mod vector16_braced_returns;

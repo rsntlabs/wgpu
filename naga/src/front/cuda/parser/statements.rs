@@ -335,7 +335,8 @@ impl<'a> Parser<'a> {
                         ReturnType::Value(
                             specifier @ TypeSpecifier::Vector {
                                 component_count: 1..=4,
-                                scalar: Scalar::I32 | Scalar::U32 | Scalar::F32,
+                                scalar:
+                                    Scalar::I16 | Scalar::U16 | Scalar::I32 | Scalar::U32 | Scalar::F32,
                             },
                         ),
                     ) => self.aggregate_value(specifier, span)?.into(),
