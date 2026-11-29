@@ -55,7 +55,9 @@ impl Parser<'_> {
                 if parser.is_dim3(&reference.ty) {
                     return parser.dim3_constructor(span).map(Into::into);
                 }
-                if let Some(specifier) = parser.braced_assignment_vector_type(&reference.ty, span) {
+                if let Some(specifier) =
+                    parser.braced_assignment_aggregate_type(&reference.ty, span)
+                {
                     return parser.aggregate_value(specifier, span).map(Into::into);
                 }
             }

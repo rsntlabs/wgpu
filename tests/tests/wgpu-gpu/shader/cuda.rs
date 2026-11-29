@@ -191,6 +191,7 @@ mod preprocessing;
 mod preprocessing_conditions;
 mod prototypes;
 mod qualified_values;
+mod record_braced_assignment;
 mod record_braced_return;
 mod record_static_assertions;
 mod reference_bindings;
@@ -502,6 +503,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_PREPROCESSING_CONDITIONS,
         CUDA_PROTOTYPES,
         CUDA_QUALIFIED_VALUES,
+        CUDA_RECORD_BRACED_ASSIGNMENT,
         CUDA_RECORD_BRACED_RETURN,
         CUDA_RECORD_STATIC_ASSERTIONS,
         CUDA_REFERENCE_BINDINGS,
@@ -1213,6 +1215,10 @@ static CUDA_FFSLL: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_POPCLL: GpuTestConfiguration =
     configuration_with_features(popcll::cases, wgpu::Features::SHADER_INT64);
+
+#[apply(gpu_test!)]
+static CUDA_RECORD_BRACED_ASSIGNMENT: GpuTestConfiguration =
+    configuration(record_braced_assignment::cases);
 
 #[apply(gpu_test!)]
 static CUDA_RECORD_BRACED_RETURN: GpuTestConfiguration = configuration(record_braced_return::cases);

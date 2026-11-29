@@ -909,7 +909,7 @@ impl<'a> Parser<'a> {
         }
     }
 
-    pub(super) fn braced_assignment_vector_type(
+    pub(super) fn braced_assignment_aggregate_type(
         &self,
         ty: &TypeResolution,
         span: Span,
@@ -939,7 +939,7 @@ impl<'a> Parser<'a> {
             TypeSpecifier::Vector {
                 component_count: 1..=4,
                 scalar: Scalar::I16 | Scalar::U16 | Scalar::I32 | Scalar::U32 | Scalar::F32,
-            }
+            } | TypeSpecifier::Structure(_)
         )
         .then_some(specifier)
     }

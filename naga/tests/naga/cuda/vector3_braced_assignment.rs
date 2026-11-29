@@ -124,7 +124,6 @@ fn cuda_vector3_braced_assignment_orders_clauses_before_destination_and_returns_
 #[test]
 fn cuda_vector3_braced_assignment_rejects_user_shapes_and_outside_scope() {
     for body in [
-        "struct Fake{int x;int y;int z;};Fake value{1,2,3};value={4,5,6};",
         "int3 value{};value={1,2,3,4};",
         "int3 value{};value+={1,2,3};",
         "const int3 value{1,2,3};value={4,5,6};",

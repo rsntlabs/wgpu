@@ -125,7 +125,6 @@ fn cuda_vector16_braced_assignment_keeps_narrowing_and_other_type_boundaries() {
         "short4 a{};a={1,2,3,4,5};",
         "const short2 a{1,2};a={3,4};",
         "ushort2 a{};a+={1,2};",
-        "struct Fake{short x;short y;short z;};Fake a{1,2,3};a={4,5,6};",
     ] {
         let source = format!("__global__ void kernel(int input){{{body}}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

@@ -76,7 +76,6 @@ fn cuda_scalar_braced_assignment_keeps_arity_narrowing_and_scope_errors() {
         "const int a=1;a={2};",
         "int a=0;a+={1};",
         "int values[2]={1,2};values={3,4};",
-        "struct Fake{int x;};Fake a{1};a={2};",
     ] {
         reject(body);
     }

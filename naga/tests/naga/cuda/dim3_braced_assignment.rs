@@ -44,7 +44,6 @@ fn cuda_dim3_braced_assignment_keeps_narrowing_count_and_nominal_boundaries() {
         "dim3 a;a={1u,2u,3u,4u};",
         "const dim3 a(1u);a={2u};",
         "dim3 a;a+={1u};",
-        "struct Fake{unsigned x;unsigned y;unsigned z;};Fake a{1u,2u,3u};a={4u,5u,6u};",
     ] {
         let source = format!("__global__ void kernel(int input){{{body}}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

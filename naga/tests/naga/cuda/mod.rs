@@ -612,3 +612,5 @@ mod dim3_braced_returns;
 mod record_braced_returns;
 
 mod dim3_braced_assignment;
+
+mod record_braced_assignment;
