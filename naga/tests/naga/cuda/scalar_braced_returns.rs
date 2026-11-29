@@ -82,7 +82,7 @@ fn cuda_scalar_braced_returns_keep_arity_and_non_scalar_context_rejections() {
         "__device__ int f(){return {1}, 2;}",
         "__device__ void f(){return {};}",
         "__global__ void kernel(){return {1};}",
-        "__device__ int2 f(){return {1,2};}",
+        "__device__ int2 f(){return {1,2,3};}",
     ] {
         let source = if source.contains("__global__") {
             source.to_string()

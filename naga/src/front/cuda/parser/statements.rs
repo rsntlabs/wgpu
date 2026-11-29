@@ -310,22 +310,35 @@ impl<'a> Parser<'a> {
                     ReturnType::Value(specifier) => specifier.source_scalar(),
                     ReturnType::Void => None,
                 };
-                let value = match source_scalar {
-                    Some(
-                        scalar @ (SourceScalar::Scalar(
-                            Scalar::BOOL
-                            | Scalar::I16
-                            | Scalar::U16
-                            | Scalar::I32
-                            | Scalar::U32
-                            | Scalar::I64
-                            | Scalar::U64
-                            | Scalar::F32,
-                        )
-                        | SourceScalar::Long(ScalarKind::Sint | ScalarKind::Uint)),
-                    ) if self.lexer.peek()?.0 == Token::Paren('{') => {
-                        self.source_scalar_list_initializer(scalar, false)?.into()
-                    }
+                let (token, span) = self.lexer.peek()?;
+                let value = match (token, source_scalar, self.function.source_result) {
+                    (
+                        Token::Paren('{'),
+                        Some(
+                            scalar @ (SourceScalar::Scalar(
+                                Scalar::BOOL
+                                | Scalar::I16
+                                | Scalar::U16
+                                | Scalar::I32
+                                | Scalar::U32
+                                | Scalar::I64
+                                | Scalar::U64
+                                | Scalar::F32,
+                            )
+                            | SourceScalar::Long(ScalarKind::Sint | ScalarKind::Uint)),
+                        ),
+                        _,
+                    ) => self.source_scalar_list_initializer(scalar, false)?.into(),
+                    (
+                        Token::Paren('{'),
+                        _,
+                        ReturnType::Value(
+                            specifier @ TypeSpecifier::Vector {
+                                component_count: 2 | 4,
+                                scalar: Scalar::I32 | Scalar::U32 | Scalar::F32,
+                            },
+                        ),
+                    ) => self.aggregate_value(specifier, span)?.into(),
                     _ => self.comma_expression()?,
                 };
                 Some(self.convert_value(value, &ty)?.handle)
