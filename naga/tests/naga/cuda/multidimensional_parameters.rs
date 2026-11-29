@@ -213,7 +213,7 @@ fn cuda_multidimensional_parameters_reject_invalid_shapes_and_preserve_template_
     reject("__device__ void invalid(unsigned count, int values[][count]) {} __global__ void kernel() {}");
     for source in [
         "template<class T> __device__ int invalid(T values[2][3]) { return 1; } __global__ void kernel() {}",
-        "template<class T> __device__ int invalid(int values[][3]) { return 1; } __global__ void kernel(int *out) { int values[2][3]{}; out[0] = invalid<unsigned>(values); }",
+        "template<int N> __device__ int invalid(int values[][N]) { return 1; } __global__ void kernel(int *out) { int values[2][3]{}; out[0] = invalid<3>(values); }",
         "template<class T> __global__ void invalid(T values[2][3]) {}",
     ] { reject(source); }
     validate("using Row = int[3]; template<int N> __device__ int supported(Row *values) { return values[0][0] + N; } __global__ void kernel(int *out) { Row values[2]{}; out[0] = supported<0>(values); }");

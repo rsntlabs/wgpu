@@ -906,7 +906,7 @@ impl<'a> Parser<'a> {
         self.check_name(header.name, header.name_span)?;
         self.check_dynamic_shared_linkage(header.name, header.name_span)?;
         self.function.symbol_table.push_scope();
-        let signature = self.template_parameter_patterns()?;
+        let signature = self.template_parameter_patterns(header.kind)?;
         let defaults = core::mem::take(&mut self.function.defaults);
         if header.kind == FunctionKind::Kernel && !defaults.is_empty() {
             return self.fail("kernel template default arguments are unsupported");
@@ -993,7 +993,10 @@ impl<'a> Parser<'a> {
         self.insert_symbol(name, Symbol::TemplateFunctionParameter(ty), span)
     }
 
-    fn template_parameter_patterns(&mut self) -> Result<Vec<ParameterPattern>, ParseError> {
+    fn template_parameter_patterns(
+        &mut self,
+        kind: FunctionKind,
+    ) -> Result<Vec<ParameterPattern>, ParseError> {
         self.lexer.expect_span(Token::Paren('('))?;
         let mut parameters = Vec::new();
         if self.lexer.next_if(Token::Paren(')'))? {
@@ -1022,8 +1025,10 @@ impl<'a> Parser<'a> {
             if is_array {
                 self.skip_template_array_bound()?;
                 self.lexer.expect_span(Token::Paren(']'))?;
-                if self.lexer.peek()?.0 == Token::Paren('[') {
-                    return self.fail("multidimensional array parameters are unsupported");
+                if kind == FunctionKind::Kernel && self.lexer.peek()?.0 == Token::Paren('[') {
+                    return self.fail(
+                        "multidimensional array parameters on kernel templates are unsupported",
+                    );
                 }
             }
             let pattern = self.parameter_pattern(declaration, is_array)?;
@@ -1066,6 +1071,7 @@ impl<'a> Parser<'a> {
                 span: declarator_span,
             });
         }
+        let has_inner_bounds = is_array && self.lexer.peek()?.0 == Token::Paren('[');
         let (base, qualifiers, is_pointer) = match ty.ty {
             TypeSpecifier::NullPointer => {
                 if pointer || ty.qualifiers.is_volatile {
@@ -1095,6 +1101,9 @@ impl<'a> Parser<'a> {
                 return Ok(ParameterPattern::ThreadBlock);
             }
             TypeSpecifier::TemplateParameter(index) => {
+                if has_inner_bounds {
+                    return self.fail("dependent element types in multidimensional array parameters are unsupported");
+                }
                 (PatternType::Parameter(index), ty.qualifiers, pointer)
             }
             TypeSpecifier::Pointer {
@@ -1113,11 +1122,12 @@ impl<'a> Parser<'a> {
             }
             specifier => {
                 let resolution = self.lower_type(specifier, type_span)?;
-                (
-                    PatternType::Concrete(self.type_handle(&resolution, type_span)),
-                    ty.qualifiers,
-                    pointer,
-                )
+                let base = if has_inner_bounds {
+                    self.adjusted_array_pointee(&resolution, type_span)?
+                } else {
+                    self.type_handle(&resolution, type_span)
+                };
+                (PatternType::Concrete(base), ty.qualifiers, pointer)
             }
         };
         let mode = if is_pointer {

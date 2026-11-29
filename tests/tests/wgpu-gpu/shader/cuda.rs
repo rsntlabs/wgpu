@@ -250,6 +250,7 @@ mod switches;
 mod template_default_arguments;
 mod template_default_merging;
 mod template_default_type_queries;
+mod template_fixed_row_parameters;
 mod thread_block;
 mod thread_block_dimensions;
 mod thread_block_parameters;
@@ -550,6 +551,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_TEMPLATE_DEFAULT_MERGING,
         CUDA_TEMPLATE_DEFAULT_ARGUMENTS,
         CUDA_TEMPLATE_DEFAULT_TYPE_QUERIES,
+        CUDA_TEMPLATE_FIXED_ROW_PARAMETERS,
         CUDA_TYPE_TEMPLATES,
         CUDA_TYPEDEF_STRUCTURES,
         CUDA_UNINITIALIZED,
@@ -1726,3 +1728,7 @@ static CUDA_SIGNED_ADD_MINMAX: GpuTestConfiguration = configuration(signed_add_m
 #[apply(gpu_test!)]
 static CUDA_SIGNED_ADD_MINMAX_RELU: GpuTestConfiguration =
     configuration(signed_add_minmax_relu::cases);
+
+#[apply(gpu_test!)]
+static CUDA_TEMPLATE_FIXED_ROW_PARAMETERS: GpuTestConfiguration =
+    configuration(template_fixed_row_parameters::cases);

@@ -205,6 +205,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support braced assignment to CUDA aggregate record lvalues.
 - Support braced assignment to CUDA `nullptr_t` lvalues.
 - Support braced assignment to CUDA borrowed pointer lvalues.
+- Support fixed multidimensional array parameters in CUDA device function templates.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

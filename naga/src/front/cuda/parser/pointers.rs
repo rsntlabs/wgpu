@@ -347,6 +347,35 @@ impl<'a> Parser<'a> {
             }
         }
         self.lexer.expect_span(Token::Paren(']'))?;
+        let pointee = self.adjusted_array_pointee(ty, span)?;
+        if self.function.kind == FunctionKind::Kernel {
+            let Some(name) = name else {
+                return self.fail("kernel array parameters require a name");
+            };
+            return self.kernel_pointer_parameter(
+                parameter_index,
+                (name, span),
+                span,
+                &TypeResolution::Handle(pointee),
+                qualifiers,
+                false,
+            );
+        }
+        let pointer_ty = TypeResolution::Handle(self.query_parameter_pointer_type(pointee, span)?);
+        self.device_parameter(
+            name,
+            span,
+            &pointer_ty,
+            false,
+            ParameterMode::Pointer { qualifiers },
+        )
+    }
+
+    pub(super) fn adjusted_array_pointee(
+        &mut self,
+        ty: &TypeResolution,
+        span: Span,
+    ) -> Result<Handle<Type>, ParseError> {
         self.parameter_expansion_budget.charge_work(1, span)?;
         let base = match *ty {
             TypeResolution::Handle(handle) => handle,
@@ -366,38 +395,11 @@ impl<'a> Parser<'a> {
                 }
             }
         };
-        let row = if self.lexer.peek()?.0 == Token::Paren('[') {
-            if self.templates.parsing_signature {
-                return self.fail("multidimensional array parameters are unsupported");
-            }
-            let row = self.array_declarator(base, false, span)?.unwrap();
-            TypeResolution::Handle(row.ty)
+        if self.lexer.peek()?.0 == Token::Paren('[') {
+            Ok(self.array_declarator(base, false, span)?.unwrap().ty)
         } else {
-            TypeResolution::Handle(base)
-        };
-        let ty = &row;
-        if self.function.kind == FunctionKind::Kernel {
-            let Some(name) = name else {
-                return self.fail("kernel array parameters require a name");
-            };
-            return self.kernel_pointer_parameter(
-                parameter_index,
-                (name, span),
-                span,
-                ty,
-                qualifiers,
-                false,
-            );
+            Ok(base)
         }
-        let pointee = self.type_handle(ty, span);
-        let pointer_ty = TypeResolution::Handle(self.query_parameter_pointer_type(pointee, span)?);
-        self.device_parameter(
-            name,
-            span,
-            &pointer_ty,
-            false,
-            ParameterMode::Pointer { qualifiers },
-        )
     }
 
     pub(super) fn pointer_index(
