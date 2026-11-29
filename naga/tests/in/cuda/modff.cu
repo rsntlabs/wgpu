@@ -12,7 +12,7 @@ __global__ void split_parts(const unsigned *input, float *output, unsigned count
     output[base + 3u] = alias;
     unsigned cursor = base + 5u;
     unsigned counter = 0u;
-    output[base + 4u] = modff(counted(value, counter), output + cursor++);
+    output[base + 4u] = __nv_modff(counted(value, counter), output + cursor++);
     output[base + 6u] = float(cursor);
     output[base + 7u] = float(counter);
 }

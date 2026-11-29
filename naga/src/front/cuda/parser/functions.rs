@@ -1408,7 +1408,9 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__sincosf",
         "__nv_fast_sincosf",
         "frexpf",
+        "__nv_frexpf",
         "modff",
+        "__nv_modff",
         "__fadd2_rn",
         "__fadd2_rz",
         "__fadd2_rd",
@@ -3704,8 +3706,8 @@ impl<'a> Parser<'a> {
                 (true, "__sincosf" | "__nv_fast_sincosf") => Some(FunctionCandidate::SinCos {
                     flush_subnormals: true,
                 }),
-                (true, "frexpf") => Some(FunctionCandidate::Frexp),
-                (true, "modff") => Some(FunctionCandidate::Modf),
+                (true, "frexpf" | "__nv_frexpf") => Some(FunctionCandidate::Frexp),
+                (true, "modff" | "__nv_modff") => Some(FunctionCandidate::Modf),
                 (true, "__fadd2_rn") => {
                     Some(FunctionCandidate::VectorAdd(AddRounding::NearestEven))
                 }

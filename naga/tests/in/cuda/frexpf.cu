@@ -1,4 +1,4 @@
-__device__ float forwarded(float value, int *exponent) { return frexpf(value, exponent); }
+__device__ float forwarded(float value, int *exponent) { return __nv_frexpf(value, exponent); }
 __device__ float counted(float value, unsigned &counter) { ++counter; return value; }
 __global__ void split_values(const unsigned *input, unsigned *output, int *exponents, unsigned count) {
     unsigned index = threadIdx.x + blockIdx.x * blockDim.x;
