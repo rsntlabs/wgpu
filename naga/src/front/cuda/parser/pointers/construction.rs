@@ -45,7 +45,7 @@ impl Parser<'_> {
         self.pointer_result(pointer)
     }
 
-    pub(super) fn pointer_list_initializer(
+    pub(in super::super) fn pointer_list_initializer(
         &mut self,
         target: &TypeResolution,
         qualifiers: Qualifiers,

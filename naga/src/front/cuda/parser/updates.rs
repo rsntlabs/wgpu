@@ -36,6 +36,12 @@ impl Parser<'_> {
             {
                 return parser.null_pointer_constructor(span)?.require_value();
             }
+            if let (None, Token::Paren('{'), &ExpressionValue::Pointer(ref pointer)) =
+                (operator, token, &left)
+            {
+                let value = parser.pointer_list_initializer(&pointer.ty, pointer.qualifiers)?;
+                return Ok(ExpressionValue::Pointer(parser.boxed_pointer_value(value)?));
+            }
             if let (None, Token::Paren('{'), &ExpressionValue::Reference(ref reference)) =
                 (operator, token, &left)
             {

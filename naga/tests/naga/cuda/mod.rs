@@ -618,3 +618,5 @@ mod record_braced_assignment;
 mod nullptr_braced_returns;
 
 mod nullptr_braced_assignment;
+
+mod pointer_braced_assignment;

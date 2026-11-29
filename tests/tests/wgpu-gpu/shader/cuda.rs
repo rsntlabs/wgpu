@@ -184,6 +184,7 @@ mod parenthesized_arrays;
 mod particles;
 mod pointer_aliases;
 mod pointer_assignments;
+mod pointer_braced_assignment;
 mod pointer_parameters;
 mod pointer_updates;
 mod pointer_values;
@@ -498,6 +499,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_PARTICLES,
         CUDA_POINTER_ALIASES,
         CUDA_POINTER_ASSIGNMENTS,
+        CUDA_POINTER_BRACED_ASSIGNMENT,
         CUDA_POINTER_PARAMETERS,
         CUDA_POINTER_UPDATES,
         CUDA_POINTER_VALUES,
@@ -1085,6 +1087,10 @@ static CUDA_PREPROCESSING_CONDITIONS: GpuTestConfiguration =
 static CUDA_POINTER_ALIASES: GpuTestConfiguration = configuration(pointer_aliases::cases);
 #[apply(gpu_test!)]
 static CUDA_POINTER_ASSIGNMENTS: GpuTestConfiguration = configuration(pointer_assignments::cases);
+#[apply(gpu_test!)]
+static CUDA_POINTER_BRACED_ASSIGNMENT: GpuTestConfiguration =
+    configuration(pointer_braced_assignment::cases);
+
 #[apply(gpu_test!)]
 static CUDA_POINTER_PARAMETERS: GpuTestConfiguration = configuration(pointer_parameters::cases);
 #[apply(gpu_test!)]

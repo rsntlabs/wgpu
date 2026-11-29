@@ -1128,6 +1128,10 @@ Plain assignment, `pointer = replacement`, captures the replacement's origin,
 offset, and evaluated array indices. It can select another compatible array or
 object at runtime, including across branches and loop iterations. Assignment
 allows adding pointee `const`, and rejects removing it or changing the pointee type.
+Plain assignment also accepts `pointer = {}` to set a null pointer and
+`pointer = {source}` to initialize the replacement from a compatible pointer,
+array decay, or null pointer constant. The initializer is evaluated before the
+destination.
 Prefix updates and compound assignments return pointer lvalues; postfix updates
 capture the previous address. Conditional and comma expressions preserve compatible
 pointer lvalues. Plain assignment also returns the destination pointer lvalue,
