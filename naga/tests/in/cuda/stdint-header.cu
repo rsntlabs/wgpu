@@ -12,12 +12,13 @@ __global__ void stdint_words(const std::uint32_t *input, std::uint32_t *output, 
     std::uint32_t bits = input[cursor++];
     std::int32_t signed_value = signed_word(bits);
     std::uint32_t base = 4u + index * 8u;
-    output[base] = std::uint32_t(signed_value) & UINT32_MAX;
-    output[base + 1u] = (bits & std::uint32_t(INT32_MAX)) | (bits & std::uint32_t(INT32_MIN));
+    output[base] = std::uint32_t(signed_value) & UINT32_C(0xffffffff);
+    output[base + 1u] = (bits & std::uint32_t(INT32_C(2147483647)))
+                      | (bits & std::uint32_t((-INT32_C(2147483647) - 1)));
     output[base + 2u] = kind(signed_value);
     output[base + 3u] = kind(bits);
     output[base + 4u] = std::uint32_t(signed_value >> 31);
     output[base + 5u] = bits >> 31u;
-    output[base + 6u] = bits ^ UINT32_MAX;
+    output[base + 6u] = bits ^ UINT32_C(0xffffffff);
     output[base + 7u] = cursor;
 }

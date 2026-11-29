@@ -378,6 +378,9 @@ The synthetic `<stdint.h>` header supplies `int32_t` and `uint32_t` as aliases o
 that source location, and they follow ordinary alias scope and shadowing rules.
 It also defines the object-like macros `INT32_MIN`, `INT32_MAX`, and
 `UINT32_MAX`. These macros follow the usual `#undef` and redefinition rules.
+The function-like macros `INT32_C(value)` and `UINT32_C(value)` take
+in-range unsuffixed integer literals and produce `int` and `unsigned int`
+constants, respectively. `UINT32_C` pastes a `U` suffix onto its argument.
 The synthetic `<cstdint>` shares these declarations and makes `std::int32_t`
 and `std::uint32_t` available from its first active inclusion in source order.
 Template bodies and pragma arguments use the visibility at their original positions.

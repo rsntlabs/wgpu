@@ -81,7 +81,7 @@ fn cuda_stdint32_limits_do_not_retroactively_expand_header_typedef_tokens() {
 #[test]
 fn cuda_stdint32_limits_obey_the_macro_definition_budget() {
     use core::fmt::Write as _;
-    for (count, succeeds) in [(4093usize, true), (4094, false)] {
+    for (count, succeeds) in [(4091usize, true), (4092, false)] {
         let mut source = String::new();
         for index in 0..count {
             writeln!(source, "#define LIMIT_CONTROL_{index} 0").unwrap();
