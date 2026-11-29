@@ -546,3 +546,5 @@ mod fast_sincosf;
 mod frexpf;
 mod libdevice_float_parts;
 mod modff;
+
+mod remquof;

@@ -383,7 +383,9 @@ impl Parser<'_> {
         self.check_float_classification_argument(candidate, &arguments, span)?;
         if matches!(
             candidate,
-            functions::FunctionCandidate::Frexp | functions::FunctionCandidate::Modf
+            functions::FunctionCandidate::Frexp
+                | functions::FunctionCandidate::Modf
+                | functions::FunctionCandidate::Remquo
         ) {
             return self.lower_float_parts_call(candidate, arguments, span, order);
         }

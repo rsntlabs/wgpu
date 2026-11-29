@@ -300,6 +300,7 @@ impl Parser<'_> {
             &mut self.division_ru_function,
             &mut self.fmodf_function,
             &mut self.remainderf_function,
+            &mut self.remquof_function,
             &mut self.nextafterf_function,
             &mut self.ldexpf_function,
             &mut self.fadd_rn_function,

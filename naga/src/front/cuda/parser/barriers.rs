@@ -4,7 +4,7 @@ mod helpers;
 
 use helpers::CallUniformity;
 
-type PureIntrinsicFunctions = [Option<Handle<Function>>; 32];
+type PureIntrinsicFunctions = [Option<Handle<Function>>; 33];
 
 impl Parser<'_> {
     const fn pure_intrinsic_functions(&self) -> PureIntrinsicFunctions {
@@ -25,6 +25,7 @@ impl Parser<'_> {
             self.division_ru_function,
             self.fmodf_function,
             self.remainderf_function,
+            self.remquof_function,
             self.nextafterf_function,
             self.ldexpf_function,
             self.fadd_rn_function,

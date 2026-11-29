@@ -1343,6 +1343,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
         "__nv_fmodf",
         "remainderf",
         "__nv_remainderf",
+        "remquof",
         "scalbnf",
         "__nv_scalbnf",
     ] {
@@ -1559,6 +1560,7 @@ pub(super) enum FunctionCandidate {
     },
     Frexp,
     Modf,
+    Remquo,
     DivideRoundZero,
     DivideRoundDown,
     DivideRoundUp,
@@ -1571,6 +1573,16 @@ pub(super) enum FunctionCandidate {
         component_count: u8,
         scalar: Scalar,
     },
+}
+
+impl FunctionCandidate {
+    const fn output_pointee(self, index: usize) -> Option<Scalar> {
+        match (self, index) {
+            (Self::Frexp, 1) | (Self::Remquo, 2) => Some(Scalar::I32),
+            (Self::Modf, 1) | (Self::SinCos { .. }, 1 | 2) => Some(Scalar::F32),
+            _ => None,
+        }
+    }
 }
 
 pub(super) enum OverloadResolution<C = FunctionCandidate> {
@@ -2165,6 +2177,7 @@ impl<'a> Parser<'a> {
                         | FunctionCandidate::SinCos { .. }
                         | FunctionCandidate::Frexp
                         | FunctionCandidate::Modf
+                        | FunctionCandidate::Remquo
                         | FunctionCandidate::FloatClassification(_)
                         | FunctionCandidate::FixedFloatClassification(_)
                         | FunctionCandidate::FloatExponent(_)
@@ -2501,6 +2514,7 @@ impl<'a> Parser<'a> {
             | FunctionCandidate::FastTrigonometry { .. }
             | FunctionCandidate::Frexp
             | FunctionCandidate::Modf
+            | FunctionCandidate::Remquo
             | FunctionCandidate::IntegerToFloat { .. }
             | FunctionCandidate::SqrtRoundZero
             | FunctionCandidate::SqrtRoundUp
@@ -3690,6 +3704,7 @@ impl<'a> Parser<'a> {
                 (true, "remainderf" | "__nv_remainderf") => Some(
                     FunctionCandidate::FloatRemainder(RemainderMode::NearestEven),
                 ),
+                (true, "remquof") => Some(FunctionCandidate::Remquo),
                 (true, "__sinf" | "__cosf") => Some(FunctionCandidate::FastTrigonometry {
                     cosine: name == "__cosf",
                     flush_input_and_output: false,
@@ -3940,6 +3955,7 @@ impl<'a> Parser<'a> {
             | FunctionCandidate::FusedMultiplyAddRoundUp
             | FunctionCandidate::FusedMultiplyAddRoundNearest
             | FunctionCandidate::VectorFusedMultiplyAdd(_)
+            | FunctionCandidate::Remquo
             | FunctionCandidate::SinCos { .. } => 3,
             FunctionCandidate::Bitcast { .. }
             | FunctionCandidate::LoadReadOnly { .. }
@@ -4014,14 +4030,9 @@ impl<'a> Parser<'a> {
             }
             FunctionCandidate::SinCos { .. }
             | FunctionCandidate::Frexp
-            | FunctionCandidate::Modf => {
-                return if logical_index == 0 {
-                    Some(scalar_resolution(Scalar::F32))
-                } else {
-                    let scalar = match candidate {
-                        FunctionCandidate::Frexp => Scalar::I32,
-                        _ => Scalar::F32,
-                    };
+            | FunctionCandidate::Modf
+            | FunctionCandidate::Remquo => {
+                return if let Some(scalar) = candidate.output_pointee(logical_index) {
                     let base = self.module.types.get(&Type {
                         name: None,
                         inner: TypeInner::Scalar(scalar),
@@ -4030,6 +4041,8 @@ impl<'a> Parser<'a> {
                         base,
                         space: AddressSpace::Function,
                     }))
+                } else {
+                    Some(scalar_resolution(Scalar::F32))
                 }
             }
             FunctionCandidate::VectorAdd(_)
@@ -4153,15 +4166,9 @@ impl<'a> Parser<'a> {
             FunctionCandidate::LoadReadOnly { .. } => ParameterMode::Pointer {
                 qualifiers: Qualifiers::CONST,
             },
-            FunctionCandidate::SinCos { .. }
-            | FunctionCandidate::Frexp
-            | FunctionCandidate::Modf
-                if logical_index != 0 =>
-            {
-                ParameterMode::Pointer {
-                    qualifiers: Qualifiers::NONE,
-                }
-            }
+            _ if candidate.output_pointee(logical_index).is_some() => ParameterMode::Pointer {
+                qualifiers: Qualifiers::NONE,
+            },
             FunctionCandidate::Atomic { .. }
             | FunctionCandidate::AtomicCompareExchange(_)
             | FunctionCandidate::WrappingAtomic(_)
@@ -4181,22 +4188,15 @@ impl<'a> Parser<'a> {
         logical_index: usize,
         argument: &impl CallArgument,
     ) -> Option<u8> {
-        if logical_index != 0 {
-            let output_scalar = match candidate {
-                FunctionCandidate::SinCos { .. } | FunctionCandidate::Modf => Some(Scalar::F32),
-                FunctionCandidate::Frexp => Some(Scalar::I32),
-                _ => None,
-            };
-            if let Some(scalar) = output_scalar {
-                if argument.is_null_pointer_constant() {
-                    return None;
-                }
-                return self.pointer_argument_conversion(
-                    &scalar_resolution(scalar),
-                    Qualifiers::NONE,
-                    argument,
-                );
+        if let Some(scalar) = candidate.output_pointee(logical_index) {
+            if argument.is_null_pointer_constant() {
+                return None;
             }
+            return self.pointer_argument_conversion(
+                &scalar_resolution(scalar),
+                Qualifiers::NONE,
+                argument,
+            );
         }
         if let Some(SourceParameter::NullPointer { mode }) =
             self.candidate_source_parameter(candidate, logical_index)

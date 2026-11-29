@@ -183,6 +183,7 @@ mod record_static_assertions;
 mod reference_bindings;
 mod reference_categories;
 mod remainderf;
+mod remquof;
 mod restrict;
 mod rintf;
 mod roundf;
@@ -269,6 +270,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_FDIV_RD,
         CUDA_FDIMF,
         CUDA_FREXPF,
+        CUDA_REMQUOF,
         CUDA_MODFF,
         CUDA_ILOGBF,
         CUDA_LDEXPF,
@@ -1482,3 +1484,6 @@ static CUDA_FREXPF: GpuTestConfiguration = configuration(frexpf::cases);
 
 #[apply(gpu_test!)]
 static CUDA_MODFF: GpuTestConfiguration = configuration(modff::cases);
+
+#[apply(gpu_test!)]
+static CUDA_REMQUOF: GpuTestConfiguration = configuration(remquof::cases);
