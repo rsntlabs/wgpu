@@ -24,6 +24,10 @@ int signed_word(uint value_2)
     return int(value_2);
 }
 
+int naga_neg(int val) {
+    return asint(-asuint(val));
+}
+
 [numthreads(4, 1, 1)]
 void stdint_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
@@ -47,29 +51,29 @@ void stdint_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadI
     uint bits = asuint(input.Load(_e12*4));
     const int _e19 = signed_word(bits);
     uint base = (4u + (index * 8u));
-    output.Store(base*4, asuint(uint(_e19)));
+    output.Store(base*4, asuint((uint(_e19) & 4294967295u)));
     local = uint((base + 1u));
-    uint _e31 = local;
-    output.Store(_e31*4, asuint(bits));
-    const uint _e33 = kind(_e19);
+    uint _e43 = local;
+    output.Store(_e43*4, asuint(((bits & uint(int(2147483647))) | (bits & uint(asint(asuint(naga_neg(int(2147483647))) - asuint(int(1))))))));
+    const uint _e45 = kind(_e19);
     local_1 = uint((base + 2u));
-    uint _e38 = local_1;
-    output.Store(_e38*4, asuint(_e33));
-    const uint _e40 = kind_1(bits);
+    uint _e50 = local_1;
+    output.Store(_e50*4, asuint(_e45));
+    const uint _e52 = kind_1(bits);
     local_2 = uint((base + 3u));
-    uint _e45 = local_2;
-    output.Store(_e45*4, asuint(_e40));
+    uint _e57 = local_2;
+    output.Store(_e57*4, asuint(_e52));
     local_3 = uint((base + 4u));
-    uint _e55 = local_3;
-    output.Store(_e55*4, asuint(uint((_e19 >> uint(int(31))))));
+    uint _e67 = local_3;
+    output.Store(_e67*4, asuint(uint((_e19 >> uint(int(31))))));
     local_4 = uint((base + 5u));
-    uint _e63 = local_4;
-    output.Store(_e63*4, asuint((bits >> 31u)));
+    uint _e75 = local_4;
+    output.Store(_e75*4, asuint((bits >> 31u)));
     local_5 = uint((base + 6u));
-    uint _e70 = local_5;
-    output.Store(_e70*4, asuint(~(bits)));
-    uint _e72 = cursor;
+    uint _e83 = local_5;
+    output.Store(_e83*4, asuint((bits ^ 4294967295u)));
+    uint _e85 = cursor;
     local_6 = uint((base + 7u));
-    uint _e77 = local_6;
-    output.Store(_e77*4, asuint(_e72));
+    uint _e90 = local_6;
+    output.Store(_e90*4, asuint(_e85));
 }

@@ -376,6 +376,8 @@ is exactly representable, including 16-bit sources.
 The synthetic `<stdint.h>` header supplies `int32_t` and `uint32_t` as aliases of
 `int` and `unsigned int`. The first active inclusion introduces the typedefs at
 that source location, and they follow ordinary alias scope and shadowing rules.
+It also defines the object-like macros `INT32_MIN`, `INT32_MAX`, and
+`UINT32_MAX`. These macros follow the usual `#undef` and redefinition rules.
 
 The frontend uses an LP64 data model: `long`, `unsigned long`, `long long`, and
 `unsigned long long` are 64-bit scalar types. Valid orders of `signed`,

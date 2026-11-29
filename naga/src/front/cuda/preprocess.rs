@@ -505,14 +505,7 @@ impl Preprocessor<'_> {
             return Ok(());
         }
 
-        let mut definition = Vec::new();
-        Self::append_header_tokens(
-            "offsetof(T, member) __builtin_offsetof(T, member)",
-            &mut definition,
-            &mut self.budget,
-            span,
-        )?;
-        self.define(&definition, span)?;
+        self.define_header_macro("offsetof(T, member) __builtin_offsetof(T, member)", span)?;
         self.included_stddef = true;
         Ok(())
     }
@@ -528,8 +521,23 @@ impl Preprocessor<'_> {
             &mut self.budget,
             span,
         )?;
+        // Expand the typedefs before defining the header's macros.
+        self.flush(true)?;
+        for definition in [
+            "INT32_MIN (-2147483647 - 1)",
+            "INT32_MAX 2147483647",
+            "UINT32_MAX 4294967295U",
+        ] {
+            self.define_header_macro(definition, span)?;
+        }
         self.included_stdint = true;
         Ok(())
+    }
+
+    fn define_header_macro(&mut self, source: &str, span: Span) -> Result<(), ParseError> {
+        let mut definition = Vec::new();
+        Self::append_header_tokens(source, &mut definition, &mut self.budget, span)?;
+        self.define(&definition, span)
     }
 
     fn append_header_tokens(

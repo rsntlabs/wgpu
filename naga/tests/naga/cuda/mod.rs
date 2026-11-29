@@ -182,6 +182,7 @@ mod sqrt;
 mod sqrtf;
 mod static_assertions;
 mod stdint_header;
+mod stdint_limits;
 mod streaming;
 mod structures;
 mod switch_initializers;
