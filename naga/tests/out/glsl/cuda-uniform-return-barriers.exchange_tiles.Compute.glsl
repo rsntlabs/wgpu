@@ -22,8 +22,13 @@ shared uint staged[4];
 
 
 void synchronize(uint enabled) {
-    if (!((enabled != 0u))) {
-        return;
+    switch(enabled) {
+        case 0u: {
+            return;
+        }
+        default: {
+            break;
+        }
     }
     memoryBarrierBuffer();
     memoryBarrierShared();
@@ -45,8 +50,13 @@ void main() {
     uint local_1 = 0u;
     uint tiles_1 = _group_0_binding_2_cs.value;
     uint enabled_2 = _group_0_binding_3_cs.value;
-    if (!((enabled_2 != 0u))) {
-        return;
+    switch(enabled_2) {
+        case 0u: {
+            return;
+        }
+        default: {
+            break;
+        }
     }
     if ((blockIdx.x >= tiles_1)) {
         return;
@@ -54,27 +64,27 @@ void main() {
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
     local = uint((base + lane));
-    uint _e20 = local;
-    uint _e23 = _group_0_binding_0_cs[_e20];
-    tile[lane] = _e23;
+    uint _e17 = local;
+    uint _e20 = _group_0_binding_0_cs[_e17];
+    tile[lane] = _e20;
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
-    uint _e27 = (lane + 1u);
-    uint _e31 = tile[(_e27 - 4u * (_e27 / 4u))];
-    neighbor = _e31;
-    uint _e33 = neighbor;
-    staged[lane] = _e33;
+    uint _e24 = (lane + 1u);
+    uint _e28 = tile[(_e24 - 4u * (_e24 / 4u))];
+    neighbor = _e28;
+    uint _e30 = neighbor;
+    staged[lane] = _e30;
     uint remaining = ((tiles_1 - blockIdx.x) - 1u);
     synchronize(remaining);
     if ((remaining != 0u)) {
-        uint _e43 = (lane + 1u);
-        uint _e47 = staged[(_e43 - 4u * (_e43 / 4u))];
-        neighbor = _e47;
+        uint _e40 = (lane + 1u);
+        uint _e44 = staged[(_e40 - 4u * (_e40 / 4u))];
+        neighbor = _e44;
     }
-    uint _e48 = neighbor;
+    uint _e45 = neighbor;
     local_1 = uint(((4u + base) + lane));
-    uint _e54 = local_1;
-    _group_0_binding_1_cs[_e54] = _e48;
+    uint _e51 = local_1;
+    _group_0_binding_1_cs[_e51] = _e45;
 }
 

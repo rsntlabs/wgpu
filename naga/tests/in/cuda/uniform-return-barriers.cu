@@ -1,9 +1,15 @@
 __device__ void synchronize(unsigned enabled) {
-    if (!enabled) return;
+    switch (enabled) {
+        case 0u: return;
+        default: break;
+    }
     __syncthreads();
 }
 __global__ void exchange_tiles(const unsigned *input, unsigned *output, unsigned tiles, unsigned enabled) {
-    if (!enabled) return;
+    switch (enabled) {
+        case 0u: return;
+        default: break;
+    }
     if (blockIdx.x >= tiles) return;
     __shared__ unsigned tile[4];
     __shared__ unsigned staged[4];

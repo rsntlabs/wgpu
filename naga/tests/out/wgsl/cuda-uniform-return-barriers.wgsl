@@ -14,8 +14,13 @@ var<workgroup> tile: array<u32, 4>;
 var<workgroup> staged: array<u32, 4>;
 
 fn synchronize(enabled: u32) {
-    if !((enabled != 0u)) {
-        return;
+    switch enabled {
+        case 0u: {
+            return;
+        }
+        default: {
+            break;
+        }
     }
     storageBarrier();
     workgroupBarrier();
@@ -30,8 +35,13 @@ fn exchange_tiles(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_inv
 
     let tiles_1 = tiles.value;
     let enabled_2 = enabled_1.value;
-    if !((enabled_2 != 0u)) {
-        return;
+    switch enabled_2 {
+        case 0u: {
+            return;
+        }
+        default: {
+            break;
+        }
     }
     if (blockIdx.x >= tiles_1) {
         return;
@@ -39,23 +49,23 @@ fn exchange_tiles(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_inv
     let lane = threadIdx.x;
     let base = (blockIdx.x * 4u);
     local = u32((base + lane));
-    let _e20 = local;
-    let _e23 = input[_e20];
-    tile[lane] = _e23;
+    let _e17 = local;
+    let _e20 = input[_e17];
+    tile[lane] = _e20;
     storageBarrier();
     workgroupBarrier();
-    let _e31 = tile[((lane + 1u) % 4u)];
-    neighbor = _e31;
-    let _e33 = neighbor;
-    staged[lane] = _e33;
+    let _e28 = tile[((lane + 1u) % 4u)];
+    neighbor = _e28;
+    let _e30 = neighbor;
+    staged[lane] = _e30;
     let remaining = ((tiles_1 - blockIdx.x) - 1u);
     synchronize(remaining);
     if (remaining != 0u) {
-        let _e47 = staged[((lane + 1u) % 4u)];
-        neighbor = _e47;
+        let _e44 = staged[((lane + 1u) % 4u)];
+        neighbor = _e44;
     }
-    let _e48 = neighbor;
+    let _e45 = neighbor;
     local_1 = u32(((4u + base) + lane));
-    let _e54 = local_1;
-    output[_e54] = _e48;
+    let _e51 = local_1;
+    output[_e51] = _e45;
 }

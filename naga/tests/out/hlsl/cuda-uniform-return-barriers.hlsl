@@ -14,8 +14,13 @@ groupshared uint staged[4];
 
 void synchronize(uint enabled)
 {
-    if (!((enabled != 0u))) {
-        return;
+    switch(enabled) {
+        case 0u: {
+            return;
+        }
+        default: {
+            break;
+        }
     }
     DeviceMemoryBarrierWithGroupSync();
     GroupMemoryBarrierWithGroupSync();
@@ -46,8 +51,13 @@ void exchange_tiles(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThrea
 
     uint tiles_1 = tiles.value;
     uint enabled_2 = enabled_1.value;
-    if (!((enabled_2 != 0u))) {
-        return;
+    switch(enabled_2) {
+        case 0u: {
+            return;
+        }
+        default: {
+            break;
+        }
     }
     if ((blockIdx.x >= tiles_1)) {
         return;
@@ -55,23 +65,23 @@ void exchange_tiles(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThrea
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
     local = uint((base + lane));
-    uint _e20 = local;
-    uint _e23 = asuint(input.Load(_e20*4));
-    tile[min(uint(lane), 3u)] = _e23;
+    uint _e17 = local;
+    uint _e20 = asuint(input.Load(_e17*4));
+    tile[min(uint(lane), 3u)] = _e20;
     DeviceMemoryBarrierWithGroupSync();
     GroupMemoryBarrierWithGroupSync();
-    uint _e31 = tile[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
-    neighbor = _e31;
-    uint _e33 = neighbor;
-    staged[min(uint(lane), 3u)] = _e33;
+    uint _e28 = tile[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
+    neighbor = _e28;
+    uint _e30 = neighbor;
+    staged[min(uint(lane), 3u)] = _e30;
     uint remaining = ((tiles_1 - blockIdx.x) - 1u);
     synchronize(remaining);
     if ((remaining != 0u)) {
-        uint _e47 = staged[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
-        neighbor = _e47;
+        uint _e44 = staged[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
+        neighbor = _e44;
     }
-    uint _e48 = neighbor;
+    uint _e45 = neighbor;
     local_1 = uint(((4u + base) + lane));
-    uint _e54 = local_1;
-    output.Store(_e54*4, asuint(_e48));
+    uint _e51 = local_1;
+    output.Store(_e51*4, asuint(_e45));
 }

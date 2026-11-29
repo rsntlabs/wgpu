@@ -340,13 +340,20 @@ impl<'a> UniformControlFlow<'a> {
         uniform: bool,
         nested_breakable: u32,
         nested_loops: u32,
+        allow_uniform_return: bool,
     ) -> Result<bool, ParseError> {
         let mut result = true;
         for statement in block {
             self.budget.charge_work(1, self.span)?;
             match *statement {
                 Statement::Block(ref body) => {
-                    result &= self.exits_uniform(body, uniform, nested_breakable, nested_loops)?;
+                    result &= self.exits_uniform(
+                        body,
+                        uniform,
+                        nested_breakable,
+                        nested_loops,
+                        allow_uniform_return,
+                    )?;
                 }
                 Statement::If {
                     condition,
@@ -354,10 +361,20 @@ impl<'a> UniformControlFlow<'a> {
                     ref reject,
                 } => {
                     let branch_uniform = uniform && self.value(condition);
-                    result &=
-                        self.exits_uniform(accept, branch_uniform, nested_breakable, nested_loops)?;
-                    result &=
-                        self.exits_uniform(reject, branch_uniform, nested_breakable, nested_loops)?;
+                    result &= self.exits_uniform(
+                        accept,
+                        branch_uniform,
+                        nested_breakable,
+                        nested_loops,
+                        allow_uniform_return,
+                    )?;
+                    result &= self.exits_uniform(
+                        reject,
+                        branch_uniform,
+                        nested_breakable,
+                        nested_loops,
+                        allow_uniform_return,
+                    )?;
                 }
                 Statement::Switch {
                     selector,
@@ -371,6 +388,7 @@ impl<'a> UniformControlFlow<'a> {
                             branch_uniform,
                             nested_breakable + 1,
                             nested_loops,
+                            allow_uniform_return,
                         )?;
                     }
                 }
@@ -379,18 +397,24 @@ impl<'a> UniformControlFlow<'a> {
                     ref continuing,
                     ..
                 } => {
-                    result &=
-                        self.exits_uniform(body, uniform, nested_breakable + 1, nested_loops + 1)?;
+                    result &= self.exits_uniform(
+                        body,
+                        uniform,
+                        nested_breakable + 1,
+                        nested_loops + 1,
+                        false,
+                    )?;
                     result &= self.exits_uniform(
                         continuing,
                         uniform,
                         nested_breakable + 1,
                         nested_loops + 1,
+                        false,
                     )?;
                 }
                 Statement::Break if nested_breakable == 0 => result &= uniform,
                 Statement::Continue if nested_loops == 0 => result &= uniform,
-                Statement::Return { .. } => result = false,
+                Statement::Return { .. } => result &= allow_uniform_return && uniform,
                 _ => {}
             }
         }
@@ -401,7 +425,7 @@ impl<'a> UniformControlFlow<'a> {
         let mut uniform = true;
         for case in cases {
             self.budget.charge_work(1, self.span)?;
-            uniform &= self.exits_uniform(&case.body, true, 0, 0)?;
+            uniform &= self.exits_uniform(&case.body, true, 0, 0, true)?;
         }
         Ok(uniform)
     }
@@ -523,8 +547,8 @@ impl<'a> UniformControlFlow<'a> {
                 self.budget.charge_work(1, self.span)?;
                 let body = self.loops[index].body;
                 let continuing = self.loops[index].continuing;
-                let mut uniform = self.exits_uniform(body, true, 0, 0)?;
-                uniform &= self.exits_uniform(continuing, true, 0, 0)?;
+                let mut uniform = self.exits_uniform(body, true, 0, 0, false)?;
+                uniform &= self.exits_uniform(continuing, true, 0, 0, false)?;
                 uniform &= self.loops[index]
                     .break_if
                     .is_none_or(|condition| self.value(condition));

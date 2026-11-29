@@ -375,6 +375,8 @@ fn cuda_switch_barriers_accept_uniform_control_and_preserve_return_rules() {
         "switch (0) { default: { __syncthreads(); } }",
         "switch (selector) { case 0: for (int iteration = 0; iteration < 1; ++iteration) { __syncthreads(); } break; }",
         "switch (selector) { case 0: switch (selector) { default: __syncthreads(); } break; }",
+        "switch (selector) { case 0: return; default: break; } __syncthreads();",
+        "switch (selector) { default: switch (selector) { case 0: return; default: break; } } __syncthreads();",
     ] {
         let (module, info) = super::helpers::validate_with_options(
             &kernel(body),
@@ -389,8 +391,7 @@ fn cuda_switch_barriers_accept_uniform_control_and_preserve_return_rules() {
         "switch (threadIdx.x) { case 0u: { __syncthreads(); } break; default: break; }",
         "switch (threadIdx.x) { case 0u: for (int iteration = 0; iteration < 1; ++iteration) { __syncthreads(); } break; default: break; }",
         "switch (selector) { case 0: switch (threadIdx.x) { case 0u: __syncthreads(); break; default: break; } break; }",
-        "switch (selector) { case 0: return; default: break; } __syncthreads();",
-        "switch (selector) { default: switch (selector) { case 0: return; default: break; } } __syncthreads();",
+        "switch (selector) { default: switch (threadIdx.x) { case 0u: return; default: break; } } __syncthreads();",
     ] {
         rejected(&kernel(body));
     }

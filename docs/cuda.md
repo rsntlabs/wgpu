@@ -3350,10 +3350,11 @@ kernel barrier.
 
 A workgroup-uniform `if` can return early before a later barrier in the same
 kernel or helper. For example, `if (blockIdx.x >= tile_count) return;` lets an
-entire workgroup skip a tile and its barriers. Potentially divergent returns
-and returns inside loops or switches still prevent later barriers in the same
-function. Branches and loops containing barriers require proved uniform control
-and exits. Synchronization applies within each workgroup.
+entire workgroup skip a tile and its barriers. A `switch` with a uniform selector
+and uniform exits can also return from a case, including after fallthrough.
+Potentially divergent returns and returns inside loops prevent later barriers
+in the same function. Branches and loops containing barriers require proved
+uniform control and exits. Synchronization applies within each workgroup.
 
 ## Cooperative Groups
 
