@@ -103,6 +103,7 @@ fn qualified_name(
     };
     let mut item = qualifier(name, global, namespace_only, symbols, globals, span)?;
     while lexer.next_if(Token::ScopeResolution)? {
+        let cstdint_visible = lexer.cstdint_visible();
         let (token, span) = lexer.next()?;
         let Token::Word(name) = token else {
             return Err(ParseError {
@@ -122,6 +123,18 @@ fn qualified_name(
                     ty: TypeSpecifier::NullPointer,
                     qualifiers: Qualifiers::NONE,
                 }),
+                "int32_t" if !namespace_only && cstdint_visible => {
+                    QualifiedItem::Type(QualifiedType {
+                        ty: TypeSpecifier::Scalar(Scalar::I32),
+                        qualifiers: Qualifiers::NONE,
+                    })
+                }
+                "uint32_t" if !namespace_only && cstdint_visible => {
+                    QualifiedItem::Type(QualifiedType {
+                        ty: TypeSpecifier::Scalar(Scalar::U32),
+                        qualifiers: Qualifiers::NONE,
+                    })
+                }
                 _ => {
                     return Err(ParseError {
                         message: format!("unsupported standard name `{name}`"),

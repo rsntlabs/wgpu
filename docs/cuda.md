@@ -378,6 +378,9 @@ The synthetic `<stdint.h>` header supplies `int32_t` and `uint32_t` as aliases o
 that source location, and they follow ordinary alias scope and shadowing rules.
 It also defines the object-like macros `INT32_MIN`, `INT32_MAX`, and
 `UINT32_MAX`. These macros follow the usual `#undef` and redefinition rules.
+The synthetic `<cstdint>` shares these declarations and makes `std::int32_t`
+and `std::uint32_t` available from its first active inclusion in source order.
+Template bodies and pragma arguments use the visibility at their original positions.
 
 The frontend uses an LP64 data model: `long`, `unsigned long`, `long long`, and
 `unsigned long long` are 64-bit scalar types. Valid orders of `signed`,
@@ -3161,9 +3164,9 @@ forms, floating constants, casts, calls, and assignments remain unsupported.
 Only the first selected group is processed. Inactive groups skip ordinary
 directives and unevaluated conditions while checking conditional structure.
 
-Angle-bracket includes support the synthetic `<cstddef>`, `<stddef.h>`, and
-`<stdint.h>` headers. Variadic macros, stringization, other include forms,
-predefined macro providers, universal character names, and digraphs remain
+Angle-bracket includes support the synthetic `<cstddef>`, `<stddef.h>`,
+`<cstdint>`, and `<stdint.h>` headers. Variadic macros, stringization, other
+include forms, predefined macro providers, universal character names, and digraphs remain
 unsupported. No host or device macros are supplied implicitly. Source may
 define compiler-specific names such as `__CUDACC__`. Needed provider use, query,
 definition, or removal of standard predefined names such as `__LINE__`, `__cplusplus`,

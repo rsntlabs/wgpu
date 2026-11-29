@@ -45,6 +45,7 @@ pub(super) struct PragmaToken {
 
 pub(super) struct UnrollPragma {
     pub(super) token_index: usize,
+    pub(super) cstdint_visible: bool,
     pub(super) tokens: Vec<PragmaToken>,
     pub(super) span: Span,
 }
@@ -54,6 +55,7 @@ pub(super) struct PreparedSource {
     pub(super) spelling: String,
     pub(super) tokens: Vec<PreparedToken>,
     pub(super) pragmas: Vec<UnrollPragma>,
+    pub(super) cstdint_token_index: Option<usize>,
 }
 
 #[derive(Default)]
@@ -469,12 +471,8 @@ impl Preprocessor<'_> {
                     && !closing.separated =>
             {
                 match *header {
-                    [ref name]
-                        if name.kind == Kind::Word
-                            && !name.separated
-                            && name.spelling == "cstddef" =>
-                    {
-                        "stddef"
+                    [ref name] if name.kind == Kind::Word && !name.separated => {
+                        (name.spelling.as_str(), false)
                     }
                     [ref name, ref dot, ref suffix]
                         if name.kind == Kind::Word
@@ -486,7 +484,7 @@ impl Preprocessor<'_> {
                             && suffix.spelling == "h"
                             && !suffix.separated =>
                     {
-                        name.spelling.as_str()
+                        (name.spelling.as_str(), true)
                     }
                     _ => return Err(unsupported()),
                 }
@@ -494,8 +492,15 @@ impl Preprocessor<'_> {
             _ => return Err(unsupported()),
         };
         match header {
-            "stddef" => self.include_stddef(span),
-            "stdint" => self.include_stdint(span),
+            ("cstddef", false) | ("stddef", true) => self.include_stddef(span),
+            ("stdint", true) => self.include_stdint(span),
+            ("cstdint", false) => {
+                self.include_stdint(span)?;
+                self.output
+                    .cstdint_token_index
+                    .get_or_insert(self.output.tokens.len());
+                Ok(())
+            }
             _ => Err(unsupported()),
         }
     }
@@ -587,6 +592,7 @@ impl Preprocessor<'_> {
             &mut self.output.pragmas,
             UnrollPragma {
                 token_index: self.output.tokens.len(),
+                cstdint_visible: self.output.cstdint_token_index.is_some(),
                 tokens,
                 span,
             },

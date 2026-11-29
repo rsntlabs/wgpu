@@ -25,6 +25,7 @@ mod constant_memory;
 mod control_flow;
 mod conversions;
 mod copysign;
+mod cstdint_header;
 mod declarations;
 mod decltype_objects;
 mod decltype_pointer_arrays;

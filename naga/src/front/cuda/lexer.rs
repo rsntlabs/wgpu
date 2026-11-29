@@ -93,6 +93,15 @@ impl<'a> Lexer<'a> {
         }
     }
 
+    pub(super) fn cstdint_visible(&self) -> bool {
+        if let Some(pragma) = self.pragma {
+            return pragma.cstdint_visible;
+        }
+        self.prepared
+            .and_then(|prepared| prepared.cstdint_token_index)
+            .is_some_and(|first| self.prepared_index >= first)
+    }
+
     pub(super) fn pragmas_before(&self) -> &'a [UnrollPragma] {
         if self
             .limit

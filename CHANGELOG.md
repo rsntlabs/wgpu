@@ -225,6 +225,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Expose CUDA `offsetof` through synthetic `<cstddef>` and `<stddef.h>` headers.
 - Support CUDA `int32_t` and `uint32_t` through a synthetic `<stdint.h>` header.
 - Define CUDA `INT32_MIN`, `INT32_MAX`, and `UINT32_MAX` in the synthetic `<stdint.h>` header.
+- Support CUDA `std::int32_t` and `std::uint32_t` through a synthetic `<cstdint>` header.
 - Support nested record member paths in CUDA `offsetof` queries.
 - Support literal fixed-array indices in CUDA `offsetof` queries.
 - Support named integral constants as CUDA `offsetof` array indices.

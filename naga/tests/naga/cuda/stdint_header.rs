@@ -80,7 +80,6 @@ fn cuda_stdint32_header_aliases_are_not_macros_or_a_full_standard_library() {
     assert_eq!(&source[error.span.to_range().unwrap()], "include");
     for header in [
         "\"stdint.h\"",
-        "<cstdint>",
         "<stdint>",
         "<stdint.h/>",
         "<stdint .h>",
