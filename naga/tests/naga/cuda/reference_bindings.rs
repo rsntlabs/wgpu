@@ -402,7 +402,16 @@ fn cuda_local_references_project_conditional_record_and_vector_lvalues() {
             projected = 29; out[7] = unsigned(second.values[1]);
         }",
     );
-    rejected("struct Record { int values[2]; }; __global__ void kernel(unsigned choose) { Record first{}, second{}; int &alias = (choose ? first : second).values[0]; }");
+    validate(
+        "struct Record { int values[2]; };
+        __global__ void kernel(int *out, unsigned choose) {
+            Record first{}, second{};
+            int &element = (choose ? first : second).values[0];
+            element = 7;
+            out[0] = first.values[0];
+            out[1] = second.values[0];
+        }",
+    );
 }
 
 #[test]

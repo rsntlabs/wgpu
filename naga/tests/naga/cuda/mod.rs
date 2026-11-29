@@ -19,6 +19,7 @@ mod ceilf;
 mod class_values;
 mod clzll;
 mod comma;
+mod conditional_array_subscripts;
 mod conditionals;
 mod constant_expressions;
 mod constant_memory;

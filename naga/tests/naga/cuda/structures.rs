@@ -399,14 +399,13 @@ fn cuda_structures_conditional_record_scalar_and_vector_fields_remain_lvalues() 
 }
 
 #[test]
-fn cuda_structures_conditional_array_subscripts_are_explicitly_unsupported() {
+fn cuda_structures_conditional_array_fields_accept_literal_and_dynamic_subscripts() {
     for expression in [
         "(choose ? first : second).values[0]",
         "(choose ? first : second).values[index++]",
     ] {
         let source = format!("struct Record {{ int values[2]; }}; __global__ void kernel(int *out, int choose) {{ Record first{{}}, second{{}}; int index = 0; out[0] = {expression}; }}");
-        let error = rejected(&source);
-        assert!(error.message.contains("conditional"), "{}", error.message);
+        validate(&source);
     }
 }
 

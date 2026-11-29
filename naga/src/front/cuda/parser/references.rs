@@ -144,7 +144,8 @@ impl Parser<'_> {
         };
         if matches!(&value, ExpressionValue::Reference(reference) if matches!(reference.reference, Reference::Conditional(_)))
         {
-            return self.fail("conditional array subscripts are unsupported");
+            // Array decay captures the selected address before evaluating the index.
+            return self.pointer_index(value);
         }
         self.lexer.expect_span(Token::Paren('['))?;
         let index = self.expression(0)?;

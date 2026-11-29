@@ -2799,9 +2799,9 @@ their default construction there. Aggregate constant expressions remain unsuppor
 Arbitrary field names and indexed fields use the existing value/reference
 rules, including `samples[index].weights[element]`. Const objects and
 `const Sample*` buffers prevent writes to every nested field. Conditional
-struct lvalues support field access. Subscripting an array directly selected by
-a conditional expression remains unsupported; first binding the selected struct
-to a local reference supports indexing its array members.
+lvalues support direct array subscripts such as `(choose ? a : b)[index]`
+and `(choose ? left : right).weights[index]`. The selected array address is
+evaluated before the index. A reference bound to the element captures both.
 
 The initial record subset rejects empty definitions, `bool` fields, const data
 members, pointer/reference members, default member initializers, methods,

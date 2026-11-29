@@ -28,6 +28,7 @@ mod ceilf;
 mod class_values;
 mod clzll;
 mod comma;
+mod conditional_array_runtime;
 mod conditionals;
 mod constant_expressions;
 mod constant_memory;
@@ -301,6 +302,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_CLASS_VALUES,
         CUDA_CLZLL,
         CUDA_COMMA,
+        CUDA_CONDITIONAL_ARRAY_RUNTIME,
         CUDA_CONDITIONALS,
         CUDA_CONSTANT_EXPRESSIONS,
         CUDA_CONSTANT_MEMORY,
@@ -873,6 +875,9 @@ static CUDA_CEILF: GpuTestConfiguration = configuration(ceilf::cases);
 static CUDA_CLASS_VALUES: GpuTestConfiguration = configuration(class_values::cases);
 #[apply(gpu_test!)]
 static CUDA_COMMA: GpuTestConfiguration = configuration(comma::cases);
+#[apply(gpu_test!)]
+static CUDA_CONDITIONAL_ARRAY_RUNTIME: GpuTestConfiguration =
+    configuration(conditional_array_runtime::cases);
 #[apply(gpu_test!)]
 static CUDA_CONDITIONALS: GpuTestConfiguration = configuration(conditionals::cases);
 #[apply(gpu_test!)]
