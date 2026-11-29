@@ -105,8 +105,10 @@ formats, entry-point selection, override values, and clean errors. Backend
 generation tests use Naga parsers where available and need no external shader
 compiler.
 
-GPU tests in `tests/tests/wgpu-gpu/shader/cuda/` run generated WGSL through the
-shared `ShaderTest` framework. They check arithmetic, conversions, evaluation
+GPU tests in `tests/tests/wgpu-gpu/shader/cuda/` use the shared `ShaderTest`
+framework to run generated WGSL. The early-return barrier and exact
+multiplication tests also submit the CUDA frontend's Naga IR directly on native
+backends. The tests check arithmetic, conversions, evaluation
 order, local declarations, uniform parameters, guarded vector addition,
 shared storage, and barriers. The `kernels` module preserves full kernel tests
 with explicit buffer bindings and dispatch dimensions. Run them with

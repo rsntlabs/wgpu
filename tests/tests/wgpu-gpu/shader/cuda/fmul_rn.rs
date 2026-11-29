@@ -1,7 +1,15 @@
-use super::{module_case, ShaderBuffer, ShaderTest};
+use super::{module_case, module_ir_case, ShaderBuffer, ShaderTest};
 const SENTINEL: u32 = 0xdead_beef;
 
 pub(super) fn cases() -> Vec<ShaderTest> {
+    cases_with(module_case)
+}
+
+pub(super) fn native_ir_cases() -> Vec<ShaderTest> {
+    cases_with(module_ir_case)
+}
+
+fn cases_with(build_case: fn(&str, &str, [u32; 3], &[u32]) -> ShaderTest) -> Vec<ShaderTest> {
     let mut input = Vec::new();
     let mut expected = vec![SENTINEL; 4];
     for line in include_str!("fmul-rn-values.csv")
@@ -41,7 +49,7 @@ pub(super) fn cases() -> Vec<ShaderTest> {
     assert_eq!(input.len(), 8192);
     expected.extend_from_slice(&[SENTINEL; 4]);
     let initial = vec![SENTINEL; expected.len()];
-    vec![module_case(
+    vec![build_case(
         "__fmul_rn exact bigint references preserve zero signs nonfusion order and sequenced wrappers",
         include_str!("../../../../../naga/tests/in/cuda/fmul-rn.cu"), [32,1,1], &expected,
     ).module_buffers(vec![

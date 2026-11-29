@@ -1,9 +1,17 @@
-use super::{module_case, ShaderBuffer, ShaderTest};
+use super::{module_case, module_ir_case, ShaderBuffer, ShaderTest};
 
 const SOURCE: &str = include_str!("../../../../../naga/tests/in/cuda/uniform-return-barriers.cu");
 const SENTINEL: u32 = 0xdead_beef;
 
 pub(super) fn cases() -> Vec<ShaderTest> {
+    cases_with(module_case)
+}
+
+pub(super) fn native_ir_cases() -> Vec<ShaderTest> {
+    cases_with(module_ir_case)
+}
+
+fn cases_with(build_case: fn(&str, &str, [u32; 3], &[u32]) -> ShaderTest) -> Vec<ShaderTest> {
     [(0u32, 2u32), (1, 0), (1, 1), (1, 2)]
         .into_iter()
         .map(|(enabled, tiles)| {
@@ -17,7 +25,7 @@ pub(super) fn cases() -> Vec<ShaderTest> {
                     }
                 }
             }
-            module_case(
+            build_case(
                 &format!("uniform early-return guards exchange whole tiles: enabled={enabled}, tiles={tiles}"),
                 SOURCE,
                 [4, 1, 1],

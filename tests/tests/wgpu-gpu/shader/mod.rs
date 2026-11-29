@@ -95,7 +95,7 @@ struct ModuleBuffers {
 struct ShaderTest {
     /// Human readable name
     name: String,
-    module_source: Option<String>,
+    module_source: Option<ShaderSource<'static>>,
     module_buffers: Option<ModuleBuffers>,
     entry_point: String,
     /// Header text. This is arbitrary code injected at the top of the shader. Replaces {{header}}
@@ -211,7 +211,14 @@ impl ShaderTest {
     }
 
     fn module_source(mut self, source: String, entry_point: String) -> Self {
-        self.module_source = Some(source);
+        self.module_source = Some(ShaderSource::Wgsl(Cow::Owned(source)));
+        self.entry_point = entry_point;
+
+        self
+    }
+
+    fn module_ir(mut self, module: naga::Module, entry_point: String) -> Self {
+        self.module_source = Some(ShaderSource::Naga(Cow::Owned(module)));
         self.entry_point = entry_point;
 
         self
@@ -346,7 +353,7 @@ async fn shader_input_output_test(
 
         // This isn't terribly efficient but the string is short and it's a test.
         // The body and input members are the longest part, so do them last.
-        let processed = if let Some(module_source) = test.module_source {
+        let shader_source = if let Some(module_source) = test.module_source {
             module_source
         } else {
             let processed = source
@@ -358,11 +365,12 @@ async fn shader_input_output_test(
                 .replace("{{body}}", &test.body);
 
             // Add the bindings for all inputs besides immediates.
-            if matches!(storage_type, InputStorageType::Immediate) {
+            let processed = if matches!(storage_type, InputStorageType::Immediate) {
                 processed.replace("{{input_bindings}}", "")
             } else {
                 processed.replace("{{input_bindings}}", "@group(0) @binding(0)")
-            }
+            };
+            ShaderSource::Wgsl(Cow::Owned(processed))
         };
 
         let (buffers, output_index, workgroups) = if let Some(module) = test.module_buffers {
@@ -478,7 +486,7 @@ async fn shader_input_output_test(
 
         let sm = ctx.device.create_shader_module(ShaderModuleDescriptor {
             label: Some(&format!("shader {test_name}")),
-            source: ShaderSource::Wgsl(Cow::Borrowed(&processed)),
+            source: shader_source,
         });
 
         let pipeline = ctx

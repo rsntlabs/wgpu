@@ -1,7 +1,9 @@
 use naga::front::cuda::{parse_str, Options};
 use naga::valid::{Capabilities, ValidationFlags, Validator};
-use wgpu::{DownlevelFlags, Limits};
-use wgpu_test::{apply, gpu_test, GpuTestConfiguration, GpuTestInitializer, TestParameters};
+use wgpu::{Backends, DownlevelFlags, Limits, ShaderSource};
+use wgpu_test::{
+    apply, gpu_test, FailureCase, GpuTestConfiguration, GpuTestInitializer, TestParameters,
+};
 
 use super::{
     shader_input_output_test, InputStorageType, ShaderBuffer, ShaderTest, MAX_BUFFER_SIZE,
@@ -364,6 +366,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_FMAF_RN,
         CUDA_FMUL_RZ,
         CUDA_FMUL_RN,
+        CUDA_FMUL_RN_NATIVE_IR,
         CUDA_FSUB_RN,
         CUDA_FSUB_RZ,
         CUDA_FADD_RZ,
@@ -507,6 +510,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_UNINITIALIZED_POINTERS,
         CUDA_UNIFORM_BRANCH_BARRIERS,
         CUDA_UNIFORM_RETURN_BARRIERS,
+        CUDA_UNIFORM_RETURN_BARRIERS_NATIVE_IR,
         CUDA_UNIFORM_LOOP_BARRIERS,
         CUDA_UNIFORM_MATH_BARRIERS,
         CUDA_UPDATES,
@@ -527,10 +531,23 @@ fn configuration_with_features(
     cases: fn() -> Vec<ShaderTest>,
     features: wgpu::Features,
 ) -> GpuTestConfiguration {
+    configuration_with_parameters(cases, TestParameters::default().features(features))
+}
+
+fn native_ir_configuration(cases: fn() -> Vec<ShaderTest>) -> GpuTestConfiguration {
+    configuration_with_parameters(
+        cases,
+        TestParameters::default().skip(FailureCase::backend(Backends::BROWSER_WEBGPU)),
+    )
+}
+
+fn configuration_with_parameters(
+    cases: fn() -> Vec<ShaderTest>,
+    parameters: TestParameters,
+) -> GpuTestConfiguration {
     GpuTestConfiguration::new()
         .parameters(
-            TestParameters::default()
-                .features(features)
+            parameters
                 .downlevel_flags(DownlevelFlags::COMPUTE_SHADERS)
                 .limits(Limits::downlevel_defaults()),
         )
@@ -748,6 +765,29 @@ fn module_case_with_options<O: bytemuck::Pod + std::fmt::Debug + PartialEq>(
         expected,
         Capabilities::empty(),
     )
+}
+
+fn module_ir_case<O: bytemuck::Pod + std::fmt::Debug + PartialEq>(
+    name: &str,
+    source: &str,
+    workgroup_size: [u32; 3],
+    expected: &[O],
+) -> ShaderTest {
+    let module = parse_module(name, source, workgroup_size);
+    let entry_point = module.entry_points[0].name.clone();
+    let test = ShaderTest::new(
+        name.into(),
+        String::new(),
+        String::new(),
+        &[0_u32],
+        expected,
+    )
+    .module_ir(module, entry_point);
+    assert!(matches!(
+        test.module_source.as_ref(),
+        Some(ShaderSource::Naga(_))
+    ));
+    test
 }
 
 fn module_case_with_options_and_capabilities<O: bytemuck::Pod + std::fmt::Debug + PartialEq>(
@@ -1031,6 +1071,9 @@ static CUDA_UNIFORM_BRANCH_BARRIERS: GpuTestConfiguration =
 static CUDA_UNIFORM_RETURN_BARRIERS: GpuTestConfiguration =
     configuration(uniform_return_barriers::cases);
 #[apply(gpu_test!)]
+static CUDA_UNIFORM_RETURN_BARRIERS_NATIVE_IR: GpuTestConfiguration =
+    native_ir_configuration(uniform_return_barriers::native_ir_cases);
+#[apply(gpu_test!)]
 static CUDA_UNIFORM_LOOP_BARRIERS: GpuTestConfiguration =
     configuration(uniform_loop_barriers::cases);
 #[apply(gpu_test!)]
@@ -1271,6 +1314,9 @@ static CUDA_FSUB_RN: GpuTestConfiguration = configuration(fsub_rn::cases);
 
 #[apply(gpu_test!)]
 static CUDA_FMUL_RN: GpuTestConfiguration = configuration(fmul_rn::cases);
+#[apply(gpu_test!)]
+static CUDA_FMUL_RN_NATIVE_IR: GpuTestConfiguration =
+    native_ir_configuration(fmul_rn::native_ir_cases);
 
 #[apply(gpu_test!)]
 static CUDA_FDIV_RN: GpuTestConfiguration = configuration(fdiv_rn::cases);
