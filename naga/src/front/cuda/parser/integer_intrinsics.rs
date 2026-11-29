@@ -5,20 +5,21 @@ use crate::MathFunction;
 pub(super) const PACKED_MINMAX_RELU_EXPRESSIONS: usize = 23;
 
 #[derive(Clone, Copy, PartialEq)]
-pub(super) enum SignedMinMaxReluOperation {
+pub(super) enum SignedMinMaxOperation {
     Minimum,
     Maximum,
 }
 
 #[derive(Clone, Copy, PartialEq)]
-pub(super) struct SignedMinMaxReluBuiltin {
-    pub(super) operation: SignedMinMaxReluOperation,
+pub(super) struct SignedMinMaxBuiltin {
+    pub(super) operation: SignedMinMaxOperation,
     pub(super) operand_count: u8,
+    pub(super) clamp_at_zero: bool,
 }
 
-impl SignedMinMaxReluBuiltin {
+impl SignedMinMaxBuiltin {
     pub(super) const fn expressions(self) -> usize {
-        self.operand_count as usize + 1
+        self.operand_count as usize - 1 + if self.clamp_at_zero { 2 } else { 0 }
     }
 }
 
@@ -134,7 +135,7 @@ pub(super) struct PackedUnaryBuiltin {
 }
 
 impl Parser<'_> {
-    pub(super) fn preflight_minmax_relu_call(
+    pub(super) fn preflight_minmax_call(
         &mut self,
         expressions: usize,
         captured_values: usize,
@@ -148,9 +149,9 @@ impl Parser<'_> {
         })
     }
 
-    pub(super) fn lower_signed_minmax_relu_call(
+    pub(super) fn lower_signed_minmax_call(
         &mut self,
-        builtin: SignedMinMaxReluBuiltin,
+        builtin: SignedMinMaxBuiltin,
         arguments: Vec<Value>,
         span: Span,
     ) -> Result<ExpressionResult, ParseError> {
@@ -160,7 +161,7 @@ impl Parser<'_> {
                 self.source_scalar(&value.ty) != Some(SourceScalar::Scalar(Scalar::I32))
             })
             .count();
-        self.preflight_minmax_relu_call(builtin.expressions() + conversions, 0, span)?;
+        self.preflight_minmax_call(builtin.expressions() + conversions, 0, span)?;
         let mut arguments = arguments.into_iter();
         let left = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
         let right = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
@@ -173,8 +174,8 @@ impl Parser<'_> {
             None
         };
         let function = match builtin.operation {
-            SignedMinMaxReluOperation::Minimum => MathFunction::Min,
-            SignedMinMaxReluOperation::Maximum => MathFunction::Max,
+            SignedMinMaxOperation::Minimum => MathFunction::Min,
+            SignedMinMaxOperation::Maximum => MathFunction::Max,
         };
         let selected = self.append(
             Expression::Math {
@@ -200,17 +201,21 @@ impl Parser<'_> {
         } else {
             selected
         };
-        let zero = self.append(Expression::Literal(Literal::I32(0)), span)?;
-        let handle = self.append(
-            Expression::Math {
-                fun: MathFunction::Max,
-                arg: selected,
-                arg1: Some(zero),
-                arg2: None,
-                arg3: None,
-            },
-            span,
-        )?;
+        let handle = if builtin.clamp_at_zero {
+            let zero = self.append(Expression::Literal(Literal::I32(0)), span)?;
+            self.append(
+                Expression::Math {
+                    fun: MathFunction::Max,
+                    arg: selected,
+                    arg1: Some(zero),
+                    arg2: None,
+                    arg3: None,
+                },
+                span,
+            )?
+        } else {
+            selected
+        };
         Ok(Value {
             category: ValueCategory::Prvalue,
             qualifiers: Qualifiers::NONE,
@@ -371,7 +376,7 @@ impl Parser<'_> {
         self.activate_parameter_expansion(span)?;
         self.prepare_parameter_bindings(span)?;
         if third.is_some() {
-            self.preflight_minmax_relu_call(builtin.operation.relu_expressions(), 0, span)?;
+            self.preflight_minmax_call(builtin.operation.relu_expressions(), 0, span)?;
         }
         let lane_radix = 1u32 << builtin.lane_width;
         let mask = self.append(Expression::Literal(Literal::U32(lane_radix - 1)), span)?;

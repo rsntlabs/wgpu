@@ -153,13 +153,15 @@ mod tests {
     use super::*;
 
     #[test]
-    fn signed_minmax_relu_preflights_direct_and_captured_conversions() {
-        for (literals, expression_allowance) in
-            [(&["1u", "2.75f"][..], 4), (&["1u", "2.75f", "3u"][..], 6)]
-        {
+    fn signed_minmax_preflights_direct_and_captured_conversions() {
+        for (literals, clamp_at_zero, expression_allowance) in [
+            (&["1u", "2.75f"][..], true, 4),
+            (&["1u", "2.75f", "3u"][..], true, 6),
+            (&["1u", "2.75f", "3u"][..], false, 4),
+        ] {
             for operation in [
-                integer_intrinsics::SignedMinMaxReluOperation::Minimum,
-                integer_intrinsics::SignedMinMaxReluOperation::Maximum,
+                integer_intrinsics::SignedMinMaxOperation::Minimum,
+                integer_intrinsics::SignedMinMaxOperation::Maximum,
             ] {
                 for captured in [false, true] {
                     for prepared in [false, true] {
@@ -195,10 +197,11 @@ mod tests {
                             }
                             let expressions = parser.function.ir.expressions.len();
                             let types = parser.module.types.len();
-                            let candidate = functions::FunctionCandidate::SignedMinMaxRelu(
-                                integer_intrinsics::SignedMinMaxReluBuiltin {
+                            let candidate = functions::FunctionCandidate::SignedMinMax(
+                                integer_intrinsics::SignedMinMaxBuiltin {
                                     operation,
                                     operand_count: literals.len() as u8,
+                                    clamp_at_zero,
                                 },
                             );
                             let error = if captured {

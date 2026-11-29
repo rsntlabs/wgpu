@@ -13,39 +13,59 @@ use super::int_to_float::IntegerToFloatRounding;
 use super::integer_intrinsics::{
     FunnelShiftBuiltin, FunnelShiftDirection, HalfAddBuiltin, PackedArithmeticBuiltin,
     PackedArithmeticOperation, PackedArithmeticSaturation, PackedAverageMode, PackedUnaryBuiltin,
-    PackedUnaryOperation, SignedMinMaxReluBuiltin, SignedMinMaxReluOperation,
+    PackedUnaryOperation, SignedMinMaxBuiltin, SignedMinMaxOperation,
 };
 use super::launch_bounds::LaunchBounds;
 use super::types::{IntegerSpecifiers, VECTOR_TYPES};
 use crate::MathFunction;
 
-const SIGNED_MINMAX_RELU_BUILTINS: &[(&str, SignedMinMaxReluBuiltin)] = &[
+const SIGNED_MINMAX_BUILTINS: &[(&str, SignedMinMaxBuiltin)] = &[
     (
         "__vimax_s32_relu",
-        SignedMinMaxReluBuiltin {
-            operation: SignedMinMaxReluOperation::Maximum,
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Maximum,
             operand_count: 2,
+            clamp_at_zero: true,
         },
     ),
     (
         "__vimin_s32_relu",
-        SignedMinMaxReluBuiltin {
-            operation: SignedMinMaxReluOperation::Minimum,
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Minimum,
             operand_count: 2,
+            clamp_at_zero: true,
         },
     ),
     (
         "__vimax3_s32_relu",
-        SignedMinMaxReluBuiltin {
-            operation: SignedMinMaxReluOperation::Maximum,
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Maximum,
             operand_count: 3,
+            clamp_at_zero: true,
         },
     ),
     (
         "__vimin3_s32_relu",
-        SignedMinMaxReluBuiltin {
-            operation: SignedMinMaxReluOperation::Minimum,
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Minimum,
             operand_count: 3,
+            clamp_at_zero: true,
+        },
+    ),
+    (
+        "__vimax3_s32",
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Maximum,
+            operand_count: 3,
+            clamp_at_zero: false,
+        },
+    ),
+    (
+        "__vimin3_s32",
+        SignedMinMaxBuiltin {
+            operation: SignedMinMaxOperation::Minimum,
+            operand_count: 3,
+            clamp_at_zero: false,
         },
     ),
 ];
@@ -1363,7 +1383,7 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
             ]
         },
     ));
-    declarations.extend(SIGNED_MINMAX_RELU_BUILTINS.iter().map(|&(name, _)| {
+    declarations.extend(SIGNED_MINMAX_BUILTINS.iter().map(|&(name, _)| {
         (
             name,
             GlobalDeclaration::Functions(FunctionOverloads::default()),
@@ -1542,7 +1562,7 @@ pub(super) enum FunctionCandidate {
     Multiply24(Scalar),
     MultiplyHigh(Scalar),
     HalfAdd(HalfAddBuiltin),
-    SignedMinMaxRelu(SignedMinMaxReluBuiltin),
+    SignedMinMax(SignedMinMaxBuiltin),
     PackedArithmetic(PackedArithmeticBuiltin),
     Sad(Scalar),
     BytePerm,
@@ -2224,7 +2244,7 @@ impl<'a> Parser<'a> {
                         | FunctionCandidate::Multiply24(_)
                         | FunctionCandidate::MultiplyHigh(_)
                         | FunctionCandidate::HalfAdd(_)
-                        | FunctionCandidate::SignedMinMaxRelu(_)
+                        | FunctionCandidate::SignedMinMax(_)
                         | FunctionCandidate::PackedArithmetic(_)
                         | FunctionCandidate::Sad(_)
                         | FunctionCandidate::BytePerm
@@ -2562,7 +2582,7 @@ impl<'a> Parser<'a> {
             | FunctionCandidate::Unary { result, .. } => TypeSpecifier::Scalar(result),
             FunctionCandidate::FloatClassification(_)
             | FunctionCandidate::FixedFloatClassification(_)
-            | FunctionCandidate::SignedMinMaxRelu(_) => TypeSpecifier::Scalar(Scalar::I32),
+            | FunctionCandidate::SignedMinMax(_) => TypeSpecifier::Scalar(Scalar::I32),
             FunctionCandidate::FloatExponent(result) => TypeSpecifier::Scalar(result.scalar()),
             FunctionCandidate::VectorAdd(_)
             | FunctionCandidate::VectorMultiply(_)
@@ -3280,8 +3300,8 @@ impl<'a> Parser<'a> {
             }
             .into());
         }
-        if let FunctionCandidate::SignedMinMaxRelu(builtin) = candidate {
-            return self.lower_signed_minmax_relu_call(builtin, arguments, span);
+        if let FunctionCandidate::SignedMinMax(builtin) = candidate {
+            return self.lower_signed_minmax_call(builtin, arguments, span);
         }
         if let FunctionCandidate::PackedUnary(builtin) = candidate {
             return self.lower_packed_unary_call(builtin, arguments, span);
@@ -3346,7 +3366,7 @@ impl<'a> Parser<'a> {
                         self.source_scalar(&argument.ty) != Some(SourceScalar::Scalar(Scalar::U32))
                     })
                     .count();
-                self.preflight_minmax_relu_call(
+                self.preflight_minmax_call(
                     builtin.operation.relu_expressions() + conversions,
                     0,
                     span,
@@ -3728,11 +3748,11 @@ impl<'a> Parser<'a> {
                     .map(|&(_, builtin)| FunctionCandidate::PackedArithmetic(builtin)),
             )
             .chain(
-                SIGNED_MINMAX_RELU_BUILTINS
+                SIGNED_MINMAX_BUILTINS
                     .iter()
                     .find(|&&(candidate, _)| candidate == name)
                     .filter(move |_| builtin_visible)
-                    .map(|&(_, builtin)| FunctionCandidate::SignedMinMaxRelu(builtin)),
+                    .map(|&(_, builtin)| FunctionCandidate::SignedMinMax(builtin)),
             )
             .chain(
                 HALF_ADD_BUILTINS
@@ -4008,7 +4028,7 @@ impl<'a> Parser<'a> {
             ),
             FunctionCandidate::Current => self.function.parameters.len(),
             FunctionCandidate::Builtin(builtin) => builtin.parameters.len(),
-            FunctionCandidate::SignedMinMaxRelu(builtin) => usize::from(builtin.operand_count),
+            FunctionCandidate::SignedMinMax(builtin) => usize::from(builtin.operand_count),
             FunctionCandidate::PackedArithmetic(builtin) => builtin.operation.operand_count(),
             FunctionCandidate::Multiply24(_)
             | FunctionCandidate::MultiplyHigh(_)
@@ -4123,7 +4143,7 @@ impl<'a> Parser<'a> {
             | FunctionCandidate::IntegerToFloat { source, .. } => {
                 return Some(scalar_resolution(source))
             }
-            FunctionCandidate::SignedMinMaxRelu(_) => return Some(scalar_resolution(Scalar::I32)),
+            FunctionCandidate::SignedMinMax(_) => return Some(scalar_resolution(Scalar::I32)),
             FunctionCandidate::ScaleByPowerOfTwo => {
                 return Some(scalar_resolution([Scalar::F32, Scalar::I32][logical_index]))
             }

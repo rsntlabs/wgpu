@@ -381,18 +381,18 @@ impl Parser<'_> {
         order: ArgumentEvaluationOrder,
     ) -> Result<ExpressionResult, ParseError> {
         self.check_float_classification_argument(candidate, &arguments, span)?;
-        let minmax_relu = match candidate {
+        let minmax = match candidate {
             functions::FunctionCandidate::PackedArithmetic(builtin)
                 if builtin.operation.clamps_at_zero() =>
             {
                 Some((Scalar::U32, builtin.operation.relu_expressions()))
             }
-            functions::FunctionCandidate::SignedMinMaxRelu(builtin) => {
+            functions::FunctionCandidate::SignedMinMax(builtin) => {
                 Some((Scalar::I32, builtin.expressions()))
             }
             _ => None,
         };
-        if let Some((scalar, expressions)) = minmax_relu {
+        if let Some((scalar, expressions)) = minmax {
             let conversions = arguments
                 .iter()
                 .filter(|argument| {
@@ -400,7 +400,7 @@ impl Parser<'_> {
                         != Some(SourceScalar::Scalar(scalar))
                 })
                 .count();
-            self.preflight_minmax_relu_call(expressions + conversions, arguments.len(), span)?;
+            self.preflight_minmax_call(expressions + conversions, arguments.len(), span)?;
         }
         if matches!(
             candidate,

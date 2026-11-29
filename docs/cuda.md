@@ -1927,6 +1927,8 @@ These predefined functions operate on integer representations:
 | --- | --- | --- | --- |
 | `__vimax_s32_relu` | `int, int` | `int` | Return the signed maximum, clamped to zero when negative. |
 | `__vimin_s32_relu` | `int, int` | `int` | Return the signed minimum, clamped to zero when negative. |
+| `__vimax3_s32` | `int, int, int` | `int` | Return the maximum of three signed values. |
+| `__vimin3_s32` | `int, int, int` | `int` | Return the minimum of three signed values. |
 | `__vimax3_s32_relu` | `int, int, int` | `int` | Return the maximum of three signed values, clamped to zero when negative. |
 | `__vimin3_s32_relu` | `int, int, int` | `int` | Return the minimum of three signed values, clamped to zero when negative. |
 | `__clz` | `int` | `int` | Count leading zero bits; zero returns 32. |
@@ -2054,9 +2056,11 @@ Arguments convert to the declared parameter type before the operation, so
 is -1. These signatures and results follow NVIDIA's
 [integer intrinsics](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__INT.html).
 
-The scalar min/max ReLU intrinsics evaluate each argument once and convert
-it to signed `int` before comparison. The three-input forms select the
-minimum or maximum across all three arguments before clamping. For example,
+The scalar signed min/max intrinsics evaluate each argument once and convert
+it to signed `int` before comparison. With operands `-7`, `-9`, and `-3`,
+`__vimax3_s32` returns `-3` and `__vimin3_s32` returns `-9`.
+The three-input ReLU forms select the minimum or maximum across all three
+arguments before clamping. For example,
 with operands `3`, `7`, and `-1`, `__vimax3_s32_relu` returns `7` and
 `__vimin3_s32_relu` returns `0`. Results are exact across the full signed
 32-bit range. Calls execute at runtime. See NVIDIA's
