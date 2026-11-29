@@ -867,28 +867,60 @@ const PACKED_ARITHMETIC_BUILTINS: &[(&str, PackedArithmeticBuiltin)] = &[
         "__vimax_s16x2_relu",
         PackedArithmeticBuiltin {
             lane_width: 16,
-            operation: PackedArithmeticOperation::MaximumRelu { operand_count: 2 },
+            operation: PackedArithmeticOperation::SignedMaximum {
+                operand_count: 2,
+                clamp_at_zero: true,
+            },
         },
     ),
     (
         "__vimin_s16x2_relu",
         PackedArithmeticBuiltin {
             lane_width: 16,
-            operation: PackedArithmeticOperation::MinimumRelu { operand_count: 2 },
+            operation: PackedArithmeticOperation::SignedMinimum {
+                operand_count: 2,
+                clamp_at_zero: true,
+            },
         },
     ),
     (
         "__vimax3_s16x2_relu",
         PackedArithmeticBuiltin {
             lane_width: 16,
-            operation: PackedArithmeticOperation::MaximumRelu { operand_count: 3 },
+            operation: PackedArithmeticOperation::SignedMaximum {
+                operand_count: 3,
+                clamp_at_zero: true,
+            },
         },
     ),
     (
         "__vimin3_s16x2_relu",
         PackedArithmeticBuiltin {
             lane_width: 16,
-            operation: PackedArithmeticOperation::MinimumRelu { operand_count: 3 },
+            operation: PackedArithmeticOperation::SignedMinimum {
+                operand_count: 3,
+                clamp_at_zero: true,
+            },
+        },
+    ),
+    (
+        "__vimax3_s16x2",
+        PackedArithmeticBuiltin {
+            lane_width: 16,
+            operation: PackedArithmeticOperation::SignedMaximum {
+                operand_count: 3,
+                clamp_at_zero: false,
+            },
+        },
+    ),
+    (
+        "__vimin3_s16x2",
+        PackedArithmeticBuiltin {
+            lane_width: 16,
+            operation: PackedArithmeticOperation::SignedMinimum {
+                operand_count: 3,
+                clamp_at_zero: false,
+            },
         },
     ),
 ];
@@ -3359,7 +3391,7 @@ impl<'a> Parser<'a> {
             .into());
         }
         if let FunctionCandidate::PackedArithmetic(builtin) = candidate {
-            if builtin.operation.clamps_at_zero() {
+            if builtin.operation.is_signed_minmax() {
                 let conversions = arguments
                     .iter()
                     .filter(|argument| {
@@ -3367,7 +3399,7 @@ impl<'a> Parser<'a> {
                     })
                     .count();
                 self.preflight_minmax_call(
-                    builtin.operation.relu_expressions() + conversions,
+                    builtin.operation.signed_minmax_expressions() + conversions,
                     0,
                     span,
                 )?;

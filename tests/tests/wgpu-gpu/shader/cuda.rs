@@ -163,6 +163,7 @@ mod packed_half_sums;
 mod packed_less_equal;
 mod packed_less_than;
 mod packed_min_max;
+mod packed_minmax3;
 mod packed_minmax3_relu;
 mod packed_minmax_relu;
 mod packed_negation;
@@ -277,6 +278,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_FREXPF,
         CUDA_REMQUOF,
         CUDA_MODFF,
+        CUDA_PACKED_MINMAX3,
         CUDA_SIGNED_MINMAX3,
         CUDA_PACKED_MINMAX3_RELU,
         CUDA_SIGNED_MINMAX3_RELU,
@@ -1512,3 +1514,6 @@ static CUDA_PACKED_MINMAX3_RELU: GpuTestConfiguration = configuration(packed_min
 
 #[apply(gpu_test!)]
 static CUDA_SIGNED_MINMAX3: GpuTestConfiguration = configuration(signed_minmax3::cases);
+
+#[apply(gpu_test!)]
+static CUDA_PACKED_MINMAX3: GpuTestConfiguration = configuration(packed_minmax3::cases);

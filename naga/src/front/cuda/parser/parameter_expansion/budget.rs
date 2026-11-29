@@ -236,11 +236,17 @@ mod tests {
     }
 
     #[test]
-    fn packed_minmax_relu_preflights_direct_and_captured_conversions() {
-        for operand_count in [2, 3] {
+    fn packed_signed_minmax_preflights_direct_and_captured_conversions() {
+        for (operand_count, clamp_at_zero) in [(2, true), (3, true), (3, false)] {
             for operation in [
-                integer_intrinsics::PackedArithmeticOperation::MinimumRelu { operand_count },
-                integer_intrinsics::PackedArithmeticOperation::MaximumRelu { operand_count },
+                integer_intrinsics::PackedArithmeticOperation::SignedMinimum {
+                    operand_count,
+                    clamp_at_zero,
+                },
+                integer_intrinsics::PackedArithmeticOperation::SignedMaximum {
+                    operand_count,
+                    clamp_at_zero,
+                },
             ] {
                 for captured in [false, true] {
                     for prepared in [false, true] {
@@ -255,8 +261,9 @@ mod tests {
                             if operand_count == 3 {
                                 arguments.push(parser.number("3", span).unwrap());
                             }
-                            let available_expressions =
-                                operation.relu_expressions() + usize::from(operand_count) - 1;
+                            let available_expressions = operation.signed_minmax_expressions()
+                                + usize::from(operand_count)
+                                - 1;
                             parser.parameter_expansion_budget.activate();
                             if prepared {
                                 parser.prepare_parameter_bindings(span).unwrap();
@@ -321,11 +328,17 @@ mod tests {
     }
 
     #[test]
-    fn packed_minmax_relu_exact_expression_allowance_succeeds() {
-        for operand_count in [2, 3] {
+    fn packed_signed_minmax_exact_expression_allowance_succeeds() {
+        for (operand_count, clamp_at_zero) in [(2, true), (3, true), (3, false)] {
             for operation in [
-                integer_intrinsics::PackedArithmeticOperation::MinimumRelu { operand_count },
-                integer_intrinsics::PackedArithmeticOperation::MaximumRelu { operand_count },
+                integer_intrinsics::PackedArithmeticOperation::SignedMinimum {
+                    operand_count,
+                    clamp_at_zero,
+                },
+                integer_intrinsics::PackedArithmeticOperation::SignedMaximum {
+                    operand_count,
+                    clamp_at_zero,
+                },
             ] {
                 let span = Span::new(0, 8);
                 let mut parser = Parser::new(Lexer::new("1u 2u 3u").unwrap(), &Options::default());
@@ -336,7 +349,7 @@ mod tests {
                 ];
                 parser.parameter_expansion_budget.activate();
                 parser.prepare_parameter_bindings(span).unwrap();
-                let expressions = operation.relu_expressions();
+                let expressions = operation.signed_minmax_expressions();
                 let budget = &mut parser.parameter_expansion_budget;
                 budget
                     .charge_nodes(NODE_LIMIT - budget.nodes - expressions, span)

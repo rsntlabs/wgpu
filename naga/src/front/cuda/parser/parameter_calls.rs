@@ -383,9 +383,9 @@ impl Parser<'_> {
         self.check_float_classification_argument(candidate, &arguments, span)?;
         let minmax = match candidate {
             functions::FunctionCandidate::PackedArithmetic(builtin)
-                if builtin.operation.clamps_at_zero() =>
+                if builtin.operation.is_signed_minmax() =>
             {
-                Some((Scalar::U32, builtin.operation.relu_expressions()))
+                Some((Scalar::U32, builtin.operation.signed_minmax_expressions()))
             }
             functions::FunctionCandidate::SignedMinMax(builtin) => {
                 Some((Scalar::I32, builtin.expressions()))

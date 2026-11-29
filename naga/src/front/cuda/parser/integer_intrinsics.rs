@@ -1,8 +1,8 @@
 use super::*;
 use crate::MathFunction;
 
-// Two shared literals, eight expressions for the low lane, and thirteen for the high lane.
-pub(super) const PACKED_MINMAX_RELU_EXPRESSIONS: usize = 23;
+// Two shared literals, seven expressions for the low lane, and twelve for the high lane.
+const PACKED_SIGNED_MINMAX_EXPRESSIONS: usize = 21;
 
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum SignedMinMaxOperation {
@@ -60,36 +60,78 @@ pub(super) enum PackedArithmeticOperation {
     Add(PackedArithmeticSaturation),
     Subtract(PackedArithmeticSaturation),
     Average(PackedAverageMode),
-    AbsoluteDifference { signed: bool },
-    SumAbsoluteDifferences { signed: bool },
-    Minimum { signed: bool },
-    Maximum { signed: bool },
-    MinimumRelu { operand_count: u8 },
-    MaximumRelu { operand_count: u8 },
-    Equal { mask: bool },
-    NotEqual { mask: bool },
-    LessThan { signed: bool, mask: bool },
-    LessEqual { signed: bool, mask: bool },
-    GreaterThan { signed: bool, mask: bool },
-    GreaterEqual { signed: bool, mask: bool },
+    AbsoluteDifference {
+        signed: bool,
+    },
+    SumAbsoluteDifferences {
+        signed: bool,
+    },
+    Minimum {
+        signed: bool,
+    },
+    Maximum {
+        signed: bool,
+    },
+    SignedMinimum {
+        operand_count: u8,
+        clamp_at_zero: bool,
+    },
+    SignedMaximum {
+        operand_count: u8,
+        clamp_at_zero: bool,
+    },
+    Equal {
+        mask: bool,
+    },
+    NotEqual {
+        mask: bool,
+    },
+    LessThan {
+        signed: bool,
+        mask: bool,
+    },
+    LessEqual {
+        signed: bool,
+        mask: bool,
+    },
+    GreaterThan {
+        signed: bool,
+        mask: bool,
+    },
+    GreaterEqual {
+        signed: bool,
+        mask: bool,
+    },
 }
 
 impl PackedArithmeticOperation {
+    pub(super) const fn is_signed_minmax(self) -> bool {
+        matches!(
+            self,
+            Self::SignedMinimum { .. } | Self::SignedMaximum { .. }
+        )
+    }
+
     pub(super) const fn clamps_at_zero(self) -> bool {
-        matches!(self, Self::MinimumRelu { .. } | Self::MaximumRelu { .. })
+        match self {
+            Self::SignedMinimum { clamp_at_zero, .. }
+            | Self::SignedMaximum { clamp_at_zero, .. } => clamp_at_zero,
+            _ => false,
+        }
     }
 
     pub(super) const fn operand_count(self) -> usize {
         match self {
-            Self::MinimumRelu { operand_count } | Self::MaximumRelu { operand_count } => {
-                operand_count as usize
-            }
+            Self::SignedMinimum { operand_count, .. }
+            | Self::SignedMaximum { operand_count, .. } => operand_count as usize,
             _ => 2,
         }
     }
 
-    pub(super) const fn relu_expressions(self) -> usize {
-        PACKED_MINMAX_RELU_EXPRESSIONS + if self.operand_count() == 3 { 7 } else { 0 }
+    pub(super) const fn signed_minmax_expressions(self) -> usize {
+        PACKED_SIGNED_MINMAX_EXPRESSIONS
+            + if self.operand_count() == 3 { 7 } else { 0 }
+            + if self.clamps_at_zero() { 2 } else { 0 }
     }
 }
 
@@ -376,7 +418,7 @@ impl Parser<'_> {
         self.activate_parameter_expansion(span)?;
         self.prepare_parameter_bindings(span)?;
         if third.is_some() {
-            self.preflight_minmax_call(builtin.operation.relu_expressions(), 0, span)?;
+            self.preflight_minmax_call(builtin.operation.signed_minmax_expressions(), 0, span)?;
         }
         let lane_radix = 1u32 << builtin.lane_width;
         let mask = self.append(Expression::Literal(Literal::U32(lane_radix - 1)), span)?;
@@ -429,8 +471,8 @@ impl Parser<'_> {
                 | PackedArithmeticOperation::SumAbsoluteDifferences { signed: true }
                 | PackedArithmeticOperation::Minimum { signed: true }
                 | PackedArithmeticOperation::Maximum { signed: true }
-                | PackedArithmeticOperation::MinimumRelu { .. }
-                | PackedArithmeticOperation::MaximumRelu { .. }
+                | PackedArithmeticOperation::SignedMinimum { .. }
+                | PackedArithmeticOperation::SignedMaximum { .. }
                 | PackedArithmeticOperation::LessThan { signed: true, .. }
                 | PackedArithmeticOperation::LessEqual { signed: true, .. }
                 | PackedArithmeticOperation::GreaterThan { signed: true, .. }
@@ -574,8 +616,8 @@ impl Parser<'_> {
                 builtin.operation,
                 PackedArithmeticOperation::Minimum { .. }
                     | PackedArithmeticOperation::Maximum { .. }
-                    | PackedArithmeticOperation::MinimumRelu { .. }
-                    | PackedArithmeticOperation::MaximumRelu { .. }
+                    | PackedArithmeticOperation::SignedMinimum { .. }
+                    | PackedArithmeticOperation::SignedMaximum { .. }
             ) {
                 let (left, right) = if let Some(sign_bit) = ordered_sign_bit {
                     (
@@ -588,7 +630,7 @@ impl Parser<'_> {
                 let function = if matches!(
                     builtin.operation,
                     PackedArithmeticOperation::Minimum { .. }
-                        | PackedArithmeticOperation::MinimumRelu { .. }
+                        | PackedArithmeticOperation::SignedMinimum { .. }
                 ) {
                     MathFunction::Min
                 } else {

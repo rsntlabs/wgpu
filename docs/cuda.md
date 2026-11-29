@@ -1967,6 +1967,8 @@ These predefined functions operate on integer representations:
 | `__vmaxu4` | `unsigned int, unsigned int` | `unsigned int` | Select unsigned maxima in four packed 8-bit lanes. |
 | `__vimax_s16x2_relu` | `unsigned int, unsigned int` | `unsigned int` | Select signed maxima in two packed 16-bit lanes and clamp each to zero when negative. |
 | `__vimin_s16x2_relu` | `unsigned int, unsigned int` | `unsigned int` | Select signed minima in two packed 16-bit lanes and clamp each to zero when negative. |
+| `__vimax3_s16x2` | `unsigned int, unsigned int, unsigned int` | `unsigned int` | Select each signed 16-bit lane's maximum across three words. |
+| `__vimin3_s16x2` | `unsigned int, unsigned int, unsigned int` | `unsigned int` | Select each signed 16-bit lane's minimum across three words. |
 | `__vimax3_s16x2_relu` | `unsigned int, unsigned int, unsigned int` | `unsigned int` | Select each signed 16-bit lane's maximum across three words, then clamp it to zero when negative. |
 | `__vimin3_s16x2_relu` | `unsigned int, unsigned int, unsigned int` | `unsigned int` | Select each signed 16-bit lane's minimum across three words, then clamp it to zero when negative. |
 | `__vcmpeq2` | `unsigned int, unsigned int` | `unsigned int` | Return equality masks in two packed 16-bit lanes. |
@@ -2127,6 +2129,14 @@ values, while retaining unsigned public parameter and result types. For example,
 signed and unsigned maxima select `0x7f7f7f7fu` and `0x80808080u`, respectively.
 All eight functions use bounded 32-bit operations compatible with the default
 Metal language version.
+
+`__vimax3_s16x2` and `__vimin3_s16x2` evaluate each argument once,
+convert it to `unsigned int`, and select signed values independently in
+the two halfwords. They preserve the selected bits in each lane, including
+negative encodings. For operands `0x00010001u`, `0x00010001u`, and
+`0x7fff8000u`, the maximum form returns `0x7fff0001u` and the minimum form
+returns `0x00018000u`. The lowering uses 32-bit shader operations. See
+NVIDIA's [SIMD intrinsics](https://docs.nvidia.com/cuda/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SIMD.html).
 
 The packed min/max ReLU intrinsics evaluate each argument once and convert
 it to `unsigned int` before interpreting the two signed 16-bit lanes.
