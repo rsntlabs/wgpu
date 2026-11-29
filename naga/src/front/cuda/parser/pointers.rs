@@ -408,6 +408,19 @@ impl<'a> Parser<'a> {
         specifier: TypeSpecifier,
         type_span: Span,
     ) -> Result<(GroupedRowPointerPrefix<'a>, Handle<Type>), ParseError> {
+        let prefix = self.grouped_row_pointer_declarator()?;
+        if matches!(specifier, TypeSpecifier::Pointer { .. }) {
+            return self.fail("arrays of pointers are unsupported");
+        }
+        self.prepare_parameter_bindings(prefix.span)?;
+        let base = self.lower_type(specifier, type_span)?;
+        let pointee = self.adjusted_array_pointee(&base, type_span)?;
+        Ok((prefix, pointee))
+    }
+
+    pub(super) fn grouped_row_pointer_declarator(
+        &mut self,
+    ) -> Result<GroupedRowPointerPrefix<'a>, ParseError> {
         let mut declarator = self.lexer.clone();
         let Some(prefix) = self.grouped_row_pointer_prefix(&mut declarator)? else {
             return self.fail("expected a grouped pointer-to-array parameter");
@@ -416,13 +429,7 @@ impl<'a> Parser<'a> {
         if let Some(name) = prefix.name {
             self.check_name(name, prefix.span)?;
         }
-        if matches!(specifier, TypeSpecifier::Pointer { .. }) {
-            return self.fail("arrays of pointers are unsupported");
-        }
-        self.prepare_parameter_bindings(prefix.span)?;
-        let base = self.lower_type(specifier, type_span)?;
-        let pointee = self.adjusted_array_pointee(&base, type_span)?;
-        Ok((prefix, pointee))
+        Ok(prefix)
     }
 
     pub(super) fn array_parameter(

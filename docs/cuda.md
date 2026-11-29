@@ -1196,6 +1196,12 @@ describe the same parameter type. An array parameter's ignored outer bound may
 use an integral template parameter. Explicit kernel instantiation definitions
 accept all three forms.
 
+For a single retained dimension, the element type may be a template parameter
+as in `T (*rows)[3]` or `T rows[][3]`. Device calls can deduce `T` from the
+row's element type, and explicit kernel instantiations supply it in the
+template argument list. The retained bound must still be evaluable at
+declaration.
+
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through
 indirection, indexing, unary `+`, or offset arithmetic prevents a required constant expression under

@@ -45,18 +45,26 @@ impl Parser<'_> {
             values[index] = Some(value);
         }
         for (index, argument) in arguments.iter().enumerate() {
-            let ParameterPattern::Shader {
-                ty: PatternType::Parameter(parameter),
-                mode,
-            } = self.templates.declarations[template].signature[index]
+            let ParameterPattern::Shader { ty, mode } =
+                self.templates.declarations[template].signature[index]
             else {
                 continue;
+            };
+            let (parameter, extent) = match ty {
+                PatternType::Parameter(parameter) => (parameter, None),
+                PatternType::ArrayParameter { parameter, extent } => (parameter, Some(extent)),
+                _ => continue,
             };
             let parameter = parameter as usize;
             if parameter < explicit.len() {
                 continue;
             }
-            let Some(value) = self.deduced_argument_type(argument, mode, span)? else {
+            let value = if let Some(extent) = extent {
+                self.deduced_array_argument_type(argument, mode, extent, span)?
+            } else {
+                self.deduced_argument_type(argument, mode, span)?
+            };
+            let Some(value) = value else {
                 return Ok(None);
             };
             if values[parameter].is_some_and(|previous| previous != value) {
@@ -77,6 +85,34 @@ impl Parser<'_> {
         self.parameter_expansion_budget
             .charge_slice::<TemplateValue>(parameter_count, span)?;
         Ok(Some(values.into_iter().map(Option::unwrap).collect()))
+    }
+
+    fn deduced_array_argument_type(
+        &mut self,
+        argument: &CapturedArgument,
+        mode: ParameterMode,
+        extent: NonZeroU32,
+        span: Span,
+    ) -> Result<Option<TemplateValue>, ParseError> {
+        self.parameter_expansion_budget.charge_work(1, span)?;
+        let ParameterMode::Pointer { qualifiers } = mode else {
+            return Ok(None);
+        };
+        let Some(pointer) = argument.pointer_type(&self.module) else {
+            return Ok(None);
+        };
+        let Some(base) = fixed_array_base(&self.module.types, pointer.pointee, extent) else {
+            return Ok(None);
+        };
+        let qualifiers = pointer.qualifiers.without(qualifiers);
+        if matches!(self.module.types[base].inner, TypeInner::Array { .. }) {
+            return Ok(Some(TemplateValue::ArrayType {
+                ty: base,
+                qualifiers,
+            }));
+        }
+        let ty = self.template_type_from_handle(base, span)?;
+        Ok(Some(TemplateValue::Type { ty, qualifiers }))
     }
 
     fn deduced_argument_type(
@@ -255,6 +291,7 @@ impl Parser<'_> {
                     }
                 );
                 match_pattern(
+                    &self.module.types,
                     pattern_term(formal, both_references),
                     pattern_term(actual, both_references),
                     bindings,
@@ -299,6 +336,7 @@ const fn pattern_term(pattern: ParameterPattern, reference_qualifiers: bool) -> 
 }
 
 fn match_pattern(
+    types: &crate::UniqueArena<Type>,
     formal: PatternTerm,
     actual: PatternTerm,
     bindings: &mut [Option<PatternTerm>],
@@ -332,6 +370,43 @@ fn match_pattern(
             *slot = Some(value);
             true
         }
+        PatternTerm::Type {
+            ty: PatternType::ArrayParameter { parameter, extent },
+            qualifiers,
+        } => {
+            let PatternTerm::Type {
+                ty: actual,
+                qualifiers: actual_qualifiers,
+            } = actual
+            else {
+                return false;
+            };
+            let element = match actual {
+                PatternType::ArrayParameter {
+                    parameter,
+                    extent: actual_extent,
+                } if extent == actual_extent => PatternType::Parameter(parameter),
+                PatternType::Concrete(row) => {
+                    let Some(base) = fixed_array_base(types, row, extent) else {
+                        return false;
+                    };
+                    PatternType::Concrete(base)
+                }
+                _ => return false,
+            };
+            match_pattern(
+                types,
+                PatternTerm::Type {
+                    ty: PatternType::Parameter(parameter),
+                    qualifiers,
+                },
+                PatternTerm::Type {
+                    ty: element,
+                    qualifiers: actual_qualifiers,
+                },
+                bindings,
+            )
+        }
         PatternTerm::Type { .. } => formal == actual,
         PatternTerm::Pointer {
             pointee,
@@ -346,6 +421,7 @@ fn match_pattern(
             };
             actual_qualifiers.contains(qualifiers)
                 && match_pattern(
+                    types,
                     PatternTerm::Type {
                         ty: pointee,
                         qualifiers: Qualifiers::NONE,

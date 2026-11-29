@@ -1,5 +1,7 @@
 mod deduction;
 
+use core::num::NonZeroU32;
+
 use super::super::lexer::LexerPosition;
 use super::functions::{
     ArgumentConversion, FunctionCandidate, FunctionHeader, OverloadResolution, ReturnType,
@@ -125,6 +127,22 @@ enum PatternType {
     Concrete(Handle<Type>),
     NullPointer,
     Parameter(u32),
+    ArrayParameter { parameter: u32, extent: NonZeroU32 },
+}
+
+fn fixed_array_base(
+    types: &crate::UniqueArena<Type>,
+    row: Handle<Type>,
+    extent: NonZeroU32,
+) -> Option<Handle<Type>> {
+    match types[row].inner {
+        TypeInner::Array {
+            base,
+            size: ArraySize::Constant(size),
+            ..
+        } if size == extent => Some(base),
+        _ => None,
+    }
 }
 
 #[derive(Clone, Copy, Eq, PartialEq)]
@@ -1006,15 +1024,19 @@ impl<'a> Parser<'a> {
         loop {
             let declaration = self.parameter_type()?;
             let (name, pattern) = if declaration.grouped_declarator {
-                if matches!(declaration.ty.ty, TypeSpecifier::TemplateParameter(_)) {
-                    return self.fail(
-                        "dependent element types in grouped array parameters are unsupported",
-                    );
-                }
-                let (prefix, pointee) =
-                    self.grouped_row_pointer_type(declaration.ty.ty, declaration.type_span)?;
+                let (prefix, ty) = match declaration.ty.ty {
+                    TypeSpecifier::TemplateParameter(parameter) => {
+                        let prefix = self.grouped_row_pointer_declarator()?;
+                        (prefix, self.template_array_pattern(parameter)?)
+                    }
+                    specifier => {
+                        let (prefix, pointee) =
+                            self.grouped_row_pointer_type(specifier, declaration.type_span)?;
+                        (prefix, PatternType::Concrete(pointee))
+                    }
+                };
                 let pattern = ParameterPattern::Shader {
-                    ty: PatternType::Concrete(pointee),
+                    ty,
                     mode: ParameterMode::Pointer {
                         qualifiers: declaration.ty.qualifiers,
                     },
@@ -1053,6 +1075,18 @@ impl<'a> Parser<'a> {
             }
             self.lexer.expect_span(Token::Separator(','))?;
         }
+    }
+
+    fn template_array_pattern(&mut self, parameter: u32) -> Result<PatternType, ParseError> {
+        let span = self.lexer.expect_span(Token::Paren('['))?;
+        self.prepare_parameter_bindings(span)?;
+        self.parameter_expansion_budget.charge_work(1, span)?;
+        let (extent, _) = self.array_size()?;
+        self.lexer.expect_span(Token::Paren(']'))?;
+        if self.lexer.peek()?.0 == Token::Paren('[') {
+            return self.fail("dependent array element types support one retained dimension");
+        }
+        Ok(PatternType::ArrayParameter { parameter, extent })
     }
 
     fn parameter_pattern(
@@ -1111,10 +1145,12 @@ impl<'a> Parser<'a> {
                 return Ok(ParameterPattern::ThreadBlock);
             }
             TypeSpecifier::TemplateParameter(index) => {
-                if has_inner_bounds {
-                    return self.fail("dependent element types in multidimensional array parameters are unsupported");
-                }
-                (PatternType::Parameter(index), ty.qualifiers, pointer)
+                let base = if has_inner_bounds {
+                    self.template_array_pattern(index)?
+                } else {
+                    PatternType::Parameter(index)
+                };
+                (base, ty.qualifiers, pointer)
             }
             TypeSpecifier::Pointer {
                 pointee,
@@ -1849,6 +1885,18 @@ impl<'a> Parser<'a> {
                     .map(|rank| ArgumentConversion { rank, mode }))
             }
             PatternType::Concrete(ty) => (TypeResolution::Handle(ty), mode),
+            PatternType::ArrayParameter { parameter, extent } => {
+                let ParameterMode::Pointer { qualifiers } = mode else {
+                    unreachable!()
+                };
+                return self.template_array_argument_conversion(
+                    values[parameter as usize],
+                    extent,
+                    qualifiers,
+                    argument,
+                    span,
+                );
+            }
             PatternType::Parameter(parameter) => {
                 if let TemplateValue::ArrayType { ty, qualifiers } = values[parameter as usize] {
                     let mode = match mode {
@@ -1957,6 +2005,54 @@ impl<'a> Parser<'a> {
             _ => self.value_argument_conversion(&target, mode, argument),
         };
         Ok(rank.map(|rank| ArgumentConversion { rank, mode }))
+    }
+
+    fn template_array_argument_conversion(
+        &self,
+        element: TemplateValue,
+        extent: NonZeroU32,
+        qualifiers: Qualifiers,
+        argument: &CapturedArgument,
+        span: Span,
+    ) -> Result<Option<ArgumentConversion>, ParseError> {
+        let (element, element_qualifiers) = match element {
+            TemplateValue::Type {
+                ty:
+                    ty @ (TypeSpecifier::Scalar(_)
+                    | TypeSpecifier::Long { .. }
+                    | TypeSpecifier::Vector { .. }
+                    | TypeSpecifier::Structure(_)
+                    | TypeSpecifier::Array(_)
+                    | TypeSpecifier::Dim3),
+                qualifiers,
+            } => (ty, qualifiers),
+            TemplateValue::ArrayType { ty, qualifiers } => (TypeSpecifier::Array(ty), qualifiers),
+            _ => return Ok(None),
+        };
+        let qualifiers = qualifiers.union(element_qualifiers);
+        let rank = if argument.is_null_pointer_constant() {
+            Some(2)
+        } else {
+            let Some(pointer) = argument.pointer_type(&self.module) else {
+                return Ok(None);
+            };
+            let Some(base) = fixed_array_base(&self.module.types, pointer.pointee, extent) else {
+                return Ok(None);
+            };
+            let source = if matches!(self.module.types[base].inner, TypeInner::Array { .. }) {
+                TypeSpecifier::Array(base)
+            } else {
+                self.template_type_from_handle(base, span)?
+            };
+            if source != element {
+                return Ok(None);
+            }
+            qualifiers.qualification_rank(pointer.qualifiers)
+        };
+        Ok(rank.map(|rank| ArgumentConversion {
+            rank,
+            mode: ParameterMode::Pointer { qualifiers },
+        }))
     }
 
     pub(super) fn template_call(
