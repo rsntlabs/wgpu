@@ -556,3 +556,5 @@ mod signed_minmax_relu;
 mod packed_minmax_relu;
 
 mod signed_minmax3_relu;
+
+mod packed_minmax3_relu;

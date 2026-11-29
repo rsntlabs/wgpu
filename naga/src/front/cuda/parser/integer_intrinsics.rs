@@ -63,8 +63,8 @@ pub(super) enum PackedArithmeticOperation {
     SumAbsoluteDifferences { signed: bool },
     Minimum { signed: bool },
     Maximum { signed: bool },
-    MinimumRelu,
-    MaximumRelu,
+    MinimumRelu { operand_count: u8 },
+    MaximumRelu { operand_count: u8 },
     Equal { mask: bool },
     NotEqual { mask: bool },
     LessThan { signed: bool, mask: bool },
@@ -75,7 +75,20 @@ pub(super) enum PackedArithmeticOperation {
 
 impl PackedArithmeticOperation {
     pub(super) const fn clamps_at_zero(self) -> bool {
-        matches!(self, Self::MinimumRelu | Self::MaximumRelu)
+        matches!(self, Self::MinimumRelu { .. } | Self::MaximumRelu { .. })
+    }
+
+    pub(super) const fn operand_count(self) -> usize {
+        match self {
+            Self::MinimumRelu { operand_count } | Self::MaximumRelu { operand_count } => {
+                operand_count as usize
+            }
+            _ => 2,
+        }
+    }
+
+    pub(super) const fn relu_expressions(self) -> usize {
+        PACKED_MINMAX_RELU_EXPRESSIONS + if self.operand_count() == 3 { 7 } else { 0 }
     }
 }
 
@@ -335,8 +348,31 @@ impl Parser<'_> {
         right: Handle<Expression>,
         span: Span,
     ) -> Result<Handle<Expression>, ParseError> {
+        self.packed_arithmetic_with_third(builtin, left, right, None, span)
+    }
+
+    pub(super) fn packed_arithmetic3(
+        &mut self,
+        builtin: PackedArithmeticBuiltin,
+        values: [Handle<Expression>; 3],
+        span: Span,
+    ) -> Result<Handle<Expression>, ParseError> {
+        self.packed_arithmetic_with_third(builtin, values[0], values[1], Some(values[2]), span)
+    }
+
+    fn packed_arithmetic_with_third(
+        &mut self,
+        builtin: PackedArithmeticBuiltin,
+        left: Handle<Expression>,
+        right: Handle<Expression>,
+        third: Option<Handle<Expression>>,
+        span: Span,
+    ) -> Result<Handle<Expression>, ParseError> {
         self.activate_parameter_expansion(span)?;
         self.prepare_parameter_bindings(span)?;
+        if third.is_some() {
+            self.preflight_minmax_relu_call(builtin.operation.relu_expressions(), 0, span)?;
+        }
         let lane_radix = 1u32 << builtin.lane_width;
         let mask = self.append(Expression::Literal(Literal::U32(lane_radix - 1)), span)?;
         let subtract = matches!(builtin.operation, PackedArithmeticOperation::Subtract(_));
@@ -388,8 +424,8 @@ impl Parser<'_> {
                 | PackedArithmeticOperation::SumAbsoluteDifferences { signed: true }
                 | PackedArithmeticOperation::Minimum { signed: true }
                 | PackedArithmeticOperation::Maximum { signed: true }
-                | PackedArithmeticOperation::MinimumRelu
-                | PackedArithmeticOperation::MaximumRelu
+                | PackedArithmeticOperation::MinimumRelu { .. }
+                | PackedArithmeticOperation::MaximumRelu { .. }
                 | PackedArithmeticOperation::LessThan { signed: true, .. }
                 | PackedArithmeticOperation::LessEqual { signed: true, .. }
                 | PackedArithmeticOperation::GreaterThan { signed: true, .. }
@@ -451,6 +487,16 @@ impl Parser<'_> {
             };
             let left = self.integer_binary(BinaryOperator::And, left, mask, span)?;
             let right = self.integer_binary(BinaryOperator::And, right, mask, span)?;
+            let third = if let Some(third) = third {
+                let third = if let Some(shift) = shift {
+                    self.integer_binary(BinaryOperator::ShiftRight, third, shift, span)?
+                } else {
+                    third
+                };
+                Some(self.integer_binary(BinaryOperator::And, third, mask, span)?)
+            } else {
+                None
+            };
             let value = if let Some((zero, true_value)) = comparison_constants {
                 let (left, right) = if let Some(sign_bit) = ordered_sign_bit {
                     (
@@ -523,8 +569,8 @@ impl Parser<'_> {
                 builtin.operation,
                 PackedArithmeticOperation::Minimum { .. }
                     | PackedArithmeticOperation::Maximum { .. }
-                    | PackedArithmeticOperation::MinimumRelu
-                    | PackedArithmeticOperation::MaximumRelu
+                    | PackedArithmeticOperation::MinimumRelu { .. }
+                    | PackedArithmeticOperation::MaximumRelu { .. }
             ) {
                 let (left, right) = if let Some(sign_bit) = ordered_sign_bit {
                     (
@@ -534,17 +580,18 @@ impl Parser<'_> {
                 } else {
                     (left, right)
                 };
+                let function = if matches!(
+                    builtin.operation,
+                    PackedArithmeticOperation::Minimum { .. }
+                        | PackedArithmeticOperation::MinimumRelu { .. }
+                ) {
+                    MathFunction::Min
+                } else {
+                    MathFunction::Max
+                };
                 let selected = self.append(
                     Expression::Math {
-                        fun: if matches!(
-                            builtin.operation,
-                            PackedArithmeticOperation::Minimum { .. }
-                                | PackedArithmeticOperation::MinimumRelu
-                        ) {
-                            MathFunction::Min
-                        } else {
-                            MathFunction::Max
-                        },
+                        fun: function,
                         arg: left,
                         arg1: Some(right),
                         arg2: None,
@@ -553,6 +600,26 @@ impl Parser<'_> {
                     span,
                 )?;
                 if let Some(sign_bit) = ordered_sign_bit {
+                    let selected = if let Some(third) = third {
+                        let third = self.integer_binary(
+                            BinaryOperator::ExclusiveOr,
+                            third,
+                            sign_bit,
+                            span,
+                        )?;
+                        self.append(
+                            Expression::Math {
+                                fun: function,
+                                arg: selected,
+                                arg1: Some(third),
+                                arg2: None,
+                                arg3: None,
+                            },
+                            span,
+                        )?
+                    } else {
+                        selected
+                    };
                     let selected = if builtin.operation.clamps_at_zero() {
                         // Zero is the sign-bit code in this biased ordering.
                         self.append(

@@ -847,14 +847,28 @@ const PACKED_ARITHMETIC_BUILTINS: &[(&str, PackedArithmeticBuiltin)] = &[
         "__vimax_s16x2_relu",
         PackedArithmeticBuiltin {
             lane_width: 16,
-            operation: PackedArithmeticOperation::MaximumRelu,
+            operation: PackedArithmeticOperation::MaximumRelu { operand_count: 2 },
         },
     ),
     (
         "__vimin_s16x2_relu",
         PackedArithmeticBuiltin {
             lane_width: 16,
-            operation: PackedArithmeticOperation::MinimumRelu,
+            operation: PackedArithmeticOperation::MinimumRelu { operand_count: 2 },
+        },
+    ),
+    (
+        "__vimax3_s16x2_relu",
+        PackedArithmeticBuiltin {
+            lane_width: 16,
+            operation: PackedArithmeticOperation::MaximumRelu { operand_count: 3 },
+        },
+    ),
+    (
+        "__vimin3_s16x2_relu",
+        PackedArithmeticBuiltin {
+            lane_width: 16,
+            operation: PackedArithmeticOperation::MinimumRelu { operand_count: 3 },
         },
     ),
 ];
@@ -3333,7 +3347,7 @@ impl<'a> Parser<'a> {
                     })
                     .count();
                 self.preflight_minmax_relu_call(
-                    integer_intrinsics::PACKED_MINMAX_RELU_EXPRESSIONS + conversions,
+                    builtin.operation.relu_expressions() + conversions,
                     0,
                     span,
                 )?;
@@ -3343,7 +3357,12 @@ impl<'a> Parser<'a> {
             let mut arguments = arguments.into_iter();
             let left = self.convert_scalar(arguments.next().unwrap().into(), Scalar::U32)?;
             let right = self.convert_scalar(arguments.next().unwrap().into(), Scalar::U32)?;
-            let handle = self.packed_arithmetic(builtin, left.handle, right.handle, span)?;
+            let handle = if builtin.operation.operand_count() == 3 {
+                let third = self.convert_scalar(arguments.next().unwrap().into(), Scalar::U32)?;
+                self.packed_arithmetic3(builtin, [left.handle, right.handle, third.handle], span)?
+            } else {
+                self.packed_arithmetic(builtin, left.handle, right.handle, span)?
+            };
             return Ok(Value {
                 category: ValueCategory::Prvalue,
                 qualifiers: Qualifiers::NONE,
@@ -3990,10 +4009,10 @@ impl<'a> Parser<'a> {
             FunctionCandidate::Current => self.function.parameters.len(),
             FunctionCandidate::Builtin(builtin) => builtin.parameters.len(),
             FunctionCandidate::SignedMinMaxRelu(builtin) => usize::from(builtin.operand_count),
+            FunctionCandidate::PackedArithmetic(builtin) => builtin.operation.operand_count(),
             FunctionCandidate::Multiply24(_)
             | FunctionCandidate::MultiplyHigh(_)
             | FunctionCandidate::HalfAdd(_)
-            | FunctionCandidate::PackedArithmetic(_)
             | FunctionCandidate::Atomic { .. }
             | FunctionCandidate::WrappingAtomic(_)
             | FunctionCandidate::FloatRemainder(_)

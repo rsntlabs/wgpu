@@ -385,10 +385,7 @@ impl Parser<'_> {
             functions::FunctionCandidate::PackedArithmetic(builtin)
                 if builtin.operation.clamps_at_zero() =>
             {
-                Some((
-                    Scalar::U32,
-                    integer_intrinsics::PACKED_MINMAX_RELU_EXPRESSIONS,
-                ))
+                Some((Scalar::U32, builtin.operation.relu_expressions()))
             }
             functions::FunctionCandidate::SignedMinMaxRelu(builtin) => {
                 Some((Scalar::I32, builtin.expressions()))
