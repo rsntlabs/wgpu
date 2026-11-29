@@ -2,6 +2,12 @@ use super::*;
 use crate::MathFunction;
 
 #[derive(Clone, Copy, PartialEq)]
+pub(super) enum SignedMinMaxReluOperation {
+    Minimum,
+    Maximum,
+}
+
+#[derive(Clone, Copy, PartialEq)]
 pub(super) enum FunnelShiftDirection {
     Left,
     Right,
@@ -92,6 +98,71 @@ pub(super) struct PackedUnaryBuiltin {
 }
 
 impl Parser<'_> {
+    pub(super) fn preflight_signed_minmax_relu_call(
+        &mut self,
+        conversions: usize,
+        captured_values: usize,
+        span: Span,
+    ) -> Result<(), ParseError> {
+        self.activate_parameter_expansion(span)?;
+        self.prepare_parameter_bindings(span)?;
+        self.parameter_expansion_budget.preflight(|budget| {
+            budget.charge_slice::<Value>(captured_values, span)?;
+            budget.charge_expressions(3 + conversions, span)
+        })
+    }
+
+    pub(super) fn lower_signed_minmax_relu_call(
+        &mut self,
+        operation: SignedMinMaxReluOperation,
+        arguments: Vec<Value>,
+        span: Span,
+    ) -> Result<ExpressionResult, ParseError> {
+        let conversions = arguments
+            .iter()
+            .filter(|value| {
+                self.source_scalar(&value.ty) != Some(SourceScalar::Scalar(Scalar::I32))
+            })
+            .count();
+        self.preflight_signed_minmax_relu_call(conversions, 0, span)?;
+        let mut arguments = arguments.into_iter();
+        let left = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
+        let right = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
+        let selected = self.append(
+            Expression::Math {
+                fun: match operation {
+                    SignedMinMaxReluOperation::Minimum => MathFunction::Min,
+                    SignedMinMaxReluOperation::Maximum => MathFunction::Max,
+                },
+                arg: left.handle,
+                arg1: Some(right.handle),
+                arg2: None,
+                arg3: None,
+            },
+            span,
+        )?;
+        let zero = self.append(Expression::Literal(Literal::I32(0)), span)?;
+        let handle = self.append(
+            Expression::Math {
+                fun: MathFunction::Max,
+                arg: selected,
+                arg1: Some(zero),
+                arg2: None,
+                arg3: None,
+            },
+            span,
+        )?;
+        Ok(Value {
+            category: ValueCategory::Prvalue,
+            qualifiers: Qualifiers::NONE,
+            constant: ConstantValue::default(),
+            handle,
+            ty: scalar_resolution(Scalar::I32),
+            span,
+        }
+        .into())
+    }
+
     pub(super) fn lower_packed_unary_call(
         &mut self,
         builtin: PackedUnaryBuiltin,

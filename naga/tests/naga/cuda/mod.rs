@@ -550,3 +550,5 @@ mod modff;
 mod remquof;
 
 mod libdevice_remquof;
+
+mod signed_minmax_relu;

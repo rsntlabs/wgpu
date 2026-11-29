@@ -381,6 +381,16 @@ impl Parser<'_> {
         order: ArgumentEvaluationOrder,
     ) -> Result<ExpressionResult, ParseError> {
         self.check_float_classification_argument(candidate, &arguments, span)?;
+        if matches!(candidate, functions::FunctionCandidate::SignedMinMaxRelu(_)) {
+            let conversions = arguments
+                .iter()
+                .filter(|argument| {
+                    argument.ty().and_then(|ty| self.source_scalar(ty))
+                        != Some(SourceScalar::Scalar(Scalar::I32))
+                })
+                .count();
+            self.preflight_signed_minmax_relu_call(conversions, arguments.len(), span)?;
+        }
         if matches!(
             candidate,
             functions::FunctionCandidate::Frexp

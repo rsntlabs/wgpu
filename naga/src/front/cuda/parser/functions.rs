@@ -13,11 +13,16 @@ use super::int_to_float::IntegerToFloatRounding;
 use super::integer_intrinsics::{
     FunnelShiftBuiltin, FunnelShiftDirection, HalfAddBuiltin, PackedArithmeticBuiltin,
     PackedArithmeticOperation, PackedArithmeticSaturation, PackedAverageMode, PackedUnaryBuiltin,
-    PackedUnaryOperation,
+    PackedUnaryOperation, SignedMinMaxReluOperation,
 };
 use super::launch_bounds::LaunchBounds;
 use super::types::{IntegerSpecifiers, VECTOR_TYPES};
 use crate::MathFunction;
+
+const SIGNED_MINMAX_RELU_BUILTINS: &[(&str, SignedMinMaxReluOperation)] = &[
+    ("__vimax_s32_relu", SignedMinMaxReluOperation::Maximum),
+    ("__vimin_s32_relu", SignedMinMaxReluOperation::Minimum),
+];
 
 const MATH_BUILTINS: [(&str, MathFunction); 6] = [
     ("min", MathFunction::Min),
@@ -1304,6 +1309,12 @@ pub(super) fn builtin_declarations<'a>() -> FastHashMap<&'a str, GlobalDeclarati
             ]
         },
     ));
+    declarations.extend(SIGNED_MINMAX_RELU_BUILTINS.iter().map(|&(name, _)| {
+        (
+            name,
+            GlobalDeclaration::Functions(FunctionOverloads::default()),
+        )
+    }));
     declarations.extend(PACKED_ARITHMETIC_BUILTINS.iter().map(|&(name, _)| {
         (
             name,
@@ -1477,6 +1488,7 @@ pub(super) enum FunctionCandidate {
     Multiply24(Scalar),
     MultiplyHigh(Scalar),
     HalfAdd(HalfAddBuiltin),
+    SignedMinMaxRelu(SignedMinMaxReluOperation),
     PackedArithmetic(PackedArithmeticBuiltin),
     Sad(Scalar),
     BytePerm,
@@ -2158,6 +2170,7 @@ impl<'a> Parser<'a> {
                         | FunctionCandidate::Multiply24(_)
                         | FunctionCandidate::MultiplyHigh(_)
                         | FunctionCandidate::HalfAdd(_)
+                        | FunctionCandidate::SignedMinMaxRelu(_)
                         | FunctionCandidate::PackedArithmetic(_)
                         | FunctionCandidate::Sad(_)
                         | FunctionCandidate::BytePerm
@@ -2494,7 +2507,8 @@ impl<'a> Parser<'a> {
             }
             | FunctionCandidate::Unary { result, .. } => TypeSpecifier::Scalar(result),
             FunctionCandidate::FloatClassification(_)
-            | FunctionCandidate::FixedFloatClassification(_) => TypeSpecifier::Scalar(Scalar::I32),
+            | FunctionCandidate::FixedFloatClassification(_)
+            | FunctionCandidate::SignedMinMaxRelu(_) => TypeSpecifier::Scalar(Scalar::I32),
             FunctionCandidate::FloatExponent(result) => TypeSpecifier::Scalar(result.scalar()),
             FunctionCandidate::VectorAdd(_)
             | FunctionCandidate::VectorMultiply(_)
@@ -3212,6 +3226,9 @@ impl<'a> Parser<'a> {
             }
             .into());
         }
+        if let FunctionCandidate::SignedMinMaxRelu(operation) = candidate {
+            return self.lower_signed_minmax_relu_call(operation, arguments, span);
+        }
         if let FunctionCandidate::PackedUnary(builtin) = candidate {
             return self.lower_packed_unary_call(builtin, arguments, span);
         }
@@ -3639,6 +3656,13 @@ impl<'a> Parser<'a> {
                     .map(|&(_, builtin)| FunctionCandidate::PackedArithmetic(builtin)),
             )
             .chain(
+                SIGNED_MINMAX_RELU_BUILTINS
+                    .iter()
+                    .find(|&&(candidate, _)| candidate == name)
+                    .filter(move |_| builtin_visible)
+                    .map(|&(_, operation)| FunctionCandidate::SignedMinMaxRelu(operation)),
+            )
+            .chain(
                 HALF_ADD_BUILTINS
                     .into_iter()
                     .find(|&(candidate, _)| candidate == name)
@@ -3912,6 +3936,7 @@ impl<'a> Parser<'a> {
             ),
             FunctionCandidate::Current => self.function.parameters.len(),
             FunctionCandidate::Builtin(builtin) => builtin.parameters.len(),
+            FunctionCandidate::SignedMinMaxRelu(_) => 2,
             FunctionCandidate::Multiply24(_)
             | FunctionCandidate::MultiplyHigh(_)
             | FunctionCandidate::HalfAdd(_)
@@ -4026,6 +4051,7 @@ impl<'a> Parser<'a> {
             | FunctionCandidate::IntegerToFloat { source, .. } => {
                 return Some(scalar_resolution(source))
             }
+            FunctionCandidate::SignedMinMaxRelu(_) => return Some(scalar_resolution(Scalar::I32)),
             FunctionCandidate::ScaleByPowerOfTwo => {
                 return Some(scalar_resolution([Scalar::F32, Scalar::I32][logical_index]))
             }

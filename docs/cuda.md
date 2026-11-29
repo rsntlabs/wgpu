@@ -1925,6 +1925,8 @@ These predefined functions operate on integer representations:
 
 | Function | Parameters | Result | Operation |
 | --- | --- | --- | --- |
+| `__vimax_s32_relu` | `int, int` | `int` | Return the signed maximum, clamped to zero when negative. |
+| `__vimin_s32_relu` | `int, int` | `int` | Return the signed minimum, clamped to zero when negative. |
 | `__clz` | `int` | `int` | Count leading zero bits; zero returns 32. |
 | `__clzll` | `long long` | `int` | Count leading zero bits across all 64 bits; zero returns 64. |
 | `__ffs` | `int` | `int` | Return the first set bit's position, starting at 1; zero returns 0. |
@@ -2045,6 +2047,13 @@ Arguments convert to the declared parameter type before the operation, so
 `__popc(3.75f)` is 2. The signed result of `__popc` is preserved: `__popc(3u) - 3`
 is -1. These signatures and results follow NVIDIA's
 [integer intrinsics](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__INT.html).
+
+`__vimax_s32_relu` and `__vimin_s32_relu` evaluate both arguments once and
+convert them to signed `int` before comparing them. The result is exact
+across the full signed 32-bit range. For example, with operands `-1` and
+`7`, the two functions return `7` and `0`, respectively. Calls execute at
+runtime. See NVIDIA's
+[SIMD intrinsics](https://docs.nvidia.com/cuda/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SIMD.html).
 
 Packed addition and subtraction convert both arguments to `unsigned int`, then
 operate independently on matching lanes. Carries and borrows stay within their
