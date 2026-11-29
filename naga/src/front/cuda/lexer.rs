@@ -387,6 +387,10 @@ fn consume_token(input: &str) -> Result<(Token<'_>, &str), ParseError> {
     }
     if character.is_ascii_alphabetic() || character == '_' {
         let (word, rest) = consume_any(input, |c| c.is_ascii_alphanumeric() || c == '_');
+        let word = match word {
+            "__const__" | "__const" => "const",
+            _ => word,
+        };
         return Ok((Token::Word(word), rest));
     }
     if character.is_ascii_digit()
@@ -508,6 +512,54 @@ fn consume_token(input: &str) -> Result<(Token<'_>, &str), ParseError> {
 #[cfg(test)]
 mod tests {
     use super::{Lexer, ParseError, Token, TokenSpan};
+
+    #[test]
+    fn cuda_scanner_alternate_const_spellings_normalize_only_semantic_tokens() {
+        let source = "/* 漢 */ __const__ __const const";
+        let mut lexer = Lexer::new(source).unwrap();
+        for spelling in ["__const__", "__const", "const"] {
+            let token = lexer.next().unwrap();
+            assert_eq!(token.0, Token::Word("const"));
+            assert_eq!(&source[token.1.to_range().unwrap()], spelling);
+        }
+        assert_eq!(lexer.next().unwrap().0, Token::End);
+
+        let source =
+            "#define QUAL __const__\n#define JOIN(a,b) a ## b\nQUAL __const JOIN(__con,st__)";
+        let prepared = super::super::preprocess::prepare(source).unwrap().unwrap();
+        let raw_spellings: alloc::vec::Vec<_> = prepared
+            .tokens
+            .iter()
+            .map(|token| &prepared.spelling[token.spelling.clone()])
+            .collect();
+        assert_eq!(raw_spellings, ["__const__", "__const", "__const__"]);
+        let mut lexer = Lexer::from_prepared(source, &prepared);
+        for spelling in ["QUAL", "__const", "JOIN(__con,st__)"] {
+            let token = lexer.next().unwrap();
+            assert_eq!(token.0, Token::Word("const"));
+            assert_eq!(&source[token.1.to_range().unwrap()], spelling);
+        }
+        assert_eq!(lexer.next().unwrap().0, Token::End);
+
+        let source = "#pragma unroll sizeof(__const int)\nfor";
+        let prepared = super::super::preprocess::prepare(source).unwrap().unwrap();
+        let lexer = Lexer::from_prepared(source, &prepared);
+        let mut payload = lexer.pragma_payload(&lexer.pragmas_before()[0]);
+        assert_eq!(payload.next().unwrap().0, Token::Word("sizeof"));
+        assert_eq!(payload.next().unwrap().0, Token::Paren('('));
+        let token = payload.next().unwrap();
+        assert_eq!(token.0, Token::Word("const"));
+        assert_eq!(&source[token.1.to_range().unwrap()], "__const");
+
+        let source = "#define __const__ 7\n#define __const 9\n__const__ __const";
+        let prepared = super::super::preprocess::prepare(source).unwrap().unwrap();
+        let raw_spellings: alloc::vec::Vec<_> = prepared
+            .tokens
+            .iter()
+            .map(|token| &prepared.spelling[token.spelling.clone()])
+            .collect();
+        assert_eq!(raw_spellings, ["7", "9"]);
+    }
 
     #[test]
     fn cuda_scanner_bounded_raw_replay_keeps_lookahead_and_source_spans() {

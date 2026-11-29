@@ -623,6 +623,7 @@ mod nullptr_braced_assignment;
 
 mod pointer_braced_assignment;
 
+mod alternate_const;
 mod alternate_inline;
 
 mod inline_hint;

@@ -355,6 +355,10 @@ own parameter resources and shared declarations.
 The caller supplies these buffers and dispatches the resulting compute entry
 point by its original kernel name.
 
+The GNU spellings `__const__` and `__const` follow the same qualification rules
+as `const` in CUDA source. Macro names and replacements retain their spelling
+during preprocessing.
+
 `signed`, `signed int`, and `int signed` name the existing 32-bit `int` type in
 declarations, signatures, aliases, and scalar casts. Supported qualifier orders
 include `const signed int` and `signed constexpr int`; single-word functional
