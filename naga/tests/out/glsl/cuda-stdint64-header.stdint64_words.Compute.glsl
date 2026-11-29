@@ -75,11 +75,11 @@ void main() {
     uint _e65 = local_4;
     _group_0_binding_2_cs[_e65] = uint64_t(_e59);
     local_5 = uint((base + 6u));
-    uint _e75 = local_5;
-    _group_0_binding_2_cs[_e75] = uint64_t((s < int64_t(0)));
-    uint _e77 = cursor;
+    uint _e81 = local_5;
+    _group_0_binding_2_cs[_e81] = uint64_t((s < (((-(9223372036854775807l) - 1l) + 9223372036854775807l) + 1l)));
+    uint _e83 = cursor;
     local_6 = uint((base + 7u));
-    uint _e83 = local_6;
-    _group_0_binding_2_cs[_e83] = uint64_t(_e77);
+    uint _e89 = local_6;
+    _group_0_binding_2_cs[_e89] = uint64_t(_e83);
 }
 

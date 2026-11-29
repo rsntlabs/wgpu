@@ -70,10 +70,10 @@ fn stdint64_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_inv
     let _e65 = local_4;
     output[_e65] = u64(_e59);
     local_5 = u32((base + 6u));
-    let _e75 = local_5;
-    output[_e75] = u64((s < i64(0i)));
-    let _e77 = cursor;
+    let _e81 = local_5;
+    output[_e81] = u64((s < (((-(9223372036854775807li) - 1li) + 9223372036854775807li) + 1li)));
+    let _e83 = cursor;
     local_6 = u32((base + 7u));
-    let _e83 = local_6;
-    output[_e83] = u64(_e77);
+    let _e89 = local_6;
+    output[_e89] = u64(_e83);
 }

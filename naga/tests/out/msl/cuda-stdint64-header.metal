@@ -42,6 +42,10 @@ uint kind_3(
 ) {
     return 4u;
 }
+long naga_neg(long val) {
+    return as_type<long>(-as_type<ulong>(val));
+}
+
 
 struct stdint64_wordsInput {
 };
@@ -94,10 +98,10 @@ struct stdint64_wordsInput {
     uint _e65 = local_4;
     output[_e65] = static_cast<ulong>(_e59);
     local_5 = static_cast<uint>(base + 6u);
-    uint _e75 = local_5;
-    output[_e75] = static_cast<ulong>(s < static_cast<long>(0));
-    uint _e77 = cursor;
+    uint _e81 = local_5;
+    output[_e81] = static_cast<ulong>(s < as_type<long>(as_type<ulong>(as_type<long>(as_type<ulong>(as_type<long>(as_type<ulong>(naga_neg(9223372036854775807L)) - as_type<ulong>(1L))) + as_type<ulong>(9223372036854775807L))) + as_type<ulong>(1L)));
+    uint _e83 = cursor;
     local_6 = static_cast<uint>(base + 7u);
-    uint _e83 = local_6;
-    output[_e83] = static_cast<ulong>(_e77);
+    uint _e89 = local_6;
+    output[_e89] = static_cast<ulong>(_e83);
 }

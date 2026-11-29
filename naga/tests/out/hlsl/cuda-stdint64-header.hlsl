@@ -74,10 +74,10 @@ void stdint64_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThrea
     uint _e65 = local_4;
     output.Store(_e65*8, uint64_t(_e59));
     local_5 = uint((base + 6u));
-    uint _e75 = local_5;
-    output.Store(_e75*8, uint64_t((s < int64_t(int(0)))));
-    uint _e77 = cursor;
+    uint _e81 = local_5;
+    output.Store(_e81*8, uint64_t((s < (((-(9223372036854775807L) - 1L) + 9223372036854775807L) + 1L))));
+    uint _e83 = cursor;
     local_6 = uint((base + 7u));
-    uint _e83 = local_6;
-    output.Store(_e83*8, uint64_t(_e77));
+    uint _e89 = local_6;
+    output.Store(_e89*8, uint64_t(_e83));
 }

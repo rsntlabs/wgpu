@@ -1,5 +1,10 @@
 #include <stdint.h>
 #include <cstdint>
+
+#if INT64_MIN != (-9223372036854775807L - 1L) || INT64_MAX != 9223372036854775807L || UINT64_MAX != 18446744073709551615UL
+#error bad 64-bit integer limits
+#endif
+
 __device__ unsigned kind(long value) { return 1u; }
 __device__ unsigned kind(unsigned long value) { return 2u; }
 __device__ unsigned kind(long long value) { return 3u; }
@@ -19,6 +24,6 @@ __global__ void stdint64_words(const std::int64_t *signed_input,
     output[base + 3u] = kind(u);
     output[base + 4u] = kind(static_cast<long long>(s));
     output[base + 5u] = kind(static_cast<unsigned long long>(u));
-    output[base + 6u] = s < 0;
+    output[base + 6u] = s < (INT64_MIN + INT64_MAX + 1L);
     output[base + 7u] = cursor;
 }

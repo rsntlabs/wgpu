@@ -381,8 +381,12 @@ typedefs at that source location, and they follow ordinary alias scope and
 shadowing rules. The 16-bit and 64-bit capability requirements apply when the
 aliases produce shader types of those widths.
 It also defines the object-like macros `INT16_MIN`, `INT16_MAX`,
-`UINT16_MAX`, `INT32_MIN`, `INT32_MAX`, and `UINT32_MAX`.
+`UINT16_MAX`, `INT32_MIN`, `INT32_MAX`, `UINT32_MAX`, `INT64_MIN`,
+`INT64_MAX`, and `UINT64_MAX`.
 The three 16-bit limits have type `int` after integral promotion.
+`INT64_MIN` and `INT64_MAX` have type `long`, and `UINT64_MAX`
+has type `unsigned long`. Using the limits only in preprocessing directives
+requires no 64-bit shader capability.
 These macros follow the usual `#undef` and redefinition rules.
 The function-like macros `INT16_C(value)`, `UINT16_C(value)`, `INT32_C(value)`,
 and `UINT32_C(value)` take in-range unsuffixed integer literals.

@@ -17,7 +17,7 @@ fn reject(source: &str) {
     );
 }
 
-fn call_tags(module: &naga::Module, body: &naga::Block) -> Vec<i32> {
+pub(super) fn call_tags(module: &naga::Module, body: &naga::Block) -> Vec<i32> {
     let mut tags = Vec::new();
     naga::proc::any_statement(body, &mut |statement| {
         if let naga::Statement::Call { function, .. } = statement {
