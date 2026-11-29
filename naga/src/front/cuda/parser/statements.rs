@@ -306,17 +306,26 @@ impl<'a> Parser<'a> {
                 None
             } else if let Some(ref result) = self.function.ir.result {
                 let ty = TypeResolution::Handle(result.ty);
-                let value = match self.function.source_result {
-                    ReturnType::Value(TypeSpecifier::Scalar(
-                        scalar @ (Scalar::BOOL
-                        | Scalar::I16
-                        | Scalar::U16
-                        | Scalar::I32
-                        | Scalar::U32
-                        | Scalar::F32),
-                    )) if self.lexer.peek()?.0 == Token::Paren('{') => self
-                        .source_scalar_list_initializer(SourceScalar::Scalar(scalar), false)?
-                        .into(),
+                let source_scalar = match self.function.source_result {
+                    ReturnType::Value(specifier) => specifier.source_scalar(),
+                    ReturnType::Void => None,
+                };
+                let value = match source_scalar {
+                    Some(
+                        scalar @ (SourceScalar::Scalar(
+                            Scalar::BOOL
+                            | Scalar::I16
+                            | Scalar::U16
+                            | Scalar::I32
+                            | Scalar::U32
+                            | Scalar::I64
+                            | Scalar::U64
+                            | Scalar::F32,
+                        )
+                        | SourceScalar::Long(ScalarKind::Sint | ScalarKind::Uint)),
+                    ) if self.lexer.peek()?.0 == Token::Paren('{') => {
+                        self.source_scalar_list_initializer(scalar, false)?.into()
+                    }
                     _ => self.comma_expression()?,
                 };
                 Some(self.convert_value(value, &ty)?.handle)

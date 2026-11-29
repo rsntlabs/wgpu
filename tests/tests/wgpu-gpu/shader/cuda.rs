@@ -204,6 +204,7 @@ mod saturate;
 mod scalar16_braced_assignment;
 mod scalar16_braced_return;
 mod scalar64_braced_assignment;
+mod scalar64_braced_return;
 mod scalar_braced_assignment;
 mod scalar_braced_return;
 mod scalar_braces;
@@ -511,6 +512,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SCALAR16_BRACED_ASSIGNMENT,
         CUDA_SCALAR16_BRACED_RETURN,
         CUDA_SCALAR64_BRACED_ASSIGNMENT,
+        CUDA_SCALAR64_BRACED_RETURN,
         CUDA_STATIC_ASSERTIONS,
         CUDA_STDINT_HEADER,
         CUDA_STDINT16_HEADER,
@@ -1214,6 +1216,10 @@ static CUDA_SCALAR64_BRACED_ASSIGNMENT: GpuTestConfiguration = configuration_wit
     scalar64_braced_assignment::cases,
     wgpu::Features::SHADER_INT64,
 );
+
+#[apply(gpu_test!)]
+static CUDA_SCALAR64_BRACED_RETURN: GpuTestConfiguration =
+    configuration_with_features(scalar64_braced_return::cases, wgpu::Features::SHADER_INT64);
 
 #[apply(gpu_test!)]
 static CUDA_STATIC_ASSERTIONS: GpuTestConfiguration =
