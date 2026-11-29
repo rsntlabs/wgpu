@@ -594,3 +594,5 @@ mod scalar16_braced_assignment;
 mod scalar64_braced_assignment;
 
 mod scalar_braced_returns;
+
+mod scalar16_braced_returns;
