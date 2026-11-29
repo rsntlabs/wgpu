@@ -200,7 +200,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support ordinary CUDA multidimensional array parameters and raw kernel array declarators, preserving row types and storage strides.
 - Support subscripting CUDA arrays and array fields selected by conditional expressions.
 - Support braced assignment to CUDA vectors of 16-bit integers, 32-bit integers, and 32-bit floats with one to four components.
-- Support braced assignment to CUDA `bool`, `short`, `unsigned short`, `int`, `unsigned`, and `float` scalar lvalues.
+- Support braced assignment to CUDA `bool`, `float`, and signed or unsigned `short`, `int`, `long`, and `long long` lvalues.
 - Support unevaluated scalar binary CUDA `sizeof` operands and integral binary subscript indices.
 - Support C++17 initialization statements in CUDA `switch` constructs.
 - Support CUDA `truncf` with portable rounding toward zero that preserves signed zero.

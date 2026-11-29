@@ -35,14 +35,17 @@ impl Parser<'_> {
                 (operator, token, &left)
             {
                 if let Some(
-                    scalar @ SourceScalar::Scalar(
+                    scalar @ (SourceScalar::Scalar(
                         Scalar::BOOL
                         | Scalar::I16
                         | Scalar::U16
                         | Scalar::I32
                         | Scalar::U32
+                        | Scalar::I64
+                        | Scalar::U64
                         | Scalar::F32,
-                    ),
+                    )
+                    | SourceScalar::Long(ScalarKind::Sint | ScalarKind::Uint)),
                 ) = parser.source_scalar(&reference.ty)
                 {
                     return parser

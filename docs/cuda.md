@@ -3002,8 +3002,10 @@ Scalar expressions accept empty braces, one element, and a trailing comma:
 `float{}`, `unsigned{3}`, and `bool{1,}`. Aliases and template `Value{value}`
 expressions use the same rules. `bool{nullptr}` is direct list initialization
 and produces `false`. Typed expressions can nest, as in `int{int{3}}`.
-Simple assignment to a `bool`, `short`, `unsigned short`, `int`, `unsigned`, or
-`float` scalar lvalue accepts a bare initializer list, such as `value = {3}`.
+Simple assignment to `bool`, `float`, and signed or unsigned `short`, `int`,
+`long`, and `long long` lvalues accepts a bare initializer list, such as
+`value = {3}`. The assignment preserves the destination's source type for
+overload resolution, including the distinction between `long` and `long long`.
 An empty list assigns zero or `false`. Single-element lists use copy-list
 initialization, which rejects narrowing conversions and `nullptr` to `bool`.
 The list is evaluated before the destination, and the assignment yields the
