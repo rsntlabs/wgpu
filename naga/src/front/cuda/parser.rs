@@ -542,9 +542,18 @@ impl<'a> Parser<'a> {
                 },
             pointer_qualifiers: explicit_pointer_qualifiers,
             is_reference,
+            grouped_declarator,
             type_span,
             declarator_span: pointer_span,
         } = self.parameter_type()?;
+        if grouped_declarator {
+            return self.grouped_row_pointer_parameter(
+                parameter_index,
+                specifier,
+                qualifiers,
+                type_span,
+            );
+        }
         if matches!(specifier, TypeSpecifier::NullPointer) {
             return self.null_pointer_parameter(
                 qualifiers,

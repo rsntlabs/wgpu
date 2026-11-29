@@ -23,6 +23,12 @@ mod origins_tests;
 #[cfg(test)]
 mod state_tests;
 
+pub(super) struct GroupedRowPointerPrefix<'a> {
+    pub(super) name: Option<&'a str>,
+    pub(super) span: Span,
+    pub(super) qualifiers: Qualifiers,
+}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) enum PointerValueCategory {
     Variable {
@@ -320,6 +326,94 @@ impl<'a> Parser<'a> {
             }
             _ => unreachable!(),
         }
+    }
+
+    pub(super) fn grouped_row_pointer_prefix(
+        &mut self,
+        lexer: &mut Lexer<'a>,
+    ) -> Result<Option<GroupedRowPointerPrefix<'a>>, ParseError> {
+        let start = lexer.peek()?.1;
+        if !lexer.next_if(Token::Paren('('))? || !lexer.next_if(Token::Operation('*'))? {
+            return Ok(None);
+        }
+        self.activate_parameter_expansion(start)?;
+        self.parameter_expansion_budget.charge_work(2, start)?;
+        let qualifiers =
+            types::declaration_qualifiers_with_work(lexer, Qualifiers::NONE, true, |span| {
+                self.parameter_expansion_budget.charge_work(1, span)
+            })?;
+        let (name, span) = match lexer.peek()? {
+            (Token::Word(name), span) => {
+                lexer.next()?;
+                self.parameter_expansion_budget.charge_work(1, span)?;
+                (Some(name), span)
+            }
+            _ => (None, start),
+        };
+        self.parameter_expansion_budget.charge_work(2, span)?;
+        if name.is_some_and(Self::reserved_name)
+            || !lexer.next_if(Token::Paren(')'))?
+            || lexer.peek()?.0 != Token::Paren('[')
+        {
+            return Ok(None);
+        }
+        Ok(Some(GroupedRowPointerPrefix {
+            name,
+            span,
+            qualifiers,
+        }))
+    }
+
+    pub(super) fn grouped_row_pointer_parameter(
+        &mut self,
+        parameter_index: u32,
+        specifier: TypeSpecifier,
+        qualifiers: Qualifiers,
+        type_span: Span,
+    ) -> Result<(), ParseError> {
+        let mut declarator = self.lexer.clone();
+        let Some(GroupedRowPointerPrefix {
+            name,
+            span,
+            qualifiers: pointer_qualifiers,
+        }) = self.grouped_row_pointer_prefix(&mut declarator)?
+        else {
+            return self.fail("expected a grouped pointer-to-array parameter");
+        };
+        self.lexer = declarator;
+        if let Some(name) = name {
+            self.check_name(name, span)?;
+        }
+        if matches!(specifier, TypeSpecifier::Pointer { .. }) {
+            return self.fail("arrays of pointers are unsupported");
+        }
+        self.note_volatile_parameter_object(pointer_qualifiers, span)?;
+        self.prepare_parameter_bindings(span)?;
+        let base = self.lower_type(specifier, type_span)?;
+        let pointee = self.adjusted_array_pointee(&base, type_span)?;
+        let pointer_const = pointer_qualifiers.is_const;
+        if self.function.kind == FunctionKind::Kernel {
+            let Some(name) = name else {
+                return self.fail("kernel pointer parameters require a name");
+            };
+            return self.kernel_pointer_parameter(
+                parameter_index,
+                (name, span),
+                type_span,
+                &TypeResolution::Handle(pointee),
+                qualifiers,
+                pointer_const,
+            );
+        }
+        let pointer_ty =
+            TypeResolution::Handle(self.query_parameter_pointer_type(pointee, type_span)?);
+        self.device_parameter(
+            name,
+            type_span,
+            &pointer_ty,
+            pointer_const,
+            ParameterMode::Pointer { qualifiers },
+        )
     }
 
     pub(super) fn array_parameter(

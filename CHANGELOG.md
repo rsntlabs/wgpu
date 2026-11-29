@@ -213,6 +213,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Provide binary32 representation macros through synthetic CUDA `<float.h>` and `<cfloat>` headers.
 - Support grouped local CUDA pointer-to-array declarations such as `int (*row)[3]`.
 - Accept GNU `__const__` and `__const` qualifiers in CUDA source.
+- Support grouped CUDA pointer-to-array parameters in ordinary device helpers and kernels.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

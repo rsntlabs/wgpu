@@ -1170,6 +1170,12 @@ integral constant expressions. The retained row supports up to 64 dimensions,
 including dimensions supplied by an array alias, in addition to the ignored
 outer dimension.
 
+Ordinary device helpers and kernels also accept grouped pointer-to-array
+parameters such as `int (*rows)[3]`. Every written bound is retained and must
+be a positive integral constant expression. A device prototype can omit the
+name as in `const int (*)[3]`. A kernel parameter requires a name and uses the
+same buffer ABI as the corresponding adjusted array parameter.
+
 Pointer parameters and adjusted array parameters share overload signatures.
 Different first bounds do not distinguish signatures; different inner bounds
 do. Top-level parameter `const`, as in `T* const`, does not distinguish
@@ -1182,8 +1188,8 @@ concrete element type and inner bounds that can be evaluated at declaration.
 The adjusted parameter is equivalent to a pointer to the retained row. For
 example, `const int values[][3]` is equivalent to `const Row*` for
 `using Row = int[3]`. The ignored outer bound may use an integral template
-parameter. Explicit kernel instantiation definitions accept either spelling
-for the adjusted parameter type.
+parameter. Explicit kernel instantiation definitions accept both spellings and
+the equivalent grouped pointer type `const int (*)[3]`.
 
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through

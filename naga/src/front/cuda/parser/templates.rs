@@ -1005,6 +1005,10 @@ impl<'a> Parser<'a> {
         }
         loop {
             let declaration = self.parameter_type()?;
+            if declaration.grouped_declarator {
+                return self
+                    .fail("grouped declarators in function template parameters are unsupported");
+            }
             let name = if !matches!(
                 self.lexer.peek()?.0,
                 Token::Separator(',')
@@ -1049,6 +1053,7 @@ impl<'a> Parser<'a> {
             is_reference,
             type_span,
             declarator_span,
+            ..
         } = declaration;
         let pointer = pointer_qualifiers.is_some() || is_array;
         if is_array && (pointer_qualifiers.is_some() || is_reference) {

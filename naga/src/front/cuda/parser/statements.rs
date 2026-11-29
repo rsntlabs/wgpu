@@ -494,7 +494,10 @@ impl<'a> Parser<'a> {
             return Ok(true);
         }
         if declarations::parenthesized_declaration(self, lookahead.clone())? {
-            if self.grouped_row_pointer_prefix(&mut lookahead)?.is_some() {
+            if self
+                .local_grouped_row_pointer_prefix(&mut lookahead)?
+                .is_some()
+            {
                 return Ok(true);
             }
             return Err(ParseError {
@@ -505,35 +508,13 @@ impl<'a> Parser<'a> {
         Ok(false)
     }
 
-    fn grouped_row_pointer_prefix(
+    fn local_grouped_row_pointer_prefix(
         &mut self,
         lexer: &mut Lexer<'a>,
     ) -> Result<Option<(&'a str, Span, Qualifiers)>, ParseError> {
-        let (token, start) = lexer.peek()?;
-        if token != Token::Paren('(') {
-            return Ok(None);
-        }
-        lexer.next()?;
-        if !lexer.next_if(Token::Operation('*'))? {
-            return Ok(None);
-        }
-        self.activate_parameter_expansion(start)?;
-        self.parameter_expansion_budget.charge_work(2, start)?;
-        let qualifiers =
-            types::declaration_qualifiers_with_work(lexer, Qualifiers::NONE, true, |span| {
-                self.parameter_expansion_budget.charge_work(1, span)
-            })?;
-        let (Token::Word(name), span) = lexer.next()? else {
-            return Ok(None);
-        };
-        self.parameter_expansion_budget.charge_work(3, span)?;
-        if Self::reserved_name(name)
-            || !lexer.next_if(Token::Paren(')'))?
-            || lexer.peek()?.0 != Token::Paren('[')
-        {
-            return Ok(None);
-        }
-        Ok(Some((name, span, qualifiers)))
+        Ok(self
+            .grouped_row_pointer_prefix(lexer)?
+            .and_then(|prefix| Some((prefix.name?, prefix.span, prefix.qualifiers))))
     }
 
     pub(super) fn local_declaration(&mut self) -> Result<(), ParseError> {
@@ -575,7 +556,7 @@ impl<'a> Parser<'a> {
         loop {
             let grouped_pointer = if self.lexer.peek()?.0 == Token::Paren('(') {
                 let mut lookahead = self.lexer.clone();
-                let grouped = self.grouped_row_pointer_prefix(&mut lookahead)?;
+                let grouped = self.local_grouped_row_pointer_prefix(&mut lookahead)?;
                 if grouped.is_some() {
                     self.lexer = lookahead;
                 }

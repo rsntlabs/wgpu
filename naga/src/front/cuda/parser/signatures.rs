@@ -4,6 +4,7 @@ pub(super) struct ParameterType {
     pub(super) ty: QualifiedType,
     pub(super) pointer_qualifiers: Option<Qualifiers>,
     pub(super) is_reference: bool,
+    pub(super) grouped_declarator: bool,
     pub(super) type_span: Span,
     pub(super) declarator_span: Span,
 }
@@ -12,7 +13,8 @@ impl Parser<'_> {
     pub(super) fn parameter_type(&mut self) -> Result<ParameterType, ParseError> {
         let type_span = self.lexer.peek()?.1;
         let mut ty = self.parse_type()?;
-        let declarator_span = self.lexer.peek()?.1;
+        let (declarator, declarator_span) = self.lexer.peek()?;
+        let grouped_declarator = declarator == Token::Paren('(');
         let (pointer_qualifiers, is_reference) = if matches!(ty.ty, TypeSpecifier::ThreadBlock) {
             (None, false)
         } else {
@@ -24,7 +26,7 @@ impl Parser<'_> {
             let is_reference = self.lexer.next_if(Token::Operation('&'))?;
             (pointer_qualifiers, is_reference)
         };
-        if let TypeSpecifier::Array(array) = ty.ty {
+        if let (TypeSpecifier::Array(array), false) = (ty.ty, grouped_declarator) {
             if is_reference && pointer_qualifiers.is_none() {
                 return Err(ParseError {
                     message: String::from("whole-array reference parameters are unsupported"),
@@ -54,6 +56,7 @@ impl Parser<'_> {
             ty,
             pointer_qualifiers,
             is_reference,
+            grouped_declarator,
             type_span,
             declarator_span,
         })

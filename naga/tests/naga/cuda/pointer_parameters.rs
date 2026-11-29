@@ -491,7 +491,6 @@ fn cuda_pointer_parameters_reject_escaping_and_unsupported_pointer_storage() {
         "__device__ void read(void *value) {} __global__ void kernel() {}",
         "__device__ void read(int **value) {} __global__ void kernel() {}",
         "__device__ void read(int *&value) {} __global__ void kernel() {}",
-        "__device__ void read(int (*value)[2]) {} __global__ void kernel() {}",
         "__device__ int read(int *first, int *second) { return first == second; } __global__ void kernel() {}",
         "__device__ int read(int *first, int *second) { return first - second; } __global__ void kernel() {}",
         "__device__ void read(int *first, int *second) { first + second; } __global__ void kernel() {}",
