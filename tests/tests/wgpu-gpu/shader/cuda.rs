@@ -103,6 +103,7 @@ mod funnel_shifts_clamped;
 mod gnu_const_runtime;
 mod grouped_row_parameters_runtime;
 mod grouped_row_pointers_runtime;
+mod grouped_template_row_parameters_runtime;
 mod half_add;
 mod helper_builtins;
 mod helper_parameters;
@@ -464,6 +465,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SIZEOF_ZERO_ARMS,
         CUDA_GNU_CONST_RUNTIME,
         CUDA_GROUPED_ROW_PARAMETERS_RUNTIME,
+        CUDA_GROUPED_TEMPLATE_ROW_PARAMETERS_RUNTIME,
         CUDA_GROUPED_ROW_POINTERS_RUNTIME,
         CUDA_INLINE_HINT_RUNTIME,
         CUDA_INLINE_SPELLINGS,
@@ -1776,3 +1778,7 @@ static CUDA_GNU_CONST_RUNTIME: GpuTestConfiguration = configuration(gnu_const_ru
 #[apply(gpu_test!)]
 static CUDA_GROUPED_ROW_PARAMETERS_RUNTIME: GpuTestConfiguration =
     configuration(grouped_row_parameters_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_GROUPED_TEMPLATE_ROW_PARAMETERS_RUNTIME: GpuTestConfiguration =
+    configuration(grouped_template_row_parameters_runtime::cases);

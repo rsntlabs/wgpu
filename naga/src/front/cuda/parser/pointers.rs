@@ -371,26 +371,13 @@ impl<'a> Parser<'a> {
         qualifiers: Qualifiers,
         type_span: Span,
     ) -> Result<(), ParseError> {
-        let mut declarator = self.lexer.clone();
-        let Some(GroupedRowPointerPrefix {
+        let (prefix, pointee) = self.grouped_row_pointer_type(specifier, type_span)?;
+        let GroupedRowPointerPrefix {
             name,
             span,
             qualifiers: pointer_qualifiers,
-        }) = self.grouped_row_pointer_prefix(&mut declarator)?
-        else {
-            return self.fail("expected a grouped pointer-to-array parameter");
-        };
-        self.lexer = declarator;
-        if let Some(name) = name {
-            self.check_name(name, span)?;
-        }
-        if matches!(specifier, TypeSpecifier::Pointer { .. }) {
-            return self.fail("arrays of pointers are unsupported");
-        }
+        } = prefix;
         self.note_volatile_parameter_object(pointer_qualifiers, span)?;
-        self.prepare_parameter_bindings(span)?;
-        let base = self.lower_type(specifier, type_span)?;
-        let pointee = self.adjusted_array_pointee(&base, type_span)?;
         let pointer_const = pointer_qualifiers.is_const;
         if self.function.kind == FunctionKind::Kernel {
             let Some(name) = name else {
@@ -414,6 +401,28 @@ impl<'a> Parser<'a> {
             pointer_const,
             ParameterMode::Pointer { qualifiers },
         )
+    }
+
+    pub(super) fn grouped_row_pointer_type(
+        &mut self,
+        specifier: TypeSpecifier,
+        type_span: Span,
+    ) -> Result<(GroupedRowPointerPrefix<'a>, Handle<Type>), ParseError> {
+        let mut declarator = self.lexer.clone();
+        let Some(prefix) = self.grouped_row_pointer_prefix(&mut declarator)? else {
+            return self.fail("expected a grouped pointer-to-array parameter");
+        };
+        self.lexer = declarator;
+        if let Some(name) = prefix.name {
+            self.check_name(name, prefix.span)?;
+        }
+        if matches!(specifier, TypeSpecifier::Pointer { .. }) {
+            return self.fail("arrays of pointers are unsupported");
+        }
+        self.prepare_parameter_bindings(prefix.span)?;
+        let base = self.lower_type(specifier, type_span)?;
+        let pointee = self.adjusted_array_pointee(&base, type_span)?;
+        Ok((prefix, pointee))
     }
 
     pub(super) fn array_parameter(

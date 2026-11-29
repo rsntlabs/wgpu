@@ -1005,29 +1005,42 @@ impl<'a> Parser<'a> {
         }
         loop {
             let declaration = self.parameter_type()?;
-            if declaration.grouped_declarator {
-                return self
-                    .fail("grouped declarators in function template parameters are unsupported");
-            }
-            let name = if !matches!(
-                self.lexer.peek()?.0,
-                Token::Separator(',')
-                    | Token::Paren(')')
-                    | Token::Paren('[')
-                    | Token::Operation('=')
-            ) {
-                let (name, span) = self.identifier()?;
-                self.check_name(name, span)?;
-                Some((name, span))
+            let (name, pattern) = if declaration.grouped_declarator {
+                if matches!(declaration.ty.ty, TypeSpecifier::TemplateParameter(_)) {
+                    return self.fail(
+                        "dependent element types in grouped array parameters are unsupported",
+                    );
+                }
+                let (prefix, pointee) =
+                    self.grouped_row_pointer_type(declaration.ty.ty, declaration.type_span)?;
+                let pattern = ParameterPattern::Shader {
+                    ty: PatternType::Concrete(pointee),
+                    mode: ParameterMode::Pointer {
+                        qualifiers: declaration.ty.qualifiers,
+                    },
+                };
+                (prefix.name.map(|name| (name, prefix.span)), pattern)
             } else {
-                None
+                let name = if !matches!(
+                    self.lexer.peek()?.0,
+                    Token::Separator(',')
+                        | Token::Paren(')')
+                        | Token::Paren('[')
+                        | Token::Operation('=')
+                ) {
+                    let (name, span) = self.identifier()?;
+                    self.check_name(name, span)?;
+                    Some((name, span))
+                } else {
+                    None
+                };
+                let is_array = self.lexer.next_if(Token::Paren('['))?;
+                if is_array {
+                    self.skip_template_array_bound()?;
+                    self.lexer.expect_span(Token::Paren(']'))?;
+                }
+                (name, self.parameter_pattern(declaration, is_array)?)
             };
-            let is_array = self.lexer.next_if(Token::Paren('['))?;
-            if is_array {
-                self.skip_template_array_bound()?;
-                self.lexer.expect_span(Token::Paren(']'))?;
-            }
-            let pattern = self.parameter_pattern(declaration, is_array)?;
             if let Some((name, span)) = name {
                 self.bind_template_function_parameter(name, pattern, span)?;
             }

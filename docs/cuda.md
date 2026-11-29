@@ -1187,13 +1187,13 @@ signatures; pointee `const` does. Kernel array parameters expose storage buffers
 whose elements are the retained rows, preserving their row stride and element
 qualifiers. Arrays of pointers and whole-array references remain unsupported.
 
-Device and kernel templates accept multidimensional array parameters with a
-concrete element type and inner bounds that can be evaluated at declaration.
-The adjusted parameter is equivalent to a pointer to the retained row. For
-example, `const int values[][3]` is equivalent to `const Row*` for
-`using Row = int[3]`. The ignored outer bound may use an integral template
-parameter. Explicit kernel instantiation definitions accept both spellings and
-the equivalent grouped pointer type `const int (*)[3]`.
+Device and kernel templates accept multidimensional array parameters and grouped
+pointer-to-array parameters with concrete element types. The retained bounds
+must be evaluable at declaration. For `using Row = int[3]`, the signatures
+`const int values[][3]`, `const Row* values`, and `const int (*values)[3]`
+describe the same parameter type. An array parameter's ignored outer bound may
+use an integral template parameter. Explicit kernel instantiation definitions
+accept all three forms.
 
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through
