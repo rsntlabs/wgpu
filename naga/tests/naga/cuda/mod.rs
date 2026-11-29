@@ -183,6 +183,7 @@ mod sqrt;
 mod sqrtf;
 mod static_assertions;
 mod stdint16_header;
+mod stdint16_limits;
 mod stdint_constant_macros;
 mod stdint_header;
 mod stdint_limits;

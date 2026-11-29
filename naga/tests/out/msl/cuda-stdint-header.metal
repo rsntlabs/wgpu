@@ -53,8 +53,10 @@ kernel void stdint_words(
     uint local_2 = {};
     uint local_3 = {};
     uint local_4 = {};
+    uint complement_mask = {};
     uint local_5 = {};
     uint local_6 = {};
+    uint local_7 = {};
     uint count_1 = count.value;
     uint index = (blockIdx.x * 4u) + threadIdx.x;
     if (index >= count_1) {
@@ -84,11 +86,13 @@ kernel void stdint_words(
     local_4 = static_cast<uint>(base + 5u);
     uint _e75 = local_4;
     output[_e75] = bits >> 31u;
-    local_5 = static_cast<uint>(base + 6u);
-    uint _e83 = local_5;
-    output[_e83] = bits ^ 4294967295u;
-    uint _e85 = cursor;
-    local_6 = static_cast<uint>(base + 7u);
-    uint _e90 = local_6;
-    output[_e90] = _e85;
+    complement_mask = 4294967295u;
+    uint _e79 = complement_mask;
+    local_6 = static_cast<uint>(base + 6u);
+    uint _e85 = local_6;
+    output[_e85] = bits ^ _e79;
+    uint _e87 = cursor;
+    local_7 = static_cast<uint>(base + 7u);
+    uint _e92 = local_7;
+    output[_e92] = _e87;
 }

@@ -378,8 +378,10 @@ The synthetic `<stdint.h>` header supplies `int16_t`, `uint16_t`, `int32_t`, and
 respectively. The first active inclusion introduces the typedefs at that source
 location, and they follow ordinary alias scope and shadowing rules. The 16-bit
 capability requirements apply when the aliases produce 16-bit shader types.
-It also defines the object-like macros `INT32_MIN`, `INT32_MAX`, and
-`UINT32_MAX`. These macros follow the usual `#undef` and redefinition rules.
+It also defines the object-like macros `INT16_MIN`, `INT16_MAX`,
+`UINT16_MAX`, `INT32_MIN`, `INT32_MAX`, and `UINT32_MAX`.
+The three 16-bit limits have type `int` after integral promotion.
+These macros follow the usual `#undef` and redefinition rules.
 The function-like macros `INT32_C(value)` and `UINT32_C(value)` take
 in-range unsuffixed integer literals and produce `int` and `unsigned int`
 constants, respectively. `UINT32_C` pastes a `U` suffix onto its argument.

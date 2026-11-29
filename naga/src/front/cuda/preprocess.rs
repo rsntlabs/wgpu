@@ -530,6 +530,9 @@ impl Preprocessor<'_> {
         // Expand the typedefs before defining the header's macros.
         self.flush(true)?;
         for definition in [
+            "INT16_MIN (-32767 - 1)",
+            "INT16_MAX 32767",
+            "UINT16_MAX 65535",
             "INT32_MIN (-2147483647 - 1)",
             "INT32_MAX 2147483647",
             "UINT32_MAX 4294967295U",

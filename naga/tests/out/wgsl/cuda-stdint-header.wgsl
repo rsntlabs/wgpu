@@ -29,8 +29,10 @@ fn stdint_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invoc
     var local_2: u32;
     var local_3: u32;
     var local_4: u32;
+    var complement_mask: u32;
     var local_5: u32;
     var local_6: u32;
+    var local_7: u32;
 
     let count_1 = count.value;
     let index = ((blockIdx.x * 4u) + threadIdx.x);
@@ -61,11 +63,13 @@ fn stdint_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invoc
     local_4 = u32((base + 5u));
     let _e75 = local_4;
     output[_e75] = (bits >> 31u);
-    local_5 = u32((base + 6u));
-    let _e83 = local_5;
-    output[_e83] = (bits ^ 4294967295u);
-    let _e85 = cursor;
-    local_6 = u32((base + 7u));
-    let _e90 = local_6;
-    output[_e90] = _e85;
+    complement_mask = 4294967295u;
+    let _e79 = complement_mask;
+    local_6 = u32((base + 6u));
+    let _e85 = local_6;
+    output[_e85] = (bits ^ _e79);
+    let _e87 = cursor;
+    local_7 = u32((base + 7u));
+    let _e92 = local_7;
+    output[_e92] = _e87;
 }

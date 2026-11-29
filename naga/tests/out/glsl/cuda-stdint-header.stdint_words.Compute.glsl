@@ -36,8 +36,10 @@ void main() {
     uint local_2 = 0u;
     uint local_3 = 0u;
     uint local_4 = 0u;
+    uint complement_mask = 0u;
     uint local_5 = 0u;
     uint local_6 = 0u;
+    uint local_7 = 0u;
     uint count_1 = _group_0_binding_2_cs.value;
     uint index = ((blockIdx.x * 4u) + threadIdx.x);
     if ((index >= count_1)) {
@@ -67,12 +69,14 @@ void main() {
     local_4 = uint((base + 5u));
     uint _e75 = local_4;
     _group_0_binding_1_cs[_e75] = (bits >> 31u);
-    local_5 = uint((base + 6u));
-    uint _e83 = local_5;
-    _group_0_binding_1_cs[_e83] = (bits ^ 4294967295u);
-    uint _e85 = cursor;
-    local_6 = uint((base + 7u));
-    uint _e90 = local_6;
-    _group_0_binding_1_cs[_e90] = _e85;
+    complement_mask = 4294967295u;
+    uint _e79 = complement_mask;
+    local_6 = uint((base + 6u));
+    uint _e85 = local_6;
+    _group_0_binding_1_cs[_e85] = (bits ^ _e79);
+    uint _e87 = cursor;
+    local_7 = uint((base + 7u));
+    uint _e92 = local_7;
+    _group_0_binding_1_cs[_e92] = _e87;
 }
 

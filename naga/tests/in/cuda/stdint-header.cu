@@ -19,6 +19,8 @@ __global__ void stdint_words(const std::uint32_t *input, std::uint32_t *output, 
     output[base + 3u] = kind(bits);
     output[base + 4u] = std::uint32_t(signed_value >> 31);
     output[base + 5u] = bits >> 31u;
-    output[base + 6u] = bits ^ UINT32_C(0xffffffff);
+    constexpr std::uint32_t complement_mask =
+        (std::uint32_t(UINT16_MAX) << 16u) | std::uint32_t(INT16_MAX - INT16_MIN);
+    output[base + 6u] = bits ^ complement_mask;
     output[base + 7u] = cursor;
 }

@@ -37,8 +37,10 @@ void stdint_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadI
     uint local_2 = (uint)0;
     uint local_3 = (uint)0;
     uint local_4 = (uint)0;
+    uint complement_mask = (uint)0;
     uint local_5 = (uint)0;
     uint local_6 = (uint)0;
+    uint local_7 = (uint)0;
 
     uint count_1 = count.value;
     uint index = ((blockIdx.x * 4u) + threadIdx.x);
@@ -69,11 +71,13 @@ void stdint_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadI
     local_4 = uint((base + 5u));
     uint _e75 = local_4;
     output.Store(_e75*4, asuint((bits >> 31u)));
-    local_5 = uint((base + 6u));
-    uint _e83 = local_5;
-    output.Store(_e83*4, asuint((bits ^ 4294967295u)));
-    uint _e85 = cursor;
-    local_6 = uint((base + 7u));
-    uint _e90 = local_6;
-    output.Store(_e90*4, asuint(_e85));
+    complement_mask = 4294967295u;
+    uint _e79 = complement_mask;
+    local_6 = uint((base + 6u));
+    uint _e85 = local_6;
+    output.Store(_e85*4, asuint((bits ^ _e79)));
+    uint _e87 = cursor;
+    local_7 = uint((base + 7u));
+    uint _e92 = local_7;
+    output.Store(_e92*4, asuint(_e87));
 }
