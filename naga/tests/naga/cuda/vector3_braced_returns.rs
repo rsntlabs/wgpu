@@ -106,7 +106,7 @@ fn cuda_vector3_braced_returns_keep_narrowing_count_and_identity_boundaries() {
         "__device__ uint3 f(){return {-1,2u,3u};}",
         "__device__ float3 f(int input){return {input,2.0f,3.0f};}",
         "__device__ int3 f(){return {1,2,3,4};}",
-        "__device__ int1 f(){return {1};}",
+        "__device__ int1 f(){return {1,2};}",
         "__device__ short3 f(){return {1,2,3};}",
         "struct Fake{int x;int y;int z;};__device__ Fake f(){return {1,2,3};}",
         "__device__ dim3 f(){return {1u,2u,3u};}",

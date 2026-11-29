@@ -83,7 +83,7 @@ fn cuda_vector_braced_returns_keep_narrowing_arity_and_source_scope() {
         "__device__ float2 f(int input){return {input,2.0f};}",
         "__device__ int2 f(){return {1,2,3};}",
         "__device__ int4 f(){return {1,2,3,4,5};}",
-        "__device__ int1 f(){return {1};}",
+        "__device__ int1 f(){return {1,2};}",
         "__device__ int3 f(){return {1,2,3,4};}",
         "__device__ short2 f(){return {1,2};}",
         "struct Fake{int x;int y;};__device__ Fake f(){return {1,2};}",
