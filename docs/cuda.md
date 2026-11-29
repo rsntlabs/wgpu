@@ -389,10 +389,13 @@ has type `unsigned long`. Using the limits only in preprocessing directives
 requires no 64-bit shader capability.
 These macros follow the usual `#undef` and redefinition rules.
 The function-like macros `INT16_C(value)`, `UINT16_C(value)`, `INT32_C(value)`,
-and `UINT32_C(value)` take in-range unsuffixed integer literals.
+`UINT32_C(value)`, `INT64_C(value)`, and `UINT64_C(value)` take in-range
+unsuffixed integer literals.
 `INT16_C`, `UINT16_C`, and `INT32_C` produce `int` constants.
 `UINT32_C` pastes a `U` suffix onto its argument and produces an
 `unsigned int` constant.
+`INT64_C` and `UINT64_C` paste `L` and `UL` suffixes to produce `long`
+and `unsigned long` constants, respectively.
 The synthetic `<cstdint>` shares these declarations and makes the six aliases
 available in `std` from its first active inclusion in source order.
 Template bodies and pragma arguments use the visibility at their original positions.

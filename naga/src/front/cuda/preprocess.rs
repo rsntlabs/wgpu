@@ -544,6 +544,8 @@ impl Preprocessor<'_> {
             "UINT16_C(value) value",
             "INT32_C(value) value",
             "UINT32_C(value) value ## U",
+            "INT64_C(value) value ## L",
+            "UINT64_C(value) value ## UL",
         ] {
             self.define_header_macro(definition, span)?;
         }
