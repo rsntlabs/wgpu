@@ -817,6 +817,20 @@ const PACKED_ARITHMETIC_BUILTINS: &[(&str, PackedArithmeticBuiltin)] = &[
             },
         },
     ),
+    (
+        "__vimax_s16x2_relu",
+        PackedArithmeticBuiltin {
+            lane_width: 16,
+            operation: PackedArithmeticOperation::MaximumRelu,
+        },
+    ),
+    (
+        "__vimin_s16x2_relu",
+        PackedArithmeticBuiltin {
+            lane_width: 16,
+            operation: PackedArithmeticOperation::MinimumRelu,
+        },
+    ),
 ];
 
 const HALF_ADD_BUILTINS: [(&str, HalfAddBuiltin); 4] = [
@@ -3285,6 +3299,19 @@ impl<'a> Parser<'a> {
             .into());
         }
         if let FunctionCandidate::PackedArithmetic(builtin) = candidate {
+            if builtin.operation.clamps_at_zero() {
+                let conversions = arguments
+                    .iter()
+                    .filter(|argument| {
+                        self.source_scalar(&argument.ty) != Some(SourceScalar::Scalar(Scalar::U32))
+                    })
+                    .count();
+                self.preflight_minmax_relu_call(
+                    integer_intrinsics::PACKED_MINMAX_RELU_EXPRESSIONS + conversions,
+                    0,
+                    span,
+                )?;
+            }
             self.activate_parameter_expansion(span)?;
             self.prepare_parameter_bindings(span)?;
             let mut arguments = arguments.into_iter();

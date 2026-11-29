@@ -1961,6 +1961,8 @@ These predefined functions operate on integer representations:
 | `__vmaxs4` | `unsigned int, unsigned int` | `unsigned int` | Select signed maxima in four packed 8-bit lanes. |
 | `__vmaxu2` | `unsigned int, unsigned int` | `unsigned int` | Select unsigned maxima in two packed 16-bit lanes. |
 | `__vmaxu4` | `unsigned int, unsigned int` | `unsigned int` | Select unsigned maxima in four packed 8-bit lanes. |
+| `__vimax_s16x2_relu` | `unsigned int, unsigned int` | `unsigned int` | Select signed maxima in two packed 16-bit lanes and clamp each to zero when negative. |
+| `__vimin_s16x2_relu` | `unsigned int, unsigned int` | `unsigned int` | Select signed minima in two packed 16-bit lanes and clamp each to zero when negative. |
 | `__vcmpeq2` | `unsigned int, unsigned int` | `unsigned int` | Return equality masks in two packed 16-bit lanes. |
 | `__vcmpeq4` | `unsigned int, unsigned int` | `unsigned int` | Return equality masks in four packed 8-bit lanes. |
 | `__vcmpne2` | `unsigned int, unsigned int` | `unsigned int` | Return inequality masks in two packed 16-bit lanes. |
@@ -2116,6 +2118,14 @@ values, while retaining unsigned public parameter and result types. For example,
 signed and unsigned maxima select `0x7f7f7f7fu` and `0x80808080u`, respectively.
 All eight functions use bounded 32-bit operations compatible with the default
 Metal language version.
+
+`__vimax_s16x2_relu` and `__vimin_s16x2_relu` evaluate both arguments once
+and convert them to `unsigned int` before interpreting the two signed
+16-bit lanes. Each selected lane is clamped independently, then stored
+in its original position in the result. With operands `0x80007fffu` and
+`0x7fff8000u`, the maximum form returns `0x7fff7fffu` and the minimum form
+returns zero. The lowering uses 32-bit shader operations. See NVIDIA's
+[SIMD intrinsics](https://docs.nvidia.com/cuda/cuda-math-api/cuda_math_api/group__CUDA__MATH__INTRINSIC__SIMD.html).
 
 Packed equality and inequality compare the raw bits of each corresponding
 lane independently. The `cmp` forms return `0xffff` or `0xff` in each true

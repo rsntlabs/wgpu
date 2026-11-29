@@ -1,6 +1,10 @@
 use super::*;
 use crate::MathFunction;
 
+pub(super) const SIGNED_MINMAX_RELU_EXPRESSIONS: usize = 3;
+// Two shared literals, eight expressions for the low lane, and thirteen for the high lane.
+pub(super) const PACKED_MINMAX_RELU_EXPRESSIONS: usize = 23;
+
 #[derive(Clone, Copy, PartialEq)]
 pub(super) enum SignedMinMaxReluOperation {
     Minimum,
@@ -48,12 +52,20 @@ pub(super) enum PackedArithmeticOperation {
     SumAbsoluteDifferences { signed: bool },
     Minimum { signed: bool },
     Maximum { signed: bool },
+    MinimumRelu,
+    MaximumRelu,
     Equal { mask: bool },
     NotEqual { mask: bool },
     LessThan { signed: bool, mask: bool },
     LessEqual { signed: bool, mask: bool },
     GreaterThan { signed: bool, mask: bool },
     GreaterEqual { signed: bool, mask: bool },
+}
+
+impl PackedArithmeticOperation {
+    pub(super) const fn clamps_at_zero(self) -> bool {
+        matches!(self, Self::MinimumRelu | Self::MaximumRelu)
+    }
 }
 
 #[derive(Clone, Copy)]
@@ -98,9 +110,9 @@ pub(super) struct PackedUnaryBuiltin {
 }
 
 impl Parser<'_> {
-    pub(super) fn preflight_signed_minmax_relu_call(
+    pub(super) fn preflight_minmax_relu_call(
         &mut self,
-        conversions: usize,
+        expressions: usize,
         captured_values: usize,
         span: Span,
     ) -> Result<(), ParseError> {
@@ -108,7 +120,7 @@ impl Parser<'_> {
         self.prepare_parameter_bindings(span)?;
         self.parameter_expansion_budget.preflight(|budget| {
             budget.charge_slice::<Value>(captured_values, span)?;
-            budget.charge_expressions(3 + conversions, span)
+            budget.charge_expressions(expressions, span)
         })
     }
 
@@ -124,7 +136,7 @@ impl Parser<'_> {
                 self.source_scalar(&value.ty) != Some(SourceScalar::Scalar(Scalar::I32))
             })
             .count();
-        self.preflight_signed_minmax_relu_call(conversions, 0, span)?;
+        self.preflight_minmax_relu_call(SIGNED_MINMAX_RELU_EXPRESSIONS + conversions, 0, span)?;
         let mut arguments = arguments.into_iter();
         let left = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
         let right = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
@@ -342,6 +354,8 @@ impl Parser<'_> {
                 | PackedArithmeticOperation::SumAbsoluteDifferences { signed: true }
                 | PackedArithmeticOperation::Minimum { signed: true }
                 | PackedArithmeticOperation::Maximum { signed: true }
+                | PackedArithmeticOperation::MinimumRelu
+                | PackedArithmeticOperation::MaximumRelu
                 | PackedArithmeticOperation::LessThan { signed: true, .. }
                 | PackedArithmeticOperation::LessEqual { signed: true, .. }
                 | PackedArithmeticOperation::GreaterThan { signed: true, .. }
@@ -475,6 +489,8 @@ impl Parser<'_> {
                 builtin.operation,
                 PackedArithmeticOperation::Minimum { .. }
                     | PackedArithmeticOperation::Maximum { .. }
+                    | PackedArithmeticOperation::MinimumRelu
+                    | PackedArithmeticOperation::MaximumRelu
             ) {
                 let (left, right) = if let Some(sign_bit) = ordered_sign_bit {
                     (
@@ -489,6 +505,7 @@ impl Parser<'_> {
                         fun: if matches!(
                             builtin.operation,
                             PackedArithmeticOperation::Minimum { .. }
+                                | PackedArithmeticOperation::MinimumRelu
                         ) {
                             MathFunction::Min
                         } else {
@@ -502,6 +519,21 @@ impl Parser<'_> {
                     span,
                 )?;
                 if let Some(sign_bit) = ordered_sign_bit {
+                    let selected = if builtin.operation.clamps_at_zero() {
+                        // Zero is the sign-bit code in this biased ordering.
+                        self.append(
+                            Expression::Math {
+                                fun: MathFunction::Max,
+                                arg: selected,
+                                arg1: Some(sign_bit),
+                                arg2: None,
+                                arg3: None,
+                            },
+                            span,
+                        )?
+                    } else {
+                        selected
+                    };
                     self.integer_binary(BinaryOperator::ExclusiveOr, selected, sign_bit, span)?
                 } else {
                     selected
