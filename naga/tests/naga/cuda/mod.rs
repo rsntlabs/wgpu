@@ -181,6 +181,7 @@ mod specifiers;
 mod sqrt;
 mod sqrtf;
 mod static_assertions;
+mod stdint_header;
 mod streaming;
 mod structures;
 mod switch_initializers;

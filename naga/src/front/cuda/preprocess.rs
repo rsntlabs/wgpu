@@ -212,6 +212,7 @@ struct Conditional {
 struct Preprocessor<'a> {
     lexer: RawLexer<'a>,
     included_stddef: bool,
+    included_stdint: bool,
     definitions: FastHashMap<String, Definition>,
     next_identifier: usize,
     conditionals: Vec<Conditional>,
@@ -264,6 +265,7 @@ pub(super) fn prepare(source: &str) -> Result<Option<PreparedSource>, ParseError
     let mut preprocessor = Preprocessor {
         lexer: RawLexer::new(source),
         included_stddef: false,
+        included_stdint: false,
         definitions: FastHashMap::default(),
         next_identifier: 0,
         conditionals: Vec::new(),
@@ -425,7 +427,7 @@ impl Preprocessor<'_> {
             _ if !self.active() => {}
             "define" => self.define(payload, directive.span)?,
             "pragma" => self.pragma(payload, span)?,
-            "include" => self.include_stddef(payload, directive.span)?,
+            "include" => self.include(payload, directive.span)?,
             "undef" => {
                 let operand = Self::operand(payload, directive.span)?;
                 self.budget.visit(operand.spelling.len(), operand.span)?;
@@ -456,8 +458,9 @@ impl Preprocessor<'_> {
         }
     }
 
-    fn include_stddef(&mut self, payload: &[RawToken], span: Span) -> Result<(), ParseError> {
-        let supported = match *payload {
+    fn include(&mut self, payload: &[RawToken], span: Span) -> Result<(), ParseError> {
+        let unsupported = || error("CUDA preprocessing directive is unsupported", span);
+        let header = match *payload {
             [ref opening, ref header @ .., ref closing]
                 if opening.kind == Kind::Punctuation
                     && opening.spelling == "<"
@@ -466,43 +469,83 @@ impl Preprocessor<'_> {
                     && !closing.separated =>
             {
                 match *header {
-                    [ref name] => {
-                        name.kind == Kind::Word && name.spelling == "cstddef" && !name.separated
+                    [ref name]
+                        if name.kind == Kind::Word
+                            && !name.separated
+                            && name.spelling == "cstddef" =>
+                    {
+                        "stddef"
                     }
-                    [ref name, ref dot, ref suffix] => {
-                        name.kind == Kind::Word
-                            && name.spelling == "stddef"
+                    [ref name, ref dot, ref suffix]
+                        if name.kind == Kind::Word
                             && !name.separated
                             && dot.kind == Kind::Punctuation
                             && dot.spelling == "."
                             && !dot.separated
                             && suffix.kind == Kind::Word
                             && suffix.spelling == "h"
-                            && !suffix.separated
+                            && !suffix.separated =>
+                    {
+                        name.spelling.as_str()
                     }
-                    _ => false,
+                    _ => return Err(unsupported()),
                 }
             }
-            _ => false,
+            _ => return Err(unsupported()),
         };
-        if !supported {
-            return Err(error("CUDA preprocessing directive is unsupported", span));
+        match header {
+            "stddef" => self.include_stddef(span),
+            "stdint" => self.include_stdint(span),
+            _ => Err(unsupported()),
         }
+    }
+
+    fn include_stddef(&mut self, span: Span) -> Result<(), ParseError> {
         if self.included_stddef {
             return Ok(());
         }
 
-        let mut lexer = RawLexer::new("offsetof(T, member) __builtin_offsetof(T, member)");
         let mut definition = Vec::new();
-        while let Some(mut token) = lexer.next(&mut self.budget).map_err(|mut error| {
+        Self::append_header_tokens(
+            "offsetof(T, member) __builtin_offsetof(T, member)",
+            &mut definition,
+            &mut self.budget,
+            span,
+        )?;
+        self.define(&definition, span)?;
+        self.included_stddef = true;
+        Ok(())
+    }
+
+    fn include_stdint(&mut self, span: Span) -> Result<(), ParseError> {
+        if self.included_stdint {
+            return Ok(());
+        }
+
+        Self::append_header_tokens(
+            "typedef int int32_t; typedef unsigned int uint32_t;",
+            &mut self.text,
+            &mut self.budget,
+            span,
+        )?;
+        self.included_stdint = true;
+        Ok(())
+    }
+
+    fn append_header_tokens(
+        source: &str,
+        tokens: &mut Vec<RawToken>,
+        budget: &mut Budget,
+        span: Span,
+    ) -> Result<(), ParseError> {
+        let mut lexer = RawLexer::new(source);
+        while let Some(mut token) = lexer.next(budget).map_err(|mut error| {
             error.span = span;
             error
         })? {
             token.span = span;
-            self.budget.push(&mut definition, token, span)?;
+            budget.push(tokens, token, span)?;
         }
-        self.define(&definition, span)?;
-        self.included_stddef = true;
         Ok(())
     }
 

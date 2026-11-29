@@ -373,6 +373,10 @@ request `wgpu::Features::SHADER_I16` for native execution. Generated WGSL uses
 Brace conversions from integer to float require a constant expression whose value
 is exactly representable, including 16-bit sources.
 
+The synthetic `<stdint.h>` header supplies `int32_t` and `uint32_t` as aliases of
+`int` and `unsigned int`. The first active inclusion introduces the typedefs at
+that source location, and they follow ordinary alias scope and shadowing rules.
+
 The frontend uses an LP64 data model: `long`, `unsigned long`, `long long`, and
 `unsigned long long` are 64-bit scalar types. Valid orders of `signed`,
 `unsigned`, `long`, and `int` preserve the corresponding type. `long` and
@@ -3155,10 +3159,11 @@ forms, floating constants, casts, calls, and assignments remain unsupported.
 Only the first selected group is processed. Inactive groups skip ordinary
 directives and unevaluated conditions while checking conditional structure.
 
-Variadic macros, stringization, includes, predefined macro
-providers, universal character names, and digraphs remain unsupported. No host
-or device macros are supplied implicitly; source may explicitly define
-compiler-specific names such as `__CUDACC__`. Needed provider use, query,
+Angle-bracket includes support the synthetic `<cstddef>`, `<stddef.h>`, and
+`<stdint.h>` headers. Variadic macros, stringization, other include forms,
+predefined macro providers, universal character names, and digraphs remain
+unsupported. No host or device macros are supplied implicitly. Source may
+define compiler-specific names such as `__CUDACC__`. Needed provider use, query,
 definition, or removal of standard predefined names such as `__LINE__`, `__cplusplus`,
 `__has_include`, and `__has_cpp_attribute` produces a diagnostic, including
 inside a short-circuited expression. Preparation bounds source size, condition

@@ -223,6 +223,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support arithmetic C-style casts in CUDA `sizeof` operands.
 - Support CUDA `__builtin_offsetof` queries for direct members of complete records.
 - Expose CUDA `offsetof` through synthetic `<cstddef>` and `<stddef.h>` headers.
+- Support CUDA `int32_t` and `uint32_t` through a synthetic `<stdint.h>` header.
 - Support nested record member paths in CUDA `offsetof` queries.
 - Support literal fixed-array indices in CUDA `offsetof` queries.
 - Support named integral constants as CUDA `offsetof` array indices.
