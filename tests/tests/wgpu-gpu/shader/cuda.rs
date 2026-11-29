@@ -101,6 +101,7 @@ mod function_macros;
 mod funnel_shifts;
 mod funnel_shifts_clamped;
 mod gnu_const_runtime;
+mod gnu_signed_runtime;
 mod grouped_row_parameters_runtime;
 mod grouped_row_pointers_runtime;
 mod grouped_template_row_parameters_runtime;
@@ -464,6 +465,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SIZEOF_STATIC_CASTS,
         CUDA_SIZEOF_ZERO_ARMS,
         CUDA_GNU_CONST_RUNTIME,
+        CUDA_GNU_SIGNED_RUNTIME,
         CUDA_GROUPED_ROW_PARAMETERS_RUNTIME,
         CUDA_GROUPED_TEMPLATE_ROW_PARAMETERS_RUNTIME,
         CUDA_GROUPED_ROW_POINTERS_RUNTIME,
@@ -1774,6 +1776,9 @@ static CUDA_GROUPED_ROW_POINTERS_RUNTIME: GpuTestConfiguration =
 
 #[apply(gpu_test!)]
 static CUDA_GNU_CONST_RUNTIME: GpuTestConfiguration = configuration(gnu_const_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_GNU_SIGNED_RUNTIME: GpuTestConfiguration = configuration(gnu_signed_runtime::cases);
 
 #[apply(gpu_test!)]
 static CUDA_GROUPED_ROW_PARAMETERS_RUNTIME: GpuTestConfiguration =

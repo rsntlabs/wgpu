@@ -368,6 +368,7 @@ declarations, signatures, aliases, and scalar casts. Supported qualifier orders
 include `const signed int` and `signed constexpr int`; single-word functional
 casts can use `signed(value)`. These spellings preserve `int`'s literal ranges,
 arithmetic conversions, overload identity, and buffer layout.
+The GNU spellings `__signed__` and `__signed` are equivalent to `signed`.
 
 `short`, `short int`, and `signed short` name the signed 16-bit type. Adding
 `unsigned` selects the unsigned 16-bit type. The integer specifiers can appear in

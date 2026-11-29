@@ -390,6 +390,7 @@ fn consume_token(input: &str) -> Result<(Token<'_>, &str), ParseError> {
         let word = match word {
             "__const__" | "__const" => "const",
             "__volatile__" | "__volatile" => "volatile",
+            "__signed__" | "__signed" => "signed",
             _ => word,
         };
         return Ok((Token::Word(word), rest));
@@ -518,12 +519,12 @@ mod tests {
 
     #[test]
     fn cuda_scanner_alternate_const_spellings_normalize_only_semantic_tokens() {
-        check_alternate_qualifier_spellings("const", "__const__", "__const", "__con", "st__");
+        check_alternate_keyword_spellings("const", "__const__", "__const", "__con", "st__");
     }
 
     #[test]
     fn cuda_scanner_alternate_volatile_spellings_normalize_only_semantic_tokens() {
-        check_alternate_qualifier_spellings(
+        check_alternate_keyword_spellings(
             "volatile",
             "__volatile__",
             "__volatile",
@@ -532,7 +533,12 @@ mod tests {
         );
     }
 
-    fn check_alternate_qualifier_spellings(
+    #[test]
+    fn cuda_scanner_alternate_signed_spellings_normalize_only_semantic_tokens() {
+        check_alternate_keyword_spellings("signed", "__signed__", "__signed", "__sig", "ned__");
+    }
+
+    fn check_alternate_keyword_spellings(
         keyword: &str,
         alias: &str,
         short_alias: &str,

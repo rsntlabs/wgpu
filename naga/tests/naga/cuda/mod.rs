@@ -639,3 +639,5 @@ mod grouped_row_parameters;
 mod alternate_volatile;
 
 mod grouped_template_row_parameters;
+
+mod alternate_signed;
