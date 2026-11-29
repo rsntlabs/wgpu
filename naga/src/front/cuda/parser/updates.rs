@@ -36,7 +36,12 @@ impl Parser<'_> {
             {
                 if let Some(
                     scalar @ SourceScalar::Scalar(
-                        Scalar::BOOL | Scalar::I32 | Scalar::U32 | Scalar::F32,
+                        Scalar::BOOL
+                        | Scalar::I16
+                        | Scalar::U16
+                        | Scalar::I32
+                        | Scalar::U32
+                        | Scalar::F32,
                     ),
                 ) = parser.source_scalar(&reference.ty)
                 {
