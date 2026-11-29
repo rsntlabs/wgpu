@@ -85,7 +85,6 @@ fn cuda_dim3_braced_returns_keep_list_narrowing_arity_and_record_exclusions() {
         "__device__ dim3 f(){return {1.0f};}",
         "__device__ dim3 f(int value){return {value};}",
         "__device__ dim3 f(){return {1u,2u,3u,4u};}",
-        "struct Fake{unsigned x;unsigned y;unsigned z;};__device__ Fake f(){return {1u,2u,3u};}",
     ] {
         let source = format!("{helper} __global__ void kernel(){{}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

@@ -204,6 +204,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.
+- Support braced returns from CUDA device functions that return aggregate records.
 - Support unevaluated scalar binary CUDA `sizeof` operands and integral binary subscript indices.
 - Support C++17 initialization statements in CUDA `switch` constructs.
 - Support CUDA `truncf` with portable rounding toward zero that preserves signed zero.

@@ -108,7 +108,6 @@ fn cuda_vector3_braced_returns_keep_narrowing_count_and_identity_boundaries() {
         "__device__ int3 f(){return {1,2,3,4};}",
         "__device__ int1 f(){return {1,2};}",
         "__device__ short3 f(){return {1,2,3,4};}",
-        "struct Fake{int x;int y;int z;};__device__ Fake f(){return {1,2,3};}",
     ] {
         let source = format!("{helper} __global__ void kernel(){{}}");
         let error = parse_str(&source, &Options::default()).unwrap_err();

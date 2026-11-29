@@ -2778,7 +2778,9 @@ aggregates.
 Omitted fields use zero initialization, with `dim3` subobjects using their
 constructor defaults. Typed expressions such as `Sample{}` can
 be passed to helpers, returned, grouped in parentheses, discarded as statements,
-or read through their fields. Copying a struct
+or read through their fields. Device functions returning aggregate records
+also accept braced initializer lists in return statements, with the same
+field initialization rules. Copying a struct
 also copies its fixed-array fields. Standalone arrays still cannot be copied
 or passed by value. Braced forms follow C++
 [aggregate initialization](https://eel.is/c++draft/dcl.init.aggr).

@@ -333,11 +333,12 @@ impl<'a> Parser<'a> {
                         Token::Paren('{'),
                         _,
                         ReturnType::Value(
-                            specifier @ TypeSpecifier::Vector {
+                            specifier @ (TypeSpecifier::Vector {
                                 component_count: 1..=4,
                                 scalar:
                                     Scalar::I16 | Scalar::U16 | Scalar::I32 | Scalar::U32 | Scalar::F32,
-                            },
+                            }
+                            | TypeSpecifier::Structure(_)),
                         ),
                     ) => self.aggregate_value(specifier, span)?.into(),
                     (Token::Paren('{'), _, ReturnType::Value(TypeSpecifier::Dim3)) => {
