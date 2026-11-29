@@ -1,7 +1,6 @@
 use super::*;
 use crate::MathFunction;
 
-pub(super) const SIGNED_MINMAX_RELU_EXPRESSIONS: usize = 3;
 // Two shared literals, eight expressions for the low lane, and thirteen for the high lane.
 pub(super) const PACKED_MINMAX_RELU_EXPRESSIONS: usize = 23;
 
@@ -9,6 +8,18 @@ pub(super) const PACKED_MINMAX_RELU_EXPRESSIONS: usize = 23;
 pub(super) enum SignedMinMaxReluOperation {
     Minimum,
     Maximum,
+}
+
+#[derive(Clone, Copy, PartialEq)]
+pub(super) struct SignedMinMaxReluBuiltin {
+    pub(super) operation: SignedMinMaxReluOperation,
+    pub(super) operand_count: u8,
+}
+
+impl SignedMinMaxReluBuiltin {
+    pub(super) const fn expressions(self) -> usize {
+        self.operand_count as usize + 1
+    }
 }
 
 #[derive(Clone, Copy, PartialEq)]
@@ -126,7 +137,7 @@ impl Parser<'_> {
 
     pub(super) fn lower_signed_minmax_relu_call(
         &mut self,
-        operation: SignedMinMaxReluOperation,
+        builtin: SignedMinMaxReluBuiltin,
         arguments: Vec<Value>,
         span: Span,
     ) -> Result<ExpressionResult, ParseError> {
@@ -136,16 +147,25 @@ impl Parser<'_> {
                 self.source_scalar(&value.ty) != Some(SourceScalar::Scalar(Scalar::I32))
             })
             .count();
-        self.preflight_minmax_relu_call(SIGNED_MINMAX_RELU_EXPRESSIONS + conversions, 0, span)?;
+        self.preflight_minmax_relu_call(builtin.expressions() + conversions, 0, span)?;
         let mut arguments = arguments.into_iter();
         let left = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
         let right = self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?;
+        let third = if builtin.operand_count == 3 {
+            Some(
+                self.convert_scalar(arguments.next().unwrap().into(), Scalar::I32)?
+                    .handle,
+            )
+        } else {
+            None
+        };
+        let function = match builtin.operation {
+            SignedMinMaxReluOperation::Minimum => MathFunction::Min,
+            SignedMinMaxReluOperation::Maximum => MathFunction::Max,
+        };
         let selected = self.append(
             Expression::Math {
-                fun: match operation {
-                    SignedMinMaxReluOperation::Minimum => MathFunction::Min,
-                    SignedMinMaxReluOperation::Maximum => MathFunction::Max,
-                },
+                fun: function,
                 arg: left.handle,
                 arg1: Some(right.handle),
                 arg2: None,
@@ -153,6 +173,20 @@ impl Parser<'_> {
             },
             span,
         )?;
+        let selected = if let Some(third) = third {
+            self.append(
+                Expression::Math {
+                    fun: function,
+                    arg: selected,
+                    arg1: Some(third),
+                    arg2: None,
+                    arg3: None,
+                },
+                span,
+            )?
+        } else {
+            selected
+        };
         let zero = self.append(Expression::Literal(Literal::I32(0)), span)?;
         let handle = self.append(
             Expression::Math {

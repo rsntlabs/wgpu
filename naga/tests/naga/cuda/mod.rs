@@ -554,3 +554,5 @@ mod libdevice_remquof;
 mod signed_minmax_relu;
 
 mod packed_minmax_relu;
+
+mod signed_minmax3_relu;

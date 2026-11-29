@@ -13,15 +13,41 @@ use super::int_to_float::IntegerToFloatRounding;
 use super::integer_intrinsics::{
     FunnelShiftBuiltin, FunnelShiftDirection, HalfAddBuiltin, PackedArithmeticBuiltin,
     PackedArithmeticOperation, PackedArithmeticSaturation, PackedAverageMode, PackedUnaryBuiltin,
-    PackedUnaryOperation, SignedMinMaxReluOperation,
+    PackedUnaryOperation, SignedMinMaxReluBuiltin, SignedMinMaxReluOperation,
 };
 use super::launch_bounds::LaunchBounds;
 use super::types::{IntegerSpecifiers, VECTOR_TYPES};
 use crate::MathFunction;
 
-const SIGNED_MINMAX_RELU_BUILTINS: &[(&str, SignedMinMaxReluOperation)] = &[
-    ("__vimax_s32_relu", SignedMinMaxReluOperation::Maximum),
-    ("__vimin_s32_relu", SignedMinMaxReluOperation::Minimum),
+const SIGNED_MINMAX_RELU_BUILTINS: &[(&str, SignedMinMaxReluBuiltin)] = &[
+    (
+        "__vimax_s32_relu",
+        SignedMinMaxReluBuiltin {
+            operation: SignedMinMaxReluOperation::Maximum,
+            operand_count: 2,
+        },
+    ),
+    (
+        "__vimin_s32_relu",
+        SignedMinMaxReluBuiltin {
+            operation: SignedMinMaxReluOperation::Minimum,
+            operand_count: 2,
+        },
+    ),
+    (
+        "__vimax3_s32_relu",
+        SignedMinMaxReluBuiltin {
+            operation: SignedMinMaxReluOperation::Maximum,
+            operand_count: 3,
+        },
+    ),
+    (
+        "__vimin3_s32_relu",
+        SignedMinMaxReluBuiltin {
+            operation: SignedMinMaxReluOperation::Minimum,
+            operand_count: 3,
+        },
+    ),
 ];
 
 const MATH_BUILTINS: [(&str, MathFunction); 6] = [
@@ -1502,7 +1528,7 @@ pub(super) enum FunctionCandidate {
     Multiply24(Scalar),
     MultiplyHigh(Scalar),
     HalfAdd(HalfAddBuiltin),
-    SignedMinMaxRelu(SignedMinMaxReluOperation),
+    SignedMinMaxRelu(SignedMinMaxReluBuiltin),
     PackedArithmetic(PackedArithmeticBuiltin),
     Sad(Scalar),
     BytePerm,
@@ -3240,8 +3266,8 @@ impl<'a> Parser<'a> {
             }
             .into());
         }
-        if let FunctionCandidate::SignedMinMaxRelu(operation) = candidate {
-            return self.lower_signed_minmax_relu_call(operation, arguments, span);
+        if let FunctionCandidate::SignedMinMaxRelu(builtin) = candidate {
+            return self.lower_signed_minmax_relu_call(builtin, arguments, span);
         }
         if let FunctionCandidate::PackedUnary(builtin) = candidate {
             return self.lower_packed_unary_call(builtin, arguments, span);
@@ -3687,7 +3713,7 @@ impl<'a> Parser<'a> {
                     .iter()
                     .find(|&&(candidate, _)| candidate == name)
                     .filter(move |_| builtin_visible)
-                    .map(|&(_, operation)| FunctionCandidate::SignedMinMaxRelu(operation)),
+                    .map(|&(_, builtin)| FunctionCandidate::SignedMinMaxRelu(builtin)),
             )
             .chain(
                 HALF_ADD_BUILTINS
@@ -3963,7 +3989,7 @@ impl<'a> Parser<'a> {
             ),
             FunctionCandidate::Current => self.function.parameters.len(),
             FunctionCandidate::Builtin(builtin) => builtin.parameters.len(),
-            FunctionCandidate::SignedMinMaxRelu(_) => 2,
+            FunctionCandidate::SignedMinMaxRelu(builtin) => usize::from(builtin.operand_count),
             FunctionCandidate::Multiply24(_)
             | FunctionCandidate::MultiplyHigh(_)
             | FunctionCandidate::HalfAdd(_)

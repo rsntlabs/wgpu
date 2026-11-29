@@ -390,10 +390,9 @@ impl Parser<'_> {
                     integer_intrinsics::PACKED_MINMAX_RELU_EXPRESSIONS,
                 ))
             }
-            functions::FunctionCandidate::SignedMinMaxRelu(_) => Some((
-                Scalar::I32,
-                integer_intrinsics::SIGNED_MINMAX_RELU_EXPRESSIONS,
-            )),
+            functions::FunctionCandidate::SignedMinMaxRelu(builtin) => {
+                Some((Scalar::I32, builtin.expressions()))
+            }
             _ => None,
         };
         if let Some((scalar, expressions)) = minmax_relu {

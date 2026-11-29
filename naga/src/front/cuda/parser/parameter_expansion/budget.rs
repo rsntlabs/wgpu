@@ -154,63 +154,78 @@ mod tests {
 
     #[test]
     fn signed_minmax_relu_preflights_direct_and_captured_conversions() {
-        for operation in [
-            integer_intrinsics::SignedMinMaxReluOperation::Minimum,
-            integer_intrinsics::SignedMinMaxReluOperation::Maximum,
-        ] {
-            for captured in [false, true] {
-                for prepared in [false, true] {
-                    for exhaust_bytes in [false, true] {
-                        let span = Span::new(0, 8);
-                        let mut parser =
-                            Parser::new(Lexer::new("1u 2.75f").unwrap(), &Options::default());
-                        let arguments = alloc::vec![
-                            parser.number("1u", span).unwrap(),
-                            parser.number("2.75f", span).unwrap(),
-                        ];
-                        parser.parameter_expansion_budget.activate();
-                        if prepared {
-                            parser.prepare_parameter_bindings(span).unwrap();
-                        }
-                        let budget = &mut parser.parameter_expansion_budget;
-                        if exhaust_bytes {
-                            let available = 4 * (size_of::<Expression>() + size_of::<u32>())
-                                + if captured { 2 * size_of::<Value>() } else { 0 };
-                            budget
-                                .charge_bytes(BYTE_LIMIT - budget.bytes - available, span)
-                                .unwrap();
-                        } else {
-                            budget
-                                .charge_nodes(NODE_LIMIT - budget.nodes - 4, span)
-                                .unwrap();
-                        }
-                        let expressions = parser.function.ir.expressions.len();
-                        let types = parser.module.types.len();
-                        let candidate = functions::FunctionCandidate::SignedMinMaxRelu(operation);
-                        let error = if captured {
-                            let arguments = arguments
-                                .into_iter()
-                                .map(|value| CapturedArgument {
-                                    value: value.into(),
-                                    body: crate::Block::new(),
-                                })
+        for (literals, expression_allowance) in
+            [(&["1u", "2.75f"][..], 4), (&["1u", "2.75f", "3u"][..], 6)]
+        {
+            for operation in [
+                integer_intrinsics::SignedMinMaxReluOperation::Minimum,
+                integer_intrinsics::SignedMinMaxReluOperation::Maximum,
+            ] {
+                for captured in [false, true] {
+                    for prepared in [false, true] {
+                        for exhaust_bytes in [false, true] {
+                            let source = "1u 2.75f 3u";
+                            let span = Span::new(0, source.len() as u32);
+                            let mut parser =
+                                Parser::new(Lexer::new(source).unwrap(), &Options::default());
+                            let arguments: Vec<_> = literals
+                                .iter()
+                                .map(|literal| parser.number(literal, span).unwrap())
                                 .collect();
-                            parser
-                                .lower_captured_call(candidate, arguments, span)
-                                .unwrap_err()
-                        } else {
-                            parser.lower_call(candidate, arguments, span).unwrap_err()
-                        };
-                        assert_eq!(error.message, limit_error(span).message);
-                        assert_eq!(error.span, span);
-                        assert!(parser.parameter_expansion_budget.is_exhausted());
-                        assert_eq!(parser.function.ir.expressions.len(), expressions);
-                        assert_eq!(parser.function.expression_graph_depths.len(), expressions);
-                        assert_eq!(parser.module.types.len(), types);
-                        assert!(parser.function.ir.local_variables.is_empty());
-                        assert!(parser.function.ir.body.is_empty());
-                        assert!(parser.module.functions.is_empty());
-                        assert!(parser.module.global_variables.is_empty());
+                            parser.parameter_expansion_budget.activate();
+                            if prepared {
+                                parser.prepare_parameter_bindings(span).unwrap();
+                            }
+                            let budget = &mut parser.parameter_expansion_budget;
+                            if exhaust_bytes {
+                                let buffer_bytes = if captured {
+                                    literals.len() * size_of::<Value>()
+                                } else {
+                                    0
+                                };
+                                let available = expression_allowance
+                                    * (size_of::<Expression>() + size_of::<u32>())
+                                    + buffer_bytes;
+                                budget
+                                    .charge_bytes(BYTE_LIMIT - budget.bytes - available, span)
+                                    .unwrap();
+                            } else {
+                                let available = NODE_LIMIT - budget.nodes - expression_allowance;
+                                budget.charge_nodes(available, span).unwrap();
+                            }
+                            let expressions = parser.function.ir.expressions.len();
+                            let types = parser.module.types.len();
+                            let candidate = functions::FunctionCandidate::SignedMinMaxRelu(
+                                integer_intrinsics::SignedMinMaxReluBuiltin {
+                                    operation,
+                                    operand_count: literals.len() as u8,
+                                },
+                            );
+                            let error = if captured {
+                                let arguments = arguments
+                                    .into_iter()
+                                    .map(|value| CapturedArgument {
+                                        value: value.into(),
+                                        body: crate::Block::new(),
+                                    })
+                                    .collect();
+                                parser
+                                    .lower_captured_call(candidate, arguments, span)
+                                    .unwrap_err()
+                            } else {
+                                parser.lower_call(candidate, arguments, span).unwrap_err()
+                            };
+                            assert_eq!(error.message, limit_error(span).message);
+                            assert_eq!(error.span, span);
+                            assert!(parser.parameter_expansion_budget.is_exhausted());
+                            assert_eq!(parser.function.ir.expressions.len(), expressions);
+                            assert_eq!(parser.function.expression_graph_depths.len(), expressions);
+                            assert_eq!(parser.module.types.len(), types);
+                            assert!(parser.function.ir.local_variables.is_empty());
+                            assert!(parser.function.ir.body.is_empty());
+                            assert!(parser.module.functions.is_empty());
+                            assert!(parser.module.global_variables.is_empty());
+                        }
                     }
                 }
             }
