@@ -132,6 +132,7 @@ mod integer_intrinsics;
 mod integer_math;
 mod integral_template_defaults;
 mod integral_templates;
+mod kernel_dependent_row_bounds_runtime;
 mod kernel_dim3_values;
 mod kernel_named_vector_values;
 mod kernel_record32_values;
@@ -472,6 +473,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_GROUPED_TEMPLATE_ROW_PARAMETERS_RUNTIME,
         CUDA_DEPENDENT_ROW_ELEMENTS_RUNTIME,
         CUDA_DEPENDENT_MULTIRANK_ROWS_RUNTIME,
+        CUDA_KERNEL_DEPENDENT_ROW_BOUNDS_RUNTIME,
         CUDA_GROUPED_ROW_POINTERS_RUNTIME,
         CUDA_INLINE_HINT_RUNTIME,
         CUDA_INLINE_SPELLINGS,
@@ -1799,3 +1801,7 @@ static CUDA_DEPENDENT_ROW_ELEMENTS_RUNTIME: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_DEPENDENT_MULTIRANK_ROWS_RUNTIME: GpuTestConfiguration =
     configuration(dependent_multirank_rows_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_KERNEL_DEPENDENT_ROW_BOUNDS_RUNTIME: GpuTestConfiguration =
+    configuration(kernel_dependent_row_bounds_runtime::cases);

@@ -1202,6 +1202,12 @@ matching the retained dimensions. Explicit kernel instantiations supply `T`
 in the template argument list. All retained bounds must be evaluable at
 declaration, and the retained shape supports up to 64 dimensions.
 
+A kernel template may also name an integral template parameter as its single
+written retained bound, as in `int (*rows)[N]` or `T rows[][N]`. The
+instantiation supplies the bound through an explicit or defaulted template
+argument. The concrete parameter type in the instantiation must match the
+resulting row type.
+
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through
 indirection, indexing, unary `+`, or offset arithmetic prevents a required constant expression under

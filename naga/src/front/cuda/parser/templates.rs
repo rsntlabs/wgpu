@@ -131,6 +131,10 @@ enum PatternType {
         parameter: u32,
         shape: FixedArrayShape,
     },
+    KernelArrayParameter {
+        element: TypeSpecifier,
+        extent_parameter: u32,
+    },
 }
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
@@ -952,7 +956,7 @@ impl<'a> Parser<'a> {
         self.check_name(header.name, header.name_span)?;
         self.check_dynamic_shared_linkage(header.name, header.name_span)?;
         self.function.symbol_table.push_scope();
-        let signature = self.template_parameter_patterns()?;
+        let signature = self.template_parameter_patterns(header.kind)?;
         let defaults = core::mem::take(&mut self.function.defaults);
         if header.kind == FunctionKind::Kernel && !defaults.is_empty() {
             return self.fail("kernel template default arguments are unsupported");
@@ -1039,7 +1043,10 @@ impl<'a> Parser<'a> {
         self.insert_symbol(name, Symbol::TemplateFunctionParameter(ty), span)
     }
 
-    fn template_parameter_patterns(&mut self) -> Result<Vec<ParameterPattern>, ParseError> {
+    fn template_parameter_patterns(
+        &mut self,
+        kind: FunctionKind,
+    ) -> Result<Vec<ParameterPattern>, ParseError> {
         self.lexer.expect_span(Token::Paren('('))?;
         let mut parameters = Vec::new();
         if self.lexer.next_if(Token::Paren(')'))? {
@@ -1052,16 +1059,20 @@ impl<'a> Parser<'a> {
         loop {
             let declaration = self.parameter_type()?;
             let (name, pattern) = if declaration.grouped_declarator {
-                let (prefix, ty) = match declaration.ty.ty {
-                    TypeSpecifier::TemplateParameter(parameter) => {
-                        let prefix = self.grouped_row_pointer_declarator()?;
-                        (prefix, self.template_array_pattern(parameter)?)
-                    }
-                    specifier => {
-                        let (prefix, pointee) =
-                            self.grouped_row_pointer_type(specifier, declaration.type_span)?;
-                        (prefix, PatternType::Concrete(pointee))
-                    }
+                let prefix = self.grouped_row_pointer_declarator()?;
+                let element = declaration.ty.ty;
+                let ty = match self.kernel_array_parameter_pattern(kind, element)? {
+                    Some(pattern) => pattern,
+                    None => match element {
+                        TypeSpecifier::TemplateParameter(parameter) => {
+                            self.template_array_pattern(parameter)?
+                        }
+                        _ => PatternType::Concrete(self.grouped_row_pointer_pointee(
+                            element,
+                            declaration.type_span,
+                            prefix.span,
+                        )?),
+                    },
                 };
                 let pattern = ParameterPattern::Shader {
                     ty,
@@ -1089,7 +1100,7 @@ impl<'a> Parser<'a> {
                     self.skip_template_array_bound()?;
                     self.lexer.expect_span(Token::Paren(']'))?;
                 }
-                (name, self.parameter_pattern(declaration, is_array)?)
+                (name, self.parameter_pattern(kind, declaration, is_array)?)
             };
             if let Some((name, span)) = name {
                 self.bind_template_function_parameter(name, pattern, span)?;
@@ -1103,6 +1114,53 @@ impl<'a> Parser<'a> {
             }
             self.lexer.expect_span(Token::Separator(','))?;
         }
+    }
+
+    fn kernel_array_parameter_pattern(
+        &mut self,
+        kind: FunctionKind,
+        element: TypeSpecifier,
+    ) -> Result<Option<PatternType>, ParseError> {
+        if kind != FunctionKind::Kernel {
+            return Ok(None);
+        }
+        let mut bounds = self.lexer.clone();
+        bounds.expect_span(Token::Paren('['))?;
+        let (Token::Word(name), span) = bounds.next()? else {
+            return Ok(None);
+        };
+        let Some(&Symbol::TemplateParameter { index, .. }) =
+            self.function.symbol_table.lookup(name)
+        else {
+            return Ok(None);
+        };
+        self.parameter_expansion_budget.charge_work(4, span)?;
+        if !bounds.next_if(Token::Paren(']'))? {
+            return Ok(None);
+        }
+        let (next, next_span) = bounds.peek()?;
+        if next == Token::Paren('[') {
+            return Err(ParseError {
+                message: String::from(
+                    "dependent kernel row bounds require one written retained bound",
+                ),
+                span: next_span,
+            });
+        }
+        if matches!(
+            element,
+            TypeSpecifier::Pointer { .. } | TypeSpecifier::NullPointer | TypeSpecifier::ThreadBlock
+        ) {
+            return Err(ParseError {
+                message: String::from("unsupported kernel row element type"),
+                span,
+            });
+        }
+        self.lexer = bounds;
+        Ok(Some(PatternType::KernelArrayParameter {
+            element,
+            extent_parameter: index,
+        }))
     }
 
     fn template_array_pattern(&mut self, parameter: u32) -> Result<PatternType, ParseError> {
@@ -1149,6 +1207,7 @@ impl<'a> Parser<'a> {
 
     fn parameter_pattern(
         &mut self,
+        kind: FunctionKind,
         declaration: signatures::ParameterType,
         is_array: bool,
     ) -> Result<ParameterPattern, ParseError> {
@@ -1174,6 +1233,16 @@ impl<'a> Parser<'a> {
             });
         }
         let has_inner_bounds = is_array && self.lexer.peek()?.0 == Token::Paren('[');
+        if has_inner_bounds {
+            if let Some(pattern) = self.kernel_array_parameter_pattern(kind, ty.ty)? {
+                return Ok(ParameterPattern::Shader {
+                    ty: pattern,
+                    mode: ParameterMode::Pointer {
+                        qualifiers: ty.qualifiers,
+                    },
+                });
+            }
+        }
         let (base, qualifiers, is_pointer) = match ty.ty {
             TypeSpecifier::NullPointer => {
                 if pointer || ty.qualifiers.is_volatile {
@@ -1943,6 +2012,7 @@ impl<'a> Parser<'a> {
                     .map(|rank| ArgumentConversion { rank, mode }))
             }
             PatternType::Concrete(ty) => (TypeResolution::Handle(ty), mode),
+            PatternType::KernelArrayParameter { .. } => return Ok(None),
             PatternType::ArrayParameter { parameter, shape } => {
                 let ParameterMode::Pointer { qualifiers } = mode else {
                     unreachable!()

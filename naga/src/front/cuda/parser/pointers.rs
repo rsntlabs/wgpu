@@ -371,7 +371,8 @@ impl<'a> Parser<'a> {
         qualifiers: Qualifiers,
         type_span: Span,
     ) -> Result<(), ParseError> {
-        let (prefix, pointee) = self.grouped_row_pointer_type(specifier, type_span)?;
+        let prefix = self.grouped_row_pointer_declarator()?;
+        let pointee = self.grouped_row_pointer_pointee(specifier, type_span, prefix.span)?;
         let GroupedRowPointerPrefix {
             name,
             span,
@@ -403,19 +404,18 @@ impl<'a> Parser<'a> {
         )
     }
 
-    pub(super) fn grouped_row_pointer_type(
+    pub(super) fn grouped_row_pointer_pointee(
         &mut self,
         specifier: TypeSpecifier,
         type_span: Span,
-    ) -> Result<(GroupedRowPointerPrefix<'a>, Handle<Type>), ParseError> {
-        let prefix = self.grouped_row_pointer_declarator()?;
+        span: Span,
+    ) -> Result<Handle<Type>, ParseError> {
         if matches!(specifier, TypeSpecifier::Pointer { .. }) {
             return self.fail("arrays of pointers are unsupported");
         }
-        self.prepare_parameter_bindings(prefix.span)?;
+        self.prepare_parameter_bindings(span)?;
         let base = self.lower_type(specifier, type_span)?;
-        let pointee = self.adjusted_array_pointee(&base, type_span)?;
-        Ok((prefix, pointee))
+        self.adjusted_array_pointee(&base, type_span)
     }
 
     pub(super) fn grouped_row_pointer_declarator(
