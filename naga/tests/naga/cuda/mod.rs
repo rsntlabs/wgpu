@@ -579,3 +579,5 @@ mod signed_add_minmax_relu;
 mod stdint64_constant_macros;
 mod stdint64_header;
 mod stdint64_limits;
+
+mod vector_braced_assignment;

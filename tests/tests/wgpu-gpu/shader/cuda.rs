@@ -19,6 +19,7 @@ mod atomic_wrap;
 mod auto_declarations;
 mod bitcasts;
 mod boolean_parameters;
+mod braced_vector_assignment;
 mod brevll;
 mod builtin_offsetof;
 mod byte_perm;
@@ -275,6 +276,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_ATOMIC_WRAP,
         CUDA_AUTO_DECLARATIONS,
         CUDA_BITCASTS,
+        CUDA_BRACED_VECTOR_ASSIGNMENT,
         CUDA_BOOLEAN_PARAMETERS,
         CUDA_BREVLL,
         CUDA_BYTE_PERM,
@@ -832,6 +834,9 @@ static CUDA_VOLATILE_WORKGROUP: GpuTestConfiguration = configuration_with_featur
 
 #[apply(gpu_test!)]
 static CUDA_ARITHMETIC: GpuTestConfiguration = configuration(arithmetic::cases);
+#[apply(gpu_test!)]
+static CUDA_BRACED_VECTOR_ASSIGNMENT: GpuTestConfiguration =
+    configuration(braced_vector_assignment::cases);
 #[apply(gpu_test!)]
 static CUDA_ARRAY_ALIASES: GpuTestConfiguration = configuration(array_aliases::cases);
 #[apply(gpu_test!)]

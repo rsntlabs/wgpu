@@ -29,7 +29,29 @@ impl Parser<'_> {
         operator: Option<BinaryOperator>,
     ) -> Result<ExpressionResult, ParseError> {
         let operator_span = self.lexer.next()?.1;
-        let (right, right_body) = self.capture_block(|parser| parser.expression(0))?;
+        let (right, right_body) = self.capture_block(|parser| {
+            let (token, span) = parser.lexer.peek()?;
+            if let (None, Token::Paren('{'), &ExpressionValue::Reference(ref reference)) =
+                (operator, token, &left)
+            {
+                if let TypeInner::Vector {
+                    size: size @ (VectorSize::Bi | VectorSize::Quad),
+                    scalar: scalar @ (Scalar::I32 | Scalar::U32 | Scalar::F32),
+                } = *reference.ty.inner_with(&parser.module.types)
+                {
+                    return parser
+                        .aggregate_value(
+                            TypeSpecifier::Vector {
+                                component_count: u8::from(size),
+                                scalar,
+                            },
+                            span,
+                        )
+                        .map(Into::into);
+                }
+            }
+            parser.expression(0)
+        })?;
         if let Some(operator) = operator {
             if self.is_source_class_value(&left) || self.is_source_class_value(&right) {
                 let name = operators::Operator::from_assignment(operator)
