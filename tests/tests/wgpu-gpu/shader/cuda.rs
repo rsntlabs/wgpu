@@ -111,6 +111,7 @@ mod incomplete_array_pointers;
 mod inferred_arrays;
 mod inferred_selection_conditions;
 mod inline;
+mod inline_hint_runtime;
 mod inline_spellings;
 mod int2float_rd;
 mod int2float_rn;
@@ -455,6 +456,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SIZEOF_POINTER_PAIRS,
         CUDA_SIZEOF_STATIC_CASTS,
         CUDA_SIZEOF_ZERO_ARMS,
+        CUDA_INLINE_HINT_RUNTIME,
         CUDA_INLINE_SPELLINGS,
         CUDA_INTEGRAL_TEMPLATES,
         CUDA_KERNEL_TEMPLATE_FIXED_ROWS,
@@ -1743,3 +1745,6 @@ static CUDA_KERNEL_TEMPLATE_FIXED_ROWS: GpuTestConfiguration =
 
 #[apply(gpu_test!)]
 static CUDA_INLINE_SPELLINGS: GpuTestConfiguration = configuration(inline_spellings::cases);
+
+#[apply(gpu_test!)]
+static CUDA_INLINE_HINT_RUNTIME: GpuTestConfiguration = configuration(inline_hint_runtime::cases);

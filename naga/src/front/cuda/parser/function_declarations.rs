@@ -1,9 +1,11 @@
 use super::functions::ReturnType;
 use super::*;
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 pub(super) enum Inlining {
     Inline,
+    Hint,
+    InlineHint,
     ForceInline,
     NoInline,
 }
@@ -51,7 +53,7 @@ pub(super) fn check_redeclaration(
     is_static: bool,
     inlining: Option<Inlining>,
     span: Span,
-) -> Result<(), ParseError> {
+) -> Result<Option<Inlining>, ParseError> {
     if previous_has_host != has_host {
         return Err(ParseError {
             message: String::from("incompatible CUDA execution spaces in helper redeclaration"),
@@ -66,11 +68,16 @@ pub(super) fn check_redeclaration(
             span,
         });
     }
-    if previous_inlining.is_some() && inlining.is_some() && previous_inlining != inlining {
-        return Err(ParseError {
+    use Inlining::{Hint, Inline, InlineHint};
+    match (previous_inlining, inlining) {
+        (None, inlining) | (inlining, None) => Ok(inlining),
+        (Some(previous), Some(current)) if previous == current => Ok(Some(current)),
+        (Some(Inline | Hint | InlineHint), Some(Inline | Hint | InlineHint)) => {
+            Ok(Some(InlineHint))
+        }
+        _ => Err(ParseError {
             message: String::from("incompatible inlining specifiers in helper redeclaration"),
             span,
-        });
+        }),
     }
-    Ok(())
 }

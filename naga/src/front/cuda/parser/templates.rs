@@ -528,7 +528,7 @@ impl<'a> Parser<'a> {
                     span: header.name_span,
                 });
             }
-            function_declarations::check_redeclaration(
+            let inlining = function_declarations::check_redeclaration(
                 previous.header.has_host,
                 previous.header.is_static,
                 previous.header.inlining,
@@ -552,7 +552,7 @@ impl<'a> Parser<'a> {
                 });
             }
             header.is_static = previous.header.is_static;
-            header.inlining = previous.header.inlining.or(header.inlining);
+            header.inlining = inlining;
             previous.header.inlining = header.inlining;
             self.merge_template_parameter_defaults(id, template_defaults, header.name_span)?;
             id
@@ -2358,6 +2358,7 @@ impl<'a> Parser<'a> {
 
 #[cfg(test)]
 mod tests {
+    use super::super::function_declarations::Inlining;
     use super::*;
 
     #[test]
@@ -2402,5 +2403,36 @@ mod tests {
         let declaration = &parser.function_declarations[&function];
         assert!(declaration.is_defined);
         assert!(declaration.is_noexcept);
+    }
+
+    #[test]
+    fn cuda_template_inline_hint_merges_before_deferred_instance_body_replay() {
+        let source = "template<class T = int> __device__ __inline_hint__ T copied(T value);
+            template<class U> __device__ inline U copied(U renamed) { return renamed; }";
+        let mut parser = Parser::new(Lexer::new(source).unwrap(), &Options::default());
+        parser.template_declaration().unwrap();
+        let hinted = Some(Inlining::Hint);
+        assert_eq!(parser.templates.declarations[0].header.inlining, hinted);
+
+        let span = Span::new(0, 8);
+        let arguments = parser
+            .normalized_template_arguments(0, &[], span)
+            .unwrap()
+            .unwrap();
+        let instance = parser.template_instance(0, arguments, span).unwrap();
+        let InstanceTarget::Device(function) = parser.templates.instances[instance].target else {
+            panic!("expected a device helper");
+        };
+        assert_eq!(parser.function_declarations[&function].inlining, hinted);
+
+        parser.template_declaration().unwrap();
+        let combined = Some(Inlining::InlineHint);
+        assert_eq!(parser.templates.declarations[0].header.inlining, combined);
+
+        parser.queue_template_instance(instance).unwrap();
+        parser.finish_templates().unwrap();
+        let declaration = &parser.function_declarations[&function];
+        assert!(declaration.is_defined);
+        assert_eq!(declaration.inlining, combined);
     }
 }

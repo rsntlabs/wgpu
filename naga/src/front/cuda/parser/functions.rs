@@ -1933,13 +1933,29 @@ impl<'a> Parser<'a> {
                     continue;
                 }
                 Token::Word("inline" | "__inline__" | "__inline") => {
-                    if inlining == Some(Inlining::Inline) {
-                        return self.fail("duplicate inline specifier");
-                    }
-                    if cuda_inline_span.is_some() {
-                        return self.fail("incompatible inlining specifiers");
-                    }
-                    inlining = Some(Inlining::Inline);
+                    inlining = Some(match inlining {
+                        None => Inlining::Inline,
+                        Some(Inlining::Hint) => Inlining::InlineHint,
+                        Some(Inlining::Inline | Inlining::InlineHint) => {
+                            return self.fail("duplicate inline specifier");
+                        }
+                        Some(Inlining::ForceInline | Inlining::NoInline) => {
+                            return self.fail("incompatible inlining specifiers");
+                        }
+                    });
+                }
+                Token::Word("__inline_hint__") => {
+                    inlining = Some(match inlining {
+                        None => Inlining::Hint,
+                        Some(Inlining::Inline) => Inlining::InlineHint,
+                        Some(Inlining::Hint | Inlining::InlineHint) => {
+                            return self.fail("duplicate __inline_hint__ specifier");
+                        }
+                        Some(Inlining::ForceInline | Inlining::NoInline) => {
+                            return self.fail("incompatible inlining specifiers");
+                        }
+                    });
+                    cuda_inline_span = Some(token.1);
                 }
                 Token::Word("static") => {
                     if extern_c {
@@ -2434,7 +2450,7 @@ impl<'a> Parser<'a> {
                 .iter_mut()
                 .find(|previous| previous.name == header.name && previous.parameters == parameters)
             {
-                function_declarations::check_redeclaration(
+                previous.inlining = function_declarations::check_redeclaration(
                     previous.has_host,
                     previous.is_static,
                     previous.inlining,
@@ -2443,7 +2459,6 @@ impl<'a> Parser<'a> {
                     header.inlining,
                     header.name_span,
                 )?;
-                previous.inlining = previous.inlining.or(header.inlining);
             } else {
                 self.intrinsic_declarations.push(IntrinsicDeclaration {
                     name: header.name,
@@ -2468,7 +2483,7 @@ impl<'a> Parser<'a> {
         self.merge_parameter_defaults(previous, header.name_span)?;
         if let Some(previous) = previous {
             let declaration = self.function_declarations.get_mut(&previous).unwrap();
-            function_declarations::check_redeclaration(
+            let inlining = function_declarations::check_redeclaration(
                 declaration.has_host,
                 declaration.is_static,
                 declaration.inlining,
@@ -2504,7 +2519,7 @@ impl<'a> Parser<'a> {
                     span: header.name_span,
                 });
             }
-            declaration.inlining = declaration.inlining.or(header.inlining);
+            declaration.inlining = inlining;
         }
         if is_prototype {
             if previous.is_none() {
@@ -4734,5 +4749,82 @@ impl<'a> Parser<'a> {
                     .is_some()
         });
         (!exact_ordinary).then_some(FunctionCandidate::IntegralDouble { source })
+    }
+}
+
+#[cfg(test)]
+mod inline_hint_metadata_tests {
+    use super::*;
+
+    fn ordinary_inlining(source: &str) -> Option<Inlining> {
+        let mut parser = Parser::new(Lexer::new(source).unwrap(), &Options::default());
+        while parser.lexer.peek().unwrap().0 != Token::End {
+            parser.function_definition().unwrap();
+        }
+        let (_, declaration) = parser
+            .function_declarations
+            .iter()
+            .find(|&(handle, _)| parser.module.functions[*handle].name.as_deref() == Some("merge"))
+            .unwrap();
+        declaration.inlining
+    }
+
+    fn intrinsic_inlining(source: &str) -> Option<Inlining> {
+        let mut parser = Parser::new(Lexer::new(source).unwrap(), &Options::default());
+        while parser.lexer.peek().unwrap().0 != Token::End {
+            parser.function_definition().unwrap();
+        }
+        let declarations: Vec<_> = parser
+            .intrinsic_declarations
+            .iter()
+            .filter(|declaration| declaration.name == "sinf")
+            .collect();
+        assert_eq!(declarations.len(), 1);
+        declarations[0].inlining
+    }
+
+    #[test]
+    fn cuda_inline_hint_ordinary_redeclarations_union_and_retain_metadata() {
+        let combined = Some(Inlining::InlineHint);
+        assert_eq!(
+            ordinary_inlining("__device__ inline __inline_hint__ int merge();"),
+            combined
+        );
+        for (first, second) in [("inline", "__inline_hint__"), ("__inline_hint__", "inline")] {
+            let source = format!(
+                "__device__ {first} int merge(); __device__ {second} int merge(); \
+                 __device__ int merge(); __device__ int merge() {{ return 7; }}"
+            );
+            assert_eq!(ordinary_inlining(&source), combined, "{source}");
+        }
+        assert_eq!(
+            ordinary_inlining(
+                "__device__ __inline_hint__ int merge(); __device__ int merge(); \
+                 __device__ int merge() { return 7; }"
+            ),
+            Some(Inlining::Hint)
+        );
+    }
+
+    #[test]
+    fn cuda_inline_hint_intrinsic_redeclarations_union_and_retain_metadata() {
+        let combined = Some(Inlining::InlineHint);
+        assert_eq!(
+            intrinsic_inlining("__device__ inline __inline_hint__ float sinf(float value);"),
+            combined
+        );
+        for (first, second) in [("inline", "__inline_hint__"), ("__inline_hint__", "inline")] {
+            let source = format!(
+                "__device__ {first} float sinf(float value); \
+                 __device__ {second} float sinf(float other); __device__ float sinf(float);"
+            );
+            assert_eq!(intrinsic_inlining(&source), combined, "{source}");
+        }
+        assert_eq!(
+            intrinsic_inlining(
+                "__device__ __inline_hint__ float sinf(float value); __device__ float sinf(float);"
+            ),
+            Some(Inlining::Hint)
+        );
     }
 }

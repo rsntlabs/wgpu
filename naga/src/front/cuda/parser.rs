@@ -1324,6 +1324,7 @@ impl<'a> Parser<'a> {
                 | "__constant__"
                 | "__inline__"
                 | "__inline"
+                | "__inline_hint__"
                 | "__forceinline__"
                 | "__noinline__"
                 | "__syncthreads"

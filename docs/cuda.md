@@ -1194,17 +1194,18 @@ The GNU spellings `__inline__` and `__inline` follow the same rules as `inline`.
 `static` cannot be combined with the direct `extern "C"` prefix.
 A helper first declared `static` retains that linkage when later declarations
 omit the specifier. Adding `static` after an external declaration is rejected.
-Device helpers, including dual-qualified helpers, also accept `__forceinline__`
-or `__noinline__`. These CUDA specifiers cannot be combined with each other or
-with any `inline` spelling, including across compatible helper redeclarations,
-and cannot be applied to kernels. Their optimization
-behavior depends on the target backend and compiler; forced inlining or preserved
-calls are not guaranteed. Functions and calls use the existing Naga lowering.
+Device helpers, including dual-qualified helpers, also accept `__forceinline__`,
+`__noinline__`, and `__inline_hint__`. The three CUDA specifiers are mutually
+exclusive, including across compatible helper redeclarations, and cannot be
+applied to kernels. `__inline_hint__` can be combined with any `inline` spelling.
+`__forceinline__` and `__noinline__` conflict with all `inline` spellings.
+Naga preserves the hint as declaration metadata and uses its ordinary call
+lowering. Inlining behavior depends on the target backend and compiler.
 These constraints follow NVIDIA's [inlining rules](https://docs.nvidia.com/cuda/archive/13.0.0/cuda-c-programming-guide/index.html#noinline-and-forceinline)
 and C++ [linkage rules](https://eel.is/c++draft/dcl.link#8).
 Execution-space, function, return-type, and `const` specifiers may appear in any
 valid order; `unsigned`, `signed`, and `int` may be interleaved with those specifiers.
-Static variables and the `__inline_hint__` specifier remain unsupported.
+Static variables remain unsupported.
 Top-level return `const`, including `const void`, does not change the result type.
 The frontend preserves ordinary value-only function calls; `inline` does not
 force substitution. Indirect parameter helpers require expansion even with `__noinline__`.

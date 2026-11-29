@@ -335,7 +335,6 @@ fn cuda_function_specifiers_remain_unsupported_outside_function_headers() {
             rejected(&source);
         }
     }
-    rejected("__device__ __inline_hint__ int helper() { return 1; } __global__ void kernel() {}");
 }
 
 #[test]
