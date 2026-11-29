@@ -1157,12 +1157,13 @@ signatures; pointee `const` does. Kernel array parameters expose storage buffers
 whose elements are the retained rows, preserving their row stride and element
 qualifiers. Arrays of pointers and whole-array references remain unsupported.
 
-Device function templates accept multidimensional array parameters with a
+Device and kernel templates accept multidimensional array parameters with a
 concrete element type and inner bounds that can be evaluated at declaration.
 The adjusted parameter is equivalent to a pointer to the retained row. For
 example, `const int values[][3]` is equivalent to `const Row*` for
 `using Row = int[3]`. The ignored outer bound may use an integral template
-parameter.
+parameter. Explicit kernel instantiation definitions accept either spelling
+for the adjusted parameter type.
 
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through

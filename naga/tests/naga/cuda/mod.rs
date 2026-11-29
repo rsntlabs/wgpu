@@ -107,6 +107,7 @@ mod integral_templates;
 mod kernel_dim3_values;
 mod kernel_named_vector_values;
 mod kernel_record_values;
+mod kernel_template_fixed_rows;
 mod kernel_vector_values;
 mod launch_bounds;
 mod ldg;

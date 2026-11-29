@@ -906,7 +906,7 @@ impl<'a> Parser<'a> {
         self.check_name(header.name, header.name_span)?;
         self.check_dynamic_shared_linkage(header.name, header.name_span)?;
         self.function.symbol_table.push_scope();
-        let signature = self.template_parameter_patterns(header.kind)?;
+        let signature = self.template_parameter_patterns()?;
         let defaults = core::mem::take(&mut self.function.defaults);
         if header.kind == FunctionKind::Kernel && !defaults.is_empty() {
             return self.fail("kernel template default arguments are unsupported");
@@ -993,10 +993,7 @@ impl<'a> Parser<'a> {
         self.insert_symbol(name, Symbol::TemplateFunctionParameter(ty), span)
     }
 
-    fn template_parameter_patterns(
-        &mut self,
-        kind: FunctionKind,
-    ) -> Result<Vec<ParameterPattern>, ParseError> {
+    fn template_parameter_patterns(&mut self) -> Result<Vec<ParameterPattern>, ParseError> {
         self.lexer.expect_span(Token::Paren('('))?;
         let mut parameters = Vec::new();
         if self.lexer.next_if(Token::Paren(')'))? {
@@ -1025,11 +1022,6 @@ impl<'a> Parser<'a> {
             if is_array {
                 self.skip_template_array_bound()?;
                 self.lexer.expect_span(Token::Paren(']'))?;
-                if kind == FunctionKind::Kernel && self.lexer.peek()?.0 == Token::Paren('[') {
-                    return self.fail(
-                        "multidimensional array parameters on kernel templates are unsupported",
-                    );
-                }
             }
             let pattern = self.parameter_pattern(declaration, is_array)?;
             if let Some((name, span)) = name {

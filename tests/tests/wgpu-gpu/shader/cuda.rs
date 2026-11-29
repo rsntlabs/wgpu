@@ -126,6 +126,7 @@ mod kernel_dim3_values;
 mod kernel_named_vector_values;
 mod kernel_record32_values;
 mod kernel_record_values;
+mod kernel_template_fixed_rows;
 mod kernel_vector_values;
 mod kernels;
 mod launch_bounds;
@@ -454,6 +455,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_SIZEOF_STATIC_CASTS,
         CUDA_SIZEOF_ZERO_ARMS,
         CUDA_INTEGRAL_TEMPLATES,
+        CUDA_KERNEL_TEMPLATE_FIXED_ROWS,
         CUDA_LAUNCH_BOUNDS,
         CUDA_LIST_INITIALIZATION,
         CUDA_LITERALS,
@@ -1732,3 +1734,7 @@ static CUDA_SIGNED_ADD_MINMAX_RELU: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_TEMPLATE_FIXED_ROW_PARAMETERS: GpuTestConfiguration =
     configuration(template_fixed_row_parameters::cases);
+
+#[apply(gpu_test!)]
+static CUDA_KERNEL_TEMPLATE_FIXED_ROWS: GpuTestConfiguration =
+    configuration(kernel_template_fixed_rows::cases);
