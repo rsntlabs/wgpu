@@ -1214,6 +1214,10 @@ parameters, integral literals, and visible unqualified integral or Boolean
 the template arguments, evaluates the bounds with C++ short-circuit rules, and
 checks that each result is a positive array extent.
 
+Retained kernel bounds can also use parenthesized `sizeof` and `alignof`
+queries on a bare type template parameter or on a visible scalar type,
+including aliases, as in `int (*rows)[sizeof(T)][alignof(T)]`.
+
 Device templates can deduce dependent bounds from row arguments.
 For example, a helper taking `const T (*rows)[N][3][N]` or
 `const T rows[][N][3][N]` deduces `T = int` and `N = 2` from an `int[2][3][2]`

@@ -6,9 +6,33 @@ pub(super) enum ExtentExpressionTerm {
     Parameter(u32),
     Literal(TemplateValue),
     GlobalConstant(Handle<crate::Constant>),
+    TypeQuery {
+        operator: ExtentTypeQueryOperator,
+        ty: TypeSpecifier,
+        qualifiers: Qualifiers,
+    },
     Unary(char),
     Binary(BinaryOperator),
     Conditional,
+}
+
+impl ExtentExpressionTerm {
+    pub(super) const fn is_dependent(self) -> bool {
+        matches!(
+            self,
+            Self::Parameter(_)
+                | Self::TypeQuery {
+                    ty: TypeSpecifier::TemplateParameter(_),
+                    ..
+                }
+        )
+    }
+}
+
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
+pub(super) enum ExtentTypeQueryOperator {
+    SizeOf,
+    AlignOf,
 }
 
 pub(super) const fn kernel_extent_token(token: Token<'_>) -> bool {
@@ -21,7 +45,7 @@ pub(super) const fn kernel_extent_token(token: Token<'_>) -> bool {
     ) || expressions::binary_operator(token).is_some()
 }
 
-impl Parser<'_> {
+impl<'a> Parser<'a> {
     pub(super) fn kernel_extent_word(&self, name: &str) -> Option<ExtentExpressionTerm> {
         if matches!(name, "true" | "false") {
             return Some(ExtentExpressionTerm::Literal(TemplateValue::Bool(
@@ -48,6 +72,69 @@ impl Parser<'_> {
             ScalarKind::Bool | ScalarKind::Sint | ScalarKind::Uint
         )
         .then_some(ExtentExpressionTerm::GlobalConstant(handle))
+    }
+
+    pub(super) fn kernel_extent_type_query(
+        &mut self,
+        name: &str,
+        lexer: &Lexer<'a>,
+    ) -> Result<Option<(Lexer<'a>, ExtentExpressionTerm)>, ParseError> {
+        let operator = match name {
+            "sizeof" => ExtentTypeQueryOperator::SizeOf,
+            "alignof" => ExtentTypeQueryOperator::AlignOf,
+            _ => return Ok(None),
+        };
+        let mut end = lexer.clone();
+        let (token, span) = end.next()?;
+        self.parameter_expansion_budget.charge_work(1, span)?;
+        if token != Token::Paren('(') {
+            return Ok(None);
+        }
+
+        let start = end.clone();
+        let mut count = 0;
+        let close = loop {
+            let position = end.position();
+            let (token, span) = end.next()?;
+            self.parameter_expansion_budget.charge_work(1, span)?;
+            match token {
+                Token::Word(_) | Token::ScopeResolution => count += 1,
+                Token::Paren(')') if count != 0 => break position,
+                _ => return Ok(None),
+            }
+        };
+
+        self.parameter_expansion_budget.charge_work(count, span)?;
+        let mut operand = start.bounded(close);
+        let ty = if count == 1 {
+            let (Token::Word(name), _) = operand.next()? else {
+                return Ok(None);
+            };
+            let Some(ty) = self.type_name(name) else {
+                return Ok(None);
+            };
+            ty
+        } else {
+            let Ok(ty) = self.parse_type_from(&mut operand) else {
+                return Ok(None);
+            };
+            if operand.next()?.0 != Token::End {
+                return Ok(None);
+            }
+            ty
+        };
+        let supported = match ty.ty {
+            TypeSpecifier::TemplateParameter(_) => count == 1 && ty.qualifiers == Qualifiers::NONE,
+            ty => ty.source_scalar().is_some(),
+        };
+        Ok(supported.then_some((
+            end,
+            ExtentExpressionTerm::TypeQuery {
+                operator,
+                ty: ty.ty,
+                qualifiers: ty.qualifiers,
+            },
+        )))
     }
 
     pub(super) fn kernel_extent_expression(&mut self) -> Result<ArrayExtent, ParseError> {
@@ -118,6 +205,14 @@ impl Parser<'_> {
             span,
         };
         let term = match token {
+            Token::Word(name @ ("sizeof" | "alignof")) => {
+                let Some((end, term)) = self.kernel_extent_type_query(name, &self.lexer.clone())?
+                else {
+                    return Err(invalid());
+                };
+                self.lexer = end;
+                term
+            }
             Token::Word(name) => self.kernel_extent_word(name).ok_or_else(invalid)?,
             Token::Number(text) => {
                 self.parameter_expansion_budget

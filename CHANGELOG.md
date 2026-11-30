@@ -228,6 +228,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Accept integral arithmetic in the retained array bounds of explicit CUDA kernel template instantiations.
 - Support comparison, logical, and conditional operators in retained CUDA kernel template bounds.
 - Accept named integral and Boolean `constexpr` globals in retained CUDA kernel template bounds.
+- Support `sizeof(T)` and `alignof(T)` in retained CUDA kernel template bounds.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

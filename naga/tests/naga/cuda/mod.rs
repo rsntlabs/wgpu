@@ -663,3 +663,5 @@ mod kernel_dependent_extent_expressions;
 mod kernel_conditional_extents;
 
 mod kernel_global_extent_operands;
+
+mod kernel_type_query_extents;

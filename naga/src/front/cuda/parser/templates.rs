@@ -969,15 +969,15 @@ impl<'a> Parser<'a> {
         self.check_name(header.name, header.name_span)?;
         self.check_dynamic_shared_linkage(header.name, header.name_span)?;
         self.function.symbol_table.push_scope();
-        let has_integral_parameter = parameters
-            .iter()
-            .any(|parameter| matches!(parameter.kind, TemplateParameterKind::Value(_)));
-        let bounds = if !has_integral_parameter {
-            TemplateArrayBounds::Fixed
-        } else if header.kind == FunctionKind::Kernel {
+        let bounds = if header.kind == FunctionKind::Kernel {
             TemplateArrayBounds::Kernel
-        } else {
+        } else if parameters
+            .iter()
+            .any(|parameter| matches!(parameter.kind, TemplateParameterKind::Value(_)))
+        {
             TemplateArrayBounds::Device
+        } else {
+            TemplateArrayBounds::Fixed
         };
         let signature = self.template_parameter_patterns(bounds)?;
         let defaults = core::mem::take(&mut self.function.defaults);
@@ -1207,7 +1207,7 @@ impl<'a> Parser<'a> {
         bounds: TemplateArrayBounds,
     ) -> Result<ScannedArrayBound, ParseError> {
         let mut expression = bounds == TemplateArrayBounds::Kernel;
-        let mut parameter_span = None;
+        let mut dependent_span = None;
         // Fixed bounds may contain nested array type queries.
         let mut depth = 1;
         loop {
@@ -1218,7 +1218,7 @@ impl<'a> Parser<'a> {
                 Token::Paren(']') => {
                     depth -= 1;
                     if depth == 0 {
-                        return Ok(match parameter_span {
+                        return Ok(match dependent_span {
                             Some(span) if expression => ScannedArrayBound::Dependent(span),
                             _ => ScannedArrayBound::Fixed,
                         });
@@ -1230,13 +1230,20 @@ impl<'a> Parser<'a> {
 
             if expression {
                 expression = match token {
-                    Token::Word(name) => match self.kernel_extent_word(name) {
-                        Some(ExtentExpressionTerm::Parameter(_)) => {
-                            parameter_span.get_or_insert(span);
-                            true
+                    Token::Word(name) => {
+                        let term = if let Some((end, term)) =
+                            self.kernel_extent_type_query(name, lexer)?
+                        {
+                            *lexer = end;
+                            Some(term)
+                        } else {
+                            self.kernel_extent_word(name)
+                        };
+                        if term.is_some_and(ExtentExpressionTerm::is_dependent) {
+                            dependent_span.get_or_insert(span);
                         }
-                        word => word.is_some(),
-                    },
+                        term.is_some()
+                    }
                     _ => extent_expressions::kernel_extent_token(token),
                 };
             }
