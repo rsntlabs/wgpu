@@ -1166,6 +1166,11 @@ caller's pointer or change buffer bindings. Copies and bound references retain
 their previously selected addresses. `constexpr` pointer declarations remain
 unsupported.
 
+Pointer subscripts and pointer addition or subtraction can lower a
+side-effect-free 64-bit constant offset to the matching signed or unsigned
+32-bit type when it fits exactly. This includes signed backward offsets from
+interior pointers.
+
 Array parameters in ordinary helpers and kernels adjust to pointers. For
 example, `T values[]` adjusts to `T*`, and `T values[2][3]` adjusts to a
 pointer to `T[3]`. The first bound may be omitted; a written first bound must be

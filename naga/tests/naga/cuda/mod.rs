@@ -669,3 +669,5 @@ mod kernel_type_query_extents;
 mod kernel_named_layout_extents;
 
 mod portable_constant_indices;
+
+mod portable_constant_pointer_offsets;

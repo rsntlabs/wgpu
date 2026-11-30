@@ -995,6 +995,9 @@ impl<'a> Parser<'a> {
             });
         }
         let mut pointer = self.pointer_rvalue(pointer)?;
+        let had_known_extent = pointer
+            .constant_address
+            .is_some_and(|address| address.extent.is_some());
         pointer.constant_address = pointer.constant_address.and_then(|address| {
             let delta = match offset.constant.literal {
                 Some(Literal::I32(value)) => Some(i64::from(value)),
@@ -1021,7 +1024,22 @@ impl<'a> Parser<'a> {
                 ..address
             })
         });
-        let captured = self.freeze_reference_index(offset.handle, offset.span)?;
+        let narrow = if offset.constant.is_discardable
+            && (!had_known_extent || pointer.constant_address.is_some())
+        {
+            match offset.constant.literal {
+                Some(Literal::I64(value)) => i32::try_from(value).ok().map(Literal::I32),
+                Some(Literal::U64(value)) => u32::try_from(value).ok().map(Literal::U32),
+                _ => None,
+            }
+        } else {
+            None
+        };
+        let offset_handle = match narrow {
+            Some(literal) => self.materialize_literal(literal, offset.span)?,
+            None => offset.handle,
+        };
+        let captured = self.freeze_reference_index(offset_handle, offset.span)?;
         let pointee = self.function.pointers.expressions[pointer.expression].pointee;
         pointer.expression = self.retain_pointer_expression(
             PointerExpressionKind::Offset {
