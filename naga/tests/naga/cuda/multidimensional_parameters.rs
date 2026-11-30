@@ -212,9 +212,9 @@ fn cuda_multidimensional_parameters_reject_invalid_shapes_and_preserve_template_
     }
     reject("__device__ void invalid(unsigned count, int values[][count]) {} __global__ void kernel() {}");
     for source in [
-        "template<class T,int N,int M> __device__ int invalid(T values[2][N][M]) { return 1; } __global__ void kernel() {}",
+        "template<class T,int N,int M> __device__ int invalid(T values[2][N][M+0]) { return 1; } __global__ void kernel() {}",
         "template<int N> __device__ int invalid(int values[][N+1]) { return 1; } __global__ void kernel(int *out) { int values[2][3]{}; out[0] = invalid<3>(values); }",
-        "template<class T,int N,int M> __global__ void invalid(T values[2][N][M]) {} template __global__ void invalid<int,2,3>(int[][2][3]);",
+        "template<class T,int N,int M> __global__ void invalid(T values[2][N][M+0]) {} template __global__ void invalid<int,2,3>(int[][2][3]);",
     ] { reject(source); }
     validate("using Row = int[3]; template<int N> __device__ int supported(Row *values) { return values[0][0] + N; } __global__ void kernel(int *out) { Row values[2]{}; out[0] = supported<0>(values); }");
     let parameter = format!("int values[]{}", "[1]".repeat(100));

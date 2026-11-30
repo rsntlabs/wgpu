@@ -50,15 +50,7 @@ impl Parser<'_> {
             else {
                 continue;
             };
-            if let PatternType::IntegralArrayParameter {
-                element,
-                extent_parameter,
-                prefix,
-                suffix,
-            } = ty
-            {
-                let extent_parameter = extent_parameter as usize;
-                let deduce_extent = extent_parameter >= explicit.len();
+            if let PatternType::ArrayParameter { element, shape } = ty {
                 let element_parameter = match element {
                     TypeSpecifier::TemplateParameter(parameter)
                         if parameter as usize >= explicit.len() =>
@@ -67,64 +59,61 @@ impl Parser<'_> {
                     }
                     _ => None,
                 };
-                if !deduce_extent && element_parameter.is_none() {
-                    continue;
+                let rank = usize::from(shape.rank);
+                if element_parameter.is_none() {
+                    if explicit.len() == parameter_count {
+                        continue;
+                    }
+                    self.parameter_expansion_budget.charge_work(rank, span)?;
+                    if !shape.axes(&self.templates.array_shapes).any(|extent| {
+                        matches!(extent, ArrayExtent::Parameter(p) if p as usize >= explicit.len())
+                    }) {
+                        continue;
+                    }
                 }
-                let prefix = prefix.map(|shape| self.templates.array_shapes[shape]);
-                let suffix = suffix
-                    .filter(|_| element_parameter.is_some())
-                    .map(|shape| self.templates.array_shapes[shape]);
-                self.parameter_expansion_budget.charge_work(
-                    1 + usize::from(element_parameter.is_some())
-                        + prefix.map_or(0, |shape| usize::from(shape.rank))
-                        + suffix.map_or(0, |shape| usize::from(shape.rank)),
-                    span,
-                )?;
+                self.parameter_expansion_budget
+                    .charge_work(rank + usize::from(element_parameter.is_some()), span)?;
+                let ParameterMode::Pointer { qualifiers } = mode else {
+                    return Ok(None);
+                };
                 let Some(pointer) = argument.pointer_type(&self.module) else {
                     return Ok(None);
                 };
-                let peel_shape = |base, shape: Option<FixedArrayShape>| {
-                    shape.map_or(Some(base), |shape| {
-                        fixed_array_base(
-                            &self.module.types,
-                            &self.templates.array_shapes,
-                            base,
-                            shape,
-                        )
-                    })
-                };
-                let Some(row) = peel_shape(pointer.pointee, prefix) else {
-                    return Ok(None);
-                };
-                let TypeInner::Array {
-                    base,
-                    size: ArraySize::Constant(extent),
-                    ..
-                } = self.module.types[row].inner
-                else {
-                    return Ok(None);
-                };
-                if deduce_extent {
-                    let TemplateParameterKind::Value(scalar) =
-                        self.templates.declarations[template].parameters[extent_parameter].kind
+                let mut base = pointer.pointee;
+                for axis in shape.axes(&self.templates.array_shapes) {
+                    let TypeInner::Array {
+                        base: next,
+                        size: ArraySize::Constant(extent),
+                        ..
+                    } = self.module.types[base].inner
                     else {
                         return Ok(None);
                     };
-                    let Some(value) = TemplateValue::converted(Literal::U32(extent.get()), scalar)
-                    else {
-                        return Ok(None);
-                    };
-                    if !bind_deduced_value(&mut values[extent_parameter], value) {
-                        return Ok(None);
+                    match axis {
+                        ArrayExtent::Fixed(expected) if expected != extent => return Ok(None),
+                        ArrayExtent::Parameter(parameter)
+                            if parameter as usize >= explicit.len() =>
+                        {
+                            let parameter = parameter as usize;
+                            let TemplateParameterKind::Value(scalar) =
+                                self.templates.declarations[template].parameters[parameter].kind
+                            else {
+                                return Ok(None);
+                            };
+                            let Some(value) =
+                                TemplateValue::converted(Literal::U32(extent.get()), scalar)
+                            else {
+                                return Ok(None);
+                            };
+                            if !bind_deduced_value(&mut values[parameter], value) {
+                                return Ok(None);
+                            }
+                        }
+                        _ => {}
                     }
+                    base = next;
                 }
                 if let Some(parameter) = element_parameter {
-                    let ParameterMode::Pointer { qualifiers } = mode else {
-                        return Ok(None);
-                    };
-                    let Some(base) = peel_shape(base, suffix) else {
-                        return Ok(None);
-                    };
                     let value = self.deduced_pointee_type(
                         base,
                         pointer.qualifiers.without(qualifiers),
@@ -136,23 +125,14 @@ impl Parser<'_> {
                 }
                 continue;
             }
-            let parameter = match ty {
-                PatternType::Parameter(parameter)
-                | PatternType::ArrayParameter { parameter, .. } => parameter,
-                _ => continue,
+            let PatternType::Parameter(parameter) = ty else {
+                continue;
             };
             let parameter = parameter as usize;
             if parameter < explicit.len() {
                 continue;
             }
-            let value = match ty {
-                PatternType::Parameter(_) => self.deduced_argument_type(argument, mode, span)?,
-                PatternType::ArrayParameter { shape, .. } => {
-                    self.deduced_array_argument_type(argument, mode, shape, span)?
-                }
-                _ => unreachable!(),
-            };
-            let Some(value) = value else {
+            let Some(value) = self.deduced_argument_type(argument, mode, span)? else {
                 return Ok(None);
             };
             if !bind_deduced_value(&mut values[parameter], value) {
@@ -172,33 +152,6 @@ impl Parser<'_> {
         self.parameter_expansion_budget
             .charge_slice::<TemplateValue>(parameter_count, span)?;
         Ok(Some(values.into_iter().map(Option::unwrap).collect()))
-    }
-
-    fn deduced_array_argument_type(
-        &mut self,
-        argument: &CapturedArgument,
-        mode: ParameterMode,
-        shape: FixedArrayShape,
-        span: Span,
-    ) -> Result<Option<TemplateValue>, ParseError> {
-        self.parameter_expansion_budget
-            .charge_work(usize::from(shape.rank), span)?;
-        let ParameterMode::Pointer { qualifiers } = mode else {
-            return Ok(None);
-        };
-        let Some(pointer) = argument.pointer_type(&self.module) else {
-            return Ok(None);
-        };
-        let Some(base) = fixed_array_base(
-            &self.module.types,
-            &self.templates.array_shapes,
-            pointer.pointee,
-            shape,
-        ) else {
-            return Ok(None);
-        };
-        self.deduced_pointee_type(base, pointer.qualifiers.without(qualifiers), span)
-            .map(Some)
     }
 
     fn deduced_pointee_type(
@@ -438,17 +391,10 @@ fn bind_deduced_value(slot: &mut Option<TemplateValue>, value: TemplateValue) ->
     true
 }
 
-const fn element_pattern(
-    ty: TypeSpecifier,
-    suffix: Option<FixedArrayShape>,
-    qualifiers: Qualifiers,
-) -> PatternTerm {
+const fn element_pattern(ty: TypeSpecifier, qualifiers: Qualifiers) -> PatternTerm {
     match ty {
         TypeSpecifier::TemplateParameter(parameter) => PatternTerm::Type {
-            ty: match suffix {
-                Some(shape) => PatternType::ArrayParameter { parameter, shape },
-                None => PatternType::Parameter(parameter),
-            },
+            ty: PatternType::Parameter(parameter),
             qualifiers,
         },
         TypeSpecifier::Array(handle) => PatternTerm::Type {
@@ -463,45 +409,21 @@ fn split_array_pattern_axis(
     parser: &Parser<'_>,
     term: PatternTerm,
     peel_concrete: bool,
-) -> Option<(PatternTerm, PatternTerm)> {
+) -> Option<(ArrayExtent, PatternTerm)> {
     let PatternTerm::Type { ty, qualifiers } = term else {
         return None;
     };
-    let (extent, ty) = match ty {
-        PatternType::ArrayParameter { parameter, shape } => (
-            PatternTerm::ExtentValue(shape.extent),
+    match ty {
+        PatternType::ArrayParameter { element, shape } => Some((
+            shape.extent,
             match shape.next(&parser.templates.array_shapes) {
-                Some(shape) => PatternType::ArrayParameter { parameter, shape },
-                None => PatternType::Parameter(parameter),
-            },
-        ),
-        PatternType::IntegralArrayParameter {
-            element,
-            extent_parameter,
-            prefix,
-            suffix,
-        } => {
-            let Some(prefix) = prefix else {
-                return Some((
-                    PatternTerm::ExtentParameter(extent_parameter),
-                    element_pattern(
-                        element,
-                        suffix.map(|shape| parser.templates.array_shapes[shape]),
-                        qualifiers,
-                    ),
-                ));
-            };
-            let shape = parser.templates.array_shapes[prefix];
-            (
-                PatternTerm::ExtentValue(shape.extent),
-                PatternType::IntegralArrayParameter {
-                    element,
-                    extent_parameter,
-                    prefix: shape.tail,
-                    suffix,
+                Some(shape) => PatternTerm::Type {
+                    ty: PatternType::ArrayParameter { element, shape },
+                    qualifiers,
                 },
-            )
-        }
+                None => element_pattern(element, qualifiers),
+            },
+        )),
         PatternType::Concrete(row) if peel_concrete => {
             let TypeInner::Array {
                 base,
@@ -511,14 +433,16 @@ fn split_array_pattern_axis(
             else {
                 return None;
             };
-            (
-                PatternTerm::ExtentValue(extent),
-                PatternType::Concrete(base),
-            )
+            Some((
+                ArrayExtent::Fixed(extent),
+                PatternTerm::Type {
+                    ty: PatternType::Concrete(base),
+                    qualifiers,
+                },
+            ))
         }
-        _ => return None,
-    };
-    Some((extent, PatternTerm::Type { ty, qualifiers }))
+        _ => None,
+    }
 }
 
 fn match_pattern(
@@ -534,10 +458,12 @@ fn match_pattern(
             return false;
         };
         let extent_matches = match extent {
-            PatternTerm::ExtentParameter(parameter) => {
-                bind_pattern(parser, &mut bindings[parameter as usize], actual_extent)
-            }
-            _ => extent == actual_extent,
+            ArrayExtent::Parameter(parameter) => bind_pattern(
+                parser,
+                &mut bindings[parameter as usize],
+                PatternTerm::Extent(actual_extent),
+            ),
+            ArrayExtent::Fixed(_) => extent == actual_extent,
         };
         if !extent_matches {
             return false;
@@ -571,10 +497,9 @@ fn match_pattern(
             };
             bind_pattern(parser, &mut bindings[parameter as usize], value)
         }
-        PatternTerm::Type { .. }
-        | PatternTerm::SourceType { .. }
-        | PatternTerm::ExtentParameter(_)
-        | PatternTerm::ExtentValue(_) => pattern_terms_equal(parser, formal, actual),
+        PatternTerm::Type { .. } | PatternTerm::SourceType { .. } | PatternTerm::Extent(_) => {
+            pattern_terms_equal(parser, formal, actual)
+        }
         PatternTerm::Pointer {
             pointee,
             qualifiers,

@@ -1189,9 +1189,8 @@ whose elements are the retained rows, preserving their row stride and element
 qualifiers. Arrays of pointers and whole-array references remain unsupported.
 
 Device and kernel templates accept multidimensional array parameters and grouped
-pointer-to-array parameters with concrete element types. Fixed retained bounds
-must be evaluable at declaration. For `using Row = int[3]`, the signatures
-`const int values[][3]`, `const Row* values`, and `const int (*values)[3]`
+pointer-to-array parameters with concrete element types. For `using Row = int[3]`,
+the signatures `const int values[][3]`, `const Row* values`, and `const int (*values)[3]`
 describe the same parameter type. An array parameter's ignored outer bound may
 use an integral template parameter. Explicit kernel instantiation definitions
 accept all three forms.
@@ -1201,17 +1200,18 @@ The element type may be a template parameter as in `T (*rows)[2][3]` or
 matching the retained dimensions. Explicit kernel instantiations supply `T`
 in the template argument list. The retained shape supports up to 64 dimensions.
 
-One retained bound may directly name an integral template parameter, as in
-`int (*rows)[N]` or `T rows[][2][N][3]`. All other retained bounds must
-be evaluable at declaration. A kernel instantiation supplies the bound
-through an explicit or defaulted template argument. Its concrete parameter
-type must match the resulting row type.
+Retained bounds may directly name integral template parameters, as in
+`int (*rows)[N]` or `T rows[][2][N][M][N][3]`. Any fixed retained bounds
+must be evaluable at declaration. A kernel instantiation supplies the
+dependent bounds through explicit or defaulted template arguments. Its
+concrete parameter type must match the resulting row type.
 
-Device templates can deduce the dependent bound from a row argument.
-For example, a helper taking `const T (*rows)[2][N][3]` or
-`const T rows[][2][N][3]` deduces `T = int` and `N = 4` from an `int[2][4][3]`
-row. Repeated uses of a template parameter must agree across arguments. An
-explicit element type or bound must match the corresponding part of the row.
+Device templates can deduce dependent bounds from row arguments.
+For example, a helper taking `const T (*rows)[N][3][N]` or
+`const T rows[][N][3][N]` deduces `T = int` and `N = 2` from an `int[2][3][2]`
+row. Repeated uses of a template parameter must agree within a row and across
+arguments. An explicit element type or bound must match the corresponding part
+of the row.
 
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through

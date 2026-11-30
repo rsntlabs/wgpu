@@ -122,9 +122,9 @@ fn cuda_device_dependent_row_bounds_reject_invalid_conversion_and_keep_null_dedu
         "template<int N> __device__ int f(int(*)[N]){return N;}__global__ void kernel(int*out){out[0]=f(nullptr);}",
         "template<int N=3> __device__ int f(int(*)[N]){return N;}__global__ void kernel(int*out){out[0]=f(nullptr);}",
         "template<int N> __device__ int f(int(*)[N]){return N;}__global__ void kernel(int*out){out[0]=f<0>(nullptr);}",
-        "template<class T,int N,int M> __device__ int f(T(*)[N][M]){return N;}__global__ void kernel(){}",
+        "template<class T,int N,int M> __device__ int f(T(*)[N][M+0]){return N;}__global__ void kernel(){}",
         "template<int N> __device__ int f(int(*)[N+1]){return N;}__global__ void kernel(){}",
         "template<int N> __device__ int f(int(*)[(N)]){return N;}__global__ void kernel(){}",
-        "template<int N,int M> __device__ int f(int(*)[N][M]){return N;}__global__ void kernel(){}",
+        "template<int N,int M> __device__ int f(int(*)[N][M+0]){return N;}__global__ void kernel(){}",
     ] { reject(source); }
 }

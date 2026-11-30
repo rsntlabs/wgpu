@@ -110,7 +110,7 @@ fn cuda_multidimensional_parameters_cli_rejects_invalid_rows_and_unsupported_tem
         "__device__ void f(int values[][-1]){ } __global__ void kernel(){}",
         "__device__ void f(int *values[2][3]){ } __global__ void kernel(){}",
         "__device__ void f(int &values[2][3]){ } __global__ void kernel(){}",
-        "template<class T,int N,int M> __device__ int f(T values[][N][M]){return 1;} __global__ void kernel(){}",
+        "template<class T,int N,int M> __device__ int f(T values[][N][M+0]){return 1;} __global__ void kernel(){}",
         "template<int N> __global__ void kernel(int values[][N]){}",
         "struct R{int x[2];}; __global__ void kernel(R value){}",
     ] {

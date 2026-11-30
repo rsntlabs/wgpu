@@ -124,7 +124,7 @@ fn cuda_dependent_row_elements_reject_conflicting_deduction_and_unsupported_shap
         "template<class T> __device__ void f(T(*)[3]){}__global__ void kernel(){long a[1][3]{};f<long long>(a);}",
         "template<class T> __device__ void f(T(*)[3]){}__global__ void kernel(){const int a[2][3]{};f<int>(a);}",
         "template<class T> __device__ void f(T(*const rows)[3]){rows=nullptr;}__global__ void kernel(){int a[2][3]{};f(a);}",
-        "template<class T,int N,int M> __device__ void f(T(*)[N][M]){}__global__ void kernel(){}",
+        "template<class T,int N,int M> __device__ void f(T(*)[N][M+0]){}__global__ void kernel(){}",
         "template<class T,int N> __device__ void f(T(*)[N+1]){}__global__ void kernel(){}",
         "template<class T> __device__ void f(T(*)[sizeof(T)]){}__global__ void kernel(){}",
     ] {reject(source);}

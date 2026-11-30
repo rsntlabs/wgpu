@@ -150,10 +150,8 @@ fn cuda_dependent_inner_axis_preserves_crossed_ambiguity_and_selected_array_type
 }
 
 #[test]
-fn cuda_dependent_inner_axis_still_rejects_multiple_symbolic_extents_and_expressions() {
+fn cuda_dependent_inner_axis_still_rejects_dependent_expressions() {
     for source in [
-        "template<class T,int N,int M> __device__ void f(T(*)[2][N][M]){}__global__ void kernel(){}",
-        "template<class T,int N,int M> __device__ void f(T(*)[N][2][M]){}__global__ void kernel(){}",
         "template<class T,int N> __device__ void f(T(*)[2][N+1][3]){}__global__ void kernel(){}",
         "template<class T,int N> __device__ void f(T(*)[2][(N)][3]){}__global__ void kernel(){}",
     ] {

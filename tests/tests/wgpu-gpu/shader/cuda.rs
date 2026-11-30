@@ -45,6 +45,7 @@ mod default_arguments;
 mod default_template_arguments;
 mod dependent_inner_axis_runtime;
 mod dependent_integral_defaults;
+mod dependent_multi_axis_runtime;
 mod dependent_multirank_rows_runtime;
 mod dependent_row_elements_runtime;
 mod dependent_row_tail_bounds_runtime;
@@ -476,6 +477,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_GROUPED_ROW_PARAMETERS_RUNTIME,
         CUDA_GROUPED_TEMPLATE_ROW_PARAMETERS_RUNTIME,
         CUDA_DEPENDENT_INNER_AXIS_RUNTIME,
+        CUDA_DEPENDENT_MULTI_AXIS_RUNTIME,
         CUDA_DEPENDENT_ROW_ELEMENTS_RUNTIME,
         CUDA_DEPENDENT_ROW_TAIL_BOUNDS_RUNTIME,
         CUDA_DEPENDENT_MULTIRANK_ROWS_RUNTIME,
@@ -1805,6 +1807,10 @@ static CUDA_GROUPED_TEMPLATE_ROW_PARAMETERS_RUNTIME: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_DEPENDENT_INNER_AXIS_RUNTIME: GpuTestConfiguration =
     configuration(dependent_inner_axis_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_DEPENDENT_MULTI_AXIS_RUNTIME: GpuTestConfiguration =
+    configuration(dependent_multi_axis_runtime::cases);
 
 #[apply(gpu_test!)]
 static CUDA_DEPENDENT_ROW_ELEMENTS_RUNTIME: GpuTestConfiguration =
