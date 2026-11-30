@@ -90,6 +90,7 @@ impl Parser<'_> {
                         return Ok(None);
                     };
                     match axis {
+                        ArrayExtent::Expression(_) => return Ok(None),
                         ArrayExtent::Fixed(expected) if expected != extent => return Ok(None),
                         ArrayExtent::Parameter(parameter)
                             if parameter as usize >= explicit.len() =>
@@ -464,6 +465,7 @@ fn match_pattern(
                 PatternTerm::Extent(actual_extent),
             ),
             ArrayExtent::Fixed(_) => extent == actual_extent,
+            ArrayExtent::Expression(_) => false,
         };
         if !extent_matches {
             return false;

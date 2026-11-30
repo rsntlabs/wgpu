@@ -174,12 +174,11 @@ fn cuda_multiple_dependent_axes_preserve_crossed_shape_ambiguity_and_array_diagn
 }
 
 #[test]
-fn cuda_multiple_dependent_axes_keep_dependent_expressions_unsupported() {
+fn cuda_multiple_dependent_axes_keep_device_dependent_expressions_unsupported() {
     for source in [
         "template<class T,int N,int M> __device__ void f(T(*)[N+1][M]){}__global__ void kernel(){}",
         "template<class T,int N,int M> __device__ void f(T(*)[N][M+1]){}__global__ void kernel(){}",
         "template<class T,int N,int M> __device__ void f(T(*)[N][(M)]){}__global__ void kernel(){}",
-        "template<class T,int N,int M> __global__ void f(T values[][N][N+M]){}template __global__ void f<int,2,3>(int[][2][5]);",
     ] {
         reject(source, None);
     }

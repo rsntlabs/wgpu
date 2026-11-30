@@ -1,4 +1,5 @@
 mod deduction;
+mod extent_expressions;
 
 use core::num::NonZeroU32;
 
@@ -7,6 +8,7 @@ use super::functions::{
     ArgumentConversion, FunctionCandidate, FunctionHeader, OverloadResolution, ReturnType,
 };
 use super::*;
+use extent_expressions::ExtentExpressionTerm;
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 enum TemplateValue {
@@ -137,6 +139,7 @@ enum PatternType {
 enum ArrayExtent {
     Fixed(NonZeroU32),
     Parameter(u32),
+    Expression(Handle<Vec<ExtentExpressionTerm>>),
 }
 
 impl ArrayExtent {
@@ -146,8 +149,22 @@ impl ArrayExtent {
             Self::Parameter(index) => {
                 statements::positive_array_extent(values[index as usize].literal())
             }
+            Self::Expression(_) => None,
         }
     }
+}
+
+#[derive(Clone, Copy, Eq, PartialEq)]
+enum TemplateArrayBounds {
+    Fixed,
+    Device,
+    Kernel,
+}
+
+enum ScannedArrayBound {
+    Fixed,
+    Dependent(Span),
+    Unterminated,
 }
 
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
@@ -266,6 +283,7 @@ enum PatternTerm {
 pub(super) struct Templates<'a> {
     declarations: Vec<FunctionTemplate<'a>>,
     array_shapes: crate::UniqueArena<TemplateArrayShape>,
+    extent_expressions: crate::UniqueArena<Vec<ExtentExpressionTerm>>,
     instances: Vec<Instance>,
     keys: FastHashMap<InstanceKey, usize>,
     pending: Vec<usize>,
@@ -954,7 +972,14 @@ impl<'a> Parser<'a> {
         let has_integral_parameter = parameters
             .iter()
             .any(|parameter| matches!(parameter.kind, TemplateParameterKind::Value(_)));
-        let signature = self.template_parameter_patterns(has_integral_parameter)?;
+        let bounds = if !has_integral_parameter {
+            TemplateArrayBounds::Fixed
+        } else if header.kind == FunctionKind::Kernel {
+            TemplateArrayBounds::Kernel
+        } else {
+            TemplateArrayBounds::Device
+        };
+        let signature = self.template_parameter_patterns(bounds)?;
         let defaults = core::mem::take(&mut self.function.defaults);
         if header.kind == FunctionKind::Kernel && !defaults.is_empty() {
             return self.fail("kernel template default arguments are unsupported");
@@ -1043,7 +1068,7 @@ impl<'a> Parser<'a> {
 
     fn template_parameter_patterns(
         &mut self,
-        has_integral_parameter: bool,
+        bounds: TemplateArrayBounds,
     ) -> Result<Vec<ParameterPattern>, ParseError> {
         self.lexer.expect_span(Token::Paren('('))?;
         let mut parameters = Vec::new();
@@ -1059,11 +1084,7 @@ impl<'a> Parser<'a> {
             let (name, pattern) = if declaration.grouped_declarator {
                 let prefix = self.grouped_row_pointer_declarator()?;
                 let element = declaration.ty.ty;
-                let ty = match self.template_row_pattern(
-                    element,
-                    declaration.type_span,
-                    has_integral_parameter,
-                )? {
+                let ty = match self.template_row_pattern(element, declaration.type_span, bounds)? {
                     Some(pattern) => pattern,
                     None => PatternType::Concrete(self.grouped_row_pointer_pointee(
                         element,
@@ -1097,10 +1118,7 @@ impl<'a> Parser<'a> {
                     self.skip_template_array_bound()?;
                     self.lexer.expect_span(Token::Paren(']'))?;
                 }
-                (
-                    name,
-                    self.parameter_pattern(declaration, is_array, has_integral_parameter)?,
-                )
+                (name, self.parameter_pattern(declaration, is_array, bounds)?)
             };
             if let Some((name, span)) = name {
                 self.bind_template_function_parameter(name, pattern, span)?;
@@ -1120,15 +1138,15 @@ impl<'a> Parser<'a> {
         &mut self,
         mut element: TypeSpecifier,
         type_span: Span,
-        has_integral_parameter: bool,
+        bounds: TemplateArrayBounds,
     ) -> Result<Option<PatternType>, ParseError> {
         let shape = if matches!(element, TypeSpecifier::TemplateParameter(_)) {
-            self.template_array_shape()?
+            self.template_array_shape(bounds)?
         } else {
-            if !has_integral_parameter {
+            if bounds == TemplateArrayBounds::Fixed {
                 return Ok(None);
             }
-            let Some((mut suffix, span)) = self.last_integral_array_bound()? else {
+            let Some((mut suffix, span)) = self.last_dependent_array_bound(bounds)? else {
                 return Ok(None);
             };
             if matches!(
@@ -1143,7 +1161,7 @@ impl<'a> Parser<'a> {
                 });
             }
             self.lexer = self.lexer.bounded(suffix.position());
-            let shape = self.template_array_shape()?;
+            let shape = self.template_array_shape(bounds)?;
             let has_suffix = suffix.peek()?.0 == Token::Paren('[');
             self.lexer = suffix;
             if has_suffix || matches!(element, TypeSpecifier::Array(_)) {
@@ -1158,38 +1176,70 @@ impl<'a> Parser<'a> {
         Ok(Some(PatternType::ArrayParameter { element, shape }))
     }
 
-    fn last_integral_array_bound(&mut self) -> Result<Option<(Lexer<'a>, Span)>, ParseError> {
-        let mut bounds = self.lexer.clone();
+    fn last_dependent_array_bound(
+        &mut self,
+        bounds: TemplateArrayBounds,
+    ) -> Result<Option<(Lexer<'a>, Span)>, ParseError> {
+        let mut lexer = self.lexer.clone();
         let mut last = None;
         for _ in 0..64 {
-            if !bounds.next_if(Token::Paren('['))? {
+            if !lexer.next_if(Token::Paren('['))? {
                 break;
             }
-            if let Some((end, _, span)) = self.direct_array_extent_parameter(bounds.clone())? {
+            if let Some((end, _, span)) = self.direct_array_extent_parameter(lexer.clone())? {
                 self.parameter_expansion_budget.charge_work(1, span)?;
-                bounds = end;
-                last = Some((bounds.clone(), span));
+                lexer = end;
+                last = Some((lexer.clone(), span));
                 continue;
             }
-            // Retained bounds may contain nested array type queries.
-            let mut depth = 1;
-            loop {
-                let (token, span) = bounds.next()?;
-                self.parameter_expansion_budget.charge_work(1, span)?;
-                match token {
-                    Token::Paren('[') => depth += 1,
-                    Token::Paren(']') => {
-                        depth -= 1;
-                        if depth == 0 {
-                            break;
-                        }
-                    }
-                    Token::End | Token::Separator(';') => return Ok(last),
-                    _ => {}
-                }
+            match self.scan_array_bound(&mut lexer, bounds)? {
+                ScannedArrayBound::Fixed => {}
+                ScannedArrayBound::Dependent(span) => last = Some((lexer.clone(), span)),
+                ScannedArrayBound::Unterminated => break,
             }
         }
         Ok(last)
+    }
+
+    fn scan_array_bound(
+        &mut self,
+        lexer: &mut Lexer<'a>,
+        bounds: TemplateArrayBounds,
+    ) -> Result<ScannedArrayBound, ParseError> {
+        let mut expression = bounds == TemplateArrayBounds::Kernel;
+        let mut parameter_span = None;
+        // Fixed bounds may contain nested array type queries.
+        let mut depth = 1;
+        loop {
+            let (token, span) = lexer.next()?;
+            self.parameter_expansion_budget.charge_work(1, span)?;
+            match token {
+                Token::Paren('[') => depth += 1,
+                Token::Paren(']') => {
+                    depth -= 1;
+                    if depth == 0 {
+                        return Ok(match parameter_span {
+                            Some(span) if expression => ScannedArrayBound::Dependent(span),
+                            _ => ScannedArrayBound::Fixed,
+                        });
+                    }
+                }
+                Token::End | Token::Separator(';') => return Ok(ScannedArrayBound::Unterminated),
+                _ => {}
+            }
+
+            if expression {
+                expression = extent_expressions::kernel_extent_token(token);
+                if let Token::Word(name) = token {
+                    match self.function.symbol_table.lookup(name) {
+                        Some(&Symbol::TemplateParameter { .. }) => {
+                            parameter_span.get_or_insert(span);
+                        }
+                        _ => expression = matches!(name, "true" | "false"),
+                    }
+                }
+            }
+        }
     }
 
     fn direct_array_extent_parameter(
@@ -1212,21 +1262,37 @@ impl<'a> Parser<'a> {
             .then_some((bounds, index, span)))
     }
 
-    fn template_array_extent(&mut self) -> Result<(ArrayExtent, Span), ParseError> {
-        if let Some((end, index, span)) = self.direct_array_extent_parameter(self.lexer.clone())? {
-            self.lexer = end;
-            return Ok((ArrayExtent::Parameter(index), span));
+    fn template_array_extent(
+        &mut self,
+        bounds: TemplateArrayBounds,
+    ) -> Result<(ArrayExtent, Span), ParseError> {
+        if bounds != TemplateArrayBounds::Fixed {
+            if let Some((end, index, span)) =
+                self.direct_array_extent_parameter(self.lexer.clone())?
+            {
+                self.lexer = end;
+                return Ok((ArrayExtent::Parameter(index), span));
+            }
+        }
+        if bounds == TemplateArrayBounds::Kernel {
+            let mut lexer = self.lexer.clone();
+            if let ScannedArrayBound::Dependent(span) = self.scan_array_bound(&mut lexer, bounds)? {
+                return Ok((self.kernel_extent_expression()?, span));
+            }
         }
         let (count, span) = self.array_size()?;
         self.lexer.expect_span(Token::Paren(']'))?;
         Ok((ArrayExtent::Fixed(count), span))
     }
 
-    fn template_array_shape(&mut self) -> Result<TemplateArrayShape, ParseError> {
+    fn template_array_shape(
+        &mut self,
+        bounds: TemplateArrayBounds,
+    ) -> Result<TemplateArrayShape, ParseError> {
         let span = self.lexer.expect_span(Token::Paren('['))?;
         self.prepare_parameter_bindings(span)?;
         self.parameter_expansion_budget.charge_work(1, span)?;
-        let (extent, _) = self.template_array_extent()?;
+        let (extent, _) = self.template_array_extent(bounds)?;
         let mut extents = Vec::new();
         while self.lexer.next_if(Token::Paren('['))? {
             if extents.len() == 63 {
@@ -1235,7 +1301,7 @@ impl<'a> Parser<'a> {
             self.parameter_expansion_budget.charge_work(2, span)?;
             self.parameter_expansion_budget
                 .charge_slice::<(ArrayExtent, Span)>(1, span)?;
-            extents.push(self.template_array_extent()?);
+            extents.push(self.template_array_extent(bounds)?);
         }
         let rank = 1 + extents.len() as u8;
         let mut tail = None;
@@ -1262,7 +1328,7 @@ impl<'a> Parser<'a> {
         &mut self,
         declaration: signatures::ParameterType,
         is_array: bool,
-        has_integral_parameter: bool,
+        bounds: TemplateArrayBounds,
     ) -> Result<ParameterPattern, ParseError> {
         let signatures::ParameterType {
             ty,
@@ -1287,9 +1353,7 @@ impl<'a> Parser<'a> {
         }
         let has_inner_bounds = is_array && self.lexer.peek()?.0 == Token::Paren('[');
         if has_inner_bounds {
-            if let Some(pattern) =
-                self.template_row_pattern(ty.ty, type_span, has_integral_parameter)?
-            {
+            if let Some(pattern) = self.template_row_pattern(ty.ty, type_span, bounds)? {
                 return Ok(ParameterPattern::Shader {
                     ty: pattern,
                     mode: ParameterMode::Pointer {

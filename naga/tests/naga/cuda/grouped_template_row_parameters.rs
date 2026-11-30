@@ -108,7 +108,6 @@ fn cuda_grouped_template_row_parameters_keep_dependent_inner_and_declarator_excl
     for source in [
         "template<class T,int N,int M> __device__ int f(T(*rows)[N][M+0]){return 1;}__global__ void kernel(){}",
         "template<int N> __device__ int f(int(*rows)[N+1]){return 1;}__global__ void kernel(){}",
-        "template<int N> __global__ void f(int(*rows)[N+1]){}",
         "template<class T> __device__ int f(int(*rows)[sizeof(T)]){return 1;}__global__ void kernel(){}",
         "template<int N> __device__ int f(int(*rows)[false?N:3]){return 1;}__global__ void kernel(){}",
         "template<int N> __device__ int f(int(*const rows)[3]){rows=nullptr;return N;}__global__ void kernel(){int rows[2][3]{};f<1>(rows);}",

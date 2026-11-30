@@ -1,0 +1,150 @@
+#version 310 es
+
+precision highp float;
+precision highp int;
+
+layout(local_size_x = 4, local_size_y = 1, local_size_z = 1) in;
+
+struct type_13 {
+    uint value;
+};
+layout(std430) readonly buffer type_15_block_0Compute { float _group_0_binding_0_cs[][5][3][3]; };
+
+layout(std430) buffer type_16_block_1Compute { float _group_0_binding_1_cs[][2]; };
+
+layout(std140) uniform type_13_block_2Compute { type_13 _group_0_binding_2_cs; };
+
+
+void main() {
+    uvec3 blockIdx_1 = gl_WorkGroupID;
+    uvec3 threadIdx_1 = gl_LocalInvocationID;
+    uint input_1[2] = uint[2](0u, 0u);
+    uint output_1[2] = uint[2](0u, 0u);
+    uint cursor_1 = 0u;
+    uint local_26[2] = uint[2](0u, 0u);
+    uint row_1[2] = uint[2](0u, 0u);
+    uint bytes_1 = 0u;
+    uint slice_bytes_1 = 0u;
+    uint local_27[2] = uint[2](0u, 0u);
+    uint local_28[2] = uint[2](0u, 0u);
+    uint local_29 = 0u;
+    uint local_30 = 0u;
+    uint local_31 = 0u;
+    uint local_32[2] = uint[2](0u, 0u);
+    uint local_33[2] = uint[2](0u, 0u);
+    uint local_34 = 0u;
+    uint local_35[2] = uint[2](0u, 0u);
+    uint local_36 = 0u;
+    uint local_37[2] = uint[2](0u, 0u);
+    uint local_38 = 0u;
+    uint local_39 = 0u;
+    uint local_40[2] = uint[2](0u, 0u);
+    uint local_41 = 0u;
+    uint local_42 = 0u;
+    uint local_43[2] = uint[2](0u, 0u);
+    uint local_44 = 0u;
+    uint local_45 = 0u;
+    uint local_46[2] = uint[2](0u, 0u);
+    uint local_47 = 0u;
+    uint local_48 = 0u;
+    uint local_49[2] = uint[2](0u, 0u);
+    uint local_50 = 0u;
+    uint local_51 = 0u;
+    input_1 = uint[2](0u, 0u);
+    input_1[0] = 2u;
+    input_1[1] = 0u;
+    output_1 = uint[2](0u, 0u);
+    output_1[0] = 3u;
+    output_1[1] = 0u;
+    uint count_2 = _group_0_binding_2_cs.value;
+    uint lane = ((blockIdx_1.x * 4u) + threadIdx_1.x);
+    if ((lane >= count_2)) {
+        return;
+    }
+    cursor_1 = lane;
+    uint _e25[2] = input_1;
+    local_26 = _e25;
+    uint _e27 = cursor_1;
+    cursor_1 = (_e27 + uint(1));
+    uint _e31[2] = local_26;
+    row_1 = _e31;
+    uint _e34 = row_1[1];
+    row_1[1] = (_e34 + _e27);
+    uint base = (1u + (lane * 3u));
+    bytes_1 = 180u;
+    slice_bytes_1 = 36u;
+    uint _e46[2] = row_1;
+    local_28 = _e46;
+    local_29 = uint(0);
+    local_30 = uint((((4 + 1) * 1) - 1));
+    local_31 = uint(((4 - 1) - 1));
+    uint _e69[2] = local_28;
+    local_37 = _e69;
+    uint _e71 = local_29;
+    uint _e73 = local_37[1];
+    local_37[1] = (_e73 + _e71);
+    uint _e77 = local_37[0];
+    local_38 = uint(_e77);
+    uint _e81 = local_37[1];
+    local_39 = uint(_e81);
+    uint _e84 = local_39;
+    uint _e87 = local_30;
+    uint _e89 = local_31;
+    float _e92 = _group_0_binding_0_cs[_e84][_e87][_e89][uint(2)];
+    uint _e94[2] = output_1;
+    local_27 = _e94;
+    uint _e98[2] = local_27;
+    local_40 = _e98;
+    uint _e101 = local_40[1];
+    local_40[1] = (_e101 + base);
+    uint _e105 = local_40[0];
+    local_41 = uint(_e105);
+    uint _e109 = local_40[1];
+    local_42 = uint(_e109);
+    uint _e112 = local_42;
+    _group_0_binding_1_cs[_e112][uint(0)] = _e92;
+    uint _e116 = cursor_1;
+    uint _e118[2] = output_1;
+    local_32 = _e118;
+    uint _e122[2] = local_32;
+    local_43 = _e122;
+    uint _e125 = local_43[1];
+    local_43[1] = (_e125 + base);
+    uint _e129 = local_43[0];
+    local_44 = uint(_e129);
+    uint _e133 = local_43[1];
+    local_45 = uint(_e133);
+    uint _e136 = local_45;
+    _group_0_binding_1_cs[_e136][uint(1)] = float(_e116);
+    uint _e139 = bytes_1;
+    uint _e141[2] = output_1;
+    local_33 = _e141;
+    local_34 = uint((base + 1u));
+    uint _e149[2] = local_33;
+    local_46 = _e149;
+    uint _e151 = local_34;
+    uint _e153 = local_46[1];
+    local_46[1] = (_e153 + _e151);
+    uint _e157 = local_46[0];
+    local_47 = uint(_e157);
+    uint _e161 = local_46[1];
+    local_48 = uint(_e161);
+    uint _e164 = local_48;
+    _group_0_binding_1_cs[_e164][uint(0)] = float(_e139);
+    uint _e167 = slice_bytes_1;
+    uint _e169[2] = output_1;
+    local_35 = _e169;
+    local_36 = uint((base + 1u));
+    uint _e177[2] = local_35;
+    local_49 = _e177;
+    uint _e179 = local_36;
+    uint _e181 = local_49[1];
+    local_49[1] = (_e181 + _e179);
+    uint _e185 = local_49[0];
+    local_50 = uint(_e185);
+    uint _e189 = local_49[1];
+    local_51 = uint(_e189);
+    uint _e192 = local_51;
+    _group_0_binding_1_cs[_e192][uint(1)] = float(_e167);
+}
+

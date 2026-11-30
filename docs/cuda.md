@@ -1206,6 +1206,12 @@ must be evaluable at declaration. A kernel instantiation supplies the
 dependent bounds through explicit or defaulted template arguments. Its
 concrete parameter type must match the resulting row type.
 
+Kernel templates also accept arithmetic and bitwise expressions in retained
+bounds, such as `T (*rows)[(N+1)*M][N-M]`. These expressions can use integral
+template parameters, integral literals, and parentheses. Instantiation
+evaluates them after substituting the template arguments and checks that each
+result is a positive array extent.
+
 Device templates can deduce dependent bounds from row arguments.
 For example, a helper taking `const T (*rows)[N][3][N]` or
 `const T rows[][N][3][N]` deduces `T = int` and `N = 2` from an `int[2][3][2]`

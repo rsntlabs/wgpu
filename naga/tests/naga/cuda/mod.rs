@@ -657,3 +657,5 @@ mod dependent_row_tail_bounds;
 mod dependent_inner_axis;
 
 mod multiple_dependent_axes;
+
+mod kernel_dependent_extent_expressions;

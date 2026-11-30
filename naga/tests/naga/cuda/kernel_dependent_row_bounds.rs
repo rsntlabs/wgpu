@@ -133,9 +133,6 @@ fn cuda_kernel_dependent_row_bounds_reject_dependent_expressions_and_runtime_bou
     for source in [
         "template<int N> __device__ int f(int(*rows)[N+1]){return N;}__global__ void kernel(){}",
         "template<class T,int N> __device__ int f(T rows[][N+1]){return N;}__global__ void kernel(){}",
-        "template<int N> __global__ void f(int(*rows)[N+1]){}__global__ void kernel(){}",
-        "template<int N> __global__ void f(int(*rows)[(N)]){}__global__ void kernel(){}",
-        "template<int N,int M> __global__ void f(int(*rows)[N][M+0]){}__global__ void kernel(){}",
         "template<int N> __global__ void f(int(*rows)[false?N:3]){}__global__ void kernel(){}",
         "template<int N> __global__ void f(int count,int(*rows)[count]){}__global__ void kernel(){}",
     ] {reject(source);}
