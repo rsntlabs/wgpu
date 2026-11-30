@@ -147,7 +147,7 @@ fn cuda_dependent_multirank_rows_reject_mismatched_order_repeats_and_nonfixed_bo
         "template<class T> __device__ void f(T(*)[2][3],T){}__global__ void kernel(){const int a[2][2][3]{};f(a,1);}",
         "template<class T> __device__ void f(T(*)[2][3]){}__global__ void kernel(){int a[2][3][2]{};f(a);}",
         "template<class T> __device__ void f(T(*)[2][3]){}__global__ void kernel(){const int a[2][2][3]{};f<int>(a);}",
-        "template<class T,int N> __device__ void f(T(*)[2][N]){}__global__ void kernel(){}",
+        "template<class T,int N,int M> __device__ void f(T(*)[N][M]){}__global__ void kernel(){}",
         "template<class T> __device__ void f(T(*)[2][]){}__global__ void kernel(){}",
         "template<class T> __device__ void f(T(*)[0][3]){}__global__ void kernel(){}",
         "template<class T> __device__ int f(T(*)[2][3],T){return 1;}template<class U> __device__ int f(int(*)[2][3],U){return 2;}__global__ void kernel(){int a[2][2][3]{};f(a,1);}",

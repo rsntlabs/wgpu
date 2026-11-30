@@ -1,0 +1,332 @@
+struct type_13 {
+    uint value;
+    int _end_pad_0;
+    int _end_pad_1;
+    int _end_pad_2;
+};
+
+ByteAddressBuffer input_2 : register(t0);
+RWByteAddressBuffer output_2 : register(u1);
+cbuffer count : register(b2) { type_13 count; }
+ByteAddressBuffer input_3 : register(t0);
+RWByteAddressBuffer output_3 : register(u1);
+cbuffer count_1 : register(b2) { type_13 count_1; }
+
+typedef uint ret_ZeroValuearray2_uint_[2];
+ret_ZeroValuearray2_uint_ ZeroValuearray2_uint_() {
+    return (uint[2])0;
+}
+
+uint ZeroValueuint() {
+    return (uint)0;
+}
+
+int ZeroValueint() {
+    return (int)0;
+}
+
+[numthreads(4, 1, 1)]
+void inner_axis_rows_int_3_(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
+{
+    uint input[2] = (uint[2])0;
+    uint output[2] = (uint[2])0;
+    uint cursor = (uint)0;
+    uint local[2] = (uint[2])0;
+    uint bytes = (uint)0;
+    uint local_1[2] = (uint[2])0;
+    uint local_2[2] = (uint[2])0;
+    uint local_3[2] = (uint[2])0;
+    uint local_4 = (uint)0;
+    uint local_5[2] = (uint[2])0;
+    int local_6 = (int)0;
+    uint local_7[2] = (uint[2])0;
+    uint local_8 = (uint)0;
+    uint rows[2] = (uint[2])0;
+    uint local_9[2] = (uint[2])0;
+    uint local_10 = (uint)0;
+    uint local_11 = (uint)0;
+    uint local_12 = (uint)0;
+    uint local_13 = (uint)0;
+    int local_14 = (int)0;
+    uint rows_1[2] = (uint[2])0;
+    uint local_15[2] = (uint[2])0;
+    uint local_16 = (uint)0;
+    uint local_17 = (uint)0;
+    uint local_18[2] = (uint[2])0;
+    uint local_19 = (uint)0;
+    uint local_20 = (uint)0;
+    uint local_21[2] = (uint[2])0;
+    uint local_22 = (uint)0;
+    uint local_23 = (uint)0;
+    uint local_24[2] = (uint[2])0;
+    uint local_25 = (uint)0;
+    uint local_26 = (uint)0;
+    uint local_27[2] = (uint[2])0;
+    uint local_28 = (uint)0;
+    uint local_29 = (uint)0;
+
+    input = ZeroValuearray2_uint_();
+    input[0] = 2u;
+    input[1] = 0u;
+    output = ZeroValuearray2_uint_();
+    output[0] = 3u;
+    output[1] = 0u;
+    uint count_2 = count.value;
+    uint lane = ((blockIdx.x * 4u) + threadIdx.x);
+    if ((lane >= count_2)) {
+        return;
+    }
+    cursor = lane;
+    uint _e25[2] = input;
+    local = _e25;
+    uint _e27 = cursor;
+    cursor = (_e27 + uint(int(1)));
+    local_10 = ZeroValueuint();
+    local_11 = ZeroValueuint();
+    local_12 = ZeroValueuint();
+    local_13 = ZeroValueuint();
+    local_14 = ZeroValueint();
+    uint _e41[2] = local;
+    rows = _e41;
+    uint _e44 = rows[1];
+    rows[1] = (_e44 + _e27);
+    uint _e48[2] = rows;
+    local_9 = _e48;
+    local_10 = uint(int(0));
+    local_11 = uint(int(1));
+    local_12 = uint(asint(asuint(int(3)) - asuint(int(1))));
+    local_13 = uint(int(2));
+    uint _e64[2] = local_9;
+    local_15 = _e64;
+    uint _e66 = local_10;
+    uint _e68 = local_15[1];
+    local_15[1] = (_e68 + _e66);
+    uint _e72 = local_15[0];
+    local_16 = uint(_e72);
+    uint _e76 = local_15[1];
+    local_17 = uint(_e76);
+    uint _e79 = local_17;
+    uint _e82 = local_11;
+    uint _e84 = local_12;
+    uint _e86 = local_13;
+    int _e88 = asint(input_2.Load(_e86*4+_e84*12+_e82*36+_e79*72));
+    local_14 = _e88;
+    int sample_ = local_14;
+    uint base = (1u + (lane * 3u));
+    bytes = 72u;
+    uint _e98[2] = output;
+    local_1 = _e98;
+    uint _e102[2] = local_1;
+    local_18 = _e102;
+    uint _e105 = local_18[1];
+    local_18[1] = (_e105 + base);
+    uint _e109 = local_18[0];
+    local_19 = uint(_e109);
+    uint _e113 = local_18[1];
+    local_20 = uint(_e113);
+    uint _e116 = local_20;
+    output_2.Store(uint(int(0))*4+_e116*8, asuint(sample_));
+    uint _e120 = cursor;
+    uint _e122[2] = output;
+    local_2 = _e122;
+    uint _e126[2] = local_2;
+    local_21 = _e126;
+    uint _e129 = local_21[1];
+    local_21[1] = (_e129 + base);
+    uint _e133 = local_21[0];
+    local_22 = uint(_e133);
+    uint _e137 = local_21[1];
+    local_23 = uint(_e137);
+    uint _e140 = local_23;
+    output_2.Store(uint(int(1))*4+_e140*8, asuint(int(_e120)));
+    uint _e143[2] = input;
+    local_5 = _e143;
+    uint _e145[2] = local_5;
+    rows_1 = _e145;
+    local_6 = int(3);
+    int _e149 = local_6;
+    uint _e150[2] = output;
+    local_3 = _e150;
+    local_4 = uint((base + 1u));
+    uint _e158[2] = local_3;
+    local_24 = _e158;
+    uint _e160 = local_4;
+    uint _e162 = local_24[1];
+    local_24[1] = (_e162 + _e160);
+    uint _e166 = local_24[0];
+    local_25 = uint(_e166);
+    uint _e170 = local_24[1];
+    local_26 = uint(_e170);
+    uint _e173 = local_26;
+    output_2.Store(uint(int(0))*4+_e173*8, asuint(_e149));
+    uint _e176 = bytes;
+    uint _e178[2] = output;
+    local_7 = _e178;
+    local_8 = uint((base + 1u));
+    uint _e186[2] = local_7;
+    local_27 = _e186;
+    uint _e188 = local_8;
+    uint _e190 = local_27[1];
+    local_27[1] = (_e190 + _e188);
+    uint _e194 = local_27[0];
+    local_28 = uint(_e194);
+    uint _e198 = local_27[1];
+    local_29 = uint(_e198);
+    uint _e201 = local_29;
+    output_2.Store(uint(int(1))*4+_e201*8, asuint(int(_e176)));
+}
+
+float ZeroValuefloat() {
+    return (float)0;
+}
+
+[numthreads(4, 1, 1)]
+void inner_axis_rows_float_4_(uint3 blockIdx_1 : SV_GroupID, uint3 threadIdx_1 : SV_GroupThreadID)
+{
+    uint input_1[2] = (uint[2])0;
+    uint output_1[2] = (uint[2])0;
+    uint cursor_1 = (uint)0;
+    uint local_30[2] = (uint[2])0;
+    uint bytes_1 = (uint)0;
+    uint local_31[2] = (uint[2])0;
+    uint local_32[2] = (uint[2])0;
+    uint local_33[2] = (uint[2])0;
+    uint local_34 = (uint)0;
+    uint local_35[2] = (uint[2])0;
+    int local_36 = (int)0;
+    uint local_37[2] = (uint[2])0;
+    uint local_38 = (uint)0;
+    uint rows_2[2] = (uint[2])0;
+    uint local_39[2] = (uint[2])0;
+    uint local_40 = (uint)0;
+    uint local_41 = (uint)0;
+    uint local_42 = (uint)0;
+    uint local_43 = (uint)0;
+    float local_44 = (float)0;
+    uint rows_3[2] = (uint[2])0;
+    uint local_45[2] = (uint[2])0;
+    uint local_46 = (uint)0;
+    uint local_47 = (uint)0;
+    uint local_48[2] = (uint[2])0;
+    uint local_49 = (uint)0;
+    uint local_50 = (uint)0;
+    uint local_51[2] = (uint[2])0;
+    uint local_52 = (uint)0;
+    uint local_53 = (uint)0;
+    uint local_54[2] = (uint[2])0;
+    uint local_55 = (uint)0;
+    uint local_56 = (uint)0;
+    uint local_57[2] = (uint[2])0;
+    uint local_58 = (uint)0;
+    uint local_59 = (uint)0;
+
+    input_1 = ZeroValuearray2_uint_();
+    input_1[0] = 2u;
+    input_1[1] = 0u;
+    output_1 = ZeroValuearray2_uint_();
+    output_1[0] = 3u;
+    output_1[1] = 0u;
+    uint count_3 = count_1.value;
+    uint lane_1 = ((blockIdx_1.x * 4u) + threadIdx_1.x);
+    if ((lane_1 >= count_3)) {
+        return;
+    }
+    cursor_1 = lane_1;
+    uint _e25[2] = input_1;
+    local_30 = _e25;
+    uint _e27 = cursor_1;
+    cursor_1 = (_e27 + uint(int(1)));
+    local_40 = ZeroValueuint();
+    local_41 = ZeroValueuint();
+    local_42 = ZeroValueuint();
+    local_43 = ZeroValueuint();
+    local_44 = ZeroValuefloat();
+    uint _e41[2] = local_30;
+    rows_2 = _e41;
+    uint _e44 = rows_2[1];
+    rows_2[1] = (_e44 + _e27);
+    uint _e48[2] = rows_2;
+    local_39 = _e48;
+    local_40 = uint(int(0));
+    local_41 = uint(int(1));
+    local_42 = uint(asint(asuint(int(4)) - asuint(int(1))));
+    local_43 = uint(int(2));
+    uint _e64[2] = local_39;
+    local_45 = _e64;
+    uint _e66 = local_40;
+    uint _e68 = local_45[1];
+    local_45[1] = (_e68 + _e66);
+    uint _e72 = local_45[0];
+    local_46 = uint(_e72);
+    uint _e76 = local_45[1];
+    local_47 = uint(_e76);
+    uint _e79 = local_47;
+    uint _e82 = local_41;
+    uint _e84 = local_42;
+    uint _e86 = local_43;
+    float _e88 = asfloat(input_3.Load(_e86*4+_e84*12+_e82*48+_e79*96));
+    local_44 = _e88;
+    float sample_1 = local_44;
+    uint base_1 = (1u + (lane_1 * 3u));
+    bytes_1 = 96u;
+    uint _e98[2] = output_1;
+    local_31 = _e98;
+    uint _e102[2] = local_31;
+    local_48 = _e102;
+    uint _e105 = local_48[1];
+    local_48[1] = (_e105 + base_1);
+    uint _e109 = local_48[0];
+    local_49 = uint(_e109);
+    uint _e113 = local_48[1];
+    local_50 = uint(_e113);
+    uint _e116 = local_50;
+    output_3.Store(uint(int(0))*4+_e116*8, asuint(sample_1));
+    uint _e120 = cursor_1;
+    uint _e122[2] = output_1;
+    local_32 = _e122;
+    uint _e126[2] = local_32;
+    local_51 = _e126;
+    uint _e129 = local_51[1];
+    local_51[1] = (_e129 + base_1);
+    uint _e133 = local_51[0];
+    local_52 = uint(_e133);
+    uint _e137 = local_51[1];
+    local_53 = uint(_e137);
+    uint _e140 = local_53;
+    output_3.Store(uint(int(1))*4+_e140*8, asuint(float(_e120)));
+    uint _e143[2] = input_1;
+    local_35 = _e143;
+    uint _e145[2] = local_35;
+    rows_3 = _e145;
+    local_36 = int(4);
+    int _e149 = local_36;
+    uint _e151[2] = output_1;
+    local_33 = _e151;
+    local_34 = uint((base_1 + 1u));
+    uint _e159[2] = local_33;
+    local_54 = _e159;
+    uint _e161 = local_34;
+    uint _e163 = local_54[1];
+    local_54[1] = (_e163 + _e161);
+    uint _e167 = local_54[0];
+    local_55 = uint(_e167);
+    uint _e171 = local_54[1];
+    local_56 = uint(_e171);
+    uint _e174 = local_56;
+    output_3.Store(uint(int(0))*4+_e174*8, asuint(float(_e149)));
+    uint _e177 = bytes_1;
+    uint _e179[2] = output_1;
+    local_37 = _e179;
+    local_38 = uint((base_1 + 1u));
+    uint _e187[2] = local_37;
+    local_57 = _e187;
+    uint _e189 = local_38;
+    uint _e191 = local_57[1];
+    local_57[1] = (_e191 + _e189);
+    uint _e195 = local_57[0];
+    local_58 = uint(_e195);
+    uint _e199 = local_57[1];
+    local_59 = uint(_e199);
+    uint _e202 = local_59;
+    output_3.Store(uint(int(1))*4+_e202*8, asuint(float(_e177)));
+}

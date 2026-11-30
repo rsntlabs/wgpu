@@ -53,6 +53,7 @@ impl Parser<'_> {
             if let PatternType::IntegralArrayParameter {
                 element,
                 extent_parameter,
+                prefix,
                 suffix,
             } = ty
             {
@@ -69,22 +70,37 @@ impl Parser<'_> {
                 if !deduce_extent && element_parameter.is_none() {
                     continue;
                 }
+                let prefix = prefix.map(|shape| self.templates.array_shapes[shape]);
                 let suffix = suffix
                     .filter(|_| element_parameter.is_some())
                     .map(|shape| self.templates.array_shapes[shape]);
                 self.parameter_expansion_budget.charge_work(
                     1 + usize::from(element_parameter.is_some())
+                        + prefix.map_or(0, |shape| usize::from(shape.rank))
                         + suffix.map_or(0, |shape| usize::from(shape.rank)),
                     span,
                 )?;
                 let Some(pointer) = argument.pointer_type(&self.module) else {
                     return Ok(None);
                 };
+                let peel_shape = |base, shape: Option<FixedArrayShape>| {
+                    shape.map_or(Some(base), |shape| {
+                        fixed_array_base(
+                            &self.module.types,
+                            &self.templates.array_shapes,
+                            base,
+                            shape,
+                        )
+                    })
+                };
+                let Some(row) = peel_shape(pointer.pointee, prefix) else {
+                    return Ok(None);
+                };
                 let TypeInner::Array {
                     base,
                     size: ArraySize::Constant(extent),
                     ..
-                } = self.module.types[pointer.pointee].inner
+                } = self.module.types[row].inner
                 else {
                     return Ok(None);
                 };
@@ -106,18 +122,8 @@ impl Parser<'_> {
                     let ParameterMode::Pointer { qualifiers } = mode else {
                         return Ok(None);
                     };
-                    let base = if let Some(shape) = suffix {
-                        let Some(base) = fixed_array_base(
-                            &self.module.types,
-                            &self.templates.array_shapes,
-                            base,
-                            shape,
-                        ) else {
-                            return Ok(None);
-                        };
-                        base
-                    } else {
-                        base
+                    let Some(base) = peel_shape(base, suffix) else {
+                        return Ok(None);
                     };
                     let value = self.deduced_pointee_type(
                         base,
@@ -453,12 +459,92 @@ const fn element_pattern(
     }
 }
 
+fn split_array_pattern_axis(
+    parser: &Parser<'_>,
+    term: PatternTerm,
+    peel_concrete: bool,
+) -> Option<(PatternTerm, PatternTerm)> {
+    let PatternTerm::Type { ty, qualifiers } = term else {
+        return None;
+    };
+    let (extent, ty) = match ty {
+        PatternType::ArrayParameter { parameter, shape } => (
+            PatternTerm::ExtentValue(shape.extent),
+            match shape.next(&parser.templates.array_shapes) {
+                Some(shape) => PatternType::ArrayParameter { parameter, shape },
+                None => PatternType::Parameter(parameter),
+            },
+        ),
+        PatternType::IntegralArrayParameter {
+            element,
+            extent_parameter,
+            prefix,
+            suffix,
+        } => {
+            let Some(prefix) = prefix else {
+                return Some((
+                    PatternTerm::ExtentParameter(extent_parameter),
+                    element_pattern(
+                        element,
+                        suffix.map(|shape| parser.templates.array_shapes[shape]),
+                        qualifiers,
+                    ),
+                ));
+            };
+            let shape = parser.templates.array_shapes[prefix];
+            (
+                PatternTerm::ExtentValue(shape.extent),
+                PatternType::IntegralArrayParameter {
+                    element,
+                    extent_parameter,
+                    prefix: shape.tail,
+                    suffix,
+                },
+            )
+        }
+        PatternType::Concrete(row) if peel_concrete => {
+            let TypeInner::Array {
+                base,
+                size: ArraySize::Constant(extent),
+                ..
+            } = parser.module.types[row].inner
+            else {
+                return None;
+            };
+            (
+                PatternTerm::ExtentValue(extent),
+                PatternType::Concrete(base),
+            )
+        }
+        _ => return None,
+    };
+    Some((extent, PatternTerm::Type { ty, qualifiers }))
+}
+
 fn match_pattern(
     parser: &Parser<'_>,
-    formal: PatternTerm,
-    actual: PatternTerm,
+    mut formal: PatternTerm,
+    mut actual: PatternTerm,
     bindings: &mut [Option<PatternTerm>],
 ) -> bool {
+    // A concrete formal leaf is compared as a whole, even if it is an array alias.
+    while let Some((extent, formal_tail)) = split_array_pattern_axis(parser, formal, false) {
+        let Some((actual_extent, actual_tail)) = split_array_pattern_axis(parser, actual, true)
+        else {
+            return false;
+        };
+        let extent_matches = match extent {
+            PatternTerm::ExtentParameter(parameter) => {
+                bind_pattern(parser, &mut bindings[parameter as usize], actual_extent)
+            }
+            _ => extent == actual_extent,
+        };
+        if !extent_matches {
+            return false;
+        }
+        formal = formal_tail;
+        actual = actual_tail;
+    }
     match formal {
         PatternTerm::ThreadBlock => actual == PatternTerm::ThreadBlock,
         PatternTerm::Type {
@@ -484,134 +570,6 @@ fn match_pattern(
                 _ => return false,
             };
             bind_pattern(parser, &mut bindings[parameter as usize], value)
-        }
-        PatternTerm::Type {
-            ty:
-                PatternType::IntegralArrayParameter {
-                    element,
-                    extent_parameter,
-                    suffix,
-                },
-            qualifiers,
-        } => {
-            let PatternTerm::Type {
-                ty: actual,
-                qualifiers: actual_qualifiers,
-            } = actual
-            else {
-                return false;
-            };
-            let (actual_element, bound) = match actual {
-                PatternType::IntegralArrayParameter {
-                    element: actual_element,
-                    extent_parameter,
-                    suffix,
-                } => (
-                    element_pattern(
-                        actual_element,
-                        suffix.map(|shape| parser.templates.array_shapes[shape]),
-                        actual_qualifiers,
-                    ),
-                    PatternTerm::ExtentParameter(extent_parameter),
-                ),
-                PatternType::Concrete(row) => {
-                    let TypeInner::Array {
-                        base,
-                        size: ArraySize::Constant(extent),
-                        ..
-                    } = parser.module.types[row].inner
-                    else {
-                        return false;
-                    };
-                    (
-                        PatternTerm::Type {
-                            ty: PatternType::Concrete(base),
-                            qualifiers: actual_qualifiers,
-                        },
-                        PatternTerm::ExtentValue(extent),
-                    )
-                }
-                PatternType::ArrayParameter { parameter, shape } => (
-                    PatternTerm::Type {
-                        ty: match shape.next(&parser.templates.array_shapes) {
-                            Some(shape) => PatternType::ArrayParameter { parameter, shape },
-                            None => PatternType::Parameter(parameter),
-                        },
-                        qualifiers: actual_qualifiers,
-                    },
-                    PatternTerm::ExtentValue(shape.extent),
-                ),
-                _ => return false,
-            };
-            bind_pattern(parser, &mut bindings[extent_parameter as usize], bound)
-                && match_pattern(
-                    parser,
-                    element_pattern(
-                        element,
-                        suffix.map(|shape| parser.templates.array_shapes[shape]),
-                        qualifiers,
-                    ),
-                    actual_element,
-                    bindings,
-                )
-        }
-        PatternTerm::Type {
-            ty:
-                PatternType::ArrayParameter {
-                    parameter,
-                    mut shape,
-                },
-            qualifiers,
-        } => {
-            let PatternTerm::Type {
-                ty: mut actual,
-                qualifiers: actual_qualifiers,
-            } = actual
-            else {
-                return false;
-            };
-            loop {
-                actual = match actual {
-                    PatternType::ArrayParameter {
-                        parameter,
-                        shape: actual_shape,
-                    } if shape.extent == actual_shape.extent => {
-                        match actual_shape.next(&parser.templates.array_shapes) {
-                            Some(shape) => PatternType::ArrayParameter { parameter, shape },
-                            None => PatternType::Parameter(parameter),
-                        }
-                    }
-                    PatternType::Concrete(row) => {
-                        let Some(base) = fixed_array_base(
-                            &parser.module.types,
-                            &parser.templates.array_shapes,
-                            row,
-                            shape,
-                        ) else {
-                            return false;
-                        };
-                        actual = PatternType::Concrete(base);
-                        break;
-                    }
-                    _ => return false,
-                };
-                let Some(next) = shape.next(&parser.templates.array_shapes) else {
-                    break;
-                };
-                shape = next;
-            }
-            match_pattern(
-                parser,
-                PatternTerm::Type {
-                    ty: PatternType::Parameter(parameter),
-                    qualifiers,
-                },
-                PatternTerm::Type {
-                    ty: actual,
-                    qualifiers: actual_qualifiers,
-                },
-                bindings,
-            )
         }
         PatternTerm::Type { .. }
         | PatternTerm::SourceType { .. }

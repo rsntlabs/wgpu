@@ -1201,15 +1201,15 @@ The element type may be a template parameter as in `T (*rows)[2][3]` or
 matching the retained dimensions. Explicit kernel instantiations supply `T`
 in the template argument list. The retained shape supports up to 64 dimensions.
 
-The first retained bound may directly name an integral template parameter, as
-in `int (*rows)[N]` or `T rows[][N][3]`. Any subsequent retained bounds must
+One retained bound may directly name an integral template parameter, as in
+`int (*rows)[N]` or `T rows[][2][N][3]`. All other retained bounds must
 be evaluable at declaration. A kernel instantiation supplies the bound
 through an explicit or defaulted template argument. Its concrete parameter
 type must match the resulting row type.
 
-Device templates can deduce the first retained bound from a row argument.
-For example, a helper taking `const T (*rows)[N][3]` or
-`const T rows[][N][3]` deduces `T = int` and `N = 2` from an `int[2][3]`
+Device templates can deduce the dependent bound from a row argument.
+For example, a helper taking `const T (*rows)[2][N][3]` or
+`const T rows[][2][N][3]` deduces `T = int` and `N = 4` from an `int[2][4][3]`
 row. Repeated uses of a template parameter must agree across arguments. An
 explicit element type or bound must match the corresponding part of the row.
 

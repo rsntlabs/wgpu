@@ -163,7 +163,7 @@ fn cuda_kernel_template_fixed_rows_reject_wrong_explicit_inner_shape_or_cv() {
 #[test]
 fn cuda_kernel_template_fixed_rows_keep_dependent_and_incomplete_inner_types_unsupported() {
     for source in [
-        "template<class T,int N> __global__ void tile_rows(T values[][2][N]){}template __global__ void tile_rows<int,3>(int[][2][3]);",
+        "template<class T,int N,int M> __global__ void tile_rows(T values[][N][M]){}template __global__ void tile_rows<int,2,3>(int[][2][3]);",
         "template<int Width> __global__ void tile_rows(int values[][Width+1]){}",
         "template<int Tag> __global__ void tile_rows(int values[][]){}",
         "template<int Tag> __global__ void tile_rows(int values[][0]){}",
