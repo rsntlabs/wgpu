@@ -131,7 +131,7 @@ fn cuda_kernel_dependent_row_bounds_reject_invalid_explicit_extents_cv_and_dupli
 #[test]
 fn cuda_kernel_dependent_row_bounds_do_not_add_device_deduction_or_bound_expressions() {
     for source in [
-        "template<int N> __device__ int f(int(*rows)[N]){return N;}__global__ void kernel(){}",
+        "template<int N> __device__ int f(int(*rows)[N+1]){return N;}__global__ void kernel(){}",
         "template<class T,int N> __device__ int f(T rows[][N]){return N;}__global__ void kernel(){}",
         "template<int N> __global__ void f(int(*rows)[N+1]){}__global__ void kernel(){}",
         "template<int N> __global__ void f(int(*rows)[(N)]){}__global__ void kernel(){}",

@@ -100,7 +100,7 @@ fn cuda_template_fixed_rows_reject_mismatched_rows_at_call_selection() {
 #[test]
 fn cuda_template_fixed_rows_keep_dependent_and_incomplete_inner_shapes_unsupported() {
     for source in [
-        "template<int N> __device__ int f(const int values[][N]){return values[0][0];}using Row=int[3];__global__ void kernel(const Row*input,int*out){out[0]=f<3>(input);}",
+        "template<int N> __device__ int f(const int values[][N+1]){return values[0][0];}using Row=int[3];__global__ void kernel(const Row*input,int*out){out[0]=f<2>(input);}",
         "template<int N> __device__ int f(const int values[][false ? N : 3]){return values[0][0];}__global__ void kernel(){}",
         "template<class T> __device__ int f(const int values[][sizeof(T)]){return values[0][0];}__global__ void kernel(){}",
         "template<class T,int N> __device__ int f(T values[][2][N]){return int(values[0][0][0]);}using Row=int[2][3];__global__ void kernel(const Row*input,int*out){out[0]=f<const int,3>(input);}",

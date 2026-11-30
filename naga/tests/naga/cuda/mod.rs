@@ -647,3 +647,5 @@ mod dependent_row_elements;
 mod dependent_multirank_rows;
 
 mod kernel_dependent_row_bounds;
+
+mod device_dependent_row_bounds;

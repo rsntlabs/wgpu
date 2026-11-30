@@ -1208,6 +1208,12 @@ instantiation supplies the bound through an explicit or defaulted template
 argument. The concrete parameter type in the instantiation must match the
 resulting row type.
 
+Device templates with a concrete element type can also name an integral
+template parameter as the single written retained bound. For example, a call
+to a helper taking `const int (*rows)[N]` can deduce `N` from a row of three
+integers. Repeated uses of the bound must agree across arguments, and an
+explicit bound must match the argument's row width.
+
 Discarding a bare pointer parameter or local, as in `(pointer, 4)`, does not read
 its value. Reading an unknown formal pointer or a local pointer through
 indirection, indexing, unary `+`, or offset arithmetic prevents a required constant expression under

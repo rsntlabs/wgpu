@@ -220,6 +220,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Support template element types in CUDA row-pointer parameters with one fixed retained dimension.
 - Support multiple fixed retained dimensions in CUDA row-pointer parameters with template element types.
 - Support direct integral template arguments as retained CUDA kernel row bounds.
+- Deduce CUDA device template row bounds from array arguments with a concrete element type.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

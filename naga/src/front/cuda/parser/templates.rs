@@ -131,7 +131,7 @@ enum PatternType {
         parameter: u32,
         shape: FixedArrayShape,
     },
-    KernelArrayParameter {
+    IntegralArrayParameter {
         element: TypeSpecifier,
         extent_parameter: u32,
     },
@@ -265,6 +265,8 @@ enum PatternTerm {
         qualifiers: Qualifiers,
     },
     ThreadBlock,
+    ExtentParameter(u32),
+    ExtentValue(NonZeroU32),
 }
 
 #[derive(Default)]
@@ -1061,7 +1063,7 @@ impl<'a> Parser<'a> {
             let (name, pattern) = if declaration.grouped_declarator {
                 let prefix = self.grouped_row_pointer_declarator()?;
                 let element = declaration.ty.ty;
-                let ty = match self.kernel_array_parameter_pattern(kind, element)? {
+                let ty = match self.integral_array_parameter_pattern(kind, element)? {
                     Some(pattern) => pattern,
                     None => match element {
                         TypeSpecifier::TemplateParameter(parameter) => {
@@ -1116,14 +1118,11 @@ impl<'a> Parser<'a> {
         }
     }
 
-    fn kernel_array_parameter_pattern(
+    fn integral_array_parameter_pattern(
         &mut self,
         kind: FunctionKind,
         element: TypeSpecifier,
     ) -> Result<Option<PatternType>, ParseError> {
-        if kind != FunctionKind::Kernel {
-            return Ok(None);
-        }
         let mut bounds = self.lexer.clone();
         bounds.expect_span(Token::Paren('['))?;
         let (Token::Word(name), span) = bounds.next()? else {
@@ -1141,9 +1140,7 @@ impl<'a> Parser<'a> {
         let (next, next_span) = bounds.peek()?;
         if next == Token::Paren('[') {
             return Err(ParseError {
-                message: String::from(
-                    "dependent kernel row bounds require one written retained bound",
-                ),
+                message: String::from("dependent row bounds require one written retained bound"),
                 span: next_span,
             });
         }
@@ -1152,12 +1149,20 @@ impl<'a> Parser<'a> {
             TypeSpecifier::Pointer { .. } | TypeSpecifier::NullPointer | TypeSpecifier::ThreadBlock
         ) {
             return Err(ParseError {
-                message: String::from("unsupported kernel row element type"),
+                message: String::from("unsupported row element type"),
+                span,
+            });
+        }
+        if kind == FunctionKind::Device && matches!(element, TypeSpecifier::TemplateParameter(_)) {
+            return Err(ParseError {
+                message: String::from(
+                    "dependent device row bounds require a concrete element type",
+                ),
                 span,
             });
         }
         self.lexer = bounds;
-        Ok(Some(PatternType::KernelArrayParameter {
+        Ok(Some(PatternType::IntegralArrayParameter {
             element,
             extent_parameter: index,
         }))
@@ -1234,7 +1239,7 @@ impl<'a> Parser<'a> {
         }
         let has_inner_bounds = is_array && self.lexer.peek()?.0 == Token::Paren('[');
         if has_inner_bounds {
-            if let Some(pattern) = self.kernel_array_parameter_pattern(kind, ty.ty)? {
+            if let Some(pattern) = self.integral_array_parameter_pattern(kind, ty.ty)? {
                 return Ok(ParameterPattern::Shader {
                     ty: pattern,
                     mode: ParameterMode::Pointer {
@@ -2012,7 +2017,33 @@ impl<'a> Parser<'a> {
                     .map(|rank| ArgumentConversion { rank, mode }))
             }
             PatternType::Concrete(ty) => (TypeResolution::Handle(ty), mode),
-            PatternType::KernelArrayParameter { .. } => return Ok(None),
+            PatternType::IntegralArrayParameter {
+                element,
+                extent_parameter,
+            } => {
+                let ParameterMode::Pointer { qualifiers } = mode else {
+                    unreachable!()
+                };
+                let Some(extent) =
+                    statements::positive_array_extent(values[extent_parameter as usize].literal())
+                else {
+                    return Ok(None);
+                };
+                return self.template_array_argument_conversion(
+                    TemplateValue::Type {
+                        ty: element,
+                        qualifiers: Qualifiers::NONE,
+                    },
+                    FixedArrayShape {
+                        extent,
+                        tail: None,
+                        rank: 1,
+                    },
+                    qualifiers,
+                    argument,
+                    span,
+                );
+            }
             PatternType::ArrayParameter { parameter, shape } => {
                 let ParameterMode::Pointer { qualifiers } = mode else {
                     unreachable!()
@@ -2174,11 +2205,7 @@ impl<'a> Parser<'a> {
             ) else {
                 return Ok(None);
             };
-            let source = if matches!(self.module.types[base].inner, TypeInner::Array { .. }) {
-                TypeSpecifier::Array(base)
-            } else {
-                self.template_type_from_handle(base, span)?
-            };
+            let source = self.row_element_type(base, span)?;
             if source != element {
                 return Ok(None);
             }
@@ -2188,6 +2215,14 @@ impl<'a> Parser<'a> {
             rank,
             mode: ParameterMode::Pointer { qualifiers },
         }))
+    }
+
+    fn row_element_type(&self, ty: Handle<Type>, span: Span) -> Result<TypeSpecifier, ParseError> {
+        if matches!(self.module.types[ty].inner, TypeInner::Array { .. }) {
+            Ok(TypeSpecifier::Array(ty))
+        } else {
+            self.template_type_from_handle(ty, span)
+        }
     }
 
     pub(super) fn template_call(
@@ -2325,6 +2360,10 @@ impl<'a> Parser<'a> {
                         ty: PatternType::ArrayParameter { shape, .. },
                         ..
                     } => usize::from(shape.rank - 1),
+                    ParameterPattern::Shader {
+                        ty: PatternType::IntegralArrayParameter { .. },
+                        ..
+                    } => 1,
                     _ => 0,
                 })
                 .sum();

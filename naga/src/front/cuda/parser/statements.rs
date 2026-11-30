@@ -11,6 +11,20 @@ pub(super) struct ArrayDeclaration {
     pub(super) count: Option<NonZeroU32>,
 }
 
+pub(super) fn positive_array_extent(literal: Literal) -> Option<NonZeroU32> {
+    let size = match literal {
+        Literal::Bool(value) => u32::from(value),
+        Literal::I16(value) => u32::try_from(value).ok()?,
+        Literal::U16(value) => u32::from(value),
+        Literal::I32(value) => u32::try_from(value).ok()?,
+        Literal::U32(value) => value,
+        Literal::I64(value) => u32::try_from(value).ok()?,
+        Literal::U64(value) => u32::try_from(value).ok()?,
+        _ => return None,
+    };
+    NonZeroU32::new(size)
+}
+
 impl<'a> Parser<'a> {
     pub(super) fn block_contents(&mut self) -> Result<bool, ParseError> {
         let mut terminated = false;
@@ -1020,17 +1034,11 @@ impl<'a> Parser<'a> {
             message: String::from("array extent must be a positive integral constant expression"),
             span: value.span,
         };
-        let size = match value.constant.literal {
-            Some(Literal::Bool(value)) => u32::from(value),
-            Some(Literal::I16(value)) => u32::try_from(value).map_err(|_| invalid())?,
-            Some(Literal::U16(value)) => u32::from(value),
-            Some(Literal::I32(value)) => u32::try_from(value).map_err(|_| invalid())?,
-            Some(Literal::U32(value)) => value,
-            Some(Literal::I64(value)) => u32::try_from(value).map_err(|_| invalid())?,
-            Some(Literal::U64(value)) => u32::try_from(value).map_err(|_| invalid())?,
-            _ => return Err(invalid()),
-        };
-        let size = NonZeroU32::new(size).ok_or_else(invalid)?;
+        let size = value
+            .constant
+            .literal
+            .and_then(positive_array_extent)
+            .ok_or_else(invalid)?;
         Ok((size, value.span))
     }
 }
