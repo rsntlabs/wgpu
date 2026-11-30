@@ -267,6 +267,10 @@ enum PatternTerm {
     ThreadBlock,
     ExtentParameter(u32),
     ExtentValue(NonZeroU32),
+    SourceType {
+        ty: TypeSpecifier,
+        qualifiers: Qualifiers,
+    },
 }
 
 #[derive(Default)]
@@ -958,7 +962,7 @@ impl<'a> Parser<'a> {
         self.check_name(header.name, header.name_span)?;
         self.check_dynamic_shared_linkage(header.name, header.name_span)?;
         self.function.symbol_table.push_scope();
-        let signature = self.template_parameter_patterns(header.kind)?;
+        let signature = self.template_parameter_patterns()?;
         let defaults = core::mem::take(&mut self.function.defaults);
         if header.kind == FunctionKind::Kernel && !defaults.is_empty() {
             return self.fail("kernel template default arguments are unsupported");
@@ -1045,10 +1049,7 @@ impl<'a> Parser<'a> {
         self.insert_symbol(name, Symbol::TemplateFunctionParameter(ty), span)
     }
 
-    fn template_parameter_patterns(
-        &mut self,
-        kind: FunctionKind,
-    ) -> Result<Vec<ParameterPattern>, ParseError> {
+    fn template_parameter_patterns(&mut self) -> Result<Vec<ParameterPattern>, ParseError> {
         self.lexer.expect_span(Token::Paren('('))?;
         let mut parameters = Vec::new();
         if self.lexer.next_if(Token::Paren(')'))? {
@@ -1063,7 +1064,7 @@ impl<'a> Parser<'a> {
             let (name, pattern) = if declaration.grouped_declarator {
                 let prefix = self.grouped_row_pointer_declarator()?;
                 let element = declaration.ty.ty;
-                let ty = match self.integral_array_parameter_pattern(kind, element)? {
+                let ty = match self.integral_array_parameter_pattern(element)? {
                     Some(pattern) => pattern,
                     None => match element {
                         TypeSpecifier::TemplateParameter(parameter) => {
@@ -1102,7 +1103,7 @@ impl<'a> Parser<'a> {
                     self.skip_template_array_bound()?;
                     self.lexer.expect_span(Token::Paren(']'))?;
                 }
-                (name, self.parameter_pattern(kind, declaration, is_array)?)
+                (name, self.parameter_pattern(declaration, is_array)?)
             };
             if let Some((name, span)) = name {
                 self.bind_template_function_parameter(name, pattern, span)?;
@@ -1120,7 +1121,6 @@ impl<'a> Parser<'a> {
 
     fn integral_array_parameter_pattern(
         &mut self,
-        kind: FunctionKind,
         element: TypeSpecifier,
     ) -> Result<Option<PatternType>, ParseError> {
         let mut bounds = self.lexer.clone();
@@ -1150,14 +1150,6 @@ impl<'a> Parser<'a> {
         ) {
             return Err(ParseError {
                 message: String::from("unsupported row element type"),
-                span,
-            });
-        }
-        if kind == FunctionKind::Device && matches!(element, TypeSpecifier::TemplateParameter(_)) {
-            return Err(ParseError {
-                message: String::from(
-                    "dependent device row bounds require a concrete element type",
-                ),
                 span,
             });
         }
@@ -1212,7 +1204,6 @@ impl<'a> Parser<'a> {
 
     fn parameter_pattern(
         &mut self,
-        kind: FunctionKind,
         declaration: signatures::ParameterType,
         is_array: bool,
     ) -> Result<ParameterPattern, ParseError> {
@@ -1239,7 +1230,7 @@ impl<'a> Parser<'a> {
         }
         let has_inner_bounds = is_array && self.lexer.peek()?.0 == Token::Paren('[');
         if has_inner_bounds {
-            if let Some(pattern) = self.integral_array_parameter_pattern(kind, ty.ty)? {
+            if let Some(pattern) = self.integral_array_parameter_pattern(ty.ty)? {
                 return Ok(ParameterPattern::Shader {
                     ty: pattern,
                     mode: ParameterMode::Pointer {
@@ -1735,41 +1726,45 @@ impl<'a> Parser<'a> {
         ty: Handle<Type>,
         span: Span,
     ) -> Result<TypeSpecifier, ParseError> {
+        self.row_element_source_type(ty)
+            .filter(|&ty| !matches!(ty, TypeSpecifier::Array(_)))
+            .ok_or_else(|| ParseError {
+                message: String::from("unsupported template source type"),
+                span,
+            })
+    }
+
+    fn row_element_source_type(&self, ty: Handle<Type>) -> Option<TypeSpecifier> {
         if Some(ty) == self.dim3_type {
-            return Ok(TypeSpecifier::Dim3);
+            return Some(TypeSpecifier::Dim3);
         }
         if let Some(SourceScalar::Long(kind)) = self.source_scalar(&TypeResolution::Handle(ty)) {
-            return Ok(TypeSpecifier::Long { kind });
+            return Some(TypeSpecifier::Long { kind });
         }
         match self.module.types[ty].inner {
-            TypeInner::Scalar(scalar) => Ok(TypeSpecifier::Scalar(scalar)),
-            TypeInner::Vector { size, scalar } => Ok(TypeSpecifier::Vector {
+            TypeInner::Scalar(scalar) => Some(TypeSpecifier::Scalar(scalar)),
+            TypeInner::Vector { size, scalar } => Some(TypeSpecifier::Vector {
                 component_count: u8::from(size),
                 scalar,
             }),
+            TypeInner::Array { .. } => Some(TypeSpecifier::Array(ty)),
             TypeInner::Struct { .. } => {
                 if self.structures.contains_key(&ty) {
-                    return Ok(TypeSpecifier::Structure(ty));
+                    return Some(TypeSpecifier::Structure(ty));
                 }
                 let name = self.module.types[ty].name.as_deref();
                 if let Some(&(_, _, component_count, scalar)) = types::VECTOR_TYPES
                     .iter()
                     .find(|entry| Some(entry.0) == name)
                 {
-                    return Ok(TypeSpecifier::Vector {
+                    return Some(TypeSpecifier::Vector {
                         component_count,
                         scalar,
                     });
                 }
-                Err(ParseError {
-                    message: String::from("unsupported template source type"),
-                    span,
-                })
+                None
             }
-            _ => Err(ParseError {
-                message: String::from("unsupported template source type"),
-                span,
-            }),
+            _ => None,
         }
     }
 
@@ -2030,9 +2025,12 @@ impl<'a> Parser<'a> {
                     return Ok(None);
                 };
                 return self.template_array_argument_conversion(
-                    TemplateValue::Type {
-                        ty: element,
-                        qualifiers: Qualifiers::NONE,
+                    match element {
+                        TypeSpecifier::TemplateParameter(parameter) => values[parameter as usize],
+                        _ => TemplateValue::Type {
+                            ty: element,
+                            qualifiers: Qualifiers::NONE,
+                        },
                     },
                     FixedArrayShape {
                         extent,
@@ -2361,9 +2359,9 @@ impl<'a> Parser<'a> {
                         ..
                     } => usize::from(shape.rank - 1),
                     ParameterPattern::Shader {
-                        ty: PatternType::IntegralArrayParameter { .. },
+                        ty: PatternType::IntegralArrayParameter { element, .. },
                         ..
-                    } => 1,
+                    } => 1 + usize::from(matches!(element, TypeSpecifier::TemplateParameter(_))),
                     _ => 0,
                 })
                 .sum();

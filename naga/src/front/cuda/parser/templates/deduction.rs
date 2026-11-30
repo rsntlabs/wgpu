@@ -50,12 +50,69 @@ impl Parser<'_> {
             else {
                 continue;
             };
+            if let PatternType::IntegralArrayParameter {
+                element,
+                extent_parameter,
+            } = ty
+            {
+                let extent_parameter = extent_parameter as usize;
+                let deduce_extent = extent_parameter >= explicit.len();
+                let element_parameter = match element {
+                    TypeSpecifier::TemplateParameter(parameter)
+                        if parameter as usize >= explicit.len() =>
+                    {
+                        Some(parameter as usize)
+                    }
+                    _ => None,
+                };
+                if !deduce_extent && element_parameter.is_none() {
+                    continue;
+                }
+                self.parameter_expansion_budget
+                    .charge_work(1 + usize::from(element_parameter.is_some()), span)?;
+                let Some(pointer) = argument.pointer_type(&self.module) else {
+                    return Ok(None);
+                };
+                let TypeInner::Array {
+                    base,
+                    size: ArraySize::Constant(extent),
+                    ..
+                } = self.module.types[pointer.pointee].inner
+                else {
+                    return Ok(None);
+                };
+                if deduce_extent {
+                    let TemplateParameterKind::Value(scalar) =
+                        self.templates.declarations[template].parameters[extent_parameter].kind
+                    else {
+                        return Ok(None);
+                    };
+                    let Some(value) = TemplateValue::converted(Literal::U32(extent.get()), scalar)
+                    else {
+                        return Ok(None);
+                    };
+                    if !bind_deduced_value(&mut values[extent_parameter], value) {
+                        return Ok(None);
+                    }
+                }
+                if let Some(parameter) = element_parameter {
+                    let ParameterMode::Pointer { qualifiers } = mode else {
+                        return Ok(None);
+                    };
+                    let value = self.deduced_pointee_type(
+                        base,
+                        pointer.qualifiers.without(qualifiers),
+                        span,
+                    )?;
+                    if !bind_deduced_value(&mut values[parameter], value) {
+                        return Ok(None);
+                    }
+                }
+                continue;
+            }
             let parameter = match ty {
                 PatternType::Parameter(parameter)
                 | PatternType::ArrayParameter { parameter, .. } => parameter,
-                PatternType::IntegralArrayParameter {
-                    extent_parameter, ..
-                } => extent_parameter,
                 _ => continue,
             };
             let parameter = parameter as usize;
@@ -67,19 +124,14 @@ impl Parser<'_> {
                 PatternType::ArrayParameter { shape, .. } => {
                     self.deduced_array_argument_type(argument, mode, shape, span)?
                 }
-                PatternType::IntegralArrayParameter { .. } => {
-                    let kind = self.templates.declarations[template].parameters[parameter].kind;
-                    self.deduced_array_extent(argument, kind, span)?
-                }
                 _ => unreachable!(),
             };
             let Some(value) = value else {
                 return Ok(None);
             };
-            if values[parameter].is_some_and(|previous| previous != value) {
+            if !bind_deduced_value(&mut values[parameter], value) {
                 return Ok(None);
             }
-            values[parameter] = Some(value);
         }
         for index in 0..values.len() {
             if values[index].is_none() {
@@ -94,29 +146,6 @@ impl Parser<'_> {
         self.parameter_expansion_budget
             .charge_slice::<TemplateValue>(parameter_count, span)?;
         Ok(Some(values.into_iter().map(Option::unwrap).collect()))
-    }
-
-    fn deduced_array_extent(
-        &mut self,
-        argument: &CapturedArgument,
-        kind: TemplateParameterKind,
-        span: Span,
-    ) -> Result<Option<TemplateValue>, ParseError> {
-        self.parameter_expansion_budget.charge_work(1, span)?;
-        let TemplateParameterKind::Value(scalar) = kind else {
-            return Ok(None);
-        };
-        let Some(pointer) = argument.pointer_type(&self.module) else {
-            return Ok(None);
-        };
-        let TypeInner::Array {
-            size: ArraySize::Constant(extent),
-            ..
-        } = self.module.types[pointer.pointee].inner
-        else {
-            return Ok(None);
-        };
-        Ok(TemplateValue::converted(Literal::U32(extent.get()), scalar))
     }
 
     fn deduced_array_argument_type(
@@ -142,15 +171,24 @@ impl Parser<'_> {
         ) else {
             return Ok(None);
         };
-        let qualifiers = pointer.qualifiers.without(qualifiers);
+        self.deduced_pointee_type(base, pointer.qualifiers.without(qualifiers), span)
+            .map(Some)
+    }
+
+    fn deduced_pointee_type(
+        &self,
+        base: Handle<Type>,
+        qualifiers: Qualifiers,
+        span: Span,
+    ) -> Result<TemplateValue, ParseError> {
         if matches!(self.module.types[base].inner, TypeInner::Array { .. }) {
-            return Ok(Some(TemplateValue::ArrayType {
+            return Ok(TemplateValue::ArrayType {
                 ty: base,
                 qualifiers,
-            }));
+            });
         }
         let ty = self.template_type_from_handle(base, span)?;
-        Ok(Some(TemplateValue::Type { ty, qualifiers }))
+        Ok(TemplateValue::Type { ty, qualifiers })
     }
 
     fn deduced_argument_type(
@@ -176,20 +214,13 @@ impl Parser<'_> {
             let Some(pointer) = argument.pointer_type(&self.module) else {
                 return Ok(None);
             };
-            if matches!(
-                self.module.types[pointer.pointee].inner,
-                TypeInner::Array { .. }
-            ) {
-                return Ok(Some(TemplateValue::ArrayType {
-                    ty: pointer.pointee,
-                    qualifiers: pointer.qualifiers.without(qualifiers),
-                }));
-            }
-            let ty = self.template_type_from_handle(pointer.pointee, span)?;
-            return Ok(Some(TemplateValue::Type {
-                ty,
-                qualifiers: pointer.qualifiers.without(qualifiers),
-            }));
+            return self
+                .deduced_pointee_type(
+                    pointer.pointee,
+                    pointer.qualifiers.without(qualifiers),
+                    span,
+                )
+                .map(Some);
         }
         if argument.is_thread_block() {
             return Ok(
@@ -373,6 +404,24 @@ const fn pattern_term(pattern: ParameterPattern, reference_qualifiers: bool) -> 
     }
 }
 
+fn bind_deduced_value(slot: &mut Option<TemplateValue>, value: TemplateValue) -> bool {
+    if slot.is_some_and(|previous| previous != value) {
+        return false;
+    }
+    *slot = Some(value);
+    true
+}
+
+const fn element_pattern(ty: TypeSpecifier, qualifiers: Qualifiers) -> PatternTerm {
+    match ty {
+        TypeSpecifier::TemplateParameter(parameter) => PatternTerm::Type {
+            ty: PatternType::Parameter(parameter),
+            qualifiers,
+        },
+        _ => PatternTerm::SourceType { ty, qualifiers },
+    }
+}
+
 fn match_pattern(
     parser: &Parser<'_>,
     formal: PatternTerm,
@@ -389,19 +438,21 @@ fn match_pattern(
                 PatternTerm::Type {
                     ty,
                     qualifiers: actual,
-                } => {
-                    if !actual.contains(qualifiers) {
-                        return false;
-                    }
-                    PatternTerm::Type {
-                        ty,
-                        qualifiers: actual.without(qualifiers),
-                    }
-                }
+                } if actual.contains(qualifiers) => PatternTerm::Type {
+                    ty,
+                    qualifiers: actual.without(qualifiers),
+                },
+                PatternTerm::SourceType {
+                    ty,
+                    qualifiers: actual,
+                } if actual.contains(qualifiers) => PatternTerm::SourceType {
+                    ty,
+                    qualifiers: actual.without(qualifiers),
+                },
                 actual if qualifiers == Qualifiers::NONE => actual,
                 _ => return false,
             };
-            bind_pattern(&mut bindings[parameter as usize], value)
+            bind_pattern(parser, &mut bindings[parameter as usize], value)
         }
         PatternTerm::Type {
             ty:
@@ -418,14 +469,14 @@ fn match_pattern(
             else {
                 return false;
             };
-            if qualifiers != actual_qualifiers {
-                return false;
-            }
-            let bound = match actual {
+            let (actual_element, bound) = match actual {
                 PatternType::IntegralArrayParameter {
                     element: actual_element,
                     extent_parameter,
-                } if element == actual_element => PatternTerm::ExtentParameter(extent_parameter),
+                } => (
+                    element_pattern(actual_element, actual_qualifiers),
+                    PatternTerm::ExtentParameter(extent_parameter),
+                ),
                 PatternType::Concrete(row) => {
                     let TypeInner::Array {
                         base,
@@ -435,14 +486,33 @@ fn match_pattern(
                     else {
                         return false;
                     };
-                    if parser.row_element_type(base, Span::UNDEFINED).ok() != Some(element) {
-                        return false;
-                    }
-                    PatternTerm::ExtentValue(extent)
+                    (
+                        PatternTerm::Type {
+                            ty: PatternType::Concrete(base),
+                            qualifiers: actual_qualifiers,
+                        },
+                        PatternTerm::ExtentValue(extent),
+                    )
                 }
+                PatternType::ArrayParameter { parameter, shape } => (
+                    PatternTerm::Type {
+                        ty: match shape.next(&parser.templates.array_shapes) {
+                            Some(shape) => PatternType::ArrayParameter { parameter, shape },
+                            None => PatternType::Parameter(parameter),
+                        },
+                        qualifiers: actual_qualifiers,
+                    },
+                    PatternTerm::ExtentValue(shape.extent),
+                ),
                 _ => return false,
             };
-            bind_pattern(&mut bindings[extent_parameter as usize], bound)
+            bind_pattern(parser, &mut bindings[extent_parameter as usize], bound)
+                && match_pattern(
+                    parser,
+                    element_pattern(element, qualifiers),
+                    actual_element,
+                    bindings,
+                )
         }
         PatternTerm::Type {
             ty:
@@ -503,8 +573,9 @@ fn match_pattern(
             )
         }
         PatternTerm::Type { .. }
+        | PatternTerm::SourceType { .. }
         | PatternTerm::ExtentParameter(_)
-        | PatternTerm::ExtentValue(_) => formal == actual,
+        | PatternTerm::ExtentValue(_) => pattern_terms_equal(parser, formal, actual),
         PatternTerm::Pointer {
             pointee,
             qualifiers,
@@ -533,8 +604,28 @@ fn match_pattern(
     }
 }
 
-fn bind_pattern(slot: &mut Option<PatternTerm>, value: PatternTerm) -> bool {
-    if slot.is_some_and(|previous| previous != value) {
+fn pattern_terms_equal(parser: &Parser<'_>, left: PatternTerm, right: PatternTerm) -> bool {
+    match (left, right) {
+        (
+            PatternTerm::SourceType { ty, qualifiers },
+            PatternTerm::Type {
+                ty: PatternType::Concrete(handle),
+                qualifiers: actual,
+            },
+        )
+        | (
+            PatternTerm::Type {
+                ty: PatternType::Concrete(handle),
+                qualifiers: actual,
+            },
+            PatternTerm::SourceType { ty, qualifiers },
+        ) => qualifiers == actual && parser.row_element_source_type(handle) == Some(ty),
+        _ => left == right,
+    }
+}
+
+fn bind_pattern(parser: &Parser<'_>, slot: &mut Option<PatternTerm>, value: PatternTerm) -> bool {
+    if slot.is_some_and(|previous| !pattern_terms_equal(parser, previous, value)) {
         return false;
     }
     *slot = Some(value);
