@@ -206,7 +206,12 @@ impl Parser<'_> {
         let (right, body) = self.capture_block(|parser| {
             parser.append_block(right.body);
             let right = right.value.require_value()?;
-            let right = parser.integral_operand(right)?;
+            let mut right = parser.integral_operand(right)?;
+            if let Some(literal) = narrowed_pointer_offset_literal(right.constant) {
+                right.handle = parser.materialize_literal(literal, right.span)?;
+                right.ty = scalar_resolution(literal.scalar());
+                right.constant = literal.into();
+            }
             parser.convert_value(right.into(), &scalar_resolution(Scalar::U32))
         })?;
         let span = pointer.span.until(&right.span);

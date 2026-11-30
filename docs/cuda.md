@@ -1149,6 +1149,8 @@ optimizations based on these qualifiers.
 
 Mutable local pointers and pointer parameters support `++`, `--`, `+=`, and `-=`
 with integral displacements. Updates preserve the original array or object origin.
+Side-effect-free 64-bit constant amounts for `+=` and `-=` use 32-bit shader
+operands when the value fits the corresponding signed or unsigned 32-bit type.
 Plain assignment, `pointer = replacement`, captures the replacement's origin,
 offset, and evaluated array indices. It can select another compatible array or
 object at runtime, including across branches and loop iterations. Assignment

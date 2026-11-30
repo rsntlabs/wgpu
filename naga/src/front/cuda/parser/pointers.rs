@@ -23,6 +23,17 @@ mod origins_tests;
 #[cfg(test)]
 mod state_tests;
 
+fn narrowed_pointer_offset_literal(constant: ConstantValue) -> Option<Literal> {
+    if !constant.is_discardable {
+        return None;
+    }
+    match constant.literal {
+        Some(Literal::I64(value)) => i32::try_from(value).ok().map(Literal::I32),
+        Some(Literal::U64(value)) => u32::try_from(value).ok().map(Literal::U32),
+        _ => None,
+    }
+}
+
 pub(super) struct GroupedRowPointerPrefix<'a> {
     pub(super) name: Option<&'a str>,
     pub(super) span: Span,
@@ -1024,14 +1035,8 @@ impl<'a> Parser<'a> {
                 ..address
             })
         });
-        let narrow = if offset.constant.is_discardable
-            && (!had_known_extent || pointer.constant_address.is_some())
-        {
-            match offset.constant.literal {
-                Some(Literal::I64(value)) => i32::try_from(value).ok().map(Literal::I32),
-                Some(Literal::U64(value)) => u32::try_from(value).ok().map(Literal::U32),
-                _ => None,
-            }
+        let narrow = if !had_known_extent || pointer.constant_address.is_some() {
+            narrowed_pointer_offset_literal(offset.constant)
         } else {
             None
         };
