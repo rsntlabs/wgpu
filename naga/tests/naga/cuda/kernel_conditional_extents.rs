@@ -178,7 +178,6 @@ fn cuda_kernel_conditional_extents_keep_other_dependent_operands_unsupported() {
     for source in [
         "template<int N> __device__ void read(int(*)[N<3?2:3]){}__global__ void kernel(){}",
         "template<class T,int N> __device__ void read(T values[][N>0&&N<=3]){}__global__ void kernel(){}",
-        "constexpr int Width=2;template<int N> __global__ void read(int(*rows)[N<3?2:Width]){}template __global__ void read<1>(int(*)[2]);",
         "__device__ int width(int n){return n;}template<int N> __global__ void read(int(*rows)[N<3?2:width(N)]){}template __global__ void read<1>(int(*)[2]);",
         "template<int N> __global__ void read(int(*rows)[N<3?2:(int)N]){}template __global__ void read<1>(int(*)[2]);",
         "template<int N> __global__ void read(int width,int(*rows)[N<3?2:width]){}template __global__ void read<1>(int,int(*)[2]);",

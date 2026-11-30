@@ -1208,10 +1208,11 @@ concrete parameter type must match the resulting row type.
 
 Kernel templates also accept arithmetic, bitwise, comparison, logical, and
 conditional operators in retained bounds, such as
-`T (*rows)[N == 0 ? 4 : 8 / N][3]`. These expressions can use integral
-template parameters, integral literals, and parentheses. Instantiation
-substitutes the template arguments, evaluates the bounds with C++
-short-circuit rules, and checks that each result is a positive array extent.
+`T (*rows)[N == 0 ? 4 : 8 / N][3]`. The operands can include integral template
+parameters, integral literals, and visible unqualified integral or Boolean
+`constexpr` globals, as in `T (*rows)[N + Padding][3]`. Instantiation substitutes
+the template arguments, evaluates the bounds with C++ short-circuit rules, and
+checks that each result is a positive array extent.
 
 Device templates can deduce dependent bounds from row arguments.
 For example, a helper taking `const T (*rows)[N][3][N]` or

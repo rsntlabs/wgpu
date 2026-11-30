@@ -5,6 +5,7 @@ use super::*;
 pub(super) enum ExtentExpressionTerm {
     Parameter(u32),
     Literal(TemplateValue),
+    GlobalConstant(Handle<crate::Constant>),
     Unary(char),
     Binary(BinaryOperator),
     Conditional,
@@ -13,8 +14,7 @@ pub(super) enum ExtentExpressionTerm {
 pub(super) const fn kernel_extent_token(token: Token<'_>) -> bool {
     matches!(
         token,
-        Token::Word(_)
-            | Token::Number(_)
+        Token::Number(_)
             | Token::Paren('(' | ')')
             | Token::Operation('~' | '!' | '?')
             | Token::Separator(':')
@@ -22,6 +22,34 @@ pub(super) const fn kernel_extent_token(token: Token<'_>) -> bool {
 }
 
 impl Parser<'_> {
+    pub(super) fn kernel_extent_word(&self, name: &str) -> Option<ExtentExpressionTerm> {
+        if matches!(name, "true" | "false") {
+            return Some(ExtentExpressionTerm::Literal(TemplateValue::Bool(
+                name == "true",
+            )));
+        }
+        match self.function.symbol_table.lookup(name) {
+            Some(&Symbol::TemplateParameter { index, .. }) => {
+                return Some(ExtentExpressionTerm::Parameter(index));
+            }
+            Some(_) => return None,
+            None => {}
+        }
+        let &GlobalDeclaration::Constant {
+            handle: Some(handle),
+            literal: Some(literal),
+            ..
+        } = self.global_declarations.get(name)?
+        else {
+            return None;
+        };
+        matches!(
+            literal.scalar().kind,
+            ScalarKind::Bool | ScalarKind::Sint | ScalarKind::Uint
+        )
+        .then_some(ExtentExpressionTerm::GlobalConstant(handle))
+    }
+
     pub(super) fn kernel_extent_expression(&mut self) -> Result<ArrayExtent, ParseError> {
         let span = self.lexer.peek()?.1;
         let mut terms = Vec::new();
@@ -90,17 +118,7 @@ impl Parser<'_> {
             span,
         };
         let term = match token {
-            Token::Word(value @ ("true" | "false")) => {
-                ExtentExpressionTerm::Literal(TemplateValue::Bool(value == "true"))
-            }
-            Token::Word(name) => {
-                let Some(&Symbol::TemplateParameter { index, .. }) =
-                    self.function.symbol_table.lookup(name)
-                else {
-                    return Err(invalid());
-                };
-                ExtentExpressionTerm::Parameter(index)
-            }
+            Token::Word(name) => self.kernel_extent_word(name).ok_or_else(invalid)?,
             Token::Number(text) => {
                 self.parameter_expansion_budget
                     .charge_work(text.len(), span)?;

@@ -1229,15 +1229,16 @@ impl<'a> Parser<'a> {
             }
 
             if expression {
-                expression = extent_expressions::kernel_extent_token(token);
-                if let Token::Word(name) = token {
-                    match self.function.symbol_table.lookup(name) {
-                        Some(&Symbol::TemplateParameter { .. }) => {
+                expression = match token {
+                    Token::Word(name) => match self.kernel_extent_word(name) {
+                        Some(ExtentExpressionTerm::Parameter(_)) => {
                             parameter_span.get_or_insert(span);
+                            true
                         }
-                        _ => expression = matches!(name, "true" | "false"),
-                    }
-                }
+                        word => word.is_some(),
+                    },
+                    _ => extent_expressions::kernel_extent_token(token),
+                };
             }
         }
     }
