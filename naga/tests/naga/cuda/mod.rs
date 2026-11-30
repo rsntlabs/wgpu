@@ -671,4 +671,5 @@ mod kernel_named_layout_extents;
 mod portable_constant_indices;
 
 mod portable_constant_pointer_offsets;
+mod portable_constant_scalar_assignments;
 mod portable_wide_pointer_updates;

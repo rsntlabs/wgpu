@@ -3409,6 +3409,11 @@ mutable numeric scalars, including vector fields. Assignment evaluates its right
 operand before its left operand. Built-in scalar logical short-circuiting also
 applies to assignments and updates inside the right operand.
 
+Plain assignment to `int` or `unsigned int` uses a 32-bit shader literal when
+its unbraced right operand is a side-effect-free 64-bit integer constant that
+fits the destination exactly. For example, `out[0] = sizeof(int);` can compile
+without 64-bit shader support.
+
 Static `__shared__` declarations support `float`, `short`, `unsigned short`,
 `int`, `unsigned int`, `long`, `unsigned long`, `long long`, and `unsigned long long`
 scalars, the numeric vector and struct types above, and fixed arrays of

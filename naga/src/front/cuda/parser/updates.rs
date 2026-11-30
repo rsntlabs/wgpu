@@ -134,9 +134,13 @@ impl Parser<'_> {
             if operator.is_none()
                 && *left.ty.inner_with(&parser.module.types) == TypeInner::Scalar(Scalar::BOOL)
             {
-                parser.convert_value(right, &left.ty)
+                return parser.convert_value(right, &left.ty);
+            }
+            let right = parser.rvalue(right)?;
+            if operator.is_none() {
+                parser.narrow_exact_wide_integer(right, &left.ty)
             } else {
-                parser.rvalue(right)
+                Ok(right)
             }
         })?;
         let span = left.span.until(&right.span);

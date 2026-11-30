@@ -51,6 +51,32 @@ impl Parser<'_> {
         Ok(self.append_prepared(Expression::Bitcast { expr, ty }, depth, span))
     }
 
+    pub(super) fn narrow_exact_wide_integer(
+        &mut self,
+        mut value: Value,
+        target: &TypeResolution,
+    ) -> Result<Value, ParseError> {
+        if !value.constant.is_discardable {
+            return Ok(value);
+        }
+        let integer = match value.constant.literal {
+            Some(Literal::I64(integer)) => i128::from(integer),
+            Some(Literal::U64(integer)) => i128::from(integer),
+            _ => return Ok(value),
+        };
+        let literal = match *target.inner_with(&self.module.types) {
+            TypeInner::Scalar(Scalar::I32) => i32::try_from(integer).ok().map(Literal::I32),
+            TypeInner::Scalar(Scalar::U32) => u32::try_from(integer).ok().map(Literal::U32),
+            _ => None,
+        };
+        if let Some(literal) = literal {
+            value.handle = self.materialize_literal(literal, value.span)?;
+            value.ty = target.clone();
+            value.constant = literal.into();
+        }
+        Ok(value)
+    }
+
     pub(super) fn convert_value(
         &mut self,
         value: ExpressionValue,
