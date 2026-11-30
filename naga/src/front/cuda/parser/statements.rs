@@ -607,7 +607,7 @@ impl<'a> Parser<'a> {
                 let (span, has_initializer) = if let Some((name, span, _)) = grouped_pointer {
                     self.check_name(name, span)?;
                     let ty = self.lower_type(specifier, span)?;
-                    let pointee = self.adjusted_array_pointee(&ty, span)?;
+                    let pointee = self.adjusted_array_pointee(&ty, 0, span)?;
                     self.insert_symbol(name, Symbol::PendingPointer, span)?;
                     let has_initializer = self.local_pointer_initializer(
                         name,
@@ -942,7 +942,7 @@ impl<'a> Parser<'a> {
         allow_inferred: bool,
         span: Span,
     ) -> Result<ArrayDeclaration, ParseError> {
-        self.array_declaration_with_groups(base, allow_inferred, 0, span)
+        self.array_declaration_with_groups(base, allow_inferred, 0, 0, span)
     }
 
     pub(super) fn array_declaration_with_groups(
@@ -950,6 +950,7 @@ impl<'a> Parser<'a> {
         base: Handle<Type>,
         allow_inferred: bool,
         mut groups: usize,
+        reserved_rank: usize,
         span: Span,
     ) -> Result<ArrayDeclaration, ParseError> {
         self.activate_parameter_expansion(span)?;
@@ -963,7 +964,7 @@ impl<'a> Parser<'a> {
         let (_, base_rank) = self.array_shape(base, span)?;
         let mut dimensions = Vec::new();
         loop {
-            if dimensions.len() + base_rank == 64 {
+            if reserved_rank + base_rank + dimensions.len() >= 64 {
                 return self.fail("CUDA array rank limit exceeded");
             }
             let extent = if self.lexer.peek()?.0 == Token::Paren(']') {

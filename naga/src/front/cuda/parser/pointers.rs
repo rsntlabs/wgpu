@@ -415,7 +415,7 @@ impl<'a> Parser<'a> {
         }
         self.prepare_parameter_bindings(span)?;
         let base = self.lower_type(specifier, type_span)?;
-        self.adjusted_array_pointee(&base, type_span)
+        self.adjusted_array_pointee(&base, 0, type_span)
     }
 
     pub(super) fn grouped_row_pointer_declarator(
@@ -470,7 +470,7 @@ impl<'a> Parser<'a> {
             }
         }
         self.lexer.expect_span(Token::Paren(']'))?;
-        let pointee = self.adjusted_array_pointee(ty, span)?;
+        let pointee = self.adjusted_array_pointee(ty, 0, span)?;
         if self.function.kind == FunctionKind::Kernel {
             let Some(name) = name else {
                 return self.fail("kernel array parameters require a name");
@@ -497,6 +497,7 @@ impl<'a> Parser<'a> {
     pub(super) fn adjusted_array_pointee(
         &mut self,
         ty: &TypeResolution,
+        reserved_rank: usize,
         span: Span,
     ) -> Result<Handle<Type>, ParseError> {
         self.parameter_expansion_budget.charge_work(1, span)?;
@@ -518,11 +519,21 @@ impl<'a> Parser<'a> {
                 }
             }
         };
-        if self.lexer.peek()?.0 == Token::Paren('[') {
-            Ok(self.array_declarator(base, false, span)?.unwrap().ty)
-        } else {
-            Ok(base)
+        if self.lexer.next_if(Token::Paren('['))? {
+            return Ok(self
+                .array_declaration_with_groups(base, false, 0, reserved_rank, span)?
+                .ty);
         }
+        if reserved_rank != 0 {
+            if self.is_incomplete_array(base) {
+                return self.fail("array elements require a complete type");
+            }
+            let (_, base_rank) = self.array_shape(base, span)?;
+            if reserved_rank + base_rank > 64 {
+                return self.fail("CUDA array rank limit exceeded");
+            }
+        }
+        Ok(base)
     }
 
     pub(super) fn pointer_index(

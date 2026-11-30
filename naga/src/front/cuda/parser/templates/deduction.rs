@@ -53,6 +53,7 @@ impl Parser<'_> {
             if let PatternType::IntegralArrayParameter {
                 element,
                 extent_parameter,
+                suffix,
             } = ty
             {
                 let extent_parameter = extent_parameter as usize;
@@ -68,8 +69,14 @@ impl Parser<'_> {
                 if !deduce_extent && element_parameter.is_none() {
                     continue;
                 }
-                self.parameter_expansion_budget
-                    .charge_work(1 + usize::from(element_parameter.is_some()), span)?;
+                let suffix = suffix
+                    .filter(|_| element_parameter.is_some())
+                    .map(|shape| self.templates.array_shapes[shape]);
+                self.parameter_expansion_budget.charge_work(
+                    1 + usize::from(element_parameter.is_some())
+                        + suffix.map_or(0, |shape| usize::from(shape.rank)),
+                    span,
+                )?;
                 let Some(pointer) = argument.pointer_type(&self.module) else {
                     return Ok(None);
                 };
@@ -98,6 +105,19 @@ impl Parser<'_> {
                 if let Some(parameter) = element_parameter {
                     let ParameterMode::Pointer { qualifiers } = mode else {
                         return Ok(None);
+                    };
+                    let base = if let Some(shape) = suffix {
+                        let Some(base) = fixed_array_base(
+                            &self.module.types,
+                            &self.templates.array_shapes,
+                            base,
+                            shape,
+                        ) else {
+                            return Ok(None);
+                        };
+                        base
+                    } else {
+                        base
                     };
                     let value = self.deduced_pointee_type(
                         base,
@@ -412,10 +432,21 @@ fn bind_deduced_value(slot: &mut Option<TemplateValue>, value: TemplateValue) ->
     true
 }
 
-const fn element_pattern(ty: TypeSpecifier, qualifiers: Qualifiers) -> PatternTerm {
+const fn element_pattern(
+    ty: TypeSpecifier,
+    suffix: Option<FixedArrayShape>,
+    qualifiers: Qualifiers,
+) -> PatternTerm {
     match ty {
         TypeSpecifier::TemplateParameter(parameter) => PatternTerm::Type {
-            ty: PatternType::Parameter(parameter),
+            ty: match suffix {
+                Some(shape) => PatternType::ArrayParameter { parameter, shape },
+                None => PatternType::Parameter(parameter),
+            },
+            qualifiers,
+        },
+        TypeSpecifier::Array(handle) => PatternTerm::Type {
+            ty: PatternType::Concrete(handle),
             qualifiers,
         },
         _ => PatternTerm::SourceType { ty, qualifiers },
@@ -459,6 +490,7 @@ fn match_pattern(
                 PatternType::IntegralArrayParameter {
                     element,
                     extent_parameter,
+                    suffix,
                 },
             qualifiers,
         } => {
@@ -473,8 +505,13 @@ fn match_pattern(
                 PatternType::IntegralArrayParameter {
                     element: actual_element,
                     extent_parameter,
+                    suffix,
                 } => (
-                    element_pattern(actual_element, actual_qualifiers),
+                    element_pattern(
+                        actual_element,
+                        suffix.map(|shape| parser.templates.array_shapes[shape]),
+                        actual_qualifiers,
+                    ),
                     PatternTerm::ExtentParameter(extent_parameter),
                 ),
                 PatternType::Concrete(row) => {
@@ -509,7 +546,11 @@ fn match_pattern(
             bind_pattern(parser, &mut bindings[extent_parameter as usize], bound)
                 && match_pattern(
                     parser,
-                    element_pattern(element, qualifiers),
+                    element_pattern(
+                        element,
+                        suffix.map(|shape| parser.templates.array_shapes[shape]),
+                        qualifiers,
+                    ),
                     actual_element,
                     bindings,
                 )

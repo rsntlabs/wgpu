@@ -1184,7 +1184,7 @@ impl<'a> Parser<'a> {
         self.lexer.next()?;
         let resolution = self.lower_type(ty.ty, span)?;
         let base = self.type_handle(&resolution, span);
-        let array = self.array_declaration_with_groups(base, true, groups, span)?;
+        let array = self.array_declaration_with_groups(base, true, groups, 0, span)?;
         let array_ty = match array.count {
             Some(_) => array.ty,
             None => self.array_type(array.element_ty, ArraySize::Dynamic, span, span)?,

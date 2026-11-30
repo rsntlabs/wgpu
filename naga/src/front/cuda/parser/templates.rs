@@ -134,6 +134,7 @@ enum PatternType {
     IntegralArrayParameter {
         element: TypeSpecifier,
         extent_parameter: u32,
+        suffix: Option<Handle<FixedArrayShape>>,
     },
 }
 
@@ -1064,19 +1065,20 @@ impl<'a> Parser<'a> {
             let (name, pattern) = if declaration.grouped_declarator {
                 let prefix = self.grouped_row_pointer_declarator()?;
                 let element = declaration.ty.ty;
-                let ty = match self.integral_array_parameter_pattern(element)? {
-                    Some(pattern) => pattern,
-                    None => match element {
-                        TypeSpecifier::TemplateParameter(parameter) => {
-                            self.template_array_pattern(parameter)?
-                        }
-                        _ => PatternType::Concrete(self.grouped_row_pointer_pointee(
-                            element,
-                            declaration.type_span,
-                            prefix.span,
-                        )?),
-                    },
-                };
+                let ty =
+                    match self.integral_array_parameter_pattern(element, declaration.type_span)? {
+                        Some(pattern) => pattern,
+                        None => match element {
+                            TypeSpecifier::TemplateParameter(parameter) => {
+                                self.template_array_pattern(parameter)?
+                            }
+                            _ => PatternType::Concrete(self.grouped_row_pointer_pointee(
+                                element,
+                                declaration.type_span,
+                                prefix.span,
+                            )?),
+                        },
+                    };
                 let pattern = ParameterPattern::Shader {
                     ty,
                     mode: ParameterMode::Pointer {
@@ -1122,6 +1124,7 @@ impl<'a> Parser<'a> {
     fn integral_array_parameter_pattern(
         &mut self,
         element: TypeSpecifier,
+        type_span: Span,
     ) -> Result<Option<PatternType>, ParseError> {
         let mut bounds = self.lexer.clone();
         bounds.expect_span(Token::Paren('['))?;
@@ -1138,12 +1141,6 @@ impl<'a> Parser<'a> {
             return Ok(None);
         }
         let (next, next_span) = bounds.peek()?;
-        if next == Token::Paren('[') {
-            return Err(ParseError {
-                message: String::from("dependent row bounds require one written retained bound"),
-                span: next_span,
-            });
-        }
         if matches!(
             element,
             TypeSpecifier::Pointer { .. } | TypeSpecifier::NullPointer | TypeSpecifier::ThreadBlock
@@ -1154,13 +1151,41 @@ impl<'a> Parser<'a> {
             });
         }
         self.lexer = bounds;
+        let has_suffix = next == Token::Paren('[');
+        let (element, suffix) = match element {
+            TypeSpecifier::TemplateParameter(_) if has_suffix => {
+                let shape = self.template_array_shape(63)?;
+                (
+                    element,
+                    Some(self.intern_fixed_array_shape(shape, next_span)?),
+                )
+            }
+            TypeSpecifier::TemplateParameter(_) => (element, None),
+            _ if has_suffix || matches!(element, TypeSpecifier::Array(_)) => {
+                self.prepare_parameter_bindings(span)?;
+                let base = self.lower_type(element, type_span)?;
+                // Store a concrete suffix as its source array type so an alias for
+                // the same suffix can share this declaration's signature.
+                let row = self.adjusted_array_pointee(&base, 1, type_span)?;
+                (TypeSpecifier::Array(row), None)
+            }
+            _ => (element, None),
+        };
         Ok(Some(PatternType::IntegralArrayParameter {
             element,
             extent_parameter: index,
+            suffix,
         }))
     }
 
     fn template_array_pattern(&mut self, parameter: u32) -> Result<PatternType, ParseError> {
+        Ok(PatternType::ArrayParameter {
+            parameter,
+            shape: self.template_array_shape(64)?,
+        })
+    }
+
+    fn template_array_shape(&mut self, max_rank: usize) -> Result<FixedArrayShape, ParseError> {
         let span = self.lexer.expect_span(Token::Paren('['))?;
         self.prepare_parameter_bindings(span)?;
         self.parameter_expansion_budget.charge_work(1, span)?;
@@ -1168,7 +1193,7 @@ impl<'a> Parser<'a> {
         self.lexer.expect_span(Token::Paren(']'))?;
         let mut extents = Vec::new();
         while self.lexer.next_if(Token::Paren('['))? {
-            if extents.len() == 63 {
+            if extents.len() + 1 == max_rank {
                 return self.fail("CUDA array rank limit exceeded");
             }
             self.parameter_expansion_budget.charge_work(2, span)?;
@@ -1186,20 +1211,23 @@ impl<'a> Parser<'a> {
                 tail,
                 rank: index as u8 + 1,
             };
-            tail = Some(match self.templates.array_shapes.get(&shape) {
-                Some(handle) => handle,
-                None => {
-                    self.parameter_expansion_budget.charge_nodes(1, span)?;
-                    self.parameter_expansion_budget
-                        .charge_slice::<(FixedArrayShape, Span)>(1, span)?;
-                    self.templates.array_shapes.insert(shape, span)
-                }
-            });
+            tail = Some(self.intern_fixed_array_shape(shape, span)?);
         }
-        Ok(PatternType::ArrayParameter {
-            parameter,
-            shape: FixedArrayShape { extent, tail, rank },
-        })
+        Ok(FixedArrayShape { extent, tail, rank })
+    }
+
+    fn intern_fixed_array_shape(
+        &mut self,
+        shape: FixedArrayShape,
+        span: Span,
+    ) -> Result<Handle<FixedArrayShape>, ParseError> {
+        if let Some(handle) = self.templates.array_shapes.get(&shape) {
+            return Ok(handle);
+        }
+        self.parameter_expansion_budget.charge_nodes(1, span)?;
+        self.parameter_expansion_budget
+            .charge_slice::<(FixedArrayShape, Span)>(1, span)?;
+        Ok(self.templates.array_shapes.insert(shape, span))
     }
 
     fn parameter_pattern(
@@ -1230,7 +1258,7 @@ impl<'a> Parser<'a> {
         }
         let has_inner_bounds = is_array && self.lexer.peek()?.0 == Token::Paren('[');
         if has_inner_bounds {
-            if let Some(pattern) = self.integral_array_parameter_pattern(ty.ty)? {
+            if let Some(pattern) = self.integral_array_parameter_pattern(ty.ty, type_span)? {
                 return Ok(ParameterPattern::Shader {
                     ty: pattern,
                     mode: ParameterMode::Pointer {
@@ -1292,7 +1320,7 @@ impl<'a> Parser<'a> {
             specifier => {
                 let resolution = self.lower_type(specifier, type_span)?;
                 let base = if has_inner_bounds {
-                    self.adjusted_array_pointee(&resolution, type_span)?
+                    self.adjusted_array_pointee(&resolution, 0, type_span)?
                 } else {
                     self.type_handle(&resolution, type_span)
                 };
@@ -2015,6 +2043,7 @@ impl<'a> Parser<'a> {
             PatternType::IntegralArrayParameter {
                 element,
                 extent_parameter,
+                suffix,
             } => {
                 let ParameterMode::Pointer { qualifiers } = mode else {
                     unreachable!()
@@ -2024,6 +2053,9 @@ impl<'a> Parser<'a> {
                 else {
                     return Ok(None);
                 };
+                let suffix_rank = suffix.map_or(0, |shape| self.templates.array_shapes[shape].rank);
+                self.parameter_expansion_budget
+                    .charge_work(usize::from(suffix_rank), span)?;
                 return self.template_array_argument_conversion(
                     match element {
                         TypeSpecifier::TemplateParameter(parameter) => values[parameter as usize],
@@ -2034,8 +2066,8 @@ impl<'a> Parser<'a> {
                     },
                     FixedArrayShape {
                         extent,
-                        tail: None,
-                        rank: 1,
+                        tail: suffix,
+                        rank: 1 + suffix_rank,
                     },
                     qualifiers,
                     argument,
@@ -2359,9 +2391,17 @@ impl<'a> Parser<'a> {
                         ..
                     } => usize::from(shape.rank - 1),
                     ParameterPattern::Shader {
-                        ty: PatternType::IntegralArrayParameter { element, .. },
+                        ty:
+                            PatternType::IntegralArrayParameter {
+                                element, suffix, ..
+                            },
                         ..
-                    } => 1 + usize::from(matches!(element, TypeSpecifier::TemplateParameter(_))),
+                    } => {
+                        1 + usize::from(matches!(element, TypeSpecifier::TemplateParameter(_)))
+                            + suffix.map_or(0, |shape| {
+                                usize::from(self.templates.array_shapes[shape].rank)
+                            })
+                    }
                     _ => 0,
                 })
                 .sum();
