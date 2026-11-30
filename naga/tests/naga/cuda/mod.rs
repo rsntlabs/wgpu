@@ -659,3 +659,5 @@ mod dependent_inner_axis;
 mod multiple_dependent_axes;
 
 mod kernel_dependent_extent_expressions;
+
+mod kernel_conditional_extents;

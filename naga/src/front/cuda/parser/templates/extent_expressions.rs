@@ -7,36 +7,18 @@ pub(super) enum ExtentExpressionTerm {
     Literal(TemplateValue),
     Unary(char),
     Binary(BinaryOperator),
+    Conditional,
 }
 
 pub(super) const fn kernel_extent_token(token: Token<'_>) -> bool {
     matches!(
         token,
-        Token::Word(_) | Token::Number(_) | Token::Paren('(' | ')') | Token::Operation('~' | '!')
-    ) || extent_binary_operator(token).is_some()
-}
-
-const fn extent_binary_operator(token: Token<'_>) -> Option<(BinaryOperator, u8)> {
-    let Some((operator, precedence)) = expressions::binary_operator(token) else {
-        return None;
-    };
-    if matches!(
-        operator,
-        BinaryOperator::Add
-            | BinaryOperator::Subtract
-            | BinaryOperator::Multiply
-            | BinaryOperator::Divide
-            | BinaryOperator::Modulo
-            | BinaryOperator::ShiftLeft
-            | BinaryOperator::ShiftRight
-            | BinaryOperator::And
-            | BinaryOperator::InclusiveOr
-            | BinaryOperator::ExclusiveOr
-    ) {
-        Some((operator, precedence))
-    } else {
-        None
-    }
+        Token::Word(_)
+            | Token::Number(_)
+            | Token::Paren('(' | ')')
+            | Token::Operation('~' | '!' | '?')
+            | Token::Separator(':')
+    ) || expressions::binary_operator(token).is_some()
 }
 
 impl Parser<'_> {
@@ -71,7 +53,8 @@ impl Parser<'_> {
         terms: &mut Vec<ExtentExpressionTerm>,
     ) -> Result<(), ParseError> {
         self.kernel_extent_operand(depth, terms)?;
-        while let Some((operator, precedence)) = extent_binary_operator(self.lexer.peek()?.0) {
+        while let Some((operator, precedence)) = expressions::binary_operator(self.lexer.peek()?.0)
+        {
             if precedence < minimum_precedence {
                 break;
             }
@@ -79,6 +62,15 @@ impl Parser<'_> {
             self.parameter_expansion_budget.charge_work(1, span)?;
             self.kernel_extent_terms(precedence + 1, depth + 1, terms)?;
             self.push_extent_term(terms, ExtentExpressionTerm::Binary(operator), span)?;
+        }
+        if minimum_precedence == 0 && self.lexer.peek()?.0 == Token::Operation('?') {
+            let question = self.lexer.next()?.1;
+            self.parameter_expansion_budget.charge_work(1, question)?;
+            self.kernel_extent_terms(0, depth + 1, terms)?;
+            let colon = self.lexer.expect_span(Token::Separator(':'))?;
+            self.parameter_expansion_budget.charge_work(1, colon)?;
+            self.kernel_extent_terms(0, depth + 1, terms)?;
+            self.push_extent_term(terms, ExtentExpressionTerm::Conditional, question)?;
         }
         Ok(())
     }
