@@ -249,24 +249,23 @@ impl<'a> Parser<'a> {
         count: Option<core::num::NonZeroU32>,
         index: ConstantValue,
     ) -> bool {
-        if !is_discardable || !index.is_discardable {
-            return false;
+        is_discardable
+            && Self::constant_array_index(index)
+                .is_some_and(|index| count.map_or(index == 0, |count| index < count.get()))
+    }
+
+    pub(super) fn constant_array_index(index: ConstantValue) -> Option<u32> {
+        if !index.is_discardable {
+            return None;
         }
-        let index = match index.literal {
-            Some(Literal::I16(index)) if index >= 0 => index as u32,
-            Some(Literal::U16(index)) => u32::from(index),
-            Some(Literal::I32(index)) if index >= 0 => index as u32,
-            Some(Literal::U32(index)) => index,
-            Some(Literal::I64(index)) => match u32::try_from(index) {
-                Ok(index) => index,
-                Err(_) => return false,
-            },
-            Some(Literal::U64(index)) => match u32::try_from(index) {
-                Ok(index) => index,
-                Err(_) => return false,
-            },
-            _ => return false,
-        };
-        count.map_or(index == 0, |count| index < count.get())
+        match index.literal {
+            Some(Literal::I16(index)) => u32::try_from(index).ok(),
+            Some(Literal::U16(index)) => Some(u32::from(index)),
+            Some(Literal::I32(index)) => u32::try_from(index).ok(),
+            Some(Literal::U32(index)) => Some(index),
+            Some(Literal::I64(index)) => u32::try_from(index).ok(),
+            Some(Literal::U64(index)) => u32::try_from(index).ok(),
+            _ => None,
+        }
     }
 }

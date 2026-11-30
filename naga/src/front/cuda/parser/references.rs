@@ -149,7 +149,7 @@ impl Parser<'_> {
         }
         self.lexer.expect_span(Token::Paren('['))?;
         let index = self.expression(0)?;
-        let mut index = self.rvalue(index)?;
+        let index = self.rvalue(index)?;
         let scalar = self.require_scalar_type(&index.ty, index.span)?;
         if !matches!(scalar.kind, ScalarKind::Sint | ScalarKind::Uint) {
             return Err(ParseError {
@@ -161,15 +161,14 @@ impl Parser<'_> {
         let span = value.span().until(&end);
         let discardable =
             Self::constant_array_address(value.constant().is_discardable, count, index.constant);
-        if scalar.width == 8 {
-            index = self.convert_scalar(index.into(), Scalar::U32)?;
-        }
+        let index_span = index.span;
+        let index = self.array_index_handle(index, scalar, count)?;
         match value {
             ExpressionValue::Plain(value) => {
                 let handle = self.append(
                     Expression::Access {
                         base: value.handle,
-                        index: index.handle,
+                        index,
                     },
                     span,
                 )?;
@@ -189,18 +188,14 @@ impl Parser<'_> {
             }
             ExpressionValue::Reference(mut reference) => {
                 reference.reference = match reference.reference {
-                    Reference::Pointer(base) => Reference::Pointer(self.append(
-                        Expression::Access {
-                            base,
-                            index: index.handle,
-                        },
-                        span,
-                    )?),
+                    Reference::Pointer(base) => {
+                        Reference::Pointer(self.append(Expression::Access { base, index }, span)?)
+                    }
                     Reference::Bound(handle) => {
-                        Reference::Bound(self.project_bound_index(handle, index.handle, span)?)
+                        Reference::Bound(self.project_bound_index(handle, index, span)?)
                     }
                     Reference::PointerAccess(access) => {
-                        let captured = self.freeze_reference_index(index.handle, index.span)?;
+                        let captured = self.freeze_reference_index(index, index_span)?;
                         return self
                             .project_pointer_access(
                                 access,
@@ -235,6 +230,23 @@ impl Parser<'_> {
                 span: value.span,
             }),
         }
+    }
+
+    pub(super) fn array_index_handle(
+        &mut self,
+        index: Value,
+        scalar: Scalar,
+        count: Option<core::num::NonZeroU32>,
+    ) -> Result<Handle<Expression>, ParseError> {
+        if scalar.width != 8 {
+            return Ok(index.handle);
+        }
+        if let Some(exact) = Self::constant_array_index(index.constant)
+            .filter(|&index| count.is_some_and(|count| index < count.get()))
+        {
+            return self.materialize_literal(Literal::U32(exact), index.span);
+        }
+        Ok(self.convert_scalar(index.into(), Scalar::U32)?.handle)
     }
 
     fn project_reference(

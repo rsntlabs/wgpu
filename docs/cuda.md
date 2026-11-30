@@ -3053,6 +3053,10 @@ copies remain unsupported. Ordinary parameters such as `int values[][3]`
 adjust to pointers to rows. Array aliases also provide row types for adjusted
 parameters such as `Row values[]` and `Matrix values`.
 Constant-address checks require each index to fit its own dimension.
+An exact, side-effect-free 64-bit constant subscript within a fixed array's
+bounds uses a 32-bit shader index. For example, `values[sizeof(int) - 1]` can
+compile without 64-bit shader integer support. Wide declarations and
+temporaries can require that support independently.
 
 Local scalars, vectors, and fixed arrays accept direct-list and copy-list
 initialization, including partial lists and a trailing comma:

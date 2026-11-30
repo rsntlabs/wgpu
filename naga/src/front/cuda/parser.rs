@@ -994,7 +994,7 @@ impl<'a> Parser<'a> {
         let mut is_discardable = self.pointer_constant(base).is_discardable;
         loop {
             self.lexer.expect_span(Token::Paren('['))?;
-            let mut index = if dynamic {
+            let index = if dynamic {
                 self.dynamic_shared_index()?
             } else {
                 let index = self.expression(0)?;
@@ -1013,16 +1013,9 @@ impl<'a> Parser<'a> {
             } else {
                 Self::constant_array_address(is_discardable, count, index.constant)
             };
-            if scalar.width == 8 {
-                index = self.convert_scalar(index.into(), Scalar::U32)?;
-            }
-            base = self.append(
-                Expression::Access {
-                    base,
-                    index: index.handle,
-                },
-                span.until(&end),
-            )?;
+            let index =
+                self.array_index_handle(index, scalar, if dynamic { None } else { count })?;
+            base = self.append(Expression::Access { base, index }, span.until(&end))?;
             match *element_ty.inner_with(&self.module.types) {
                 TypeInner::Array {
                     base: nested_element,
