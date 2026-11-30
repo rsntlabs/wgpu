@@ -142,6 +142,7 @@ mod kernel_dependent_extent_expressions_runtime;
 mod kernel_dependent_row_bounds_runtime;
 mod kernel_dim3_values;
 mod kernel_global_extent_operands_runtime;
+mod kernel_named_layout_extents_runtime;
 mod kernel_named_vector_values;
 mod kernel_record32_values;
 mod kernel_record_values;
@@ -488,6 +489,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_KERNEL_CONDITIONAL_EXTENTS_RUNTIME,
         CUDA_KERNEL_DEPENDENT_EXTENT_EXPRESSIONS_RUNTIME,
         CUDA_KERNEL_GLOBAL_EXTENT_OPERANDS_RUNTIME,
+        CUDA_KERNEL_NAMED_LAYOUT_EXTENTS_RUNTIME,
         CUDA_KERNEL_TYPE_QUERY_EXTENTS_RUNTIME,
         CUDA_KERNEL_DEPENDENT_ROW_BOUNDS_RUNTIME,
         CUDA_DEVICE_DEPENDENT_ELEMENTS_AND_WIDTHS_RUNTIME,
@@ -1843,6 +1845,10 @@ static CUDA_KERNEL_DEPENDENT_EXTENT_EXPRESSIONS_RUNTIME: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_KERNEL_GLOBAL_EXTENT_OPERANDS_RUNTIME: GpuTestConfiguration =
     configuration(kernel_global_extent_operands_runtime::cases);
+
+#[apply(gpu_test!)]
+static CUDA_KERNEL_NAMED_LAYOUT_EXTENTS_RUNTIME: GpuTestConfiguration =
+    configuration(kernel_named_layout_extents_runtime::cases);
 
 #[apply(gpu_test!)]
 static CUDA_KERNEL_TYPE_QUERY_EXTENTS_RUNTIME: GpuTestConfiguration =

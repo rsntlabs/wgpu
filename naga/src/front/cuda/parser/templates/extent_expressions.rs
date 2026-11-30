@@ -125,6 +125,19 @@ impl<'a> Parser<'a> {
         };
         let supported = match ty.ty {
             TypeSpecifier::TemplateParameter(_) => count == 1 && ty.qualifiers == Qualifiers::NONE,
+            TypeSpecifier::Array(array)
+                if operator == ExtentTypeQueryOperator::SizeOf
+                    && self.is_incomplete_array(array) =>
+            {
+                return Err(ParseError {
+                    message: String::from("sizeof requires a complete object type"),
+                    span,
+                });
+            }
+            TypeSpecifier::Array(_)
+            | TypeSpecifier::Structure(_)
+            | TypeSpecifier::Vector { .. }
+            | TypeSpecifier::Dim3 => true,
             ty => ty.source_scalar().is_some(),
         };
         Ok(supported.then_some((

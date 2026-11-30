@@ -1215,8 +1215,11 @@ the template arguments, evaluates the bounds with C++ short-circuit rules, and
 checks that each result is a positive array extent.
 
 Retained kernel bounds can also use parenthesized `sizeof` and `alignof`
-queries on a bare type template parameter or on a visible scalar type,
-including aliases, as in `int (*rows)[sizeof(T)][alignof(T)]`.
+queries on a bare type template parameter, a visible scalar or record type,
+a CUDA vector type, `dim3`, or an array alias, as in
+`T (*rows)[N + sizeof(RowAlias)][alignof(float4)]`.
+An array alias with an unspecified outer bound can provide its alignment.
+Querying its size requires a complete type.
 
 Device templates can deduce dependent bounds from row arguments.
 For example, a helper taking `const T (*rows)[N][3][N]` or
