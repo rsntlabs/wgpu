@@ -233,6 +233,7 @@ By @alextechcc in [#8014](https://github.com/gfx-rs/wgpu/pull/8014).
 - Lower exact in-bounds 64-bit constant subscripts of fixed CUDA arrays to portable 32-bit indices.
 - Lower exact 64-bit constant CUDA pointer offsets and compound update amounts to portable 32-bit operands.
 - Lower exact 64-bit integer constants in plain CUDA scalar assignments with unbraced right operands to 32-bit destinations.
+- Lower exact 64-bit integer constants in unbraced CUDA local scalar initializers to 32-bit destinations.
 - Support braced returns from CUDA device functions that return `bool`, `float`, or signed or unsigned `short`, `int`, `long`, or `long long`.
 - Support braced returns from CUDA device functions that return `short`, `ushort`, `int`, `uint`, or `float` vectors with one to four components.
 - Support braced returns from CUDA device functions that return `dim3`.

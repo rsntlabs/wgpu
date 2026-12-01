@@ -215,6 +215,7 @@ mod popcll;
 mod portable_constant_indices_runtime;
 mod portable_constant_pointer_offsets_runtime;
 mod portable_constant_scalar_assignments_runtime;
+mod portable_constant_scalar_initializers_runtime;
 mod portable_wide_pointer_updates_runtime;
 mod pragma_unroll;
 mod preprocessing;
@@ -557,6 +558,7 @@ pub fn all_tests(tests: &mut Vec<GpuTestInitializer>) {
         CUDA_PORTABLE_CONSTANT_INDICES_RUNTIME,
         CUDA_PORTABLE_CONSTANT_POINTER_OFFSETS_RUNTIME,
         CUDA_PORTABLE_CONSTANT_SCALAR_ASSIGNMENTS_RUNTIME,
+        CUDA_PORTABLE_CONSTANT_SCALAR_INITIALIZERS_RUNTIME,
         CUDA_PORTABLE_WIDE_POINTER_UPDATES_RUNTIME,
         CUDA_PRAGMA_UNROLL,
         CUDA_POPCLL,
@@ -1162,6 +1164,9 @@ static CUDA_PORTABLE_CONSTANT_POINTER_OFFSETS_RUNTIME: GpuTestConfiguration =
 #[apply(gpu_test!)]
 static CUDA_PORTABLE_CONSTANT_SCALAR_ASSIGNMENTS_RUNTIME: GpuTestConfiguration =
     configuration(portable_constant_scalar_assignments_runtime::cases);
+#[apply(gpu_test!)]
+static CUDA_PORTABLE_CONSTANT_SCALAR_INITIALIZERS_RUNTIME: GpuTestConfiguration =
+    configuration(portable_constant_scalar_initializers_runtime::cases);
 #[apply(gpu_test!)]
 static CUDA_PORTABLE_WIDE_POINTER_UPDATES_RUNTIME: GpuTestConfiguration =
     configuration(portable_wide_pointer_updates_runtime::cases);

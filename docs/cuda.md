@@ -3414,6 +3414,10 @@ its unbraced right operand is a side-effect-free 64-bit integer constant that
 fits the destination exactly. For example, `out[0] = sizeof(int);` can compile
 without 64-bit shader support.
 
+Copy and parenthesized direct initialization of explicitly typed `int` and
+`unsigned int` locals use the same conversion. This includes copy initialization
+in declaration conditions, such as `if (int count = sizeof(int) - 1)`.
+
 Static `__shared__` declarations support `float`, `short`, `unsigned short`,
 `int`, `unsigned int`, `long`, `unsigned long`, `long long`, and `unsigned long long`
 scalars, the numeric vector and struct types above, and fixed arrays of

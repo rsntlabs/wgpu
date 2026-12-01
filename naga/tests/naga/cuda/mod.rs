@@ -672,4 +672,5 @@ mod portable_constant_indices;
 
 mod portable_constant_pointer_offsets;
 mod portable_constant_scalar_assignments;
+mod portable_constant_scalar_initializers;
 mod portable_wide_pointer_updates;

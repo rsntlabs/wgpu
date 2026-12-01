@@ -198,19 +198,32 @@ impl Parser<'_> {
             let scalar = self.require_source_scalar_type(target, span)?;
             return self.source_scalar_list_initializer(scalar, !has_equals);
         }
-        if !has_equals && self.lexer.peek()?.0 == Token::Paren('(') {
-            let value = self.parenthesized_initializer()?;
-            return if matches!(*target.inner_with(&self.module.types), TypeInner::Scalar(_)) {
-                self.cast_value(value, target)
-            } else {
-                self.convert_value(value, target)
-            };
+        let parenthesized = !has_equals && self.lexer.peek()?.0 == Token::Paren('(');
+        let value = if parenthesized {
+            self.parenthesized_initializer()?
+        } else {
+            if !has_equals {
+                self.lexer.expect_span(Token::Operation('='))?;
+            }
+            self.expression(0)?
+        };
+        let constant = value.constant();
+        let target_inner = target.inner_with(&self.module.types);
+        let scalar = matches!(*target_inner, TypeInner::Scalar(_));
+        let value = if constant.is_discardable
+            && matches!(constant.literal, Some(Literal::I64(_) | Literal::U64(_)))
+            && matches!(*target_inner, TypeInner::Scalar(Scalar::I32 | Scalar::U32))
+        {
+            let value = self.rvalue(value)?;
+            self.narrow_exact_wide_integer(value, target)?.into()
+        } else {
+            value
+        };
+        if parenthesized && scalar {
+            self.cast_value(value, target)
+        } else {
+            self.convert_value(value, target)
         }
-        if !has_equals {
-            self.lexer.expect_span(Token::Operation('='))?;
-        }
-        let value = self.expression(0)?;
-        self.convert_value(value, target)
     }
 
     pub(super) fn aggregate_initializer(
