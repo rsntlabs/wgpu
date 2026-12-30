@@ -7,6 +7,7 @@ mod lexer;
 mod number;
 mod parser;
 mod preprocess;
+mod shared_views;
 
 /// Options used to specialize CUDA kernel source.
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

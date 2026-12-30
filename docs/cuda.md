@@ -3477,10 +3477,15 @@ Static shared variables have separate storage.
 
 The outer array dimension must be omitted. Its complete element type can be a
 supported numeric scalar, vector, POD struct, or fixed inner array, such as
-`extern __shared__ int rows[][4];`. One entry can currently use one such element
-type across its reachable helpers. Different entries can use different element
-types. Using incompatible typed views of the same allocation in one entry
-produces an unsupported-feature diagnostic.
+`extern __shared__ int rows[][4];`. One entry can use one such element type
+across its reachable helpers, and different entries can use different element
+types. An entry can also alias several `i32`, `u32`, or `f32` views of the same
+allocation, as in `extern __shared__ unsigned words[]` together with
+`extern __shared__ float values[]`; those views share a single
+`array<u32>` workgroup backing, with loads and stores bitcast to and from the
+view's element type. Views of wider or narrower element types (vectors, 16-bit
+or 64-bit scalars, records, inner arrays) in one entry, and atomics on
+heterogeneous views, produce an unsupported-feature diagnostic.
 
 The emitted workgroup array rounds the byte count up to complete elements,
 including a private dummy element for a referenced zero-byte view. Unused

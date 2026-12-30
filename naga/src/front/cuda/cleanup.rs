@@ -330,7 +330,7 @@ fn expression_parents(function: &Function) -> Vec<Vec<Handle<Expression>>> {
     parents
 }
 
-fn expression_children(expression: &Expression, out: &mut Vec<Handle<Expression>>) {
+pub(super) fn expression_children(expression: &Expression, out: &mut Vec<Handle<Expression>>) {
     match *expression {
         Expression::Compose { ref components, .. } => out.extend(components.iter().copied()),
         Expression::Access { base, index } => {
@@ -409,7 +409,7 @@ fn expression_children(expression: &Expression, out: &mut Vec<Handle<Expression>
 }
 
 /// Replace every expression handle inside `expression` using `f`.
-fn map_expression_children(
+pub(super) fn map_expression_children(
     expression: &mut Expression,
     f: &impl Fn(Handle<Expression>) -> Handle<Expression>,
 ) {
@@ -525,98 +525,106 @@ fn map_expression_children(
 
 /// Replace every expression handle referenced by the statements of `block`,
 /// except the members of `Emit` ranges, which are left for compaction.
-fn map_statement_expressions(
+/// Replace expression handles in a single statement, without recursing.
+pub(super) fn map_statement_expressions_once(
+    statement: &mut Statement,
+    f: &impl Fn(Handle<Expression>) -> Handle<Expression>,
+) {
+    match *statement {
+        Statement::If {
+            ref mut condition, ..
+        } => *condition = f(*condition),
+        Statement::Switch {
+            ref mut selector, ..
+        } => *selector = f(*selector),
+        Statement::Loop {
+            break_if: Some(ref mut handle),
+            ..
+        } => *handle = f(*handle),
+        Statement::Return {
+            value: Some(ref mut handle),
+        } => *handle = f(*handle),
+        Statement::Loop { .. } | Statement::Return { .. } => {}
+        Statement::Store {
+            ref mut pointer,
+            ref mut value,
+        } => {
+            *pointer = f(*pointer);
+            *value = f(*value);
+        }
+        Statement::ImageStore {
+            ref mut image,
+            ref mut coordinate,
+            ref mut array_index,
+            ref mut value,
+        } => {
+            *image = f(*image);
+            *coordinate = f(*coordinate);
+            if let Some(ref mut handle) = *array_index {
+                *handle = f(*handle);
+            }
+            *value = f(*value);
+        }
+        Statement::Atomic {
+            ref mut pointer,
+            ref mut value,
+            ref mut result,
+            ..
+        } => {
+            *pointer = f(*pointer);
+            *value = f(*value);
+            if let Some(ref mut handle) = *result {
+                *handle = f(*handle);
+            }
+        }
+        Statement::ImageAtomic {
+            ref mut image,
+            ref mut coordinate,
+            ref mut array_index,
+            ref mut value,
+            ..
+        } => {
+            *image = f(*image);
+            *coordinate = f(*coordinate);
+            if let Some(ref mut handle) = *array_index {
+                *handle = f(*handle);
+            }
+            *value = f(*value);
+        }
+        Statement::WorkGroupUniformLoad {
+            ref mut pointer,
+            ref mut result,
+        } => {
+            *pointer = f(*pointer);
+            *result = f(*result);
+        }
+        Statement::Call {
+            ref mut arguments,
+            ref mut result,
+            ..
+        } => {
+            for argument in arguments.iter_mut() {
+                *argument = f(*argument);
+            }
+            if let Some(ref mut handle) = *result {
+                *handle = f(*handle);
+            }
+        }
+        Statement::RayQuery { ref mut query, .. } => *query = f(*query),
+        Statement::HitObject {
+            ref mut hit_object, ..
+        } => *hit_object = f(*hit_object),
+        Statement::SubgroupBallot { ref mut result, .. } => *result = f(*result),
+        _ => {}
+    }
+}
+
+pub(super) fn map_statement_expressions(
     block: &mut Block,
     f: &impl Fn(Handle<Expression>) -> Handle<Expression>,
 ) {
     for statement in block.iter_mut() {
-        match *statement {
-            Statement::If {
-                ref mut condition, ..
-            } => *condition = f(*condition),
-            Statement::Switch {
-                ref mut selector, ..
-            } => *selector = f(*selector),
-            Statement::Loop {
-                break_if: Some(ref mut handle),
-                ..
-            } => *handle = f(*handle),
-            Statement::Return {
-                value: Some(ref mut handle),
-            } => *handle = f(*handle),
-            Statement::Loop { .. } | Statement::Return { .. } => {}
-            Statement::Store {
-                ref mut pointer,
-                ref mut value,
-            } => {
-                *pointer = f(*pointer);
-                *value = f(*value);
-            }
-            Statement::ImageStore {
-                ref mut image,
-                ref mut coordinate,
-                ref mut array_index,
-                ref mut value,
-            } => {
-                *image = f(*image);
-                *coordinate = f(*coordinate);
-                if let Some(ref mut handle) = *array_index {
-                    *handle = f(*handle);
-                }
-                *value = f(*value);
-            }
-            Statement::Atomic {
-                ref mut pointer,
-                ref mut value,
-                ref mut result,
-                ..
-            } => {
-                *pointer = f(*pointer);
-                *value = f(*value);
-                if let Some(ref mut handle) = *result {
-                    *handle = f(*handle);
-                }
-            }
-            Statement::ImageAtomic {
-                ref mut image,
-                ref mut coordinate,
-                ref mut array_index,
-                ref mut value,
-                ..
-            } => {
-                *image = f(*image);
-                *coordinate = f(*coordinate);
-                if let Some(ref mut handle) = *array_index {
-                    *handle = f(*handle);
-                }
-                *value = f(*value);
-            }
-            Statement::WorkGroupUniformLoad {
-                ref mut pointer,
-                ref mut result,
-            } => {
-                *pointer = f(*pointer);
-                *result = f(*result);
-            }
-            Statement::Call {
-                ref mut arguments,
-                ref mut result,
-                ..
-            } => {
-                for argument in arguments.iter_mut() {
-                    *argument = f(*argument);
-                }
-                if let Some(ref mut handle) = *result {
-                    *handle = f(*handle);
-                }
-            }
-            Statement::RayQuery { ref mut query, .. } => *query = f(*query),
-            Statement::HitObject {
-                ref mut hit_object, ..
-            } => *hit_object = f(*hit_object),
-            Statement::SubgroupBallot { ref mut result, .. } => *result = f(*result),
-            _ => {}
-        }
+        map_statement_expressions_once(statement, f);
         for (_, body) in nested_blocks_mut(statement) {
             map_statement_expressions(body, f);
         }
@@ -624,7 +632,7 @@ fn map_statement_expressions(
 }
 
 /// The nested blocks of a statement, mutably.
-fn nested_blocks_mut(statement: &mut Statement) -> Vec<(usize, &mut Block)> {
+pub(super) fn nested_blocks_mut(statement: &mut Statement) -> Vec<(usize, &mut Block)> {
     match *statement {
         Statement::Block(ref mut body) => alloc::vec![(0, body)],
         Statement::If {
@@ -646,7 +654,7 @@ fn nested_blocks_mut(statement: &mut Statement) -> Vec<(usize, &mut Block)> {
     }
 }
 
-fn statement_expressions(statement: &Statement, out: &mut Vec<Handle<Expression>>) {
+pub(super) fn statement_expressions(statement: &Statement, out: &mut Vec<Handle<Expression>>) {
     match *statement {
         Statement::Emit(ref range) => out.extend(range.clone()),
         Statement::If { condition, .. } => out.push(condition),
@@ -777,7 +785,7 @@ fn store_dominates_uses(
     })
 }
 
-fn walk_statements(
+pub(super) fn walk_statements(
     block: &Block,
     path: &mut Path,
     visit: &mut impl FnMut(&Path, usize, &Statement) -> bool,

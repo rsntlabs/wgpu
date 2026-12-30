@@ -493,19 +493,47 @@ impl<'a> Parser<'a> {
             message: format!("invalid CUDA dynamic shared storage: {error}"),
         })?;
         for index in 0..self.module.entry_points.len() {
-            let mut element = None;
+            let mut used: Vec<(Handle<GlobalVariable>, Handle<Type>)> = Vec::new();
             for (&global, &actual) in &self.dynamic_shared.elements {
                 self.parameter_expansion_budget.charge_work(1, span)?;
                 if info.get_entry_point(index)[global].is_empty() {
                     continue;
                 }
-                if element.is_some_and(|element| element != actual) {
-                    return Err(shared_error(
-                        "heterogeneous dynamic shared views in one kernel are unsupported",
-                        self.module.global_variables.get_span(global),
-                    ));
+                used.push((global, actual));
+            }
+            let mut elements: Vec<Handle<Type>> = Vec::new();
+            for &(_, actual) in &used {
+                if !elements.contains(&actual) {
+                    elements.push(actual);
                 }
-                element = Some(actual);
+            }
+            if elements.len() > 1 {
+                // Heterogeneous views are supported on one `array<u32>` backing
+                // allocation only when every element type is a 32-bit scalar.
+                for &element in &elements {
+                    self.parameter_expansion_budget.charge_work(1, span)?;
+                    if !matches!(
+                        self.module.types[element].inner,
+                        TypeInner::Scalar(Scalar::I32 | Scalar::U32 | Scalar::F32)
+                    ) {
+                        return Err(shared_error(
+                            "heterogeneous dynamic shared views in one kernel are unsupported",
+                            span,
+                        ));
+                    }
+                }
+                // Record every view used by a heterogeneous entry so the
+                // shared-views pass can alias them on one backing array.
+                for &(global, element) in &used {
+                    if !self
+                        .heterogeneous_shared_views
+                        .iter()
+                        .any(|view| view.global == global)
+                    {
+                        self.heterogeneous_shared_views
+                            .push(super::super::shared_views::SharedView { global, element });
+                    }
+                }
             }
         }
         Ok(())

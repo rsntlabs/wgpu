@@ -342,11 +342,47 @@ fn cuda_dynamic_shared_isolates_entries_and_checks_complete_nominal_view_types()
     }
     for source in [
         "__global__ void first() { extern __shared__ int same[]; } __global__ void second() { extern __shared__ float same[]; }",
-        "__global__ void kernel(int *output) { extern __shared__ int integers[]; extern __shared__ float floats[]; integers[0] = 3; floats[0] = 2.0f; output[0] = integers[0] + int(floats[0]); }",
-        "__device__ float read() { extern __shared__ float floats[]; return floats[0]; } __global__ void kernel(int *output) { extern __shared__ int integers[]; integers[0] = 3; output[0] = integers[0] + int(read()); }",
         "struct First { int value; }; struct Second { int value; }; __global__ void kernel(int *output) { extern __shared__ First first[]; extern __shared__ Second second[]; first[0].value = 3; second[0].value = 5; output[0] = first[0].value + second[0].value; }",
         "__global__ void kernel(int *output) { extern __shared__ int first[][2]; extern __shared__ int second[][3]; first[0][0] = 3; second[0][0] = 5; output[0] = first[0][0] + second[0][0]; }",
     ] { rejected(source, 64); }
+}
+
+/// Heterogeneous 32-bit scalar views of one dynamic shared allocation alias a
+/// single `array<u32>` workgroup backing global.
+#[test]
+fn cuda_dynamic_shared_aliases_heterogeneous_scalar_views_on_one_backing() {
+    for source in [
+        "__global__ void kernel(int *output) { extern __shared__ int integers[]; extern __shared__ float floats[]; integers[0] = 3; floats[0] = 2.0f; output[0] = integers[0] + int(floats[0]); }",
+        "__device__ float read() { extern __shared__ float floats[]; return floats[0]; } __global__ void kernel(int *output) { extern __shared__ int integers[]; integers[0] = 3; output[0] = integers[0] + int(read()); }",
+        "__global__ void kernel(unsigned *output) { extern __shared__ unsigned words[]; extern __shared__ float values[]; words[0] = 1u; values[0] = 2.0f; output[0] = words[0] + unsigned(values[0]); }",
+    ] {
+        let (module, info) = roundtrip(source, 64);
+        let globals = shared(&module);
+        assert_eq!(globals.len(), 1, "{source}");
+        let (base, count, stride) = array_layout(&module, globals[0]);
+        assert_eq!(
+            module.types[base].inner,
+            naga::TypeInner::Scalar(naga::Scalar::U32),
+            "{source}"
+        );
+        assert_eq!(count * stride, 64, "{source}");
+        let _ = info;
+    }
+    // Non-32-bit-scalar element types in one entry remain unsupported.
+    let error = rejected(
+        "__global__ void kernel(unsigned *output) { extern __shared__ short halves[]; extern __shared__ unsigned words[]; halves[0] = -1; output[0] = unsigned(halves[0]); words[0] = 7u; }",
+        64,
+    );
+    assert!(
+        error.message.contains("heterogeneous dynamic shared"),
+        "{error}"
+    );
+    // Atomics on heterogeneous views remain unsupported.
+    let error = rejected(
+        "__global__ void kernel(unsigned *output) { extern __shared__ unsigned words[]; extern __shared__ float values[]; unsigned old = atomicAdd(&words[0], 1u); values[0] = 2.0f; output[0] = old; }",
+        64,
+    );
+    assert!(error.message.contains("do not support atomics"), "{error}");
 }
 
 #[test]

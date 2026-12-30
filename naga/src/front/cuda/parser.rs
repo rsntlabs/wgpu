@@ -422,6 +422,7 @@ pub(super) struct Parser<'a> {
     workgroup_size: [u32; 3],
     dynamic_shared_memory_size: u32,
     dynamic_shared: DynamicShared<'a>,
+    heterogeneous_shared_views: Vec<super::shared_views::SharedView>,
     constant_memory: ConstantMemory,
     numeric_storage_types: Vec<bool>,
     volatile_globals: FastHashMap<Handle<GlobalVariable>, Span>,
@@ -481,6 +482,7 @@ impl<'a> Parser<'a> {
             workgroup_size: options.workgroup_size,
             dynamic_shared_memory_size: options.dynamic_shared_memory_size,
             dynamic_shared: DynamicShared::default(),
+            heterogeneous_shared_views: Vec::new(),
             constant_memory: ConstantMemory::default(),
             numeric_storage_types: Vec::new(),
             volatile_globals: FastHashMap::default(),
@@ -521,6 +523,18 @@ impl<'a> Parser<'a> {
         self.check_workgroup_barriers()?;
         self.promote_scalar_locals()?;
         super::cleanup::clean_module(&mut self.module);
+        if !self.heterogeneous_shared_views.is_empty() {
+            let byte_count = self.dynamic_shared_memory_size;
+            super::shared_views::convert_views(
+                &mut self.module,
+                &self.heterogeneous_shared_views,
+                byte_count,
+            )
+            .map_err(|span| ParseError {
+                message: String::from("heterogeneous dynamic shared views do not support atomics"),
+                span,
+            })?;
+        }
         // Remove call results from source statements discarded after a jump.
         let keep_unused = if self.has_helper_barriers {
             crate::compact::KeepUnused::No
