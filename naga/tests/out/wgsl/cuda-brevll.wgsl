@@ -15,8 +15,6 @@ fn reverse_word(value: u64) -> u64 {
 
 @compute @workgroup_size(64, 1, 1)
 fn reverse_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invocation_id) threadIdx: vec3<u32>) {
-    var local: u32;
-
     let count_1 = count.value;
     let index = ((blockIdx.x * 64u) + threadIdx.x);
     if (index >= count_1) {
@@ -24,7 +22,5 @@ fn reverse_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invo
     }
     let _e13 = input[index];
     let _e14 = reverse_word(_e13);
-    local = u32((index + 4u));
-    let _e19 = local;
-    output[_e19] = _e14;
+    output[u32((index + 4u))] = _e14;
 }

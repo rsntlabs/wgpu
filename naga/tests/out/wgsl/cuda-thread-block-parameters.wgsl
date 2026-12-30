@@ -57,9 +57,6 @@ fn reduce(input: u32, width: u32, blockIdx_2: vec3<u32>, gridDim_2: vec3<u32>) -
 
 @compute @workgroup_size(4, 1, 1)
 fn exchange(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(num_workgroups) gridDim: vec3<u32>) {
-    var local: u32;
-    var local_1: u32;
-
     threadIdx_1 = threadIdx;
     blockIdx_3 = blockIdx;
     gridDim_3 = gridDim;
@@ -67,10 +64,6 @@ fn exchange(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgro
     let value = (((blockIdx.x * 10u) + lane_1) + 1u);
     let sum = reduce(value, 4u, blockIdx, gridDim);
     let base = (blockIdx.x * 8u);
-    local = u32((base + lane_1));
-    let _e29 = local;
-    output[_e29] = sum;
-    local_1 = u32(((base + 4u) + lane_1));
-    let _e42 = local_1;
-    output[_e42] = (((value * 10u) + lane_1) + 4u);
+    output[u32((base + lane_1))] = sum;
+    output[u32(((base + 4u) + lane_1))] = (((value * 10u) + lane_1) + 4u);
 }

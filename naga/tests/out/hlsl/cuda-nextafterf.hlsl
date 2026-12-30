@@ -31,9 +31,6 @@ float ZeroValuefloat() {
 void next_values(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID)
 {
     uint counter = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
     float value = (float)0;
     float value_1 = (float)0;
 
@@ -60,16 +57,10 @@ void next_values(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID
     counter = (_e42 + uint(int(1)));
     float _e46 = value_1;
     const uint _e49 = _naga_nextafterf(asuint(_e38), asuint(_e46));
-    local = uint((base + 1u));
-    uint _e56 = local;
-    output.Store(_e56*4, asuint(asuint(asfloat(_e49))));
-    uint _e58 = counter;
-    local_1 = uint((base + 2u));
-    uint _e63 = local_1;
-    output.Store(_e63*4, asuint(_e58));
-    const uint _e67 = _naga_nextafterf(asuint(x), asuint(y));
-    const uint _e69 = kind(asfloat(_e67));
-    local_2 = uint((base + 3u));
-    uint _e74 = local_2;
-    output.Store(_e74*4, asuint(_e69));
+    output.Store(uint((base + 1u))*4, asuint(asuint(asfloat(_e49))));
+    uint _e56 = counter;
+    output.Store(uint((base + 2u))*4, asuint(_e56));
+    const uint _e63 = _naga_nextafterf(asuint(x), asuint(y));
+    const uint _e65 = kind(asfloat(_e63));
+    output.Store(uint((base + 3u))*4, asuint(_e65));
 }

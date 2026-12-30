@@ -139,7 +139,6 @@ void vector_values()
     uint local_4 = (uint)0;
     int argument = (int)0;
     int3_ captured = (int3_)0;
-    uint local_5 = (uint)0;
 
     int seed = asint(out_.Load(uint(int(0))*4));
     f2_ = float2(float(seed), 1.5);
@@ -257,26 +256,24 @@ void vector_values()
         int _e307 = local_3;
         local_4 = uint(int(19));
         uint _e311 = local_4;
-        local_5 = _e311;
-        uint _e313 = local_5;
-        out_.Store(_e313*4, asuint(_e307));
+        out_.Store(_e311*4, asuint(_e307));
     }
     argument = int(3);
-    int _e317 = argument;
-    int _e318 = argument;
-    argument = asint(asuint(_e318) + asuint(int(1)));
-    int _e321 = argument;
-    captured = Constructint3_(_e317, _e318, _e321);
-    int _e325 = captured.x;
-    int _e329 = captured.y;
-    int _e334 = captured.z;
-    out_.Store(uint(int(20))*4, asuint(asint(asuint(asint(asuint(asint(asuint(_e325) * asuint(int(100)))) + asuint(asint(asuint(_e329) * asuint(int(10)))))) + asuint(_e334))));
-    int _e339 = argument;
-    out_.Store(uint(int(21))*4, asuint(_e339));
-    float3_ _e343 = f3_;
+    int _e315 = argument;
+    int _e316 = argument;
+    argument = asint(asuint(_e316) + asuint(int(1)));
+    int _e319 = argument;
+    captured = Constructint3_(_e315, _e316, _e319);
+    int _e323 = captured.x;
+    int _e327 = captured.y;
+    int _e332 = captured.z;
+    out_.Store(uint(int(20))*4, asuint(asint(asuint(asint(asuint(asint(asuint(_e323) * asuint(int(100)))) + asuint(asint(asuint(_e327) * asuint(int(10)))))) + asuint(_e332))));
+    int _e337 = argument;
+    out_.Store(uint(int(21))*4, asuint(_e337));
+    float3_ _e341 = f3_;
     f3_.x = 9.0;
-    const int _e347 = pair(_e343, int(4));
-    out_.Store(uint(int(22))*4, asuint(_e347));
-    float _e352 = f3_.x;
-    out_.Store(uint(int(23))*4, asuint(naga_f2i32(_e352)));
+    const int _e345 = pair(_e341, int(4));
+    out_.Store(uint(int(22))*4, asuint(_e345));
+    float _e350 = f3_.x;
+    out_.Store(uint(int(23))*4, asuint(naga_f2i32(_e350)));
 }

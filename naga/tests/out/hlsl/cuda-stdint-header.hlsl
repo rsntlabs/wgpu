@@ -32,15 +32,7 @@ int naga_neg(int val) {
 void stdint_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
     uint cursor = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
     uint complement_mask = (uint)0;
-    uint local_5 = (uint)0;
-    uint local_6 = (uint)0;
-    uint local_7 = (uint)0;
 
     uint count_1 = count.value;
     uint index = ((blockIdx.x * 4u) + threadIdx.x);
@@ -54,30 +46,16 @@ void stdint_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadI
     const int _e19 = signed_word(bits);
     uint base = (4u + (index * 8u));
     output.Store(base*4, asuint((uint(_e19) & 4294967295u)));
-    local = uint((base + 1u));
-    uint _e43 = local;
-    output.Store(_e43*4, asuint(((bits & uint(int(2147483647))) | (bits & uint(asint(asuint(naga_neg(int(2147483647))) - asuint(int(1))))))));
-    const uint _e45 = kind(_e19);
-    local_1 = uint((base + 2u));
-    uint _e50 = local_1;
-    output.Store(_e50*4, asuint(_e45));
-    const uint _e52 = kind_1(bits);
-    local_2 = uint((base + 3u));
-    uint _e57 = local_2;
-    output.Store(_e57*4, asuint(_e52));
-    local_3 = uint((base + 4u));
-    uint _e67 = local_3;
-    output.Store(_e67*4, asuint(uint((_e19 >> uint(int(31))))));
-    local_4 = uint((base + 5u));
-    uint _e75 = local_4;
-    output.Store(_e75*4, asuint((bits >> 31u)));
+    output.Store(uint((base + 1u))*4, asuint(((bits & uint(int(2147483647))) | (bits & uint(asint(asuint(naga_neg(int(2147483647))) - asuint(int(1))))))));
+    const uint _e43 = kind(_e19);
+    output.Store(uint((base + 2u))*4, asuint(_e43));
+    const uint _e48 = kind_1(bits);
+    output.Store(uint((base + 3u))*4, asuint(_e48));
+    output.Store(uint((base + 4u))*4, asuint(uint((_e19 >> uint(int(31))))));
+    output.Store(uint((base + 5u))*4, asuint((bits >> 31u)));
     complement_mask = 4294967295u;
-    uint _e79 = complement_mask;
-    local_6 = uint((base + 6u));
-    uint _e85 = local_6;
-    output.Store(_e85*4, asuint((bits ^ _e79)));
-    uint _e87 = cursor;
-    local_7 = uint((base + 7u));
-    uint _e92 = local_7;
-    output.Store(_e92*4, asuint(_e87));
+    uint _e69 = complement_mask;
+    output.Store(uint((base + 6u))*4, asuint((bits ^ _e69)));
+    uint _e75 = cursor;
+    output.Store(uint((base + 7u))*4, asuint(_e75));
 }

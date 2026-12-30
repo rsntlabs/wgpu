@@ -57,9 +57,7 @@ kernel void exchange_tiles(
         staged = {};
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint local = {};
     uint neighbor = {};
-    uint local_1 = {};
     uint tiles_1 = tiles.value;
     uint enabled_2 = enabled_1.value;
     switch(enabled_2) {
@@ -75,24 +73,20 @@ kernel void exchange_tiles(
     }
     uint lane = threadIdx.x;
     uint base = blockIdx.x * 4u;
-    local = static_cast<uint>(base + lane);
-    uint _e17 = local;
-    uint _e20 = input[_e17];
-    tile.inner[lane] = _e20;
+    uint _e18 = input[static_cast<uint>(base + lane)];
+    tile.inner[lane] = _e18;
     metal::threadgroup_barrier(metal::mem_flags::mem_device);
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint _e28 = tile.inner[naga_mod(lane + 1u, 4u)];
-    neighbor = _e28;
-    uint _e30 = neighbor;
-    staged.inner[lane] = _e30;
+    uint _e26 = tile.inner[naga_mod(lane + 1u, 4u)];
+    neighbor = _e26;
+    uint _e28 = neighbor;
+    staged.inner[lane] = _e28;
     uint remaining = (tiles_1 - blockIdx.x) - 1u;
     synchronize(remaining);
     if (remaining != 0u) {
-        uint _e44 = staged.inner[naga_mod(lane + 1u, 4u)];
-        neighbor = _e44;
+        uint _e42 = staged.inner[naga_mod(lane + 1u, 4u)];
+        neighbor = _e42;
     }
-    uint _e45 = neighbor;
-    local_1 = static_cast<uint>((4u + base) + lane);
-    uint _e51 = local_1;
-    output[_e51] = _e45;
+    uint _e43 = neighbor;
+    output[static_cast<uint>((4u + base) + lane)] = _e43;
 }

@@ -41,6 +41,17 @@ temporaries while retaining named values and the original timing of memory reads
 It keeps storage when mutation, aliases, control flow, or expression limits require
 it. Backend naming rules can sanitize identifiers or add suffixes.
 
+After parsing, a cleanup pass promotes every unnamed scratch local that is
+stored exactly once, in a statement dominating all of its loads, to the stored
+expression itself, and drops the store and the local. Because uses are re-pointed
+at the original expression rather than a copy of it, every value is still
+evaluated exactly once where the store evaluated it, so memory-read timing is
+preserved. Named locals always keep their storage, and a fully constant stored
+value keeps its storage too, so constants are not exposed at use sites where
+they would fold (for example as a constant array index). The result is that
+backend output contains no copy chains: translated WGSL reads like ordinary
+Naga WGSL output.
+
 Unchanged kernel buffer pointers can use direct resource accesses. Pointers that
 need runtime address tracking keep their private state and captured indices.
 Nonnegative literal indices and value-preserving 32-bit integer casts can avoid

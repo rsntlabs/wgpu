@@ -41,7 +41,6 @@ kernel void integer_ops(
 , constant _mslBufferSizes& _buffer_sizes [[user(fake0)]]
 ) {
     uint bits = {};
-    uint local = {};
     int value_1 = value.value;
     uint amount_1 = amount.value;
     int remainder = naga_mod(value_1, naga_neg(3));
@@ -59,7 +58,5 @@ kernel void integer_ops(
     uint _e28 = bits;
     bits = _e28 & 255u;
     uint _e31 = bits;
-    local = static_cast<uint>(threadIdx.x);
-    uint _e36 = local;
-    out[_e36] = ~(_e31);
+    out[static_cast<uint>(threadIdx.x)] = ~(_e31);
 }

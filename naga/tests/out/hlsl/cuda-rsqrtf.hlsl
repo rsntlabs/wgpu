@@ -194,14 +194,14 @@ float inverse_root_3(bool value_4)
 
 int rsqrtf(bool value_5)
 {
-    int local_17 = (int)0;
+    int local_15 = (int)0;
 
     if (value_5) {
-        local_17 = int(7);
+        local_15 = int(7);
     } else {
-        local_17 = int(9);
+        local_15 = int(9);
     }
-    int _e6 = local_17;
+    int _e6 = local_15;
     return _e6;
 }
 
@@ -247,9 +247,7 @@ void inverse_roots()
     float right = (float)0;
     int iteration = (int)0;
     uint local_13 = (uint)0;
-    float local_14 = (float)0;
-    bool local_15 = (bool)0;
-    uint local_16 = (uint)0;
+    bool local_14 = (bool)0;
 
     const uint _e2 = _naga_sqrtf(asuint(0.0));
     const uint _e7 = _naga_divide_f32_(asuint(1.0), asuint(asfloat(_e2)));
@@ -439,8 +437,8 @@ void inverse_roots()
             if (all(loop_bound_2 == uint2(0u, 0u))) { break; }
             loop_bound_2 -= uint2(loop_bound_2.y == 0u, 1u);
             if (!loop_init_2) {
-                int _e567 = iteration;
-                iteration = asint(asuint(_e567) + asuint(int(1)));
+                int _e565 = iteration;
+                iteration = asint(asuint(_e565) + asuint(int(1)));
             }
             loop_init_2 = false;
             int _e541 = iteration;
@@ -458,33 +456,29 @@ void inverse_roots()
             const uint _e557 = _naga_divide_f32_(asuint(1.0), asuint(asfloat(_e552)));
             local_13 = uint(int(43));
             uint _e563 = local_13;
-            local_16 = _e563;
-            uint _e565 = local_16;
-            out_.Store(_e565*4, asuint(asuint(asfloat(_e557))));
+            out_.Store(_e563*4, asuint(asuint(asfloat(_e557))));
         }
     }
-    float _e570 = value;
-    out_.Store(uint(int(44))*4, asuint(asuint(_e570)));
-    float _e575 = value;
-    value = (_e575 + float(int(1)));
-    const uint _e580 = _naga_sqrtf(asuint(_e575));
-    const uint _e585 = _naga_divide_f32_(asuint(1.0), asuint(asfloat(_e580)));
-    local_14 = asfloat(_e585);
-    float _e588 = local_14;
-    out_.Store(uint(int(45))*4, asuint(asuint(_e588)));
-    float _e593 = value;
-    out_.Store(uint(int(46))*4, asuint(asuint(_e593)));
-    local_15 = true;
+    float _e568 = value;
+    out_.Store(uint(int(44))*4, asuint(asuint(_e568)));
+    float _e573 = value;
+    value = (_e573 + float(int(1)));
+    const uint _e578 = _naga_sqrtf(asuint(_e573));
+    const uint _e583 = _naga_divide_f32_(asuint(1.0), asuint(asfloat(_e578)));
+    out_.Store(uint(int(45))*4, asuint(asuint(asfloat(_e583))));
+    float _e589 = value;
+    out_.Store(uint(int(46))*4, asuint(asuint(_e589)));
+    local_14 = true;
     if (true) {
-        float _e600 = value;
-        value = (_e600 + float(int(1)));
-        const uint _e605 = _naga_sqrtf(asuint(_e600));
-        const uint _e610 = _naga_divide_f32_(asuint(1.0), asuint(asfloat(_e605)));
-        const uint _e613 = _naga_fabsf(asuint(asfloat(_e610)));
-        local_15 = (_e613 != 0u);
+        float _e596 = value;
+        value = (_e596 + float(int(1)));
+        const uint _e601 = _naga_sqrtf(asuint(_e596));
+        const uint _e606 = _naga_divide_f32_(asuint(1.0), asuint(asfloat(_e601)));
+        const uint _e609 = _naga_fabsf(asuint(asfloat(_e606)));
+        local_14 = (_e609 != 0u);
     }
-    bool _e616 = local_15;
-    out_.Store(uint(int(47))*4, asuint(uint(_e616)));
-    float _e621 = value;
-    out_.Store(uint(int(48))*4, asuint(asuint(_e621)));
+    bool _e612 = local_14;
+    out_.Store(uint(int(47))*4, asuint(uint(_e612)));
+    float _e617 = value;
+    out_.Store(uint(int(48))*4, asuint(asuint(_e617)));
 }

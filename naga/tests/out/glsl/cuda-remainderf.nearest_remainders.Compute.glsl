@@ -97,9 +97,6 @@ void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
     uint counter = 0u;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
     float value = 0.0;
     float value_1 = 0.0;
     uint count_1 = _group_0_binding_2_cs.value;
@@ -126,17 +123,11 @@ void main() {
     counter = (_e44 + uint(1));
     float _e48 = value_1;
     uint _e51 = _naga_remainderf(floatBitsToUint(_e40), floatBitsToUint(_e48));
-    local = uint((base + 1u));
-    uint _e58 = local;
-    _group_0_binding_1_cs[_e58] = floatBitsToUint(uintBitsToFloat(_e51));
-    uint _e60 = counter;
-    local_1 = uint((base + 2u));
-    uint _e65 = local_1;
-    _group_0_binding_1_cs[_e65] = _e60;
-    uint _e69 = _naga_remainderf(floatBitsToUint(x), floatBitsToUint(y));
-    uint _e71 = kind(uintBitsToFloat(_e69));
-    local_2 = uint((base + 3u));
-    uint _e76 = local_2;
-    _group_0_binding_1_cs[_e76] = _e71;
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(uintBitsToFloat(_e51));
+    uint _e58 = counter;
+    _group_0_binding_1_cs[uint((base + 2u))] = _e58;
+    uint _e65 = _naga_remainderf(floatBitsToUint(x), floatBitsToUint(y));
+    uint _e67 = kind(uintBitsToFloat(_e65));
+    _group_0_binding_1_cs[uint((base + 3u))] = _e67;
 }
 

@@ -33,12 +33,12 @@ int ZeroValueint() {
 
 int3_ return3_partial()
 {
-    int3_ local_42 = (int3_)0;
+    int3_ local_22 = (int3_)0;
 
-    local_42.x = int(7);
-    local_42.y = ZeroValueint();
-    local_42.z = ZeroValueint();
-    int3_ _e7 = local_42;
+    local_22.x = int(7);
+    local_22.y = ZeroValueint();
+    local_22.z = ZeroValueint();
+    int3_ _e7 = local_22;
     const int3_ int3_1 = _e7;
     return int3_1;
 }
@@ -49,10 +49,10 @@ uint3_ ZeroValueuint3_() {
 
 uint3_ return3_empty()
 {
-    uint3_ local_43 = (uint3_)0;
+    uint3_ local_23 = (uint3_)0;
 
-    local_43 = ZeroValueuint3_();
-    uint3_ _e2 = local_43;
+    local_23 = ZeroValueuint3_();
+    uint3_ _e2 = local_23;
     const uint3_ uint3_1 = _e2;
     return uint3_1;
 }
@@ -63,12 +63,12 @@ float ZeroValuefloat() {
 
 float3_ return3_reals()
 {
-    float3_ local_44 = (float3_)0;
+    float3_ local_24 = (float3_)0;
 
-    local_44.x = 1.0;
-    local_44.y = 2.0;
-    local_44.z = ZeroValuefloat();
-    float3_ _e7 = local_44;
+    local_24.x = 1.0;
+    local_24.y = 2.0;
+    local_24.z = ZeroValuefloat();
+    float3_ _e7 = local_24;
     const float3_ float3_1 = _e7;
     return float3_1;
 }
@@ -76,16 +76,16 @@ float3_ return3_reals()
 int3_ return3_cycle(int3_ value)
 {
     int3_ value_1 = (int3_)0;
-    int3_ local_45 = (int3_)0;
+    int3_ local_25 = (int3_)0;
 
     value_1 = value;
     int _e4 = value_1.z;
-    local_45.x = _e4;
+    local_25.x = _e4;
     int _e7 = value_1.x;
-    local_45.y = _e7;
+    local_25.y = _e7;
     int _e10 = value_1.y;
-    local_45.z = _e10;
-    int3_ _e12 = local_45;
+    local_25.z = _e10;
+    int3_ _e12 = local_25;
     const int3_ int3_2 = _e12;
     return int3_2;
 }
@@ -93,12 +93,12 @@ int3_ return3_cycle(int3_ value)
 int3_ return3_copy_int3_(int3_ value_2)
 {
     int3_ value_3 = (int3_)0;
-    int3_ local_46 = (int3_)0;
+    int3_ local_26 = (int3_)0;
 
     value_3 = value_2;
     int3_ _e3 = value_3;
-    local_46 = _e3;
-    int3_ _e4 = local_46;
+    local_26 = _e3;
+    int3_ _e4 = local_26;
     const int3_ int3_3 = _e4;
     return int3_3;
 }
@@ -132,22 +132,22 @@ void vector3_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Gro
 {
     uint counter = (uint)0;
     int3_ local = (int3_)0;
-    uint local_1 = (uint)0;
     uint3_ empty = (uint3_)0;
-    uint local_2 = (uint)0;
     float3_ reals = (float3_)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
-    uint local_5 = (uint)0;
     bool early = (bool)0;
-    int3_ local_6 = (int3_)0;
+    int3_ local_1 = (int3_)0;
+    int local_2 = (int)0;
+    int local_3 = (int)0;
+    int local_4 = (int)0;
+    int3_ local_5 = (int3_)0;
+    int local_6 = (int)0;
     int local_7 = (int)0;
     int local_8 = (int)0;
-    int local_9 = (int)0;
-    int3_ local_10 = (int3_)0;
-    int local_11 = (int)0;
-    int local_12 = (int)0;
-    int local_13 = (int)0;
+    uint local_9 = (uint)0;
+    uint local_10 = (uint)0;
+    uint local_11 = (uint)0;
+    uint local_12 = (uint)0;
+    uint local_13 = (uint)0;
     uint local_14 = (uint)0;
     uint local_15 = (uint)0;
     uint local_16 = (uint)0;
@@ -155,27 +155,7 @@ void vector3_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Gro
     uint local_18 = (uint)0;
     uint local_19 = (uint)0;
     uint local_20 = (uint)0;
-    uint local_21 = (uint)0;
-    uint local_22 = (uint)0;
-    uint local_23 = (uint)0;
-    uint local_24 = (uint)0;
-    uint local_25 = (uint)0;
-    bool local_26 = (bool)0;
-    uint local_27 = (uint)0;
-    uint local_28 = (uint)0;
-    uint local_29 = (uint)0;
-    uint local_30 = (uint)0;
-    uint local_31 = (uint)0;
-    uint local_32 = (uint)0;
-    uint local_33 = (uint)0;
-    uint local_34 = (uint)0;
-    uint local_35 = (uint)0;
-    uint local_36 = (uint)0;
-    uint local_37 = (uint)0;
-    uint local_38 = (uint)0;
-    uint local_39 = (uint)0;
-    int3_ local_40 = (int3_)0;
-    int3_ local_41 = (int3_)0;
+    bool local_21 = (bool)0;
 
     uint count_1 = count.value;
     uint lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -185,14 +165,19 @@ void vector3_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Gro
     counter = 0u;
     uint base = (1u + (lane * 8u));
     early = ZeroValuebool();
-    local_6 = ZeroValueint3_();
+    local_1 = ZeroValueint3_();
+    local_2 = ZeroValueint();
+    local_3 = ZeroValueint();
+    local_4 = ZeroValueint();
+    local_5 = ZeroValueint3_();
+    local_6 = ZeroValueint();
     local_7 = ZeroValueint();
     local_8 = ZeroValueint();
-    local_9 = ZeroValueint();
-    local_10 = ZeroValueint3_();
-    local_11 = ZeroValueint();
-    local_12 = ZeroValueint();
-    local_13 = ZeroValueint();
+    local_9 = ZeroValueuint();
+    local_10 = ZeroValueuint();
+    local_11 = ZeroValueuint();
+    local_12 = ZeroValueuint();
+    local_13 = ZeroValueuint();
     local_14 = ZeroValueuint();
     local_15 = ZeroValueuint();
     local_16 = ZeroValueuint();
@@ -200,12 +185,7 @@ void vector3_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Gro
     local_18 = ZeroValueuint();
     local_19 = ZeroValueuint();
     local_20 = ZeroValueuint();
-    local_21 = ZeroValueuint();
-    local_22 = ZeroValueuint();
-    local_23 = ZeroValueuint();
-    local_24 = ZeroValueuint();
-    local_25 = ZeroValueuint();
-    local_26 = false;
+    local_21 = false;
     uint2 loop_bound = uint2(4294967295u, 4294967295u);
     while(true) {
         if (all(loop_bound == uint2(0u, 0u))) { break; }
@@ -214,168 +194,128 @@ void vector3_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Gro
         bool _e66 = early;
         if (_e66) {
             uint _e67 = counter;
-            local_27 = _e67;
-            uint _e69 = local_27;
-            local_14 = _e69;
-            uint _e71 = local_14;
-            counter = (_e71 + uint(int(1)));
-            uint _e75 = counter;
-            local_28 = _e75;
-            uint _e77 = local_28;
-            local_15 = _e77;
-            uint _e79 = local_15;
-            local_7 = int(_e79);
-            int _e82 = local_7;
-            local_6.x = _e82;
-            uint _e85 = counter;
-            local_29 = _e85;
-            uint _e87 = local_29;
-            local_16 = _e87;
-            uint _e89 = local_16;
-            counter = (_e89 + uint(int(1)));
-            uint _e93 = counter;
-            local_30 = _e93;
-            uint _e95 = local_30;
-            local_17 = _e95;
-            uint _e97 = local_17;
-            local_8 = int(_e97);
-            int _e100 = local_8;
-            local_6.y = _e100;
-            uint _e102 = counter;
-            local_31 = _e102;
-            uint _e104 = local_31;
-            local_18 = _e104;
-            uint _e106 = local_18;
-            counter = (_e106 + uint(int(1)));
-            uint _e110 = counter;
-            local_32 = _e110;
-            uint _e112 = local_32;
-            local_19 = _e112;
-            uint _e114 = local_19;
-            local_9 = int(_e114);
-            int _e117 = local_9;
-            local_6.z = _e117;
-            int3_ _e119 = local_6;
-            local = _e119;
-            local_26 = true;
+            local_9 = _e67;
+            uint _e69 = local_9;
+            counter = (_e69 + uint(int(1)));
+            uint _e73 = counter;
+            local_10 = _e73;
+            uint _e75 = local_10;
+            local_2 = int(_e75);
+            int _e78 = local_2;
+            local_1.x = _e78;
+            uint _e81 = counter;
+            local_11 = _e81;
+            uint _e83 = local_11;
+            counter = (_e83 + uint(int(1)));
+            uint _e87 = counter;
+            local_12 = _e87;
+            uint _e89 = local_12;
+            local_3 = int(_e89);
+            int _e92 = local_3;
+            local_1.y = _e92;
+            uint _e94 = counter;
+            local_13 = _e94;
+            uint _e96 = local_13;
+            counter = (_e96 + uint(int(1)));
+            uint _e100 = counter;
+            local_14 = _e100;
+            uint _e102 = local_14;
+            local_4 = int(_e102);
+            int _e105 = local_4;
+            local_1.z = _e105;
+            int3_ _e107 = local_1;
+            local = _e107;
+            local_21 = true;
             break;
         }
-        uint _e122 = counter;
-        local_33 = _e122;
-        uint _e124 = local_33;
-        counter = (_e124 + 3u);
+        uint _e110 = counter;
+        counter = (_e110 + 3u);
+        uint _e113 = counter;
+        local_15 = _e113;
+        uint _e115 = local_15;
+        counter = (_e115 + uint(int(1)));
+        uint _e119 = counter;
+        local_16 = _e119;
+        uint _e121 = local_16;
+        local_6 = int(_e121);
+        int _e124 = local_6;
+        local_5.x = _e124;
         uint _e127 = counter;
-        local_34 = _e127;
-        uint _e129 = local_34;
-        local_20 = _e129;
-        uint _e131 = local_20;
-        counter = (_e131 + uint(int(1)));
-        uint _e135 = counter;
-        local_35 = _e135;
-        uint _e137 = local_35;
-        local_21 = _e137;
-        uint _e139 = local_21;
-        local_11 = int(_e139);
-        int _e142 = local_11;
-        local_10.x = _e142;
-        uint _e145 = counter;
-        local_36 = _e145;
-        uint _e147 = local_36;
-        local_22 = _e147;
-        uint _e149 = local_22;
-        counter = (_e149 + uint(int(1)));
-        uint _e153 = counter;
-        local_37 = _e153;
-        uint _e155 = local_37;
-        local_23 = _e155;
-        uint _e157 = local_23;
-        local_12 = int(_e157);
-        int _e160 = local_12;
-        local_10.y = _e160;
-        uint _e162 = counter;
-        local_38 = _e162;
-        uint _e164 = local_38;
-        local_24 = _e164;
-        uint _e166 = local_24;
-        counter = (_e166 + uint(int(1)));
-        uint _e170 = counter;
-        local_39 = _e170;
-        uint _e172 = local_39;
-        local_25 = _e172;
-        uint _e174 = local_25;
-        local_13 = int(_e174);
-        int _e177 = local_13;
-        local_10.z = _e177;
-        int3_ _e179 = local_10;
-        local = _e179;
-        local_26 = true;
+        local_17 = _e127;
+        uint _e129 = local_17;
+        counter = (_e129 + uint(int(1)));
+        uint _e133 = counter;
+        local_18 = _e133;
+        uint _e135 = local_18;
+        local_7 = int(_e135);
+        int _e138 = local_7;
+        local_5.y = _e138;
+        uint _e140 = counter;
+        local_19 = _e140;
+        uint _e142 = local_19;
+        counter = (_e142 + uint(int(1)));
+        uint _e146 = counter;
+        local_20 = _e146;
+        uint _e148 = local_20;
+        local_8 = int(_e148);
+        int _e151 = local_8;
+        local_5.z = _e151;
+        int3_ _e153 = local_5;
+        local = _e153;
+        local_21 = true;
         break;
         break;
     }
-    int3_ _e183 = local;
+    int3_ _e157 = local;
     {
-        int3_ _value2 = _e183;
+        int3_ _value2 = _e157;
         output.Store(base*12+0, asuint(_value2.x));
         output.Store(base*12+4, asuint(_value2.y));
         output.Store(base*12+8, asuint(_value2.z));
     }
-    const int3_ _e186 = return3_partial();
-    local_1 = uint((base + 1u));
-    uint _e191 = local_1;
+    const int3_ _e160 = return3_partial();
     {
-        int3_ _value2 = _e186;
-        output.Store(_e191*12+0, asuint(_value2.x));
-        output.Store(_e191*12+4, asuint(_value2.y));
-        output.Store(_e191*12+8, asuint(_value2.z));
+        int3_ _value2 = _e160;
+        output.Store(uint((base + 1u))*12+0, asuint(_value2.x));
+        output.Store(uint((base + 1u))*12+4, asuint(_value2.y));
+        output.Store(uint((base + 1u))*12+8, asuint(_value2.z));
     }
-    const uint3_ _e193 = return3_empty();
-    empty = _e193;
-    uint _e196 = empty.x;
-    uint _e199 = empty.y;
-    uint _e202 = empty.z;
-    local_2 = uint((base + 3u));
-    uint _e209 = local_2;
+    const uint3_ _e165 = return3_empty();
+    empty = _e165;
+    uint _e168 = empty.x;
+    uint _e171 = empty.y;
+    uint _e174 = empty.z;
     {
-        int3_ _value2 = Constructint3_(int(_e196), int(_e199), int(_e202));
-        output.Store(_e209*12+0, asuint(_value2.x));
-        output.Store(_e209*12+4, asuint(_value2.y));
-        output.Store(_e209*12+8, asuint(_value2.z));
+        int3_ _value2 = Constructint3_(int(_e168), int(_e171), int(_e174));
+        output.Store(uint((base + 3u))*12+0, asuint(_value2.x));
+        output.Store(uint((base + 3u))*12+4, asuint(_value2.y));
+        output.Store(uint((base + 3u))*12+8, asuint(_value2.z));
     }
-    const float3_ _e211 = return3_reals();
-    reals = _e211;
-    float _e214 = reals.x;
-    float _e217 = reals.y;
-    float _e220 = reals.z;
-    local_3 = uint((base + 4u));
-    uint _e227 = local_3;
+    const float3_ _e181 = return3_reals();
+    reals = _e181;
+    float _e184 = reals.x;
+    float _e187 = reals.y;
+    float _e190 = reals.z;
     {
-        int3_ _value2 = Constructint3_(naga_f2i32(_e214), naga_f2i32(_e217), naga_f2i32(_e220));
-        output.Store(_e227*12+0, asuint(_value2.x));
-        output.Store(_e227*12+4, asuint(_value2.y));
-        output.Store(_e227*12+8, asuint(_value2.z));
+        int3_ _value2 = Constructint3_(naga_f2i32(_e184), naga_f2i32(_e187), naga_f2i32(_e190));
+        output.Store(uint((base + 4u))*12+0, asuint(_value2.x));
+        output.Store(uint((base + 4u))*12+4, asuint(_value2.y));
+        output.Store(uint((base + 4u))*12+8, asuint(_value2.z));
     }
-    int3_ _e231 = Constructint3_(asint(input.Load(lane*12+0)), asint(input.Load(lane*12+4)), asint(input.Load(lane*12+8)));
-    local_41 = _e231;
-    int3_ _e233 = local_41;
-    local_40 = _e233;
-    int3_ _e235 = local_40;
-    const int3_ _e236 = return3_cycle(_e235);
-    const int3_ _e237 = return3_copy_int3_(_e236);
-    local_4 = uint((base + 5u));
-    uint _e242 = local_4;
+    int3_ _e199 = Constructint3_(asint(input.Load(lane*12+0)), asint(input.Load(lane*12+4)), asint(input.Load(lane*12+8)));
+    const int3_ _e200 = return3_cycle(_e199);
+    const int3_ _e201 = return3_copy_int3_(_e200);
     {
-        int3_ _value2 = _e237;
-        output.Store(_e242*12+0, asuint(_value2.x));
-        output.Store(_e242*12+4, asuint(_value2.y));
-        output.Store(_e242*12+8, asuint(_value2.z));
+        int3_ _value2 = _e201;
+        output.Store(uint((base + 5u))*12+0, asuint(_value2.x));
+        output.Store(uint((base + 5u))*12+4, asuint(_value2.y));
+        output.Store(uint((base + 5u))*12+8, asuint(_value2.z));
     }
-    uint _e244 = counter;
-    local_5 = uint((base + 6u));
-    uint _e253 = local_5;
+    uint _e206 = counter;
     {
-        int3_ _value2 = Constructint3_(int(_e244), int(17), int(19));
-        output.Store(_e253*12+0, asuint(_value2.x));
-        output.Store(_e253*12+4, asuint(_value2.y));
-        output.Store(_e253*12+8, asuint(_value2.z));
+        int3_ _value2 = Constructint3_(int(_e206), int(17), int(19));
+        output.Store(uint((base + 6u))*12+0, asuint(_value2.x));
+        output.Store(uint((base + 6u))*12+4, asuint(_value2.y));
+        output.Store(uint((base + 6u))*12+8, asuint(_value2.z));
     }
 }

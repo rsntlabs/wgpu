@@ -80,37 +80,19 @@ kernel void exchange(
 , constant type_2& count_1 [[user(fake0)]]
 , constant _mslBufferSizes& _buffer_sizes [[user(fake0)]]
 ) {
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    uint local_4 = {};
-    uint local_5 = {};
     uint mode_2 = mode_1.value;
     uint count_2 = count_1.value;
     uint lane_1 = threadIdx.x;
     uint base = blockIdx.x * 12u;
-    local = static_cast<uint>(base + lane_1);
-    uint _e21 = local;
-    output[_e21] = ((blockIdx.x * 10u) + lane_1) + 1u;
+    output[static_cast<uint>(base + lane_1)] = ((blockIdx.x * 10u) + lane_1) + 1u;
     synchronize();
-    local_1 = static_cast<uint>(base + naga_mod(lane_1 + 1u, 4u));
-    uint _e31 = local_1;
-    uint next = output[_e31];
+    uint next = output[static_cast<uint>(base + naga_mod(lane_1 + 1u, 4u))];
     synchronize();
-    local_2 = static_cast<uint>(base + lane_1);
-    uint _e39 = local_2;
-    output[_e39] = next + 10u;
+    output[static_cast<uint>(base + lane_1)] = next + 10u;
     rounds(count_2, mode_2);
-    local_4 = static_cast<uint>(base + naga_mod(lane_1 + 1u, 4u));
-    uint _e48 = local_4;
-    uint _e50 = output[_e48];
-    local_3 = static_cast<uint>((base + 4u) + lane_1);
-    uint _e56 = local_3;
-    output[_e56] = _e50;
-    uint _e58 = finish(lane_1);
-    local_5 = static_cast<uint>((base + 8u) + lane_1);
-    uint _e64 = local_5;
-    output[_e64] = _e58;
+    uint _e42 = output[static_cast<uint>(base + naga_mod(lane_1 + 1u, 4u))];
+    output[static_cast<uint>((base + 4u) + lane_1)] = _e42;
+    uint _e48 = finish(lane_1);
+    output[static_cast<uint>((base + 8u) + lane_1)] = _e48;
     synchronize();
 }

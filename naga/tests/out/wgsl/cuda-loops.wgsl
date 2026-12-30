@@ -1,18 +1,17 @@
-struct type_3 {
+struct type_2 {
     value: i32,
 }
 
 @group(0) @binding(0)
 var<storage, read_write> out: array<i32>;
 @group(0) @binding(1)
-var<uniform> n: type_3;
+var<uniform> n: type_2;
 
 @compute @workgroup_size(1, 1, 1)
 fn loops(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var sum: i32;
     var i: i32;
     var i_1: i32;
-    var local: u32;
 
     let n_1 = n.value;
     sum = 0i;
@@ -72,7 +71,5 @@ fn loops(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
         }
     }
     let _e46 = sum;
-    local = u32(threadIdx.x);
-    let _e50 = local;
-    out[_e50] = _e46;
+    out[u32(threadIdx.x)] = _e46;
 }

@@ -22,14 +22,14 @@ int accumulate(int runtime)
 {
     int runtime_1 = (int)0;
     int Size_1 = (int)0;
-    int local_12 = (int)0;
-    int local_13[3] = (int[3])0;
+    int local_1 = (int)0;
+    int local_2[3] = (int[3])0;
     int total = (int)0;
     int i_1 = (int)0;
 
     runtime_1 = runtime;
     Size_1 = int(3);
-    local_13 = ZeroValuearray3_int_();
+    local_2 = ZeroValuearray3_int_();
     total = int(0);
     {
         i_1 = int(0);
@@ -52,9 +52,9 @@ int accumulate(int runtime)
             int _e18 = runtime_1;
             int _e19 = i_1;
             int _e16 = i_1;
-            local_13[min(uint(_e16), 2u)] = asint(asuint(_e18) + asuint(_e19));
+            local_2[min(uint(_e16), 2u)] = asint(asuint(_e18) + asuint(_e19));
             int _e21 = i_1;
-            int _e23 = local_13[min(uint(_e21), 2u)];
+            int _e23 = local_2[min(uint(_e21), 2u)];
             int _e24 = total;
             total = asint(asuint(_e24) + asuint(_e23));
         }
@@ -86,39 +86,28 @@ uint naga_f2u32(float value) {
 void constant_expressions()
 {
     int Chosen = (int)0;
-    int local = (int)0;
     int Size = (int)0;
     int values[5] = (int[5])0;
     int SignedHigh = (int)0;
-    uint local_1 = (uint)0;
     int Negative = (int)0;
-    uint local_2 = (uint)0;
     uint All = (uint)0;
     uint Wrapped = (uint)0;
-    uint local_3 = (uint)0;
     uint TruncatedZero = (uint)0;
     int Minimum = (int)0;
     uint Large = (uint)0;
     bool Ready = (bool)0;
     int Comma = (int)0;
     int Lazy = (int)0;
-    int local_4 = (int)0;
     bool Skipped = (bool)0;
-    bool local_5 = (bool)0;
     bool Yes = (bool)0;
-    bool local_6 = (bool)0;
     int VectorCount = (int)0;
     float3_ vectors[2] = (float3_[2])0;
     int Base[2] = (int[2])0;
-    uint local_7 = (uint)0;
+    uint local = (uint)0;
     int i = (int)0;
     int Count = (int)0;
     int scratch[3] = (int[3])0;
-    uint local_8 = (uint)0;
     int Safe = (int)0;
-    int local_9 = (int)0;
-    uint local_10 = (uint)0;
-    uint local_11 = (uint)0;
 
     int runtime_2 = asint(input.Load(uint(int(0))*4));
     Chosen = int(3);
@@ -188,11 +177,9 @@ void constant_expressions()
     {
         Base = ZeroValuearray2_int_();
         int _e177 = Base[int(1)];
-        local_7 = uint(int(23));
-        uint _e182 = local_7;
-        local_10 = _e182;
-        uint _e184 = local_10;
-        out_.Store(_e184*4, asuint(uint(_e177)));
+        local = uint(int(23));
+        uint _e182 = local;
+        out_.Store(_e182*4, asuint(uint(_e177)));
     }
     {
         i = int(0);
@@ -202,34 +189,30 @@ void constant_expressions()
             if (all(loop_bound_1 == uint2(0u, 0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                int _e212 = i;
-                i = asint(asuint(_e212) + asuint(int(1)));
+                int _e206 = i;
+                i = asint(asuint(_e206) + asuint(int(1)));
             }
             loop_init_1 = false;
-            int _e188 = i;
-            if ((_e188 < int(3))) {
+            int _e186 = i;
+            if ((_e186 < int(3))) {
             } else {
                 break;
             }
             Count = int(3);
             scratch = ZeroValuearray3_int_();
-            int _e197 = scratch[int(2)];
-            int _e199 = i;
-            local_8 = uint(asint(asuint(int(24)) + asuint(_e199)));
-            uint _e204 = local_8;
-            local_11 = _e204;
-            uint _e206 = local_11;
-            out_.Store(_e206*4, asuint(uint(_e197)));
-            int _e208 = i;
-            scratch[int(2)] = asint(asuint(runtime_2) + asuint(_e208));
+            int _e195 = scratch[int(2)];
+            int _e197 = i;
+            out_.Store(uint(asint(asuint(int(24)) + asuint(_e197)))*4, asuint(uint(_e195)));
+            int _e202 = i;
+            scratch[int(2)] = asint(asuint(runtime_2) + asuint(_e202));
         }
     }
-    int _e218 = asint(input.Load(uint(int(1))*4));
-    const int _e219 = accumulate(_e218);
-    out_.Store(uint(int(27))*4, asuint(uint(_e219)));
+    int _e212 = asint(input.Load(uint(int(1))*4));
+    const int _e213 = accumulate(_e212);
+    out_.Store(uint(int(27))*4, asuint(uint(_e213)));
     out_.Store(uint(int(28))*4, asuint(uint(Second)));
     Safe = int(3);
-    int _e234 = asint(input.Load(uint(int(1))*4));
-    int _e236 = Safe;
-    out_.Store(uint(int(29))*4, asuint(uint(asint(asuint(asint(asuint(asint(asuint(runtime_2) + asuint(_e234))) + asuint(_e236))) - asuint(int(3))))));
+    int _e228 = asint(input.Load(uint(int(1))*4));
+    int _e230 = Safe;
+    out_.Store(uint(int(29))*4, asuint(uint(asint(asuint(asint(asuint(asint(asuint(runtime_2) + asuint(_e228))) + asuint(_e230))) - asuint(int(3))))));
 }

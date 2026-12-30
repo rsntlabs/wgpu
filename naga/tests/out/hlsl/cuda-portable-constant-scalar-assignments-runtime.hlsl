@@ -15,12 +15,7 @@ void portable_assignments_int(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_
 {
     int signed_value = (int)0;
     uint unsigned_value = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
     uint stamp = (uint)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
 
     uint count_2 = count.value;
     uint lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -35,28 +30,18 @@ void portable_assignments_int(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_
     signed_value = int(-3);
     unsigned_value = 11u;
     int _e32 = signed_value;
-    local = uint((base + 1u));
-    uint _e41 = local;
-    output.Store(uint(int(0))*4+_e41*8, asuint(asint(asuint(_e32) + asuint(int(5)))));
-    uint _e44 = unsigned_value;
-    local_1 = uint((base + 1u));
-    uint _e52 = local_1;
-    output.Store(uint(int(1))*4+_e52*8, asuint(int(_e44)));
+    output.Store(uint(int(0))*4+uint((base + 1u))*8, asuint(asint(asuint(_e32) + asuint(int(5)))));
+    uint _e42 = unsigned_value;
+    output.Store(uint(int(1))*4+uint((base + 1u))*8, asuint(int(_e42)));
     stamp = (lane + 1u);
-    uint _e58 = stamp;
-    stamp = (_e58 * 4u);
+    uint _e54 = stamp;
+    stamp = (_e54 * 4u);
+    uint _e57 = stamp;
     uint _e61 = stamp;
-    local_2 = uint((base + 2u));
-    uint _e66 = stamp;
-    stamp = (_e66 + uint(int(1)));
-    local_3 = uint((_e66 & 1u));
-    uint _e75 = local_2;
-    uint _e77 = local_3;
-    output.Store(_e77*4+_e75*8, asuint(int(_e61)));
-    uint _e79 = stamp;
-    local_4 = uint((base + 2u));
-    uint _e87 = local_4;
-    output.Store(uint(int(1))*4+_e87*8, asuint(int(_e79)));
+    stamp = (_e61 + uint(int(1)));
+    output.Store(uint((_e61 & 1u))*4+uint((base + 2u))*8, asuint(int(_e57)));
+    uint _e71 = stamp;
+    output.Store(uint(int(1))*4+uint((base + 2u))*8, asuint(int(_e71)));
 }
 
 [numthreads(4, 1, 1)]
@@ -64,12 +49,7 @@ void portable_assignments_unsigned(uint3 blockIdx_1 : SV_GroupID, uint3 threadId
 {
     int signed_value_1 = (int)0;
     uint unsigned_value_1 = (uint)0;
-    uint local_5 = (uint)0;
-    uint local_6 = (uint)0;
     uint stamp_1 = (uint)0;
-    uint local_7 = (uint)0;
-    uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
 
     uint count_3 = count_1.value;
     uint lane_1 = ((blockIdx_1.x * 4u) + threadIdx_1.x);
@@ -84,26 +64,16 @@ void portable_assignments_unsigned(uint3 blockIdx_1 : SV_GroupID, uint3 threadId
     signed_value_1 = int(-3);
     unsigned_value_1 = 11u;
     int _e32 = signed_value_1;
-    local_5 = uint((base_1 + 1u));
-    uint _e42 = local_5;
-    output_1.Store(uint(int(0))*4+_e42*8, asuint(uint(asint(asuint(_e32) + asuint(int(5))))));
-    uint _e45 = unsigned_value_1;
-    local_6 = uint((base_1 + 1u));
-    uint _e52 = local_6;
-    output_1.Store(uint(int(1))*4+_e52*8, asuint(_e45));
+    output_1.Store(uint(int(0))*4+uint((base_1 + 1u))*8, asuint(uint(asint(asuint(_e32) + asuint(int(5))))));
+    uint _e43 = unsigned_value_1;
+    output_1.Store(uint(int(1))*4+uint((base_1 + 1u))*8, asuint(_e43));
     stamp_1 = (lane_1 + 1u);
-    uint _e58 = stamp_1;
-    stamp_1 = (_e58 * 4u);
+    uint _e54 = stamp_1;
+    stamp_1 = (_e54 * 4u);
+    uint _e57 = stamp_1;
     uint _e61 = stamp_1;
-    local_7 = uint((base_1 + 2u));
-    uint _e66 = stamp_1;
-    stamp_1 = (_e66 + uint(int(1)));
-    local_8 = uint((_e66 & 1u));
-    uint _e74 = local_7;
-    uint _e76 = local_8;
-    output_1.Store(_e76*4+_e74*8, asuint(_e61));
-    uint _e78 = stamp_1;
-    local_9 = uint((base_1 + 2u));
-    uint _e85 = local_9;
-    output_1.Store(uint(int(1))*4+_e85*8, asuint(_e78));
+    stamp_1 = (_e61 + uint(int(1)));
+    output_1.Store(uint((_e61 & 1u))*4+uint((base_1 + 2u))*8, asuint(_e57));
+    uint _e70 = stamp_1;
+    output_1.Store(uint(int(1))*4+uint((base_1 + 2u))*8, asuint(_e70));
 }

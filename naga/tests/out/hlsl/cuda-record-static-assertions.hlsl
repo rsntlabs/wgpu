@@ -39,13 +39,6 @@ void record_assertions(uint3 threadIdx : SV_GroupThreadID)
 {
     Record_cuda_record_1_ value = (Record_cuda_record_1_)0;
     Local_cuda_record_2_ local = (Local_cuda_record_2_)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
-    uint local_5 = (uint)0;
-    uint local_6 = (uint)0;
-    uint local_7 = (uint)0;
 
     uint lane = threadIdx.x;
     value.scalar = int((lane + 3u));
@@ -57,28 +50,14 @@ void record_assertions(uint3 threadIdx : SV_GroupThreadID)
     int _e38 = value.scalar;
     output.Store(index*4, asuint(uint(_e38)));
     float _e44 = value.vector_.z;
-    local_1 = uint((index + 1u));
-    uint _e50 = local_1;
-    output.Store(_e50*4, asuint(naga_f2u32(_e44)));
-    int _e57 = value.matrix_[int(1)][int(2)];
-    local_2 = uint((index + 2u));
-    uint _e63 = local_2;
-    output.Store(_e63*4, asuint(uint(_e57)));
-    int _e69 = value.nested.row[int(2)];
-    local_3 = uint((index + 3u));
-    uint _e75 = local_3;
-    output.Store(_e75*4, asuint(uint(_e69)));
-    local_4 = uint((index + 4u));
-    uint _e83 = local_4;
-    output.Store(_e83*4, asuint(uint(64uL)));
-    local_5 = uint((index + 5u));
-    uint _e91 = local_5;
-    output.Store(_e91*4, asuint(uint(24uL)));
-    local_6 = uint((index + 6u));
-    uint _e99 = local_6;
-    output.Store(_e99*4, asuint(uint(12uL)));
-    uint _e102 = local.token;
-    local_7 = uint((index + 7u));
-    uint _e107 = local_7;
-    output.Store(_e107*4, asuint(_e102));
+    output.Store(uint((index + 1u))*4, asuint(naga_f2u32(_e44)));
+    int _e55 = value.matrix_[int(1)][int(2)];
+    output.Store(uint((index + 2u))*4, asuint(uint(_e55)));
+    int _e65 = value.nested.row[int(2)];
+    output.Store(uint((index + 3u))*4, asuint(uint(_e65)));
+    output.Store(uint((index + 4u))*4, asuint(uint(64uL)));
+    output.Store(uint((index + 5u))*4, asuint(uint(24uL)));
+    output.Store(uint((index + 6u))*4, asuint(uint(12uL)));
+    uint _e90 = local.token;
+    output.Store(uint((index + 7u))*4, asuint(_e90));
 }

@@ -32,9 +32,6 @@ kernel void exponent_values(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
     uint counter = {};
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
     float value = {};
     uint count_1 = count.value;
     uint index = threadIdx.x + (blockIdx.x * 4u);
@@ -55,17 +52,11 @@ kernel void exponent_values(
     float _e55 = value;
     uint _e58 = as_type<uint>(_e55) & 2147483647u;
     uint _e60 = _e58 >> 23u;
-    local = static_cast<uint>(base + 1u);
-    uint _e85 = local;
-    output[_e85] = static_cast<uint>(((_e58 == 0u) || (_e58 > 2139095040u)) ? (-2147483647 - 1) : ((_e58 == 2139095040u) ? 2147483647 : ((_e60 == 0u) ? as_type<int>(as_type<uint>(-118) - as_type<uint>(static_cast<int>(metal::clz(_e58)))) : as_type<int>(as_type<uint>(static_cast<int>(_e60)) - as_type<uint>(127)))));
-    uint _e87 = counter;
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e92 = local_1;
-    output[_e92] = _e87;
-    uint _e96 = as_type<uint>(value_2) & 2147483647u;
-    uint _e98 = _e96 >> 23u;
-    uint _e118 = kind(((_e96 == 0u) || (_e96 > 2139095040u)) ? (-2147483647 - 1) : ((_e96 == 2139095040u) ? 2147483647 : ((_e98 == 0u) ? as_type<int>(as_type<uint>(-118) - as_type<uint>(static_cast<int>(metal::clz(_e96)))) : as_type<int>(as_type<uint>(static_cast<int>(_e98)) - as_type<uint>(127)))));
-    local_2 = static_cast<uint>(base + 3u);
-    uint _e123 = local_2;
-    output[_e123] = _e118;
+    output[static_cast<uint>(base + 1u)] = static_cast<uint>(((_e58 == 0u) || (_e58 > 2139095040u)) ? (-2147483647 - 1) : ((_e58 == 2139095040u) ? 2147483647 : ((_e60 == 0u) ? as_type<int>(as_type<uint>(-118) - as_type<uint>(static_cast<int>(metal::clz(_e58)))) : as_type<int>(as_type<uint>(static_cast<int>(_e60)) - as_type<uint>(127)))));
+    uint _e85 = counter;
+    output[static_cast<uint>(base + 2u)] = _e85;
+    uint _e92 = as_type<uint>(value_2) & 2147483647u;
+    uint _e94 = _e92 >> 23u;
+    uint _e114 = kind(((_e92 == 0u) || (_e92 > 2139095040u)) ? (-2147483647 - 1) : ((_e92 == 2139095040u) ? 2147483647 : ((_e94 == 0u) ? as_type<int>(as_type<uint>(-118) - as_type<uint>(static_cast<int>(metal::clz(_e92)))) : as_type<int>(as_type<uint>(static_cast<int>(_e94)) - as_type<uint>(127)))));
+    output[static_cast<uint>(base + 3u)] = _e114;
 }

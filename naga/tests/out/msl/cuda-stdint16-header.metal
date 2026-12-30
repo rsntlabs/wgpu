@@ -26,14 +26,11 @@ struct copy_halfwordsInput {
 , constant type_5& count [[buffer(2)]]
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
-    uint local = {};
     uint count_1 = count.value;
     uint index = (blockIdx.x * 4u) + threadIdx.x;
     if (index >= count_1) {
         return;
     }
     short _e13 = input[index];
-    local = static_cast<uint>(2u + index);
-    uint _e19 = local;
-    output[_e19] = static_cast<ushort>(_e13);
+    output[static_cast<uint>(2u + index)] = static_cast<ushort>(_e13);
 }

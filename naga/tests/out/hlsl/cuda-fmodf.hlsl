@@ -76,14 +76,14 @@ float sample_remainder(float numerator, float denominator_1)
 
 int fmodf(bool numerator_1, bool denominator_2)
 {
-    int local_32 = (int)0;
+    int local_30 = (int)0;
 
     if (numerator_1) {
-        local_32 = int(7);
+        local_30 = int(7);
     } else {
-        local_32 = int(9);
+        local_30 = int(9);
     }
-    int _e6 = local_32;
+    int _e6 = local_30;
     return _e6;
 }
 
@@ -130,17 +130,15 @@ void remainders()
     float local_19 = (float)0;
     bool local_20 = (bool)0;
     bool local_21 = (bool)0;
-    float local_22 = (float)0;
     int iteration = (int)0;
-    uint local_23 = (uint)0;
-    bool local_24 = (bool)0;
+    uint local_22 = (uint)0;
+    bool local_23 = (bool)0;
+    uint local_24 = (uint)0;
     uint local_25 = (uint)0;
     uint local_26 = (uint)0;
     uint local_27 = (uint)0;
     uint local_28 = (uint)0;
     uint local_29 = (uint)0;
-    uint local_30 = (uint)0;
-    uint local_31 = (uint)0;
 
     const uint _e4 = _naga_fmodf(asuint(5.5), asuint(2.0));
     output.Store(uint(int(0))*4, asuint(asuint(asfloat(_e4))));
@@ -319,11 +317,9 @@ void remainders()
     float _e541 = value;
     value = (_e541 + float(int(1)));
     const uint _e548 = _naga_fmodf(asuint(_e541), asuint(3.0));
-    local_22 = asfloat(_e548);
-    float _e551 = local_22;
-    output.Store(uint(int(45))*4, asuint(asuint(_e551)));
-    float _e556 = value;
-    output.Store(uint(int(46))*4, asuint(asuint(_e556)));
+    output.Store(uint(int(45))*4, asuint(asuint(asfloat(_e548))));
+    float _e554 = value;
+    output.Store(uint(int(46))*4, asuint(asuint(_e554)));
     {
         iteration = int(0);
         uint2 loop_bound_1 = uint2(4294967295u, 4294967295u);
@@ -332,77 +328,75 @@ void remainders()
             if (all(loop_bound_1 == uint2(0u, 0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init) {
-                int _e586 = iteration;
-                iteration = asint(asuint(_e586) + asuint(int(1)));
+                int _e582 = iteration;
+                iteration = asint(asuint(_e582) + asuint(int(1)));
             }
             loop_init = false;
-            int _e563 = iteration;
-            if ((_e563 < int(2))) {
+            int _e561 = iteration;
+            if ((_e561 < int(2))) {
             } else {
                 break;
             }
-            int _e566 = iteration;
-            if ((_e566 == int(0))) {
+            int _e564 = iteration;
+            if ((_e564 == int(0))) {
                 continue;
             }
-            float _e569 = value;
-            value = (_e569 + float(int(1)));
-            const uint _e576 = _naga_fmodf(asuint(_e569), asuint(2.0));
-            local_23 = uint(int(47));
-            uint _e582 = local_23;
-            local_31 = _e582;
-            uint _e584 = local_31;
-            output.Store(_e584*4, asuint(asuint(asfloat(_e576))));
+            float _e567 = value;
+            value = (_e567 + float(int(1)));
+            const uint _e574 = _naga_fmodf(asuint(_e567), asuint(2.0));
+            local_22 = uint(int(47));
+            uint _e580 = local_22;
+            output.Store(_e580*4, asuint(asuint(asfloat(_e574))));
         }
     }
-    float _e589 = value;
-    output.Store(uint(int(48))*4, asuint(asuint(_e589)));
-    local_24 = true;
+    float _e585 = value;
+    output.Store(uint(int(48))*4, asuint(asuint(_e585)));
+    local_23 = true;
     if (true) {
-        float _e596 = value;
-        value = (_e596 + float(int(1)));
-        const uint _e603 = _naga_fmodf(asuint(_e596), asuint(2.0));
-        const uint _e606 = _naga_fabsf(asuint(asfloat(_e603)));
-        local_24 = (_e606 != 0u);
+        float _e592 = value;
+        value = (_e592 + float(int(1)));
+        const uint _e599 = _naga_fmodf(asuint(_e592), asuint(2.0));
+        const uint _e602 = _naga_fabsf(asuint(asfloat(_e599)));
+        local_23 = (_e602 != 0u);
     }
-    bool _e609 = local_24;
-    output.Store(uint(int(49))*4, asuint(uint(_e609)));
-    float _e614 = value;
-    output.Store(uint(int(50))*4, asuint(asuint(_e614)));
-    const float _e623 = sample_remainder(float(4294967295u), float(3u));
-    output.Store(uint(int(51))*4, asuint(asuint(_e623)));
-    const float _e635 = sample_remainder(float(asint(asuint(naga_neg(int(2147483647))) - asuint(int(1)))), float(int(3)));
-    output.Store(uint(int(52))*4, asuint(asuint(_e635)));
-    const uint _e644 = _naga_fmodf(asuint(0.5), asuint(0.25));
-    output.Store(uint(int(53))*4, asuint(asuint(asfloat(_e644))));
-    const uint _e655 = _naga_fmodf(asuint(-(0.5)), asuint(0.25));
-    output.Store(uint(int(54))*4, asuint(asuint(asfloat(_e655))));
-    local_25 = 2147483647u;
-    uint _e663 = local_25;
-    const uint _e668 = _naga_fmodf(asuint(asfloat(_e663)), asuint(1.0));
-    output.Store(uint(int(55))*4, asuint(asuint(asfloat(_e668))));
-    const float _e676 = sample_remainder(3.25, 2.0);
-    output.Store(uint(int(56))*4, asuint(asuint(_e676)));
-    const uint _e685 = _naga_fmodf(asuint(5.5), asuint(2.0));
-    const uint _e690 = _naga_fmodf(asuint(1.5), asuint(asfloat(_e685)));
-    output.Store(uint(int(57))*4, asuint(asuint(asfloat(_e690))));
-    const uint _e700 = _naga_fmodf(asuint(8.5), asuint(3.0));
-    const uint _e705 = _naga_fmodf(asuint(asfloat(_e700)), asuint(2.0));
-    output.Store(uint(int(58))*4, asuint(asuint(asfloat(_e705))));
-    local_26 = 2139095040u;
-    uint _e715 = local_26;
-    const uint _e719 = _naga_fmodf(asuint(-(0.0)), asuint(asfloat(_e715)));
-    output.Store(uint(int(59))*4, asuint(asuint(asfloat(_e719))));
-    local_27 = 1u;
+    bool _e605 = local_23;
+    output.Store(uint(int(49))*4, asuint(uint(_e605)));
+    float _e610 = value;
+    output.Store(uint(int(50))*4, asuint(asuint(_e610)));
+    const float _e619 = sample_remainder(float(4294967295u), float(3u));
+    output.Store(uint(int(51))*4, asuint(asuint(_e619)));
+    const float _e631 = sample_remainder(float(asint(asuint(naga_neg(int(2147483647))) - asuint(int(1)))), float(int(3)));
+    output.Store(uint(int(52))*4, asuint(asuint(_e631)));
+    const uint _e640 = _naga_fmodf(asuint(0.5), asuint(0.25));
+    output.Store(uint(int(53))*4, asuint(asuint(asfloat(_e640))));
+    const uint _e651 = _naga_fmodf(asuint(-(0.5)), asuint(0.25));
+    output.Store(uint(int(54))*4, asuint(asuint(asfloat(_e651))));
+    local_24 = 2147483647u;
+    uint _e659 = local_24;
+    const uint _e664 = _naga_fmodf(asuint(asfloat(_e659)), asuint(1.0));
+    output.Store(uint(int(55))*4, asuint(asuint(asfloat(_e664))));
+    const float _e672 = sample_remainder(3.25, 2.0);
+    output.Store(uint(int(56))*4, asuint(asuint(_e672)));
+    const uint _e681 = _naga_fmodf(asuint(5.5), asuint(2.0));
+    const uint _e686 = _naga_fmodf(asuint(1.5), asuint(asfloat(_e681)));
+    output.Store(uint(int(57))*4, asuint(asuint(asfloat(_e686))));
+    const uint _e696 = _naga_fmodf(asuint(8.5), asuint(3.0));
+    const uint _e701 = _naga_fmodf(asuint(asfloat(_e696)), asuint(2.0));
+    output.Store(uint(int(58))*4, asuint(asuint(asfloat(_e701))));
+    local_25 = 2139095040u;
+    uint _e711 = local_25;
+    const uint _e715 = _naga_fmodf(asuint(-(0.0)), asuint(asfloat(_e711)));
+    output.Store(uint(int(59))*4, asuint(asuint(asfloat(_e715))));
+    local_26 = 1u;
+    uint _e723 = local_26;
+    local_27 = 4286578688u;
     uint _e727 = local_27;
-    local_28 = 4286578688u;
-    uint _e731 = local_28;
-    const uint _e735 = _naga_fmodf(asuint(asfloat(_e727)), asuint(asfloat(_e731)));
-    output.Store(uint(int(60))*4, asuint(asuint(asfloat(_e735))));
-    local_29 = 8388609u;
+    const uint _e731 = _naga_fmodf(asuint(asfloat(_e723)), asuint(asfloat(_e727)));
+    output.Store(uint(int(60))*4, asuint(asuint(asfloat(_e731))));
+    local_28 = 8388609u;
+    uint _e739 = local_28;
+    local_29 = 8388607u;
     uint _e743 = local_29;
-    local_30 = 8388607u;
-    uint _e747 = local_30;
-    const uint _e751 = _naga_fmodf(asuint(asfloat(_e743)), asuint(asfloat(_e747)));
-    output.Store(uint(int(61))*4, asuint(asuint(asfloat(_e751))));
+    const uint _e747 = _naga_fmodf(asuint(asfloat(_e739)), asuint(asfloat(_e743)));
+    output.Store(uint(int(61))*4, asuint(asuint(asfloat(_e747))));
 }

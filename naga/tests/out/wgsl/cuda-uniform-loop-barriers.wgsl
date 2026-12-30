@@ -14,13 +14,7 @@ var<workgroup> values: array<u32, 8>;
 fn reduce(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
     var sum: u32;
     var index: u32;
-    var local: u32;
     var stride: u32;
-    var local_1: u32;
-    var local_2: u32;
-    var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
 
     let count_1 = count.value;
     let lane = threadIdx.x;
@@ -34,54 +28,42 @@ fn reduce(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup
                 break;
             }
             let _e13 = index;
-            local = u32(((blockIdx.x * count_1) + _e13));
-            let _e17 = local;
-            local_3 = _e17;
-            let _e19 = local_3;
-            let _e22 = input[_e19];
-            local_4 = _e22;
-            let _e24 = local_4;
-            local_2 = _e24;
-            let _e26 = local_2;
-            let _e27 = sum;
-            sum = (_e27 + _e26);
+            let _e18 = input[u32(((blockIdx.x * count_1) + _e13))];
+            let _e19 = sum;
+            sum = (_e19 + _e18);
             continuing {
-                let _e29 = index;
-                index = (_e29 + 8u);
+                let _e21 = index;
+                index = (_e21 + 8u);
             }
         }
     }
-    let _e32 = sum;
-    values[lane] = _e32;
+    let _e24 = sum;
+    values[lane] = _e24;
     {
         stride = 4u;
         loop {
-            let _e37 = stride;
-            if (_e37 > 0u) {
+            let _e29 = stride;
+            if (_e29 > 0u) {
             } else {
                 break;
             }
             storageBarrier();
             workgroupBarrier();
-            let _e40 = stride;
-            if (lane < _e40) {
-                let _e42 = stride;
-                let _e45 = values[(lane + _e42)];
-                let _e47 = values[lane];
-                values[lane] = (_e47 + _e45);
+            let _e32 = stride;
+            if (lane < _e32) {
+                let _e34 = stride;
+                let _e37 = values[(lane + _e34)];
+                let _e39 = values[lane];
+                values[lane] = (_e39 + _e37);
             }
             continuing {
-                let _e49 = stride;
-                stride = (_e49 >> 1u);
+                let _e41 = stride;
+                stride = (_e41 >> 1u);
             }
         }
     }
     if (lane == 0u) {
-        let _e56 = values[0i];
-        local_1 = u32(blockIdx.x);
-        let _e60 = local_1;
-        local_5 = _e60;
-        let _e62 = local_5;
-        output[_e62] = _e56;
+        let _e48 = values[0i];
+        output[u32(blockIdx.x)] = _e48;
     }
 }

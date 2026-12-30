@@ -60,14 +60,14 @@ fn product_value(first: f32, second: f32) -> f32 {
 }
 
 fn _fmul_rn(first_1: bool, second_1: bool) -> i32 {
-    var local_17: i32;
+    var local_4: i32;
 
     if first_1 {
-        local_17 = 7i;
+        local_4 = 7i;
     } else {
-        local_17 = 9i;
+        local_4 = 9i;
     }
-    let _e6 = local_17;
+    let _e6 = local_4;
     return _e6;
 }
 
@@ -78,106 +78,67 @@ fn gen__naga_fabsf(input_bits: u32) -> u32 {
 
 @compute @workgroup_size(32, 1, 1)
 fn multiply_round_nearest(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
     var cursor: i32;
+    var local: bool;
+    var local_1: bool;
+    var local_2: u32;
     var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
-    var local_6: bool;
-    var local_7: bool;
-    var local_8: u32;
-    var local_9: u32;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: u32;
-    var local_13: u32;
-    var local_14: u32;
-    var local_15: u32;
-    var local_16: u32;
 
     let index = (threadIdx.x + (blockIdx.x * 32u));
     if (index >= 4096u) {
         return;
     }
     let base = (4u + (index * 10u));
-    local = u32((index * 2u));
-    let _e17 = local;
-    let _e20 = input[_e17];
-    let first_2 = bitcast<f32>(_e20);
-    local_1 = u32(((index * 2u) + 1u));
-    let _e28 = local_1;
-    let _e30 = input[_e28];
-    let second_2 = bitcast<f32>(_e30);
-    let _e34 = gen__naga_fmul_rn(bitcast<u32>(first_2), bitcast<u32>(second_2));
-    output[base] = bitcast<u32>(bitcast<f32>(_e34));
-    let _e39 = product_value(first_2, second_2);
-    local_2 = u32((base + 1u));
-    let _e45 = local_2;
-    output[_e45] = bitcast<u32>(_e39);
+    let _e18 = input[u32((index * 2u))];
+    let first_2 = bitcast<f32>(_e18);
+    let _e26 = input[u32(((index * 2u) + 1u))];
+    let second_2 = bitcast<f32>(_e26);
+    let _e30 = gen__naga_fmul_rn(bitcast<u32>(first_2), bitcast<u32>(second_2));
+    output[base] = bitcast<u32>(bitcast<f32>(_e30));
+    let _e35 = product_value(first_2, second_2);
+    output[u32((base + 1u))] = bitcast<u32>(_e35);
     cursor = 0i;
-    let _e51 = cursor;
-    cursor = (_e51 + 1i);
-    local_4 = u32(((index * 2u) + u32(_e51)));
-    let _e58 = local_4;
-    let _e60 = input[_e58];
-    let _e64 = cursor;
-    cursor = (_e64 + 1i);
-    local_5 = u32(((index * 2u) + u32(_e64)));
-    let _e71 = local_5;
-    let _e73 = input[_e71];
-    let _e75 = product_value(bitcast<f32>(_e60), bitcast<f32>(_e73));
-    local_3 = u32((base + 2u));
-    let _e81 = local_3;
-    output[_e81] = bitcast<u32>(_e75);
-    local_6 = false;
+    let _e45 = cursor;
+    cursor = (_e45 + 1i);
+    let _e52 = input[u32(((index * 2u) + u32(_e45)))];
+    let _e56 = cursor;
+    cursor = (_e56 + 1i);
+    let _e63 = input[u32(((index * 2u) + u32(_e56)))];
+    let _e65 = product_value(bitcast<f32>(_e52), bitcast<f32>(_e63));
+    output[u32((base + 2u))] = bitcast<u32>(_e65);
+    local = false;
     if false {
-        let _e85 = cursor;
-        cursor = (_e85 + 1i);
-        let _e91 = gen__naga_fmul_rn(bitcast<u32>(f32(_e85)), bitcast<u32>(first_2));
-        let _e94 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e91)));
-        local_6 = (_e94 != 0u);
+        let _e73 = cursor;
+        cursor = (_e73 + 1i);
+        let _e79 = gen__naga_fmul_rn(bitcast<u32>(f32(_e73)), bitcast<u32>(first_2));
+        let _e82 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e79)));
+        local = (_e82 != 0u);
     }
-    local_7 = true;
+    local_1 = true;
     if true {
     } else {
-        let _e99 = cursor;
-        cursor = (_e99 + 1i);
-        let _e105 = gen__naga_fmul_rn(bitcast<u32>(first_2), bitcast<u32>(f32(_e99)));
-        let _e108 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e105)));
-        local_7 = (_e108 != 0u);
+        let _e87 = cursor;
+        cursor = (_e87 + 1i);
+        let _e93 = gen__naga_fmul_rn(bitcast<u32>(first_2), bitcast<u32>(f32(_e87)));
+        let _e96 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e93)));
+        local_1 = (_e96 != 0u);
     }
-    let _e111 = cursor;
-    local_8 = u32((base + 3u));
-    let _e117 = local_8;
-    output[_e117] = u32(_e111);
-    let _e125 = gen__naga_fmul_rn(bitcast<u32>(-(0f)), bitcast<u32>(-(0f)));
-    local_9 = u32((base + 4u));
-    let _e132 = local_9;
-    output[_e132] = bitcast<u32>(bitcast<f32>(_e125));
-    let _e139 = gen__naga_fmul_rn(bitcast<u32>(-(0f)), bitcast<u32>(0f));
-    local_10 = u32((base + 5u));
-    let _e146 = local_10;
-    output[_e146] = bitcast<u32>(bitcast<f32>(_e139));
-    let _e152 = product_value(f32(2i), f32(3u));
-    local_11 = u32((base + 6u));
-    let _e158 = local_11;
-    output[_e158] = bitcast<u32>(_e152);
-    let _e162 = _fmul_rn(true, false);
-    local_12 = u32((base + 7u));
-    let _e168 = local_12;
-    output[_e168] = u32(_e162);
-    let _e172 = gen__naga_fmul_rn(bitcast<u32>(second_2), bitcast<u32>(first_2));
-    local_13 = u32((base + 8u));
-    let _e179 = local_13;
-    output[_e179] = bitcast<u32>(bitcast<f32>(_e172));
-    local_15 = 1065353217u;
-    let _e183 = local_15;
-    local_16 = 1065353214u;
-    let _e187 = local_16;
-    let _e191 = gen__naga_fmul_rn(bitcast<u32>(bitcast<f32>(_e183)), bitcast<u32>(bitcast<f32>(_e187)));
-    local_14 = u32((base + 9u));
-    let _e200 = local_14;
-    output[_e200] = bitcast<u32>((bitcast<f32>(_e191) - 1f));
+    let _e99 = cursor;
+    output[u32((base + 3u))] = u32(_e99);
+    let _e111 = gen__naga_fmul_rn(bitcast<u32>(-(0f)), bitcast<u32>(-(0f)));
+    output[u32((base + 4u))] = bitcast<u32>(bitcast<f32>(_e111));
+    let _e123 = gen__naga_fmul_rn(bitcast<u32>(-(0f)), bitcast<u32>(0f));
+    output[u32((base + 5u))] = bitcast<u32>(bitcast<f32>(_e123));
+    let _e134 = product_value(f32(2i), f32(3u));
+    output[u32((base + 6u))] = bitcast<u32>(_e134);
+    let _e142 = _fmul_rn(true, false);
+    output[u32((base + 7u))] = u32(_e142);
+    let _e150 = gen__naga_fmul_rn(bitcast<u32>(second_2), bitcast<u32>(first_2));
+    output[u32((base + 8u))] = bitcast<u32>(bitcast<f32>(_e150));
+    local_2 = 1065353217u;
+    let _e159 = local_2;
+    local_3 = 1065353214u;
+    let _e163 = local_3;
+    let _e167 = gen__naga_fmul_rn(bitcast<u32>(bitcast<f32>(_e159)), bitcast<u32>(bitcast<f32>(_e163)));
+    output[u32((base + 9u))] = bitcast<u32>((bitcast<f32>(_e167) - 1f));
 }

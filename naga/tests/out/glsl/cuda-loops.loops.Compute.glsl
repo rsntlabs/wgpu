@@ -5,12 +5,12 @@ precision highp int;
 
 layout(local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
 
-struct type_3 {
+struct type_2 {
     int value;
 };
 layout(std430) buffer type_1_block_0Compute { int _group_0_binding_0_cs[]; };
 
-layout(std140) uniform type_3_block_1Compute { type_3 _group_0_binding_1_cs; };
+layout(std140) uniform type_2_block_1Compute { type_2 _group_0_binding_1_cs; };
 
 
 void main() {
@@ -18,7 +18,6 @@ void main() {
     int sum = 0;
     int i = 0;
     int i_1 = 0;
-    uint local = 0u;
     int n_1 = _group_0_binding_1_cs.value;
     sum = 0;
     {
@@ -83,8 +82,6 @@ void main() {
         }
     }
     int _e46 = sum;
-    local = uint(threadIdx.x);
-    uint _e50 = local;
-    _group_0_binding_0_cs[_e50] = _e46;
+    _group_0_binding_0_cs[uint(threadIdx.x)] = _e46;
 }
 

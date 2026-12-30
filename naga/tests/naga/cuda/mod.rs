@@ -17,6 +17,7 @@ mod byte_swap32;
 mod cached_math;
 mod ceilf;
 mod class_values;
+mod cleanup;
 mod clzll;
 mod comma;
 mod conditional_array_subscripts;

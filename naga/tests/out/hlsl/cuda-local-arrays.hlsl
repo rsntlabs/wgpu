@@ -129,10 +129,6 @@ void local_arrays()
     int rhs = (int)0;
     int local_5 = (int)0;
     int local_6 = (int)0;
-    uint local_7 = (uint)0;
-    uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
-    uint local_10 = (uint)0;
 
     int _e4 = asint(out_.Load(uint(int(0))*4));
     seed = _e4;
@@ -193,41 +189,37 @@ void local_arrays()
         float _e158 = bank_1[int(1)];
         local_1 = uint(int(8));
         uint _e164 = local_1;
-        local_7 = _e164;
-        uint _e166 = local_7;
-        out_.Store(_e166*4, asuint(naga_f2i32((_e157 + _e158))));
+        out_.Store(_e164*4, asuint(naga_f2i32((_e157 + _e158))));
     }
-    uint _e172 = bank[int(0)];
-    uint _e173 = bank[int(1)];
-    out_.Store(uint(int(9))*4, asuint(int((_e172 + _e173))));
+    uint _e170 = bank[int(0)];
+    uint _e171 = bank[int(1)];
+    out_.Store(uint(int(9))*4, asuint(int((_e170 + _e171))));
     {
-        int _e179 = seed;
-        signed_values_1[int(0)] = _e179;
-        int _e183 = seed;
-        signed_values_1[int(1)] = _e183;
-        int _e190 = signed_values_1[int(0)];
-        int _e191 = signed_values_1[int(1)];
+        int _e177 = seed;
+        signed_values_1[int(0)] = _e177;
+        int _e181 = seed;
+        signed_values_1[int(1)] = _e181;
+        int _e188 = signed_values_1[int(0)];
+        int _e189 = signed_values_1[int(1)];
         local_2 = uint(int(10));
-        uint _e196 = local_2;
-        local_8 = _e196;
-        uint _e198 = local_8;
-        out_.Store(_e198*4, asuint(asint(asuint(_e190) + asuint(_e191))));
+        uint _e194 = local_2;
+        out_.Store(_e194*4, asuint(asint(asuint(_e188) + asuint(_e189))));
     }
-    int _e202 = signed_values[int(0)];
-    out_.Store(uint(int(11))*4, asuint(_e202));
+    int _e198 = signed_values[int(0)];
+    out_.Store(uint(int(11))*4, asuint(_e198));
     mixed = ZeroValuearray2_int_();
-    int _e208 = seed;
-    seed = asint(asuint(_e208) + asuint(int(1)));
+    int _e204 = seed;
+    seed = asint(asuint(_e204) + asuint(int(1)));
     int next = seed;
     mixed[int(0)] = next;
-    int _e214 = seed;
-    seed = asint(asuint(_e214) + asuint(int(1)));
-    mixed[int(1)] = _e214;
-    int _e221 = mixed[int(0)];
-    int _e226 = mixed[int(1)];
-    out_.Store(uint(int(12))*4, asuint(asint(asuint(asint(asuint(_e221) * asuint(int(10)))) + asuint(_e226))));
-    int _e231 = seed;
-    out_.Store(uint(int(13))*4, asuint(_e231));
+    int _e210 = seed;
+    seed = asint(asuint(_e210) + asuint(int(1)));
+    mixed[int(1)] = _e210;
+    int _e217 = mixed[int(0)];
+    int _e222 = mixed[int(1)];
+    out_.Store(uint(int(12))*4, asuint(asint(asuint(asint(asuint(_e217) * asuint(int(10)))) + asuint(_e222))));
+    int _e227 = seed;
+    out_.Store(uint(int(13))*4, asuint(_e227));
     reset_total = int(0);
     {
         i = int(0);
@@ -237,30 +229,30 @@ void local_arrays()
             if (all(loop_bound_1 == uint2(0u, 0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                int _e260 = i;
-                i = asint(asuint(_e260) + asuint(int(1)));
+                int _e256 = i;
+                i = asint(asuint(_e256) + asuint(int(1)));
             }
             loop_init_1 = false;
-            int _e239 = i;
-            if ((_e239 < int(3))) {
+            int _e235 = i;
+            if ((_e235 < int(3))) {
             } else {
                 break;
             }
             reset = ZeroValuearray2_int_();
-            int _e244 = i;
-            if ((_e244 == int(1))) {
+            int _e240 = i;
+            if ((_e240 == int(1))) {
                 reset[int(0)] = int(90);
                 continue;
             }
-            int _e252 = reset[int(0)];
-            int _e253 = i;
-            int _e255 = reset_total;
-            reset_total = asint(asuint(_e255) + asuint(asint(asuint(_e252) + asuint(_e253))));
+            int _e248 = reset[int(0)];
+            int _e249 = i;
+            int _e251 = reset_total;
+            reset_total = asint(asuint(_e251) + asuint(asint(asuint(_e248) + asuint(_e249))));
             reset[int(0)] = int(99);
         }
     }
-    int _e263 = reset_total;
-    out_.Store(uint(int(14))*4, asuint(_e263));
+    int _e259 = reset_total;
+    out_.Store(uint(int(14))*4, asuint(_e259));
     total = int(0);
     {
         scratch = ZeroValuearray2_int_();
@@ -271,108 +263,104 @@ void local_arrays()
             if (all(loop_bound_2 == uint2(0u, 0u))) { break; }
             loop_bound_2 -= uint2(loop_bound_2.y == 0u, 1u);
             if (!loop_init_2) {
-                int _e297 = j;
-                j = asint(asuint(_e297) + asuint(int(1)));
+                int _e293 = j;
+                j = asint(asuint(_e293) + asuint(int(1)));
             }
             loop_init_2 = false;
-            int _e273 = j;
-            if ((_e273 < int(3))) {
+            int _e269 = j;
+            if ((_e269 < int(3))) {
             } else {
                 break;
             }
-            int _e276 = j;
-            int _e280 = scratch[min(uint(naga_mod(_e276, int(2))), 1u)];
-            scratch[min(uint(naga_mod(_e276, int(2))), 1u)] = asint(asuint(_e280) + asuint(int(1)));
-            int _e283 = j;
-            if ((_e283 == int(1))) {
+            int _e272 = j;
+            int _e276 = scratch[min(uint(naga_mod(_e272, int(2))), 1u)];
+            scratch[min(uint(naga_mod(_e272, int(2))), 1u)] = asint(asuint(_e276) + asuint(int(1)));
+            int _e279 = j;
+            if ((_e279 == int(1))) {
                 continue;
             }
-            int _e288 = scratch[int(0)];
-            int _e293 = scratch[int(1)];
-            int _e295 = total;
-            total = asint(asuint(_e295) + asuint(asint(asuint(asint(asuint(_e288) * asuint(int(10)))) + asuint(_e293))));
+            int _e284 = scratch[int(0)];
+            int _e289 = scratch[int(1)];
+            int _e291 = total;
+            total = asint(asuint(_e291) + asuint(asint(asuint(asint(asuint(_e284) * asuint(int(10)))) + asuint(_e289))));
         }
     }
-    int _e300 = total;
-    out_.Store(uint(int(15))*4, asuint(_e300));
+    int _e296 = total;
+    out_.Store(uint(int(15))*4, asuint(_e296));
     zero_samples = ZeroValuearray2_float_();
-    float _e310 = zero_samples[int(0)];
-    float _e311 = zero_samples[int(1)];
-    out_.Store(uint(int(16))*4, asuint(naga_f2i32((_e310 + _e311))));
+    float _e306 = zero_samples[int(0)];
+    float _e307 = zero_samples[int(1)];
+    out_.Store(uint(int(16))*4, asuint(naga_f2i32((_e306 + _e307))));
     left = ZeroValuearray2_int_();
     right = ZeroValuearray2_int_();
     left[int(0)] = int(5);
     left[int(1)] = int(7);
     right[int(0)] = int(11);
     right[int(1)] = int(13);
-    int _e337 = left[int(0)];
-    int _e338 = right[int(0)];
-    out_.Store(uint(int(17))*4, asuint(asint(asuint(_e337) + asuint(_e338))));
+    int _e333 = left[int(0)];
+    int _e334 = right[int(0)];
+    out_.Store(uint(int(17))*4, asuint(asint(asuint(_e333) + asuint(_e334))));
     {
         temporary = ZeroValuearray2_int_();
-        int _e345 = seed;
-        temporary[int(0)] = _e345;
+        int _e341 = seed;
+        temporary[int(0)] = _e341;
         {
             temporary_1 = ZeroValuearray2_int_();
             temporary_1[int(1)] = int(3);
-            int _e357 = temporary_1[int(0)];
-            int _e358 = temporary_1[int(1)];
+            int _e353 = temporary_1[int(0)];
+            int _e354 = temporary_1[int(1)];
             local_3 = uint(int(18));
-            uint _e363 = local_3;
-            local_9 = _e363;
-            uint _e365 = local_9;
-            out_.Store(_e365*4, asuint(asint(asuint(_e357) + asuint(_e358))));
+            uint _e359 = local_3;
+            out_.Store(_e359*4, asuint(asint(asuint(_e353) + asuint(_e354))));
         }
-        int _e369 = temporary[int(0)];
+        int _e363 = temporary[int(0)];
         local_4 = uint(int(19));
-        uint _e373 = local_4;
-        local_10 = _e373;
-        uint _e375 = local_10;
-        out_.Store(_e375*4, asuint(_e369));
+        uint _e367 = local_4;
+        out_.Store(_e367*4, asuint(_e363));
     }
-    int _e377 = seed;
-    bool choose = ((_e377 & int(1)) == int(0));
+    int _e369 = seed;
+    bool choose = ((_e369 & int(1)) == int(0));
     index = int(0);
     rhs = int(20);
-    int _e386 = rhs;
-    rhs = asint(asuint(_e386) + asuint(int(1)));
-    int _e389 = rhs;
+    int _e378 = rhs;
+    rhs = asint(asuint(_e378) + asuint(int(1)));
+    int _e381 = rhs;
     if (choose) {
+        int _e382 = index;
+        index = asint(asuint(_e382) + asuint(int(1)));
+        int _e386 = left[min(uint(_e382), 1u)];
+        left[min(uint(_e382), 1u)] = asint(asuint(_e386) + asuint(_e381));
+        int _e388 = left[min(uint(_e382), 1u)];
+        local_5 = _e388;
+    } else {
         int _e390 = index;
         index = asint(asuint(_e390) + asuint(int(1)));
-        int _e394 = left[min(uint(_e390), 1u)];
-        left[min(uint(_e390), 1u)] = asint(asuint(_e394) + asuint(_e389));
-        int _e396 = left[min(uint(_e390), 1u)];
+        int _e394 = right[min(uint(_e390), 1u)];
+        right[min(uint(_e390), 1u)] = asint(asuint(_e394) + asuint(_e381));
+        int _e396 = right[min(uint(_e390), 1u)];
         local_5 = _e396;
-    } else {
-        int _e398 = index;
-        index = asint(asuint(_e398) + asuint(int(1)));
-        int _e402 = right[min(uint(_e398), 1u)];
-        right[min(uint(_e398), 1u)] = asint(asuint(_e402) + asuint(_e389));
-        int _e404 = right[min(uint(_e398), 1u)];
-        local_5 = _e404;
     }
-    int _e407 = local_5;
-    out_.Store(uint(int(20))*4, asuint(_e407));
-    int _e411 = index;
-    out_.Store(uint(int(21))*4, asuint(_e411));
-    int _e417 = left[int(0)];
-    int _e422 = right[int(0)];
-    out_.Store(uint(int(22))*4, asuint(asint(asuint(asint(asuint(_e417) * asuint(int(100)))) + asuint(_e422))));
+    int _e399 = local_5;
+    out_.Store(uint(int(20))*4, asuint(_e399));
+    int _e403 = index;
+    out_.Store(uint(int(21))*4, asuint(_e403));
+    int _e409 = left[int(0)];
+    int _e414 = right[int(0)];
+    out_.Store(uint(int(22))*4, asuint(asint(asuint(asint(asuint(_e409) * asuint(int(100)))) + asuint(_e414))));
     if (choose) {
         right[int(1)] = int(9);
-        int _e430 = right[int(1)];
-        right[int(1)] = asint(asuint(_e430) + asuint(int(1)));
-        local_6 = _e430;
+        int _e422 = right[int(1)];
+        right[int(1)] = asint(asuint(_e422) + asuint(int(1)));
+        local_6 = _e422;
     } else {
         left[int(1)] = int(9);
-        int _e437 = left[int(1)];
-        left[int(1)] = asint(asuint(_e437) + asuint(int(1)));
-        local_6 = _e437;
+        int _e429 = left[int(1)];
+        left[int(1)] = asint(asuint(_e429) + asuint(int(1)));
+        local_6 = _e429;
     }
-    int _e442 = local_6;
-    out_.Store(uint(int(23))*4, asuint(_e442));
-    int _e448 = left[int(1)];
-    int _e453 = right[int(1)];
-    out_.Store(uint(int(24))*4, asuint(asint(asuint(asint(asuint(_e448) * asuint(int(100)))) + asuint(_e453))));
+    int _e434 = local_6;
+    out_.Store(uint(int(23))*4, asuint(_e434));
+    int _e440 = left[int(1)];
+    int _e445 = right[int(1)];
+    out_.Store(uint(int(24))*4, asuint(asint(asuint(asint(asuint(_e440) * asuint(int(100)))) + asuint(_e445))));
 }

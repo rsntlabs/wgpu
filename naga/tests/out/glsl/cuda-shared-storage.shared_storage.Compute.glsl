@@ -24,33 +24,18 @@ void main() {
     barrier();
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
-    uint local_3 = 0u;
-    uint local_4 = 0u;
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 128u);
     values[lane] = (((blockIdx.x * 1000u) + lane) + 10u);
     uint _e15 = values[lane];
-    local = uint((base + lane));
-    uint _e19 = local;
-    _group_0_binding_0_cs[_e19] = _e15;
+    _group_0_binding_0_cs[uint((base + lane))] = _e15;
     if ((lane == 0u)) {
         signed_value = -(7);
         float_value = 3.5;
-        int _e29 = signed_value;
-        local_1 = uint((base + 64u));
-        uint _e37 = local_1;
-        local_3 = _e37;
-        uint _e39 = local_3;
-        _group_0_binding_0_cs[_e39] = uint((_e29 + 10));
-        float _e41 = float_value;
-        local_2 = uint((base + 65u));
-        uint _e49 = local_2;
-        local_4 = _e49;
-        uint _e51 = local_4;
-        _group_0_binding_0_cs[_e51] = uint((_e41 * 2.0));
+        int _e27 = signed_value;
+        _group_0_binding_0_cs[uint((base + 64u))] = uint((_e27 + 10));
+        float _e35 = float_value;
+        _group_0_binding_0_cs[uint((base + 65u))] = uint((_e35 * 2.0));
     }
 }
 

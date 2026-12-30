@@ -67,13 +67,13 @@ float product_value(float first, float second) {
 }
 
 int _fmul_rn(bool first_1, bool second_1) {
-    int local_17 = 0;
+    int local_4 = 0;
     if (first_1) {
-        local_17 = 7;
+        local_4 = 7;
     } else {
-        local_17 = 9;
+        local_4 = 9;
     }
-    int _e6 = local_17;
+    int _e6 = local_4;
     return _e6;
 }
 
@@ -85,106 +85,67 @@ uint _naga_fabsf(uint input_bits) {
 void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
     int cursor = 0;
+    bool local = false;
+    bool local_1 = false;
+    uint local_2 = 0u;
     uint local_3 = 0u;
-    uint local_4 = 0u;
-    uint local_5 = 0u;
-    bool local_6 = false;
-    bool local_7 = false;
-    uint local_8 = 0u;
-    uint local_9 = 0u;
-    uint local_10 = 0u;
-    uint local_11 = 0u;
-    uint local_12 = 0u;
-    uint local_13 = 0u;
-    uint local_14 = 0u;
-    uint local_15 = 0u;
-    uint local_16 = 0u;
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 4096u)) {
         return;
     }
     uint base = (4u + (index * 10u));
-    local = uint((index * 2u));
-    uint _e17 = local;
-    uint _e20 = _group_0_binding_0_cs[_e17];
-    float first_2 = uintBitsToFloat(_e20);
-    local_1 = uint(((index * 2u) + 1u));
-    uint _e28 = local_1;
-    uint _e30 = _group_0_binding_0_cs[_e28];
-    float second_2 = uintBitsToFloat(_e30);
-    uint _e34 = _naga_fmul_rn(floatBitsToUint(first_2), floatBitsToUint(second_2));
-    _group_0_binding_1_cs[base] = floatBitsToUint(uintBitsToFloat(_e34));
-    float _e39 = product_value(first_2, second_2);
-    local_2 = uint((base + 1u));
-    uint _e45 = local_2;
-    _group_0_binding_1_cs[_e45] = floatBitsToUint(_e39);
+    uint _e18 = _group_0_binding_0_cs[uint((index * 2u))];
+    float first_2 = uintBitsToFloat(_e18);
+    uint _e26 = _group_0_binding_0_cs[uint(((index * 2u) + 1u))];
+    float second_2 = uintBitsToFloat(_e26);
+    uint _e30 = _naga_fmul_rn(floatBitsToUint(first_2), floatBitsToUint(second_2));
+    _group_0_binding_1_cs[base] = floatBitsToUint(uintBitsToFloat(_e30));
+    float _e35 = product_value(first_2, second_2);
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(_e35);
     cursor = 0;
-    int _e51 = cursor;
-    cursor = (_e51 + 1);
-    local_4 = uint(((index * 2u) + uint(_e51)));
-    uint _e58 = local_4;
-    uint _e60 = _group_0_binding_0_cs[_e58];
-    int _e64 = cursor;
-    cursor = (_e64 + 1);
-    local_5 = uint(((index * 2u) + uint(_e64)));
-    uint _e71 = local_5;
-    uint _e73 = _group_0_binding_0_cs[_e71];
-    float _e75 = product_value(uintBitsToFloat(_e60), uintBitsToFloat(_e73));
-    local_3 = uint((base + 2u));
-    uint _e81 = local_3;
-    _group_0_binding_1_cs[_e81] = floatBitsToUint(_e75);
-    local_6 = false;
+    int _e45 = cursor;
+    cursor = (_e45 + 1);
+    uint _e52 = _group_0_binding_0_cs[uint(((index * 2u) + uint(_e45)))];
+    int _e56 = cursor;
+    cursor = (_e56 + 1);
+    uint _e63 = _group_0_binding_0_cs[uint(((index * 2u) + uint(_e56)))];
+    float _e65 = product_value(uintBitsToFloat(_e52), uintBitsToFloat(_e63));
+    _group_0_binding_1_cs[uint((base + 2u))] = floatBitsToUint(_e65);
+    local = false;
     if (false) {
-        int _e85 = cursor;
-        cursor = (_e85 + 1);
-        uint _e91 = _naga_fmul_rn(floatBitsToUint(float(_e85)), floatBitsToUint(first_2));
-        uint _e94 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e91)));
-        local_6 = (_e94 != 0u);
+        int _e73 = cursor;
+        cursor = (_e73 + 1);
+        uint _e79 = _naga_fmul_rn(floatBitsToUint(float(_e73)), floatBitsToUint(first_2));
+        uint _e82 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e79)));
+        local = (_e82 != 0u);
     }
-    local_7 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e99 = cursor;
-        cursor = (_e99 + 1);
-        uint _e105 = _naga_fmul_rn(floatBitsToUint(first_2), floatBitsToUint(float(_e99)));
-        uint _e108 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e105)));
-        local_7 = (_e108 != 0u);
+        int _e87 = cursor;
+        cursor = (_e87 + 1);
+        uint _e93 = _naga_fmul_rn(floatBitsToUint(first_2), floatBitsToUint(float(_e87)));
+        uint _e96 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e93)));
+        local_1 = (_e96 != 0u);
     }
-    int _e111 = cursor;
-    local_8 = uint((base + 3u));
-    uint _e117 = local_8;
-    _group_0_binding_1_cs[_e117] = uint(_e111);
-    uint _e125 = _naga_fmul_rn(floatBitsToUint(-(0.0)), floatBitsToUint(-(0.0)));
-    local_9 = uint((base + 4u));
-    uint _e132 = local_9;
-    _group_0_binding_1_cs[_e132] = floatBitsToUint(uintBitsToFloat(_e125));
-    uint _e139 = _naga_fmul_rn(floatBitsToUint(-(0.0)), floatBitsToUint(0.0));
-    local_10 = uint((base + 5u));
-    uint _e146 = local_10;
-    _group_0_binding_1_cs[_e146] = floatBitsToUint(uintBitsToFloat(_e139));
-    float _e152 = product_value(float(2), float(3u));
-    local_11 = uint((base + 6u));
-    uint _e158 = local_11;
-    _group_0_binding_1_cs[_e158] = floatBitsToUint(_e152);
-    int _e162 = _fmul_rn(true, false);
-    local_12 = uint((base + 7u));
-    uint _e168 = local_12;
-    _group_0_binding_1_cs[_e168] = uint(_e162);
-    uint _e172 = _naga_fmul_rn(floatBitsToUint(second_2), floatBitsToUint(first_2));
-    local_13 = uint((base + 8u));
-    uint _e179 = local_13;
-    _group_0_binding_1_cs[_e179] = floatBitsToUint(uintBitsToFloat(_e172));
-    local_15 = 1065353217u;
-    uint _e183 = local_15;
-    local_16 = 1065353214u;
-    uint _e187 = local_16;
-    uint _e191 = _naga_fmul_rn(floatBitsToUint(uintBitsToFloat(_e183)), floatBitsToUint(uintBitsToFloat(_e187)));
-    local_14 = uint((base + 9u));
-    uint _e200 = local_14;
-    _group_0_binding_1_cs[_e200] = floatBitsToUint((uintBitsToFloat(_e191) - 1.0));
+    int _e99 = cursor;
+    _group_0_binding_1_cs[uint((base + 3u))] = uint(_e99);
+    uint _e111 = _naga_fmul_rn(floatBitsToUint(-(0.0)), floatBitsToUint(-(0.0)));
+    _group_0_binding_1_cs[uint((base + 4u))] = floatBitsToUint(uintBitsToFloat(_e111));
+    uint _e123 = _naga_fmul_rn(floatBitsToUint(-(0.0)), floatBitsToUint(0.0));
+    _group_0_binding_1_cs[uint((base + 5u))] = floatBitsToUint(uintBitsToFloat(_e123));
+    float _e134 = product_value(float(2), float(3u));
+    _group_0_binding_1_cs[uint((base + 6u))] = floatBitsToUint(_e134);
+    int _e142 = _fmul_rn(true, false);
+    _group_0_binding_1_cs[uint((base + 7u))] = uint(_e142);
+    uint _e150 = _naga_fmul_rn(floatBitsToUint(second_2), floatBitsToUint(first_2));
+    _group_0_binding_1_cs[uint((base + 8u))] = floatBitsToUint(uintBitsToFloat(_e150));
+    local_2 = 1065353217u;
+    uint _e159 = local_2;
+    local_3 = 1065353214u;
+    uint _e163 = local_3;
+    uint _e167 = _naga_fmul_rn(floatBitsToUint(uintBitsToFloat(_e159)), floatBitsToUint(uintBitsToFloat(_e163)));
+    _group_0_binding_1_cs[uint((base + 9u))] = floatBitsToUint((uintBitsToFloat(_e167) - 1.0));
 }
 

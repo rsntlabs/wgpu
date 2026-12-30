@@ -66,13 +66,13 @@ float subtract_value(float first, float second) {
 }
 
 int _fsub_rz(bool first_1, bool second_1) {
-    int local_16 = 0;
+    int local_3 = 0;
     if (first_1) {
-        local_16 = 7;
+        local_3 = 7;
     } else {
-        local_16 = 9;
+        local_3 = 9;
     }
-    int _e6 = local_16;
+    int _e6 = local_3;
     return _e6;
 }
 
@@ -139,110 +139,71 @@ uint _naga_fadd_rn(uint left_bits_1, uint right_bits_1) {
 void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
     int cursor = 0;
-    uint local_3 = 0u;
-    uint local_4 = 0u;
-    uint local_5 = 0u;
-    bool local_6 = false;
-    bool local_7 = false;
-    uint local_8 = 0u;
-    uint local_9 = 0u;
-    uint local_10 = 0u;
-    uint local_11 = 0u;
-    uint local_12 = 0u;
-    uint local_13 = 0u;
-    float local_14 = 0.0;
-    uint local_15 = 0u;
+    bool local = false;
+    bool local_1 = false;
+    float local_2 = 0.0;
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 4096u)) {
         return;
     }
     uint base = (4u + (index * 10u));
-    local = uint((index * 2u));
-    uint _e17 = local;
-    uint _e20 = _group_0_binding_0_cs[_e17];
-    float first_2 = uintBitsToFloat(_e20);
-    local_1 = uint(((index * 2u) + 1u));
-    uint _e28 = local_1;
-    uint _e30 = _group_0_binding_0_cs[_e28];
-    float second_2 = uintBitsToFloat(_e30);
-    uint _e36 = _naga_fadd_rz(floatBitsToUint(first_2), (floatBitsToUint(second_2) ^ 2147483648u));
-    _group_0_binding_1_cs[base] = floatBitsToUint(uintBitsToFloat(_e36));
-    float _e41 = subtract_value(first_2, second_2);
-    local_2 = uint((base + 1u));
-    uint _e47 = local_2;
-    _group_0_binding_1_cs[_e47] = floatBitsToUint(_e41);
+    uint _e18 = _group_0_binding_0_cs[uint((index * 2u))];
+    float first_2 = uintBitsToFloat(_e18);
+    uint _e26 = _group_0_binding_0_cs[uint(((index * 2u) + 1u))];
+    float second_2 = uintBitsToFloat(_e26);
+    uint _e32 = _naga_fadd_rz(floatBitsToUint(first_2), (floatBitsToUint(second_2) ^ 2147483648u));
+    _group_0_binding_1_cs[base] = floatBitsToUint(uintBitsToFloat(_e32));
+    float _e37 = subtract_value(first_2, second_2);
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(_e37);
     cursor = 0;
-    int _e53 = cursor;
-    cursor = (_e53 + 1);
-    local_4 = uint(((index * 2u) + uint(_e53)));
-    uint _e60 = local_4;
-    uint _e62 = _group_0_binding_0_cs[_e60];
-    int _e66 = cursor;
-    cursor = (_e66 + 1);
-    local_5 = uint(((index * 2u) + uint(_e66)));
-    uint _e73 = local_5;
-    uint _e75 = _group_0_binding_0_cs[_e73];
-    float _e77 = subtract_value(uintBitsToFloat(_e62), uintBitsToFloat(_e75));
-    local_3 = uint((base + 2u));
-    uint _e83 = local_3;
-    _group_0_binding_1_cs[_e83] = floatBitsToUint(_e77);
-    local_6 = false;
+    int _e47 = cursor;
+    cursor = (_e47 + 1);
+    uint _e54 = _group_0_binding_0_cs[uint(((index * 2u) + uint(_e47)))];
+    int _e58 = cursor;
+    cursor = (_e58 + 1);
+    uint _e65 = _group_0_binding_0_cs[uint(((index * 2u) + uint(_e58)))];
+    float _e67 = subtract_value(uintBitsToFloat(_e54), uintBitsToFloat(_e65));
+    _group_0_binding_1_cs[uint((base + 2u))] = floatBitsToUint(_e67);
+    local = false;
     if (false) {
-        int _e87 = cursor;
-        cursor = (_e87 + 1);
-        uint _e95 = _naga_fadd_rz(floatBitsToUint(float(_e87)), (floatBitsToUint(first_2) ^ 2147483648u));
-        uint _e98 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e95)));
-        local_6 = (_e98 != 0u);
+        int _e75 = cursor;
+        cursor = (_e75 + 1);
+        uint _e83 = _naga_fadd_rz(floatBitsToUint(float(_e75)), (floatBitsToUint(first_2) ^ 2147483648u));
+        uint _e86 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e83)));
+        local = (_e86 != 0u);
     }
-    local_7 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e103 = cursor;
-        cursor = (_e103 + 1);
-        uint _e111 = _naga_fadd_rz(floatBitsToUint(first_2), (floatBitsToUint(float(_e103)) ^ 2147483648u));
-        uint _e114 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e111)));
-        local_7 = (_e114 != 0u);
+        int _e91 = cursor;
+        cursor = (_e91 + 1);
+        uint _e99 = _naga_fadd_rz(floatBitsToUint(first_2), (floatBitsToUint(float(_e91)) ^ 2147483648u));
+        uint _e102 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e99)));
+        local_1 = (_e102 != 0u);
     }
-    int _e117 = cursor;
-    local_8 = uint((base + 3u));
-    uint _e123 = local_8;
-    _group_0_binding_1_cs[_e123] = uint(_e117);
-    uint _e133 = _naga_fadd_rz(floatBitsToUint(-(0.0)), (floatBitsToUint(-(0.0)) ^ 2147483648u));
-    local_9 = uint((base + 4u));
-    uint _e140 = local_9;
-    _group_0_binding_1_cs[_e140] = floatBitsToUint(uintBitsToFloat(_e133));
-    uint _e149 = _naga_fadd_rz(floatBitsToUint(-(0.0)), (floatBitsToUint(0.0) ^ 2147483648u));
-    local_10 = uint((base + 5u));
-    uint _e156 = local_10;
-    _group_0_binding_1_cs[_e156] = floatBitsToUint(uintBitsToFloat(_e149));
-    float _e162 = subtract_value(float(1), float(2u));
-    local_11 = uint((base + 6u));
-    uint _e168 = local_11;
-    _group_0_binding_1_cs[_e168] = floatBitsToUint(_e162);
-    int _e172 = _fsub_rz(true, false);
-    local_12 = uint((base + 7u));
-    uint _e178 = local_12;
-    _group_0_binding_1_cs[_e178] = uint(_e172);
+    int _e105 = cursor;
+    _group_0_binding_1_cs[uint((base + 3u))] = uint(_e105);
+    uint _e119 = _naga_fadd_rz(floatBitsToUint(-(0.0)), (floatBitsToUint(-(0.0)) ^ 2147483648u));
+    _group_0_binding_1_cs[uint((base + 4u))] = floatBitsToUint(uintBitsToFloat(_e119));
+    uint _e133 = _naga_fadd_rz(floatBitsToUint(-(0.0)), (floatBitsToUint(0.0) ^ 2147483648u));
+    _group_0_binding_1_cs[uint((base + 5u))] = floatBitsToUint(uintBitsToFloat(_e133));
+    float _e144 = subtract_value(float(1), float(2u));
+    _group_0_binding_1_cs[uint((base + 6u))] = floatBitsToUint(_e144);
+    int _e152 = _fsub_rz(true, false);
+    _group_0_binding_1_cs[uint((base + 7u))] = uint(_e152);
     if (true) {
-        uint _e185 = _naga_fadd_rz(floatBitsToUint(first_2), (floatBitsToUint(second_2) ^ 2147483648u));
-        local_14 = uintBitsToFloat(_e185);
+        uint _e163 = _naga_fadd_rz(floatBitsToUint(first_2), (floatBitsToUint(second_2) ^ 2147483648u));
+        local_2 = uintBitsToFloat(_e163);
     } else {
-        int _e188 = cursor;
-        cursor = (_e188 + 1);
-        uint _e196 = _naga_fadd_rz(floatBitsToUint(float(_e188)), (floatBitsToUint(first_2) ^ 2147483648u));
-        local_14 = uintBitsToFloat(_e196);
+        int _e166 = cursor;
+        cursor = (_e166 + 1);
+        uint _e174 = _naga_fadd_rz(floatBitsToUint(float(_e166)), (floatBitsToUint(first_2) ^ 2147483648u));
+        local_2 = uintBitsToFloat(_e174);
     }
-    float _e200 = local_14;
-    local_13 = uint((base + 8u));
-    uint _e206 = local_13;
-    _group_0_binding_1_cs[_e206] = floatBitsToUint(_e200);
-    uint _e212 = _naga_fadd_rn(floatBitsToUint(first_2), (floatBitsToUint(second_2) ^ 2147483648u));
-    local_15 = uint((base + 9u));
-    uint _e219 = local_15;
-    _group_0_binding_1_cs[_e219] = floatBitsToUint(uintBitsToFloat(_e212));
+    float _e178 = local_2;
+    _group_0_binding_1_cs[uint((base + 8u))] = floatBitsToUint(_e178);
+    uint _e188 = _naga_fadd_rn(floatBitsToUint(first_2), (floatBitsToUint(second_2) ^ 2147483648u));
+    _group_0_binding_1_cs[uint((base + 9u))] = floatBitsToUint(uintBitsToFloat(_e188));
 }
 

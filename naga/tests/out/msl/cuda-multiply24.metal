@@ -39,20 +39,20 @@ int _mul24_(
     bool first_3,
     bool second_3
 ) {
-    int local_4 = {};
-    int local_5 = {};
+    int local_2 = {};
+    int local_3 = {};
     if (first_3) {
         if (second_3) {
-            local_4 = 71;
+            local_2 = 71;
         } else {
-            local_4 = 73;
+            local_2 = 73;
         }
-        int _e7 = local_4;
-        local_5 = _e7;
+        int _e7 = local_2;
+        local_3 = _e7;
     } else {
-        local_5 = 79;
+        local_3 = 79;
     }
-    int _e12 = local_5;
+    int _e12 = local_3;
     return _e12;
 }
 
@@ -90,13 +90,11 @@ kernel void multiply24_(
     int local = {};
     type_5 values = {};
     int Count = {};
-    int local_1 = {};
     type_5 scratch = {};
     int counter = {};
     int total = {};
     int index = {};
-    uint local_2 = {};
-    uint local_3 = {};
+    uint local_1 = {};
     out[static_cast<uint>(0)] = static_cast<uint>(as_type<int>(as_type<uint>(metal::extract_bits(8388608, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u)))) * as_type<uint>(metal::extract_bits(1, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u))))));
     out[static_cast<uint>(1)] = metal::extract_bits(16777215u, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u))) * metal::extract_bits(16777215u, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u)));
     out[static_cast<uint>(2)] = static_cast<uint>(as_type<int>(as_type<uint>(metal::extract_bits(8388607, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u)))) * as_type<uint>(metal::extract_bits(8388607, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u))))));
@@ -188,11 +186,9 @@ kernel void multiply24_(
     int _e390 = total;
     out[static_cast<uint>(29)] = static_cast<uint>(_e390);
     {
-        local_2 = static_cast<uint>(30);
-        uint _e401 = local_2;
-        local_3 = _e401;
-        uint _e403 = local_3;
-        out[_e403] = static_cast<uint>(naga_f2i32(9.75));
+        local_1 = static_cast<uint>(30);
+        uint _e401 = local_1;
+        out[_e401] = static_cast<uint>(naga_f2i32(9.75));
     }
     out[static_cast<uint>(31)] = static_cast<uint>(as_type<int>(as_type<uint>(metal::extract_bits(16777215, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u)))) * as_type<uint>(metal::extract_bits(3, metal::min(0u, 32u), metal::min(24u, 32u - metal::min(0u, 32u))))));
 }

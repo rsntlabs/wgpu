@@ -12,18 +12,12 @@ var<storage, read_write> output: array<f32>;
 @compute @workgroup_size(1, 1, 1)
 fn scale(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var factor: f32;
-    var local: u32;
-    var local_1: u32;
 
     let _e3 = factor_1.value;
     factor = _e3;
     let _e5 = factor;
     factor = (_e5 * 2f);
-    local_1 = u32(threadIdx.x);
-    let _e11 = local_1;
-    let _e14 = input[_e11];
-    let _e15 = factor;
-    local = u32(threadIdx.x);
-    let _e20 = local;
-    output[_e20] = (_e14 * _e15);
+    let _e12 = input[u32(threadIdx.x)];
+    let _e13 = factor;
+    output[u32(threadIdx.x)] = (_e12 * _e13);
 }

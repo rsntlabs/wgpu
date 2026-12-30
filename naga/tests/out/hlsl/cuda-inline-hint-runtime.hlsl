@@ -28,12 +28,6 @@ uint hinted_copy_unsigned(uint value_2)
 void inline_hint_runtime(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
     uint counter = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    int local_2 = (int)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
-    uint local_5 = (uint)0;
 
     uint count_1 = count.value;
     uint lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -46,26 +40,14 @@ void inline_hint_runtime(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Group
     const int _e21 = hinted_add(int(seed));
     output.Store(base*4, asuint(uint(_e21)));
     const int _e26 = plain_add(int(seed));
-    local = uint((base + 1u));
-    uint _e32 = local;
-    output.Store(_e32*4, asuint(uint(_e26)));
-    uint _e34 = counter;
-    counter = (_e34 + uint(int(1)));
-    uint _e38 = counter;
-    local_2 = int(_e38);
-    int _e41 = local_2;
-    local_1 = uint((base + 2u));
-    uint _e47 = local_1;
-    output.Store(_e47*4, asuint(uint(_e41)));
-    uint _e49 = counter;
-    local_3 = uint((base + 3u));
-    uint _e54 = local_3;
-    output.Store(_e54*4, asuint(_e49));
-    const uint _e56 = hinted_copy_unsigned(seed);
-    local_4 = uint((base + 4u));
-    uint _e61 = local_4;
-    output.Store(_e61*4, asuint(_e56));
-    local_5 = uint((base + 5u));
-    uint _e67 = local_5;
-    output.Store(_e67*4, asuint(seed));
+    output.Store(uint((base + 1u))*4, asuint(uint(_e26)));
+    uint _e32 = counter;
+    counter = (_e32 + uint(int(1)));
+    uint _e36 = counter;
+    output.Store(uint((base + 2u))*4, asuint(uint(int(_e36))));
+    uint _e43 = counter;
+    output.Store(uint((base + 3u))*4, asuint(_e43));
+    const uint _e48 = hinted_copy_unsigned(seed);
+    output.Store(uint((base + 4u))*4, asuint(_e48));
+    output.Store(uint((base + 5u))*4, asuint(seed));
 }

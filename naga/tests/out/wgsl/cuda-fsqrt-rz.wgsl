@@ -68,14 +68,14 @@ fn truncated_sqrt(value: f32) -> f32 {
 }
 
 fn _fsqrt_rz(value_1: bool) -> i32 {
-    var local_20: i32;
+    var local_4: i32;
 
     if value_1 {
-        local_20 = 7i;
+        local_4 = 7i;
     } else {
-        local_20 = 9i;
+        local_4 = 9i;
     }
-    let _e6 = local_20;
+    let _e6 = local_4;
     return _e6;
 }
 
@@ -207,28 +207,12 @@ fn gen__naga_sqrtf_ru(input_bits_3: u32) -> u32 {
 
 @compute @workgroup_size(32, 1, 1)
 fn sqrt_round_zero(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
     var cursor: i32;
-    var local_1: u32;
+    var local: bool;
+    var local_1: bool;
     var local_2: u32;
-    var local_3: bool;
-    var local_4: bool;
-    var local_5: u32;
-    var local_6: u32;
-    var local_7: u32;
-    var local_8: u32;
-    var local_9: u32;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: f32;
-    var local_13: u32;
+    var local_3: f32;
     var directed_cursor: i32;
-    var local_14: u32;
-    var local_15: u32;
-    var local_16: u32;
-    var local_17: u32;
-    var local_18: u32;
-    var local_19: u32;
 
     let index = (threadIdx.x + (blockIdx.x * 32u));
     if (index >= 4096u) {
@@ -240,101 +224,69 @@ fn sqrt_round_zero(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(
     let _e18 = gen__naga_sqrtf_rz(bitcast<u32>(value_2));
     output[base] = bitcast<u32>(bitcast<f32>(_e18));
     let _e23 = truncated_sqrt(value_2);
-    local = u32((base + 1u));
-    let _e29 = local;
-    output[_e29] = bitcast<u32>(_e23);
+    output[u32((base + 1u))] = bitcast<u32>(_e23);
     cursor = 0i;
-    let _e33 = cursor;
-    cursor = (_e33 + 1i);
-    local_2 = u32((index + u32(_e33)));
-    let _e40 = local_2;
-    let _e42 = input[_e40];
-    let _e44 = truncated_sqrt(bitcast<f32>(_e42));
-    local_1 = u32((base + 2u));
-    let _e50 = local_1;
-    output[_e50] = bitcast<u32>(_e44);
-    local_3 = false;
+    let _e31 = cursor;
+    cursor = (_e31 + 1i);
+    let _e38 = input[u32((index + u32(_e31)))];
+    let _e40 = truncated_sqrt(bitcast<f32>(_e38));
+    output[u32((base + 2u))] = bitcast<u32>(_e40);
+    local = false;
     if false {
-        let _e54 = cursor;
-        cursor = (_e54 + 1i);
-        let _e59 = gen__naga_sqrtf_rz(bitcast<u32>(f32(_e54)));
-        let _e62 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e59)));
-        local_3 = (_e62 != 0u);
+        let _e48 = cursor;
+        cursor = (_e48 + 1i);
+        let _e53 = gen__naga_sqrtf_rz(bitcast<u32>(f32(_e48)));
+        let _e56 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e53)));
+        local = (_e56 != 0u);
     }
-    local_4 = true;
+    local_1 = true;
     if true {
     } else {
-        let _e67 = cursor;
-        cursor = (_e67 + 1i);
-        let _e72 = gen__naga_sqrtf_rz(bitcast<u32>(f32(_e67)));
-        let _e75 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e72)));
-        local_4 = (_e75 != 0u);
+        let _e61 = cursor;
+        cursor = (_e61 + 1i);
+        let _e66 = gen__naga_sqrtf_rz(bitcast<u32>(f32(_e61)));
+        let _e69 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e66)));
+        local_1 = (_e69 != 0u);
     }
-    let _e78 = cursor;
-    local_5 = u32((base + 3u));
-    let _e84 = local_5;
-    output[_e84] = u32(_e78);
-    let _e89 = gen__naga_sqrtf_rz(bitcast<u32>(-(0f)));
-    local_6 = u32((base + 4u));
-    let _e96 = local_6;
-    output[_e96] = bitcast<u32>(bitcast<f32>(_e89));
-    local_8 = 2139095040u;
-    let _e100 = local_8;
-    let _e103 = gen__naga_sqrtf_rz(bitcast<u32>(bitcast<f32>(_e100)));
-    local_7 = u32((base + 5u));
-    let _e110 = local_7;
-    output[_e110] = bitcast<u32>(bitcast<f32>(_e103));
-    let _e114 = truncated_sqrt(f32(4u));
-    local_9 = u32((base + 6u));
-    let _e120 = local_9;
-    output[_e120] = bitcast<u32>(_e114);
-    let _e123 = _fsqrt_rz(true);
-    local_10 = u32((base + 7u));
-    let _e129 = local_10;
-    output[_e129] = u32(_e123);
+    let _e72 = cursor;
+    output[u32((base + 3u))] = u32(_e72);
+    let _e81 = gen__naga_sqrtf_rz(bitcast<u32>(-(0f)));
+    output[u32((base + 4u))] = bitcast<u32>(bitcast<f32>(_e81));
+    local_2 = 2139095040u;
+    let _e90 = local_2;
+    let _e93 = gen__naga_sqrtf_rz(bitcast<u32>(bitcast<f32>(_e90)));
+    output[u32((base + 5u))] = bitcast<u32>(bitcast<f32>(_e93));
+    let _e102 = truncated_sqrt(f32(4u));
+    output[u32((base + 6u))] = bitcast<u32>(_e102);
+    let _e109 = _fsqrt_rz(true);
+    output[u32((base + 7u))] = u32(_e109);
     if true {
-        let _e133 = gen__naga_sqrtf_rz(bitcast<u32>(value_2));
-        local_12 = bitcast<f32>(_e133);
+        let _e117 = gen__naga_sqrtf_rz(bitcast<u32>(value_2));
+        local_3 = bitcast<f32>(_e117);
     } else {
-        let _e136 = cursor;
-        cursor = (_e136 + 1i);
-        let _e141 = gen__naga_sqrtf_rz(bitcast<u32>(f32(_e136)));
-        local_12 = bitcast<f32>(_e141);
+        let _e120 = cursor;
+        cursor = (_e120 + 1i);
+        let _e125 = gen__naga_sqrtf_rz(bitcast<u32>(f32(_e120)));
+        local_3 = bitcast<f32>(_e125);
     }
-    let _e145 = local_12;
-    local_11 = u32((base + 8u));
-    let _e151 = local_11;
-    output[_e151] = bitcast<u32>(_e145);
-    let _e154 = gen__naga_sqrtf(bitcast<u32>(value_2));
-    local_13 = u32((base + 9u));
-    let _e161 = local_13;
-    output[_e161] = bitcast<u32>(bitcast<f32>(_e154));
+    let _e129 = local_3;
+    output[u32((base + 8u))] = bitcast<u32>(_e129);
+    let _e136 = gen__naga_sqrtf(bitcast<u32>(value_2));
+    output[u32((base + 9u))] = bitcast<u32>(bitcast<f32>(_e136));
     directed_cursor = 0i;
-    let _e165 = directed_cursor;
-    directed_cursor = (_e165 + 1i);
-    local_15 = u32((index + u32(_e165)));
-    let _e172 = local_15;
-    let _e174 = input[_e172];
-    let _e177 = gen__naga_sqrtf_rz(bitcast<u32>(bitcast<f32>(_e174)));
-    local_14 = u32((base + 10u));
-    let _e184 = local_14;
-    output[_e184] = bitcast<u32>(bitcast<f32>(_e177));
+    let _e145 = directed_cursor;
+    directed_cursor = (_e145 + 1i);
+    let _e152 = input[u32((index + u32(_e145)))];
+    let _e155 = gen__naga_sqrtf_rz(bitcast<u32>(bitcast<f32>(_e152)));
+    output[u32((base + 10u))] = bitcast<u32>(bitcast<f32>(_e155));
+    let _e162 = directed_cursor;
+    output[u32((base + 11u))] = u32(_e162);
+    directed_cursor = 0i;
+    let _e169 = directed_cursor;
+    directed_cursor = (_e169 + 1i);
+    let _e176 = input[u32((index + u32(_e169)))];
+    let _e179 = gen__naga_sqrtf_ru(bitcast<u32>(bitcast<f32>(_e176)));
+    output[u32((base + 12u))] = bitcast<u32>(bitcast<f32>(_e179));
     let _e186 = directed_cursor;
-    local_16 = u32((base + 11u));
-    let _e192 = local_16;
-    output[_e192] = u32(_e186);
-    directed_cursor = 0i;
-    let _e195 = directed_cursor;
-    directed_cursor = (_e195 + 1i);
-    local_18 = u32((index + u32(_e195)));
-    let _e202 = local_18;
-    let _e204 = input[_e202];
-    let _e207 = gen__naga_sqrtf_ru(bitcast<u32>(bitcast<f32>(_e204)));
-    local_17 = u32((base + 12u));
-    let _e214 = local_17;
-    output[_e214] = bitcast<u32>(bitcast<f32>(_e207));
-    let _e216 = directed_cursor;
-    local_19 = u32((base + 13u));
-    let _e222 = local_19;
-    output[_e222] = u32(_e216);
+    output[u32((base + 13u))] = u32(_e186);
 }

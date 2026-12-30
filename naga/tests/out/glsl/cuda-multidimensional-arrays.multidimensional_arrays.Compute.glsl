@@ -95,33 +95,6 @@ void main() {
     uint local_36 = 0u;
     uint local_37 = 0u;
     uint local_38 = 0u;
-    uint local_39 = 0u;
-    uint local_40 = 0u;
-    uint local_41 = 0u;
-    uint local_42 = 0u;
-    uint local_43 = 0u;
-    uint local_44 = 0u;
-    uint local_45 = 0u;
-    uint local_46 = 0u;
-    uint local_47 = 0u;
-    uint local_48 = 0u;
-    uint local_49 = 0u;
-    uint local_50 = 0u;
-    uint local_51 = 0u;
-    uint local_52 = 0u;
-    uint local_53 = 0u;
-    uint local_54 = 0u;
-    uint local_55 = 0u;
-    uint local_56 = 0u;
-    uint local_57 = 0u;
-    uint local_58 = 0u;
-    uint local_59 = 0u;
-    uint local_60 = 0u;
-    uint local_61 = 0u;
-    uint local_62 = 0u;
-    uint local_63 = 0u;
-    uint local_64 = 0u;
-    uint local_65 = 0u;
     {
         original.x = 1;
         original.y = 2;
@@ -135,286 +108,232 @@ void main() {
         int _e24 = points[0][0].y;
         local = uint(0);
         uint _e28 = local;
-        local_39 = _e28;
-        uint _e30 = local_39;
-        _group_0_binding_0_cs[_e30] = _e24;
-        int _e38 = points[1][1].x;
+        _group_0_binding_0_cs[_e28] = _e24;
+        int _e36 = points[1][1].x;
         local_1 = uint(1);
-        uint _e42 = local_1;
-        local_40 = _e42;
-        uint _e44 = local_40;
-        _group_0_binding_0_cs[_e44] = _e38;
-        int _e51 = points[1][1].y;
+        uint _e40 = local_1;
+        _group_0_binding_0_cs[_e40] = _e36;
+        int _e47 = points[1][1].y;
         local_2 = uint(2);
-        uint _e55 = local_2;
-        local_41 = _e55;
-        uint _e57 = local_41;
-        _group_0_binding_0_cs[_e57] = _e51;
+        uint _e51 = local_2;
+        _group_0_binding_0_cs[_e51] = _e47;
     }
     {
         original_1.x = 1;
         original_1.y = 2;
         original_1.z = 3;
-        int3_ _e69 = original_1;
-        points_1[0][0] = _e69;
+        int3_ _e63 = original_1;
+        points_1[0][0] = _e63;
         points_1[0][1] = int3_(0, 0, 0);
-        int3_ _e74 = original_1;
-        points_1[1][0] = _e74;
+        int3_ _e68 = original_1;
+        points_1[1][0] = _e68;
         points_1[1][1].x = 5;
         points_1[1][1].y = 0;
         points_1[1][1].z = 0;
-        int _e87 = points_1[0][0].z;
+        int _e81 = points_1[0][0].z;
         local_3 = uint(3);
-        uint _e91 = local_3;
-        local_42 = _e91;
-        uint _e93 = local_42;
-        _group_0_binding_0_cs[_e93] = _e87;
-        int _e100 = points_1[1][1].x;
+        uint _e85 = local_3;
+        _group_0_binding_0_cs[_e85] = _e81;
+        int _e92 = points_1[1][1].x;
         local_4 = uint(4);
-        uint _e104 = local_4;
-        local_43 = _e104;
-        uint _e106 = local_43;
-        _group_0_binding_0_cs[_e106] = _e100;
-        int _e113 = points_1[1][1].z;
+        uint _e96 = local_4;
+        _group_0_binding_0_cs[_e96] = _e92;
+        int _e103 = points_1[1][1].z;
         local_5 = uint(5);
-        uint _e117 = local_5;
-        local_44 = _e117;
-        uint _e119 = local_44;
-        _group_0_binding_0_cs[_e119] = _e113;
+        uint _e107 = local_5;
+        _group_0_binding_0_cs[_e107] = _e103;
     }
     {
         original_2.x = 1;
         original_2.y = 2;
         original_2.z = 3;
         original_2.w = 4;
-        ivec4 _e133 = original_2;
-        points_2[0][0] = _e133;
+        ivec4 _e121 = original_2;
+        points_2[0][0] = _e121;
         points_2[0][1] = ivec4(0);
-        ivec4 _e138 = original_2;
-        points_2[1][0] = _e138;
+        ivec4 _e126 = original_2;
+        points_2[1][0] = _e126;
         points_2[1][1].x = 5;
         points_2[1][1].y = 0;
         points_2[1][1].z = 0;
         points_2[1][1].w = 0;
-        int _e153 = points_2[0][0].w;
+        int _e141 = points_2[0][0].w;
         local_6 = uint(6);
-        uint _e157 = local_6;
-        local_45 = _e157;
-        uint _e159 = local_45;
-        _group_0_binding_0_cs[_e159] = _e153;
-        int _e166 = points_2[1][1].x;
+        uint _e145 = local_6;
+        _group_0_binding_0_cs[_e145] = _e141;
+        int _e152 = points_2[1][1].x;
         local_7 = uint(7);
-        uint _e170 = local_7;
-        local_46 = _e170;
-        uint _e172 = local_46;
-        _group_0_binding_0_cs[_e172] = _e166;
-        int _e179 = points_2[1][1].w;
+        uint _e156 = local_7;
+        _group_0_binding_0_cs[_e156] = _e152;
+        int _e163 = points_2[1][1].w;
         local_8 = uint(8);
-        uint _e183 = local_8;
-        local_47 = _e183;
-        uint _e185 = local_47;
-        _group_0_binding_0_cs[_e185] = _e179;
+        uint _e167 = local_8;
+        _group_0_binding_0_cs[_e167] = _e163;
     }
     {
         original_3.x = uint(1);
         original_3.y = uint(2);
-        uvec2 _e197 = original_3;
-        points_3[0][0] = _e197;
+        uvec2 _e179 = original_3;
+        points_3[0][0] = _e179;
         points_3[0][1] = uvec2(0u);
-        uvec2 _e202 = original_3;
-        points_3[1][0] = _e202;
+        uvec2 _e184 = original_3;
+        points_3[1][0] = _e184;
         points_3[1][1].x = uint(5);
         points_3[1][1].y = 0u;
-        uint _e214 = points_3[0][0].y;
+        uint _e196 = points_3[0][0].y;
         local_9 = uint(9);
-        uint _e219 = local_9;
-        local_48 = _e219;
-        uint _e221 = local_48;
-        _group_0_binding_0_cs[_e221] = int(_e214);
-        uint _e228 = points_3[1][1].x;
+        uint _e201 = local_9;
+        _group_0_binding_0_cs[_e201] = int(_e196);
+        uint _e208 = points_3[1][1].x;
         local_10 = uint(10);
-        uint _e233 = local_10;
-        local_49 = _e233;
-        uint _e235 = local_49;
-        _group_0_binding_0_cs[_e235] = int(_e228);
-        uint _e242 = points_3[1][1].y;
+        uint _e213 = local_10;
+        _group_0_binding_0_cs[_e213] = int(_e208);
+        uint _e220 = points_3[1][1].y;
         local_11 = uint(11);
-        uint _e247 = local_11;
-        local_50 = _e247;
-        uint _e249 = local_50;
-        _group_0_binding_0_cs[_e249] = int(_e242);
+        uint _e225 = local_11;
+        _group_0_binding_0_cs[_e225] = int(_e220);
     }
     {
         original_4.x = uint(1);
         original_4.y = uint(2);
         original_4.z = uint(3);
-        uint3_ _e264 = original_4;
-        points_4[0][0] = _e264;
+        uint3_ _e240 = original_4;
+        points_4[0][0] = _e240;
         points_4[0][1] = uint3_(0u, 0u, 0u);
-        uint3_ _e269 = original_4;
-        points_4[1][0] = _e269;
+        uint3_ _e245 = original_4;
+        points_4[1][0] = _e245;
         points_4[1][1].x = uint(5);
         points_4[1][1].y = 0u;
         points_4[1][1].z = 0u;
-        uint _e283 = points_4[0][0].z;
+        uint _e259 = points_4[0][0].z;
         local_12 = uint(12);
-        uint _e288 = local_12;
-        local_51 = _e288;
-        uint _e290 = local_51;
-        _group_0_binding_0_cs[_e290] = int(_e283);
-        uint _e297 = points_4[1][1].x;
+        uint _e264 = local_12;
+        _group_0_binding_0_cs[_e264] = int(_e259);
+        uint _e271 = points_4[1][1].x;
         local_13 = uint(13);
-        uint _e302 = local_13;
-        local_52 = _e302;
-        uint _e304 = local_52;
-        _group_0_binding_0_cs[_e304] = int(_e297);
-        uint _e311 = points_4[1][1].z;
+        uint _e276 = local_13;
+        _group_0_binding_0_cs[_e276] = int(_e271);
+        uint _e283 = points_4[1][1].z;
         local_14 = uint(14);
-        uint _e316 = local_14;
-        local_53 = _e316;
-        uint _e318 = local_53;
-        _group_0_binding_0_cs[_e318] = int(_e311);
+        uint _e288 = local_14;
+        _group_0_binding_0_cs[_e288] = int(_e283);
     }
     {
         original_5.x = uint(1);
         original_5.y = uint(2);
         original_5.z = uint(3);
         original_5.w = uint(4);
-        uvec4 _e336 = original_5;
-        points_5[0][0] = _e336;
+        uvec4 _e306 = original_5;
+        points_5[0][0] = _e306;
         points_5[0][1] = uvec4(0u);
-        uvec4 _e341 = original_5;
-        points_5[1][0] = _e341;
+        uvec4 _e311 = original_5;
+        points_5[1][0] = _e311;
         points_5[1][1].x = uint(5);
         points_5[1][1].y = 0u;
         points_5[1][1].z = 0u;
         points_5[1][1].w = 0u;
-        uint _e357 = points_5[0][0].w;
+        uint _e327 = points_5[0][0].w;
         local_15 = uint(15);
-        uint _e362 = local_15;
-        local_54 = _e362;
-        uint _e364 = local_54;
-        _group_0_binding_0_cs[_e364] = int(_e357);
-        uint _e371 = points_5[1][1].x;
+        uint _e332 = local_15;
+        _group_0_binding_0_cs[_e332] = int(_e327);
+        uint _e339 = points_5[1][1].x;
         local_16 = uint(16);
-        uint _e376 = local_16;
-        local_55 = _e376;
-        uint _e378 = local_55;
-        _group_0_binding_0_cs[_e378] = int(_e371);
-        uint _e385 = points_5[1][1].w;
+        uint _e344 = local_16;
+        _group_0_binding_0_cs[_e344] = int(_e339);
+        uint _e351 = points_5[1][1].w;
         local_17 = uint(17);
-        uint _e390 = local_17;
-        local_56 = _e390;
-        uint _e392 = local_56;
-        _group_0_binding_0_cs[_e392] = int(_e385);
+        uint _e356 = local_17;
+        _group_0_binding_0_cs[_e356] = int(_e351);
     }
     {
         original_6.x = float(1);
         original_6.y = float(2);
-        vec2 _e404 = original_6;
-        points_6[0][0] = _e404;
+        vec2 _e368 = original_6;
+        points_6[0][0] = _e368;
         points_6[0][1] = vec2(0.0);
-        vec2 _e409 = original_6;
-        points_6[1][0] = _e409;
+        vec2 _e373 = original_6;
+        points_6[1][0] = _e373;
         points_6[1][1].x = float(5);
         points_6[1][1].y = 0.0;
-        float _e421 = points_6[0][0].y;
+        float _e385 = points_6[0][0].y;
         local_18 = uint(18);
-        uint _e426 = local_18;
-        local_57 = _e426;
-        uint _e428 = local_57;
-        _group_0_binding_0_cs[_e428] = int(_e421);
-        float _e435 = points_6[1][1].x;
+        uint _e390 = local_18;
+        _group_0_binding_0_cs[_e390] = int(_e385);
+        float _e397 = points_6[1][1].x;
         local_19 = uint(19);
-        uint _e440 = local_19;
-        local_58 = _e440;
-        uint _e442 = local_58;
-        _group_0_binding_0_cs[_e442] = int(_e435);
-        float _e449 = points_6[1][1].y;
+        uint _e402 = local_19;
+        _group_0_binding_0_cs[_e402] = int(_e397);
+        float _e409 = points_6[1][1].y;
         local_20 = uint(20);
-        uint _e454 = local_20;
-        local_59 = _e454;
-        uint _e456 = local_59;
-        _group_0_binding_0_cs[_e456] = int(_e449);
+        uint _e414 = local_20;
+        _group_0_binding_0_cs[_e414] = int(_e409);
     }
     {
         original_7.x = float(1);
         original_7.y = float(2);
         original_7.z = float(3);
-        float3_ _e471 = original_7;
-        points_7[0][0] = _e471;
+        float3_ _e429 = original_7;
+        points_7[0][0] = _e429;
         points_7[0][1] = float3_(0.0, 0.0, 0.0);
-        float3_ _e476 = original_7;
-        points_7[1][0] = _e476;
+        float3_ _e434 = original_7;
+        points_7[1][0] = _e434;
         points_7[1][1].x = float(5);
         points_7[1][1].y = 0.0;
         points_7[1][1].z = 0.0;
-        float _e490 = points_7[0][0].z;
+        float _e448 = points_7[0][0].z;
         local_21 = uint(21);
-        uint _e495 = local_21;
-        local_60 = _e495;
-        uint _e497 = local_60;
-        _group_0_binding_0_cs[_e497] = int(_e490);
-        float _e504 = points_7[1][1].x;
+        uint _e453 = local_21;
+        _group_0_binding_0_cs[_e453] = int(_e448);
+        float _e460 = points_7[1][1].x;
         local_22 = uint(22);
-        uint _e509 = local_22;
-        local_61 = _e509;
-        uint _e511 = local_61;
-        _group_0_binding_0_cs[_e511] = int(_e504);
-        float _e518 = points_7[1][1].z;
+        uint _e465 = local_22;
+        _group_0_binding_0_cs[_e465] = int(_e460);
+        float _e472 = points_7[1][1].z;
         local_23 = uint(23);
-        uint _e523 = local_23;
-        local_62 = _e523;
-        uint _e525 = local_62;
-        _group_0_binding_0_cs[_e525] = int(_e518);
+        uint _e477 = local_23;
+        _group_0_binding_0_cs[_e477] = int(_e472);
     }
     {
         original_8.x = float(1);
         original_8.y = float(2);
         original_8.z = float(3);
         original_8.w = float(4);
-        vec4 _e543 = original_8;
-        points_8[0][0] = _e543;
+        vec4 _e495 = original_8;
+        points_8[0][0] = _e495;
         points_8[0][1] = vec4(0.0);
-        vec4 _e548 = original_8;
-        points_8[1][0] = _e548;
+        vec4 _e500 = original_8;
+        points_8[1][0] = _e500;
         points_8[1][1].x = float(5);
         points_8[1][1].y = 0.0;
         points_8[1][1].z = 0.0;
         points_8[1][1].w = 0.0;
-        float _e564 = points_8[0][0].w;
+        float _e516 = points_8[0][0].w;
         local_24 = uint(24);
-        uint _e569 = local_24;
-        local_63 = _e569;
-        uint _e571 = local_63;
-        _group_0_binding_0_cs[_e571] = int(_e564);
-        float _e578 = points_8[1][1].x;
+        uint _e521 = local_24;
+        _group_0_binding_0_cs[_e521] = int(_e516);
+        float _e528 = points_8[1][1].x;
         local_25 = uint(25);
-        uint _e583 = local_25;
-        local_64 = _e583;
-        uint _e585 = local_64;
-        _group_0_binding_0_cs[_e585] = int(_e578);
-        float _e592 = points_8[1][1].w;
+        uint _e533 = local_25;
+        _group_0_binding_0_cs[_e533] = int(_e528);
+        float _e540 = points_8[1][1].w;
         local_26 = uint(26);
-        uint _e597 = local_26;
-        local_65 = _e597;
-        uint _e599 = local_65;
-        _group_0_binding_0_cs[_e599] = int(_e592);
+        uint _e545 = local_26;
+        _group_0_binding_0_cs[_e545] = int(_e540);
     }
     changed[0][0] = 1;
     local_27 = 1u;
     bool loop_init = true;
     while(true) {
         if (!loop_init) {
-            uint _e612 = local_27;
-            local_27 = (_e612 + 1u);
+            uint _e558 = local_27;
+            local_27 = (_e558 + 1u);
         }
         loop_init = false;
-        uint _e607 = local_27;
-        if ((_e607 >= 2u)) {
+        uint _e553 = local_27;
+        if ((_e553 >= 2u)) {
             break;
         }
-        changed[0][_e607] = 0;
+        changed[0][_e553] = 0;
     }
     changed[0][1] = 9;
     changed[1][0] = 2;
@@ -423,27 +342,27 @@ void main() {
     bool loop_init_1 = true;
     while(true) {
         if (!loop_init_1) {
-            uint _e642 = local_28;
-            local_28 = (_e642 + 1u);
+            uint _e588 = local_28;
+            local_28 = (_e588 + 1u);
         }
         loop_init_1 = false;
-        uint _e627 = local_28;
-        if ((_e627 >= 2u)) {
+        uint _e573 = local_28;
+        if ((_e573 >= 2u)) {
             break;
         }
         local_29 = 0u;
         bool loop_init_2 = true;
         while(true) {
             if (!loop_init_2) {
-                uint _e639 = local_29;
-                local_29 = (_e639 + 1u);
+                uint _e585 = local_29;
+                local_29 = (_e585 + 1u);
             }
             loop_init_2 = false;
-            uint _e634 = local_29;
-            if ((_e634 >= 3u)) {
+            uint _e580 = local_29;
+            if ((_e580 >= 3u)) {
                 break;
             }
-            nested_empty[_e627][_e634] = 0;
+            nested_empty[_e573][_e580] = 0;
         }
     }
     partial[0][0] = 1;
@@ -451,41 +370,41 @@ void main() {
     bool loop_init_3 = true;
     while(true) {
         if (!loop_init_3) {
-            uint _e656 = local_30;
-            local_30 = (_e656 + 1u);
+            uint _e602 = local_30;
+            local_30 = (_e602 + 1u);
         }
         loop_init_3 = false;
-        uint _e651 = local_30;
-        if ((_e651 >= 3u)) {
+        uint _e597 = local_30;
+        if ((_e597 >= 3u)) {
             break;
         }
-        partial[0][_e651] = 0;
+        partial[0][_e597] = 0;
     }
     local_31 = 1u;
     bool loop_init_4 = true;
     while(true) {
         if (!loop_init_4) {
-            uint _e675 = local_31;
-            local_31 = (_e675 + 1u);
+            uint _e621 = local_31;
+            local_31 = (_e621 + 1u);
         }
         loop_init_4 = false;
-        uint _e661 = local_31;
-        if ((_e661 >= 2u)) {
+        uint _e607 = local_31;
+        if ((_e607 >= 2u)) {
             break;
         }
         local_32 = 0u;
         bool loop_init_5 = true;
         while(true) {
             if (!loop_init_5) {
-                uint _e672 = local_32;
-                local_32 = (_e672 + 1u);
+                uint _e618 = local_32;
+                local_32 = (_e618 + 1u);
             }
             loop_init_5 = false;
-            uint _e667 = local_32;
-            if ((_e667 >= 3u)) {
+            uint _e613 = local_32;
+            if ((_e613 >= 3u)) {
                 break;
             }
-            partial[_e661][_e667] = 0;
+            partial[_e607][_e613] = 0;
         }
     }
     volume[0][0][0] = 1;
@@ -493,99 +412,99 @@ void main() {
     bool loop_init_6 = true;
     while(true) {
         if (!loop_init_6) {
-            uint _e690 = local_33;
-            local_33 = (_e690 + 1u);
+            uint _e636 = local_33;
+            local_33 = (_e636 + 1u);
         }
         loop_init_6 = false;
-        uint _e685 = local_33;
-        if ((_e685 >= 3u)) {
+        uint _e631 = local_33;
+        if ((_e631 >= 3u)) {
             break;
         }
-        volume[0][0][_e685] = 0;
+        volume[0][0][_e631] = 0;
     }
     local_34 = 1u;
     bool loop_init_7 = true;
     while(true) {
         if (!loop_init_7) {
-            uint _e709 = local_34;
-            local_34 = (_e709 + 1u);
+            uint _e655 = local_34;
+            local_34 = (_e655 + 1u);
         }
         loop_init_7 = false;
-        uint _e695 = local_34;
-        if ((_e695 >= 2u)) {
+        uint _e641 = local_34;
+        if ((_e641 >= 2u)) {
             break;
         }
         local_35 = 0u;
         bool loop_init_8 = true;
         while(true) {
             if (!loop_init_8) {
-                uint _e706 = local_35;
-                local_35 = (_e706 + 1u);
+                uint _e652 = local_35;
+                local_35 = (_e652 + 1u);
             }
             loop_init_8 = false;
-            uint _e701 = local_35;
-            if ((_e701 >= 3u)) {
+            uint _e647 = local_35;
+            if ((_e647 >= 3u)) {
                 break;
             }
-            volume[0][_e695][_e701] = 0;
+            volume[0][_e641][_e647] = 0;
         }
     }
     local_36 = 1u;
     bool loop_init_9 = true;
     while(true) {
         if (!loop_init_9) {
-            uint _e737 = local_36;
-            local_36 = (_e737 + 1u);
+            uint _e683 = local_36;
+            local_36 = (_e683 + 1u);
         }
         loop_init_9 = false;
-        uint _e714 = local_36;
-        if ((_e714 >= 2u)) {
+        uint _e660 = local_36;
+        if ((_e660 >= 2u)) {
             break;
         }
         local_37 = 0u;
         bool loop_init_10 = true;
         while(true) {
             if (!loop_init_10) {
-                uint _e734 = local_37;
-                local_37 = (_e734 + 1u);
+                uint _e680 = local_37;
+                local_37 = (_e680 + 1u);
             }
             loop_init_10 = false;
-            uint _e720 = local_37;
-            if ((_e720 >= 2u)) {
+            uint _e666 = local_37;
+            if ((_e666 >= 2u)) {
                 break;
             }
             local_38 = 0u;
             bool loop_init_11 = true;
             while(true) {
                 if (!loop_init_11) {
-                    uint _e731 = local_38;
-                    local_38 = (_e731 + 1u);
+                    uint _e677 = local_38;
+                    local_38 = (_e677 + 1u);
                 }
                 loop_init_11 = false;
-                uint _e726 = local_38;
-                if ((_e726 >= 3u)) {
+                uint _e672 = local_38;
+                if ((_e672 >= 3u)) {
                     break;
                 }
-                volume[_e714][_e720][_e726] = 0;
+                volume[_e660][_e666][_e672] = 0;
             }
         }
     }
-    int _e744 = changed[0][1];
-    shared_values[1][2] = _e744;
-    int _e754 = changed[1][0];
-    int _e759 = changed[1][1];
-    shared_points[1][0] = float3_(float(_e754), float(_e759), float(4));
+    int _e690 = changed[0][1];
+    shared_values[1][2] = _e690;
+    int _e700 = changed[1][0];
+    int _e705 = changed[1][1];
+    shared_points[1][0] = float3_(float(_e700), float(_e705), float(4));
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
-    int _e779 = shared_values[1][2];
-    int _e780 = nested_empty[1][2];
-    int _e786 = partial[1][2];
-    int _e794 = volume[1][1][2];
-    _group_0_binding_0_cs[uint(27)] = (((_e779 + _e780) + _e786) + _e794);
-    float _e804 = shared_points[1][0].x;
-    _group_0_binding_0_cs[uint(28)] = int(_e804);
-    float _e814 = shared_points[1][0].y;
-    _group_0_binding_0_cs[uint(29)] = int(_e814);
+    int _e725 = shared_values[1][2];
+    int _e726 = nested_empty[1][2];
+    int _e732 = partial[1][2];
+    int _e740 = volume[1][1][2];
+    _group_0_binding_0_cs[uint(27)] = (((_e725 + _e726) + _e732) + _e740);
+    float _e750 = shared_points[1][0].x;
+    _group_0_binding_0_cs[uint(28)] = int(_e750);
+    float _e760 = shared_points[1][0].y;
+    _group_0_binding_0_cs[uint(29)] = int(_e760);
 }
 

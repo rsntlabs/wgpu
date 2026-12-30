@@ -18,14 +18,14 @@ var<storage, read_write> out: array<u32>;
 fn accumulate(runtime: i32) -> i32 {
     var runtime_1: i32;
     var Size_1: i32;
-    var local_12: i32;
-    var local_13: array<i32, 3>;
+    var local_1: i32;
+    var local_2: array<i32, 3>;
     var total: i32;
     var i_1: i32;
 
     runtime_1 = runtime;
     Size_1 = 3i;
-    local_13 = array<i32, 3>();
+    local_2 = array<i32, 3>();
     total = 0i;
     {
         i_1 = 0i;
@@ -39,9 +39,9 @@ fn accumulate(runtime: i32) -> i32 {
             let _e18 = runtime_1;
             let _e19 = i_1;
             let _e16 = i_1;
-            local_13[_e16] = (_e18 + _e19);
+            local_2[_e16] = (_e18 + _e19);
             let _e21 = i_1;
-            let _e23 = local_13[_e21];
+            let _e23 = local_2[_e21];
             let _e24 = total;
             total = (_e24 + _e23);
             continuing {
@@ -57,39 +57,28 @@ fn accumulate(runtime: i32) -> i32 {
 @compute @workgroup_size(1, 1, 1)
 fn constant_expressions() {
     var Chosen: i32;
-    var local: i32;
     var Size: i32;
     var values: array<i32, 5>;
     var SignedHigh: i32;
-    var local_1: u32;
     var Negative: i32;
-    var local_2: u32;
     var All: u32;
     var Wrapped: u32;
-    var local_3: u32;
     var TruncatedZero: u32;
     var Minimum: i32;
     var Large: u32;
     var Ready: bool;
     var Comma: i32;
     var Lazy: i32;
-    var local_4: i32;
     var Skipped: bool;
-    var local_5: bool;
     var Yes: bool;
-    var local_6: bool;
     var VectorCount: i32;
     var vectors: array<float3_, 2>;
     var Base: array<i32, 2>;
-    var local_7: u32;
+    var local: u32;
     var i: i32;
     var Count: i32;
     var scratch: array<i32, 3>;
-    var local_8: u32;
     var Safe: i32;
-    var local_9: i32;
-    var local_10: u32;
-    var local_11: u32;
 
     let runtime_2 = input[u32(0i)];
     Chosen = 3i;
@@ -159,43 +148,37 @@ fn constant_expressions() {
     {
         Base = array<i32, 2>();
         let _e177 = Base[1i];
-        local_7 = u32(23i);
-        let _e182 = local_7;
-        local_10 = _e182;
-        let _e184 = local_10;
-        out[_e184] = u32(_e177);
+        local = u32(23i);
+        let _e182 = local;
+        out[_e182] = u32(_e177);
     }
     {
         i = 0i;
         loop {
-            let _e188 = i;
-            if (_e188 < 3i) {
+            let _e186 = i;
+            if (_e186 < 3i) {
             } else {
                 break;
             }
             Count = 3i;
             scratch = array<i32, 3>();
-            let _e197 = scratch[2i];
-            let _e199 = i;
-            local_8 = u32((24i + _e199));
-            let _e204 = local_8;
-            local_11 = _e204;
-            let _e206 = local_11;
-            out[_e206] = u32(_e197);
-            let _e208 = i;
-            scratch[2i] = (runtime_2 + _e208);
+            let _e195 = scratch[2i];
+            let _e197 = i;
+            out[u32((24i + _e197))] = u32(_e195);
+            let _e202 = i;
+            scratch[2i] = (runtime_2 + _e202);
             continuing {
-                let _e212 = i;
-                i = (_e212 + 1i);
+                let _e206 = i;
+                i = (_e206 + 1i);
             }
         }
     }
-    let _e218 = input[u32(1i)];
-    let _e219 = accumulate(_e218);
-    out[u32(27i)] = u32(_e219);
+    let _e212 = input[u32(1i)];
+    let _e213 = accumulate(_e212);
+    out[u32(27i)] = u32(_e213);
     out[u32(28i)] = u32(Second);
     Safe = 3i;
-    let _e234 = input[u32(1i)];
-    let _e236 = Safe;
-    out[u32(29i)] = u32((((runtime_2 + _e234) + _e236) - 3i));
+    let _e228 = input[u32(1i)];
+    let _e230 = Safe;
+    out[u32(29i)] = u32((((runtime_2 + _e228) + _e230) - 3i));
 }

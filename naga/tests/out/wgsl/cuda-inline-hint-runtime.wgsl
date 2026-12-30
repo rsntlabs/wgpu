@@ -24,12 +24,6 @@ fn hinted_copy_unsigned(value_2: u32) -> u32 {
 @compute @workgroup_size(4, 1, 1)
 fn inline_hint_runtime(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var counter: u32;
-    var local: u32;
-    var local_1: u32;
-    var local_2: i32;
-    var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
 
     let count_1 = count.value;
     let lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -42,26 +36,14 @@ fn inline_hint_runtime(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(loca
     let _e21 = hinted_add(i32(seed));
     output[base] = u32(_e21);
     let _e26 = plain_add(i32(seed));
-    local = u32((base + 1u));
-    let _e32 = local;
-    output[_e32] = u32(_e26);
-    let _e34 = counter;
-    counter = (_e34 + u32(1i));
-    let _e38 = counter;
-    local_2 = i32(_e38);
-    let _e41 = local_2;
-    local_1 = u32((base + 2u));
-    let _e47 = local_1;
-    output[_e47] = u32(_e41);
-    let _e49 = counter;
-    local_3 = u32((base + 3u));
-    let _e54 = local_3;
-    output[_e54] = _e49;
-    let _e56 = hinted_copy_unsigned(seed);
-    local_4 = u32((base + 4u));
-    let _e61 = local_4;
-    output[_e61] = _e56;
-    local_5 = u32((base + 5u));
-    let _e67 = local_5;
-    output[_e67] = seed;
+    output[u32((base + 1u))] = u32(_e26);
+    let _e32 = counter;
+    counter = (_e32 + u32(1i));
+    let _e36 = counter;
+    output[u32((base + 2u))] = u32(i32(_e36));
+    let _e43 = counter;
+    output[u32((base + 3u))] = _e43;
+    let _e48 = hinted_copy_unsigned(seed);
+    output[u32((base + 4u))] = _e48;
+    output[u32((base + 5u))] = seed;
 }

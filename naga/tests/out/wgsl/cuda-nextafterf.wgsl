@@ -26,9 +26,6 @@ fn gen__naga_nextafterf(from_bits: u32, toward_bits: u32) -> u32 {
 @compute @workgroup_size(4, 1, 1)
 fn next_values(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
     var counter: u32;
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
     var value: f32;
     var value_1: f32;
 
@@ -55,16 +52,10 @@ fn next_values(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(work
     counter = (_e42 + u32(1i));
     let _e46 = value_1;
     let _e49 = gen__naga_nextafterf(bitcast<u32>(_e38), bitcast<u32>(_e46));
-    local = u32((base + 1u));
-    let _e56 = local;
-    output[_e56] = bitcast<u32>(bitcast<f32>(_e49));
-    let _e58 = counter;
-    local_1 = u32((base + 2u));
-    let _e63 = local_1;
-    output[_e63] = _e58;
-    let _e67 = gen__naga_nextafterf(bitcast<u32>(x), bitcast<u32>(y));
-    let _e69 = kind(bitcast<f32>(_e67));
-    local_2 = u32((base + 3u));
-    let _e74 = local_2;
-    output[_e74] = _e69;
+    output[u32((base + 1u))] = bitcast<u32>(bitcast<f32>(_e49));
+    let _e56 = counter;
+    output[u32((base + 2u))] = _e56;
+    let _e63 = gen__naga_nextafterf(bitcast<u32>(x), bitcast<u32>(y));
+    let _e65 = kind(bitcast<f32>(_e63));
+    output[u32((base + 3u))] = _e65;
 }

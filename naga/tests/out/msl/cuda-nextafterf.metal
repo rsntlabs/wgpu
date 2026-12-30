@@ -47,9 +47,6 @@ kernel void next_values(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(2)]]
 ) {
     uint counter = {};
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
     float value = {};
     float value_1 = {};
     uint index = threadIdx.x + (blockIdx.x * 4u);
@@ -75,16 +72,10 @@ kernel void next_values(
     counter = _e42 + static_cast<uint>(1);
     float _e46 = value_1;
     uint _e49 = _naga_nextafterf(as_type<uint>(_e38), as_type<uint>(_e46));
-    local = static_cast<uint>(base + 1u);
-    uint _e56 = local;
-    output[_e56] = as_type<uint>(as_type<float>(_e49));
-    uint _e58 = counter;
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e63 = local_1;
-    output[_e63] = _e58;
-    uint _e67 = _naga_nextafterf(as_type<uint>(x), as_type<uint>(y));
-    uint _e69 = kind(as_type<float>(_e67));
-    local_2 = static_cast<uint>(base + 3u);
-    uint _e74 = local_2;
-    output[_e74] = _e69;
+    output[static_cast<uint>(base + 1u)] = as_type<uint>(as_type<float>(_e49));
+    uint _e56 = counter;
+    output[static_cast<uint>(base + 2u)] = _e56;
+    uint _e63 = _naga_nextafterf(as_type<uint>(x), as_type<uint>(y));
+    uint _e65 = kind(as_type<float>(_e63));
+    output[static_cast<uint>(base + 3u)] = _e65;
 }

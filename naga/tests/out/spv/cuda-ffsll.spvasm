@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.3
 ; Generator: rspirv
-; Bound: 81
+; Bound: 77
 OpCapability Shader
 OpCapability Int64
 %1 = OpExtInstImport "GLSL.std.450"
@@ -58,11 +58,9 @@ OpDecorate %47 BuiltIn LocalInvocationId
 %55 = OpTypePointer Uniform %8
 %57 = OpConstant  %6  64
 %58 = OpConstant  %6  4
-%60 = OpTypePointer Function %6
-%61 = OpConstantNull  %6
-%63 = OpTypePointer Uniform %6
-%73 = OpTypePointer StorageBuffer %4
-%79 = OpTypePointer StorageBuffer %3
+%60 = OpTypePointer Uniform %6
+%70 = OpTypePointer StorageBuffer %4
+%75 = OpTypePointer StorageBuffer %3
 %21 = OpFunction  %3  None %22
 %20 = OpFunctionParameter  %4
 %19 = OpLabel
@@ -86,33 +84,30 @@ OpReturnValue %42
 OpFunctionEnd
 %49 = OpFunction  %2  None %50
 %43 = OpLabel
-%59 = OpVariable  %60  Function %61
 %46 = OpLoad  %9  %44
 %48 = OpLoad  %9  %47
 %52 = OpAccessChain  %51  %10 %26
 %54 = OpAccessChain  %53  %13 %26
 %56 = OpAccessChain  %55  %16 %26
-OpBranch %62
-%62 = OpLabel
-%64 = OpAccessChain  %63  %56 %26
-%65 = OpLoad  %6  %64
-%66 = OpCompositeExtract  %6  %46 0
-%67 = OpIMul  %6  %66 %57
-%68 = OpCompositeExtract  %6  %48 0
-%69 = OpIAdd  %6  %67 %68
-%70 = OpUGreaterThanEqual  %37  %69 %65
-OpSelectionMerge %71 None
-OpBranchConditional %70 %72 %71
-%72 = OpLabel
+OpBranch %59
+%59 = OpLabel
+%61 = OpAccessChain  %60  %56 %26
+%62 = OpLoad  %6  %61
+%63 = OpCompositeExtract  %6  %46 0
+%64 = OpIMul  %6  %63 %57
+%65 = OpCompositeExtract  %6  %48 0
+%66 = OpIAdd  %6  %64 %65
+%67 = OpUGreaterThanEqual  %37  %66 %62
+OpSelectionMerge %68 None
+OpBranchConditional %67 %69 %68
+%69 = OpLabel
 OpReturn
-%71 = OpLabel
-%74 = OpAccessChain  %73  %54 %69
-%75 = OpLoad  %4  %74
-%76 = OpFunctionCall  %3  %21 %75
-%77 = OpIAdd  %6  %69 %58
-OpStore %59 %77
-%78 = OpLoad  %6  %59
-%80 = OpAccessChain  %79  %52 %78
-OpStore %80 %76
+%68 = OpLabel
+%71 = OpAccessChain  %70  %54 %66
+%72 = OpLoad  %4  %71
+%73 = OpFunctionCall  %3  %21 %72
+%74 = OpIAdd  %6  %66 %58
+%76 = OpAccessChain  %75  %52 %74
+OpStore %76 %73
 OpReturn
 OpFunctionEnd

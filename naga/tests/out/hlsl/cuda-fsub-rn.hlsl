@@ -65,14 +65,14 @@ float subtract_value(float first, float second)
 
 int _fsub_rn(bool first_1, bool second_1)
 {
-    int local_17 = (int)0;
+    int local_4 = (int)0;
 
     if (first_1) {
-        local_17 = int(7);
+        local_4 = int(7);
     } else {
-        local_17 = int(9);
+        local_4 = int(9);
     }
-    int _e6 = local_17;
+    int _e6 = local_4;
     return _e6;
 }
 
@@ -85,106 +85,67 @@ uint _naga_fabsf(uint input_bits)
 [numthreads(32, 1, 1)]
 void subtract_round_nearest(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID)
 {
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
     int cursor = (int)0;
+    bool local = (bool)0;
+    bool local_1 = (bool)0;
+    uint local_2 = (uint)0;
     uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
-    uint local_5 = (uint)0;
-    bool local_6 = (bool)0;
-    bool local_7 = (bool)0;
-    uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
-    uint local_10 = (uint)0;
-    uint local_11 = (uint)0;
-    uint local_12 = (uint)0;
-    uint local_13 = (uint)0;
-    uint local_14 = (uint)0;
-    uint local_15 = (uint)0;
-    uint local_16 = (uint)0;
 
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 4096u)) {
         return;
     }
     uint base = (4u + (index * 10u));
-    local = uint((index * 2u));
-    uint _e17 = local;
-    uint _e20 = asuint(input.Load(_e17*4));
-    float first_2 = asfloat(_e20);
-    local_1 = uint(((index * 2u) + 1u));
-    uint _e28 = local_1;
-    uint _e30 = asuint(input.Load(_e28*4));
-    float second_2 = asfloat(_e30);
-    const uint _e36 = _naga_fadd_rn(asuint(first_2), (asuint(second_2) ^ 2147483648u));
-    output.Store(base*4, asuint(asuint(asfloat(_e36))));
-    const float _e41 = subtract_value(first_2, second_2);
-    local_2 = uint((base + 1u));
-    uint _e47 = local_2;
-    output.Store(_e47*4, asuint(asuint(_e41)));
+    uint _e18 = asuint(input.Load(uint((index * 2u))*4));
+    float first_2 = asfloat(_e18);
+    uint _e26 = asuint(input.Load(uint(((index * 2u) + 1u))*4));
+    float second_2 = asfloat(_e26);
+    const uint _e32 = _naga_fadd_rn(asuint(first_2), (asuint(second_2) ^ 2147483648u));
+    output.Store(base*4, asuint(asuint(asfloat(_e32))));
+    const float _e37 = subtract_value(first_2, second_2);
+    output.Store(uint((base + 1u))*4, asuint(asuint(_e37)));
     cursor = int(0);
-    int _e53 = cursor;
-    cursor = asint(asuint(_e53) + asuint(int(1)));
-    local_4 = uint(((index * 2u) + uint(_e53)));
-    uint _e60 = local_4;
-    uint _e62 = asuint(input.Load(_e60*4));
-    int _e66 = cursor;
-    cursor = asint(asuint(_e66) + asuint(int(1)));
-    local_5 = uint(((index * 2u) + uint(_e66)));
-    uint _e73 = local_5;
-    uint _e75 = asuint(input.Load(_e73*4));
-    const float _e77 = subtract_value(asfloat(_e62), asfloat(_e75));
-    local_3 = uint((base + 2u));
-    uint _e83 = local_3;
-    output.Store(_e83*4, asuint(asuint(_e77)));
-    local_6 = false;
+    int _e47 = cursor;
+    cursor = asint(asuint(_e47) + asuint(int(1)));
+    uint _e54 = asuint(input.Load(uint(((index * 2u) + uint(_e47)))*4));
+    int _e58 = cursor;
+    cursor = asint(asuint(_e58) + asuint(int(1)));
+    uint _e65 = asuint(input.Load(uint(((index * 2u) + uint(_e58)))*4));
+    const float _e67 = subtract_value(asfloat(_e54), asfloat(_e65));
+    output.Store(uint((base + 2u))*4, asuint(asuint(_e67)));
+    local = false;
     if (false) {
-        int _e87 = cursor;
-        cursor = asint(asuint(_e87) + asuint(int(1)));
-        const uint _e95 = _naga_fadd_rn(asuint(float(_e87)), (asuint(first_2) ^ 2147483648u));
-        const uint _e98 = _naga_fabsf(asuint(asfloat(_e95)));
-        local_6 = (_e98 != 0u);
+        int _e75 = cursor;
+        cursor = asint(asuint(_e75) + asuint(int(1)));
+        const uint _e83 = _naga_fadd_rn(asuint(float(_e75)), (asuint(first_2) ^ 2147483648u));
+        const uint _e86 = _naga_fabsf(asuint(asfloat(_e83)));
+        local = (_e86 != 0u);
     }
-    local_7 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e103 = cursor;
-        cursor = asint(asuint(_e103) + asuint(int(1)));
-        const uint _e111 = _naga_fadd_rn(asuint(first_2), (asuint(float(_e103)) ^ 2147483648u));
-        const uint _e114 = _naga_fabsf(asuint(asfloat(_e111)));
-        local_7 = (_e114 != 0u);
+        int _e91 = cursor;
+        cursor = asint(asuint(_e91) + asuint(int(1)));
+        const uint _e99 = _naga_fadd_rn(asuint(first_2), (asuint(float(_e91)) ^ 2147483648u));
+        const uint _e102 = _naga_fabsf(asuint(asfloat(_e99)));
+        local_1 = (_e102 != 0u);
     }
-    int _e117 = cursor;
-    local_8 = uint((base + 3u));
-    uint _e123 = local_8;
-    output.Store(_e123*4, asuint(uint(_e117)));
-    const uint _e133 = _naga_fadd_rn(asuint(-(0.0)), (asuint(-(0.0)) ^ 2147483648u));
-    local_9 = uint((base + 4u));
-    uint _e140 = local_9;
-    output.Store(_e140*4, asuint(asuint(asfloat(_e133))));
-    const uint _e149 = _naga_fadd_rn(asuint(-(0.0)), (asuint(0.0) ^ 2147483648u));
-    local_10 = uint((base + 5u));
-    uint _e156 = local_10;
-    output.Store(_e156*4, asuint(asuint(asfloat(_e149))));
-    const float _e162 = subtract_value(float(int(1)), float(2u));
-    local_11 = uint((base + 6u));
-    uint _e168 = local_11;
-    output.Store(_e168*4, asuint(asuint(_e162)));
-    const int _e172 = _fsub_rn(true, false);
-    local_12 = uint((base + 7u));
-    uint _e178 = local_12;
-    output.Store(_e178*4, asuint(uint(_e172)));
-    const uint _e184 = _naga_fadd_rn(asuint(second_2), (asuint(first_2) ^ 2147483648u));
-    local_13 = uint((base + 8u));
-    uint _e191 = local_13;
-    output.Store(_e191*4, asuint(asuint(asfloat(_e184))));
-    local_15 = 1065353217u;
-    uint _e195 = local_15;
-    local_16 = 1065353214u;
-    uint _e199 = local_16;
-    const uint _e207 = _naga_fadd_rn(asuint((asfloat(_e195) * asfloat(_e199))), (asuint(1.0) ^ 2147483648u));
-    local_14 = uint((base + 9u));
-    uint _e214 = local_14;
-    output.Store(_e214*4, asuint(asuint(asfloat(_e207))));
+    int _e105 = cursor;
+    output.Store(uint((base + 3u))*4, asuint(uint(_e105)));
+    const uint _e119 = _naga_fadd_rn(asuint(-(0.0)), (asuint(-(0.0)) ^ 2147483648u));
+    output.Store(uint((base + 4u))*4, asuint(asuint(asfloat(_e119))));
+    const uint _e133 = _naga_fadd_rn(asuint(-(0.0)), (asuint(0.0) ^ 2147483648u));
+    output.Store(uint((base + 5u))*4, asuint(asuint(asfloat(_e133))));
+    const float _e144 = subtract_value(float(int(1)), float(2u));
+    output.Store(uint((base + 6u))*4, asuint(asuint(_e144)));
+    const int _e152 = _fsub_rn(true, false);
+    output.Store(uint((base + 7u))*4, asuint(uint(_e152)));
+    const uint _e162 = _naga_fadd_rn(asuint(second_2), (asuint(first_2) ^ 2147483648u));
+    output.Store(uint((base + 8u))*4, asuint(asuint(asfloat(_e162))));
+    local_2 = 1065353217u;
+    uint _e171 = local_2;
+    local_3 = 1065353214u;
+    uint _e175 = local_3;
+    const uint _e183 = _naga_fadd_rn(asuint((asfloat(_e171) * asfloat(_e175))), (asuint(1.0) ^ 2147483648u));
+    output.Store(uint((base + 9u))*4, asuint(asuint(asfloat(_e183))));
 }

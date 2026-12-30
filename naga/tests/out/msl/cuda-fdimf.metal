@@ -86,9 +86,6 @@ kernel void positive_differences(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(2)]]
 ) {
     uint counter = {};
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
     float value = {};
     float value_1 = {};
     uint index = threadIdx.x + (blockIdx.x * 4u);
@@ -118,18 +115,12 @@ kernel void positive_differences(
     uint _e59 = as_type<uint>(_e50);
     uint _e60 = as_type<uint>(_e58);
     uint _e69 = _naga_fadd_rn(_e59, _e60 ^ 2147483648u);
-    local = static_cast<uint>(base + 1u);
-    uint _e80 = local;
-    output[_e80] = as_type<uint>(as_type<float>(((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))) ? 0u : _e69));
-    uint _e82 = counter;
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e87 = local_1;
-    output[_e87] = _e82;
-    uint _e89 = as_type<uint>(x);
-    uint _e90 = as_type<uint>(y);
-    uint _e99 = _naga_fadd_rn(_e89, _e90 ^ 2147483648u);
-    uint _e105 = kind(as_type<float>(((_e99 >= 2147483648u) || ((_e89 == _e90) && ((_e89 & 2147483647u) == 2139095040u))) ? 0u : _e99));
-    local_2 = static_cast<uint>(base + 3u);
-    uint _e110 = local_2;
-    output[_e110] = _e105;
+    output[static_cast<uint>(base + 1u)] = as_type<uint>(as_type<float>(((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))) ? 0u : _e69));
+    uint _e80 = counter;
+    output[static_cast<uint>(base + 2u)] = _e80;
+    uint _e85 = as_type<uint>(x);
+    uint _e86 = as_type<uint>(y);
+    uint _e95 = _naga_fadd_rn(_e85, _e86 ^ 2147483648u);
+    uint _e101 = kind(as_type<float>(((_e95 >= 2147483648u) || ((_e85 == _e86) && ((_e85 & 2147483647u) == 2139095040u))) ? 0u : _e95));
+    output[static_cast<uint>(base + 3u)] = _e101;
 }

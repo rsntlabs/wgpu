@@ -45,9 +45,7 @@ void main() {
     barrier();
     uvec3 blockIdx = gl_WorkGroupID;
     uvec3 threadIdx = gl_LocalInvocationID;
-    uint local = 0u;
     uint neighbor = 0u;
-    uint local_1 = 0u;
     uint tiles_1 = _group_0_binding_2_cs.value;
     uint enabled_2 = _group_0_binding_3_cs.value;
     switch(enabled_2) {
@@ -63,28 +61,24 @@ void main() {
     }
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
-    local = uint((base + lane));
-    uint _e17 = local;
-    uint _e20 = _group_0_binding_0_cs[_e17];
-    tile[lane] = _e20;
+    uint _e18 = _group_0_binding_0_cs[uint((base + lane))];
+    tile[lane] = _e18;
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
-    uint _e24 = (lane + 1u);
-    uint _e28 = tile[(_e24 - 4u * (_e24 / 4u))];
-    neighbor = _e28;
-    uint _e30 = neighbor;
-    staged[lane] = _e30;
+    uint _e22 = (lane + 1u);
+    uint _e26 = tile[(_e22 - 4u * (_e22 / 4u))];
+    neighbor = _e26;
+    uint _e28 = neighbor;
+    staged[lane] = _e28;
     uint remaining = ((tiles_1 - blockIdx.x) - 1u);
     synchronize(remaining);
     if ((remaining != 0u)) {
-        uint _e40 = (lane + 1u);
-        uint _e44 = staged[(_e40 - 4u * (_e40 / 4u))];
-        neighbor = _e44;
+        uint _e38 = (lane + 1u);
+        uint _e42 = staged[(_e38 - 4u * (_e38 / 4u))];
+        neighbor = _e42;
     }
-    uint _e45 = neighbor;
-    local_1 = uint(((4u + base) + lane));
-    uint _e51 = local_1;
-    _group_0_binding_1_cs[_e51] = _e45;
+    uint _e43 = neighbor;
+    _group_0_binding_1_cs[uint(((4u + base) + lane))] = _e43;
 }
 

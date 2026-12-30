@@ -44,24 +44,8 @@ kernel void sizeof_functional_casts(
     uint Range = {};
     uint Binding = {};
     uint Shift = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    uint local_4 = {};
-    uint local_5 = {};
-    uint local_6 = {};
-    uint local_7 = {};
-    uint local_8 = {};
-    uint local_9 = {};
-    uint local_10 = {};
-    uint local_11 = {};
-    uint local_12 = {};
-    uint local_13 = {};
-    uint local_14 = {};
-    uint local_15 = {};
-    uint local_16 = {};
     uint lane = threadIdx.x;
     uint base = 4u + (lane * 16u);
-    int seed = input[lane];
     counter = 7;
     local = 0u;
     uint2 loop_bound = uint2(4294967295u);
@@ -70,12 +54,12 @@ kernel void sizeof_functional_casts(
         if (metal::all(loop_bound == uint2(0u))) { break; }
         loop_bound -= uint2(loop_bound.y == 0u, 1u);
         if (!loop_init) {
-            uint _e28 = local;
-            local = _e28 + 1u;
+            uint _e26 = local;
+            local = _e26 + 1u;
         }
         loop_init = false;
-        uint _e13 = local;
-        if (_e13 >= 2u) {
+        uint _e11 = local;
+        if (_e11 >= 2u) {
             break;
         }
         local_1 = 0u;
@@ -85,15 +69,15 @@ kernel void sizeof_functional_casts(
             if (metal::all(loop_bound_1 == uint2(0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                uint _e25 = local_1;
-                local_1 = _e25 + 1u;
+                uint _e23 = local_1;
+                local_1 = _e23 + 1u;
             }
             loop_init_1 = false;
-            uint _e20 = local_1;
-            if (_e20 >= 3u) {
+            uint _e18 = local_1;
+            if (_e18 >= 3u) {
                 break;
             }
-            matrix_.inner[_e13].inner[_e20] = int {};
+            matrix_.inner[_e11].inner[_e18] = int {};
         }
     }
     Integer = 4u;
@@ -110,66 +94,36 @@ kernel void sizeof_functional_casts(
     Range = 4u;
     Binding = 3u;
     Shift = 4u;
-    uint _e59 = Integer;
-    output[base] = _e59;
-    uint _e62 = Short;
-    local_2 = static_cast<uint>(base + 1u);
-    uint _e67 = local_2;
-    output[_e67] = _e62;
-    uint _e69 = WideAlias;
-    local_3 = static_cast<uint>(base + 2u);
-    uint _e74 = local_3;
-    output[_e74] = _e69;
-    uint _e76 = Real;
-    local_4 = static_cast<uint>(base + 3u);
-    uint _e81 = local_4;
-    output[_e81] = _e76;
-    uint _e83 = Pointer;
-    local_5 = static_cast<uint>(base + 4u);
-    uint _e88 = local_5;
-    output[_e88] = _e83;
-    uint _e90 = Array;
-    local_6 = static_cast<uint>(base + 5u);
-    uint _e95 = local_6;
-    output[_e95] = _e90;
-    uint _e97 = Null;
-    local_7 = static_cast<uint>(base + 6u);
-    uint _e102 = local_7;
-    output[_e102] = _e97;
-    uint _e104 = Group;
-    local_8 = static_cast<uint>(base + 7u);
-    uint _e109 = local_8;
-    output[_e109] = _e104;
-    uint _e111 = Nested;
-    local_9 = static_cast<uint>(base + 8u);
-    uint _e116 = local_9;
-    output[_e116] = _e111;
-    uint _e118 = Middle;
-    local_10 = static_cast<uint>(base + 9u);
-    uint _e123 = local_10;
-    output[_e123] = _e118;
-    uint _e125 = Row;
-    local_11 = static_cast<uint>(base + 10u);
-    uint _e130 = local_11;
-    output[_e130] = _e125;
-    uint _e132 = Range;
-    local_12 = static_cast<uint>(base + 11u);
-    uint _e137 = local_12;
-    output[_e137] = _e132;
-    uint _e139 = Binding;
-    local_13 = static_cast<uint>(base + 12u);
-    uint _e144 = local_13;
-    output[_e144] = _e139;
-    uint _e146 = Shift;
-    local_14 = static_cast<uint>(base + 13u);
-    uint _e151 = local_14;
-    output[_e151] = _e146;
-    int _e153 = counter;
-    local_15 = static_cast<uint>(base + 14u);
-    uint _e159 = local_15;
-    output[_e159] = static_cast<uint>(_e153);
-    int _e162 = input[lane];
-    local_16 = static_cast<uint>(base + 15u);
-    uint _e168 = local_16;
-    output[_e168] = static_cast<uint>(_e162);
+    uint _e57 = Integer;
+    output[base] = _e57;
+    uint _e60 = Short;
+    output[static_cast<uint>(base + 1u)] = _e60;
+    uint _e65 = WideAlias;
+    output[static_cast<uint>(base + 2u)] = _e65;
+    uint _e70 = Real;
+    output[static_cast<uint>(base + 3u)] = _e70;
+    uint _e75 = Pointer;
+    output[static_cast<uint>(base + 4u)] = _e75;
+    uint _e80 = Array;
+    output[static_cast<uint>(base + 5u)] = _e80;
+    uint _e85 = Null;
+    output[static_cast<uint>(base + 6u)] = _e85;
+    uint _e90 = Group;
+    output[static_cast<uint>(base + 7u)] = _e90;
+    uint _e95 = Nested;
+    output[static_cast<uint>(base + 8u)] = _e95;
+    uint _e100 = Middle;
+    output[static_cast<uint>(base + 9u)] = _e100;
+    uint _e105 = Row;
+    output[static_cast<uint>(base + 10u)] = _e105;
+    uint _e110 = Range;
+    output[static_cast<uint>(base + 11u)] = _e110;
+    uint _e115 = Binding;
+    output[static_cast<uint>(base + 12u)] = _e115;
+    uint _e120 = Shift;
+    output[static_cast<uint>(base + 13u)] = _e120;
+    int _e125 = counter;
+    output[static_cast<uint>(base + 14u)] = static_cast<uint>(_e125);
+    int _e132 = input[lane];
+    output[static_cast<uint>(base + 15u)] = static_cast<uint>(_e132);
 }

@@ -96,7 +96,6 @@ void main() {
     uint local_4 = 0u;
     int argument = 0;
     int3_ captured = int3_(0, 0, 0);
-    uint local_5 = 0u;
     int seed = _group_0_binding_0_cs[uint(0)];
     f2_ = vec2(float(seed), 1.5);
     f3_ = float3_(1.0, 2.0, 3.0);
@@ -213,27 +212,25 @@ void main() {
         int _e307 = local_3;
         local_4 = uint(19);
         uint _e311 = local_4;
-        local_5 = _e311;
-        uint _e313 = local_5;
-        _group_0_binding_0_cs[_e313] = _e307;
+        _group_0_binding_0_cs[_e311] = _e307;
     }
     argument = 3;
-    int _e317 = argument;
-    int _e318 = argument;
-    argument = (_e318 + 1);
-    int _e321 = argument;
-    captured = int3_(_e317, _e318, _e321);
-    int _e325 = captured.x;
-    int _e329 = captured.y;
-    int _e334 = captured.z;
-    _group_0_binding_0_cs[uint(20)] = (((_e325 * 100) + (_e329 * 10)) + _e334);
-    int _e339 = argument;
-    _group_0_binding_0_cs[uint(21)] = _e339;
-    float3_ _e343 = f3_;
+    int _e315 = argument;
+    int _e316 = argument;
+    argument = (_e316 + 1);
+    int _e319 = argument;
+    captured = int3_(_e315, _e316, _e319);
+    int _e323 = captured.x;
+    int _e327 = captured.y;
+    int _e332 = captured.z;
+    _group_0_binding_0_cs[uint(20)] = (((_e323 * 100) + (_e327 * 10)) + _e332);
+    int _e337 = argument;
+    _group_0_binding_0_cs[uint(21)] = _e337;
+    float3_ _e341 = f3_;
     f3_.x = 9.0;
-    int _e347 = pair(_e343, 4);
-    _group_0_binding_0_cs[uint(22)] = _e347;
-    float _e352 = f3_.x;
-    _group_0_binding_0_cs[uint(23)] = int(_e352);
+    int _e345 = pair(_e341, 4);
+    _group_0_binding_0_cs[uint(22)] = _e345;
+    float _e350 = f3_.x;
+    _group_0_binding_0_cs[uint(23)] = int(_e350);
 }
 

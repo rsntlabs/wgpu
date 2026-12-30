@@ -85,10 +85,6 @@ void main() {
     int rhs = 0;
     int local_5 = 0;
     int local_6 = 0;
-    uint local_7 = 0u;
-    uint local_8 = 0u;
-    uint local_9 = 0u;
-    uint local_10 = 0u;
     int _e4 = _group_0_binding_0_cs[uint(0)];
     seed = _e4;
     int _e6 = seed;
@@ -148,71 +144,67 @@ void main() {
         float _e158 = bank_1[1];
         local_1 = uint(8);
         uint _e164 = local_1;
-        local_7 = _e164;
-        uint _e166 = local_7;
-        _group_0_binding_0_cs[_e166] = int((_e157 + _e158));
+        _group_0_binding_0_cs[_e164] = int((_e157 + _e158));
     }
-    uint _e172 = bank[0];
-    uint _e173 = bank[1];
-    _group_0_binding_0_cs[uint(9)] = int((_e172 + _e173));
+    uint _e170 = bank[0];
+    uint _e171 = bank[1];
+    _group_0_binding_0_cs[uint(9)] = int((_e170 + _e171));
     {
-        int _e179 = seed;
-        signed_values_1[0] = _e179;
-        int _e183 = seed;
-        signed_values_1[1] = _e183;
-        int _e190 = signed_values_1[0];
-        int _e191 = signed_values_1[1];
+        int _e177 = seed;
+        signed_values_1[0] = _e177;
+        int _e181 = seed;
+        signed_values_1[1] = _e181;
+        int _e188 = signed_values_1[0];
+        int _e189 = signed_values_1[1];
         local_2 = uint(10);
-        uint _e196 = local_2;
-        local_8 = _e196;
-        uint _e198 = local_8;
-        _group_0_binding_0_cs[_e198] = (_e190 + _e191);
+        uint _e194 = local_2;
+        _group_0_binding_0_cs[_e194] = (_e188 + _e189);
     }
-    int _e202 = signed_values[0];
-    _group_0_binding_0_cs[uint(11)] = _e202;
+    int _e198 = signed_values[0];
+    _group_0_binding_0_cs[uint(11)] = _e198;
     mixed = int[2](0, 0);
-    int _e208 = seed;
-    seed = (_e208 + 1);
+    int _e204 = seed;
+    seed = (_e204 + 1);
     int next = seed;
     mixed[0] = next;
-    int _e214 = seed;
-    seed = (_e214 + 1);
-    mixed[1] = _e214;
-    int _e221 = mixed[0];
-    int _e226 = mixed[1];
-    _group_0_binding_0_cs[uint(12)] = ((_e221 * 10) + _e226);
-    int _e231 = seed;
-    _group_0_binding_0_cs[uint(13)] = _e231;
+    int _e210 = seed;
+    seed = (_e210 + 1);
+    mixed[1] = _e210;
+    int _e217 = mixed[0];
+    int _e222 = mixed[1];
+    _group_0_binding_0_cs[uint(12)] = ((_e217 * 10) + _e222);
+    int _e227 = seed;
+    _group_0_binding_0_cs[uint(13)] = _e227;
     reset_total = 0;
     {
         i = 0;
         bool loop_init_1 = true;
         while(true) {
             if (!loop_init_1) {
-                int _e260 = i;
-                i = (_e260 + 1);
+                int _e256 = i;
+                i = (_e256 + 1);
             }
             loop_init_1 = false;
-            int _e239 = i;
-            if ((_e239 < 3)) {
+            int _e235 = i;
+            if ((_e235 < 3)) {
             } else {
                 break;
             }
             reset = int[2](0, 0);
-            int _e244 = i;
-            if ((_e244 == 1)) {
+            int _e240 = i;
+            if ((_e240 == 1)) {
                 reset[0] = 90;
                 continue;
             }
-            int _e252 = reset[0];
-            int _e253 = i;
-            int _e255 = reset_total;
-            reset_total = (_e255 + (_e252 + _e253));
+            int _e248 = reset[0];
+            int _e249 = i;
+            int _e251 = reset_total;
+            reset_total = (_e251 + (_e248 + _e249));
             reset[0] = 99;
         }
     }
-    int _e263 = reset_total;
-    _group_0_binding_0_cs[uint(14)] = _e263;
+    int _e259 = reset_total;
+    _group_0_binding_0_cs[uint(14)] = _e259;
     total = 0;
     {
         scratch = int[2](0, 0);
@@ -220,109 +212,105 @@ void main() {
         bool loop_init_2 = true;
         while(true) {
             if (!loop_init_2) {
-                int _e297 = j;
-                j = (_e297 + 1);
+                int _e293 = j;
+                j = (_e293 + 1);
             }
             loop_init_2 = false;
-            int _e273 = j;
-            if ((_e273 < 3)) {
+            int _e269 = j;
+            if ((_e269 < 3)) {
             } else {
                 break;
             }
-            int _e276 = j;
-            int _e280 = scratch[(_e276 - 2 * (_e276 / 2))];
-            scratch[(_e276 - 2 * (_e276 / 2))] = (_e280 + 1);
-            int _e283 = j;
-            if ((_e283 == 1)) {
+            int _e272 = j;
+            int _e276 = scratch[(_e272 - 2 * (_e272 / 2))];
+            scratch[(_e272 - 2 * (_e272 / 2))] = (_e276 + 1);
+            int _e279 = j;
+            if ((_e279 == 1)) {
                 continue;
             }
-            int _e288 = scratch[0];
-            int _e293 = scratch[1];
-            int _e295 = total;
-            total = (_e295 + ((_e288 * 10) + _e293));
+            int _e284 = scratch[0];
+            int _e289 = scratch[1];
+            int _e291 = total;
+            total = (_e291 + ((_e284 * 10) + _e289));
         }
     }
-    int _e300 = total;
-    _group_0_binding_0_cs[uint(15)] = _e300;
+    int _e296 = total;
+    _group_0_binding_0_cs[uint(15)] = _e296;
     zero_samples = float[2](0.0, 0.0);
-    float _e310 = zero_samples[0];
-    float _e311 = zero_samples[1];
-    _group_0_binding_0_cs[uint(16)] = int((_e310 + _e311));
+    float _e306 = zero_samples[0];
+    float _e307 = zero_samples[1];
+    _group_0_binding_0_cs[uint(16)] = int((_e306 + _e307));
     left = int[2](0, 0);
     right = int[2](0, 0);
     left[0] = 5;
     left[1] = 7;
     right[0] = 11;
     right[1] = 13;
-    int _e337 = left[0];
-    int _e338 = right[0];
-    _group_0_binding_0_cs[uint(17)] = (_e337 + _e338);
+    int _e333 = left[0];
+    int _e334 = right[0];
+    _group_0_binding_0_cs[uint(17)] = (_e333 + _e334);
     {
         temporary = int[2](0, 0);
-        int _e345 = seed;
-        temporary[0] = _e345;
+        int _e341 = seed;
+        temporary[0] = _e341;
         {
             temporary_1 = int[2](0, 0);
             temporary_1[1] = 3;
-            int _e357 = temporary_1[0];
-            int _e358 = temporary_1[1];
+            int _e353 = temporary_1[0];
+            int _e354 = temporary_1[1];
             local_3 = uint(18);
-            uint _e363 = local_3;
-            local_9 = _e363;
-            uint _e365 = local_9;
-            _group_0_binding_0_cs[_e365] = (_e357 + _e358);
+            uint _e359 = local_3;
+            _group_0_binding_0_cs[_e359] = (_e353 + _e354);
         }
-        int _e369 = temporary[0];
+        int _e363 = temporary[0];
         local_4 = uint(19);
-        uint _e373 = local_4;
-        local_10 = _e373;
-        uint _e375 = local_10;
-        _group_0_binding_0_cs[_e375] = _e369;
+        uint _e367 = local_4;
+        _group_0_binding_0_cs[_e367] = _e363;
     }
-    int _e377 = seed;
-    bool choose = ((_e377 & 1) == 0);
+    int _e369 = seed;
+    bool choose = ((_e369 & 1) == 0);
     index = 0;
     rhs = 20;
-    int _e386 = rhs;
-    rhs = (_e386 + 1);
-    int _e389 = rhs;
+    int _e378 = rhs;
+    rhs = (_e378 + 1);
+    int _e381 = rhs;
     if (choose) {
+        int _e382 = index;
+        index = (_e382 + 1);
+        int _e386 = left[_e382];
+        left[_e382] = (_e386 + _e381);
+        int _e388 = left[_e382];
+        local_5 = _e388;
+    } else {
         int _e390 = index;
         index = (_e390 + 1);
-        int _e394 = left[_e390];
-        left[_e390] = (_e394 + _e389);
-        int _e396 = left[_e390];
+        int _e394 = right[_e390];
+        right[_e390] = (_e394 + _e381);
+        int _e396 = right[_e390];
         local_5 = _e396;
-    } else {
-        int _e398 = index;
-        index = (_e398 + 1);
-        int _e402 = right[_e398];
-        right[_e398] = (_e402 + _e389);
-        int _e404 = right[_e398];
-        local_5 = _e404;
     }
-    int _e407 = local_5;
-    _group_0_binding_0_cs[uint(20)] = _e407;
-    int _e411 = index;
-    _group_0_binding_0_cs[uint(21)] = _e411;
-    int _e417 = left[0];
-    int _e422 = right[0];
-    _group_0_binding_0_cs[uint(22)] = ((_e417 * 100) + _e422);
+    int _e399 = local_5;
+    _group_0_binding_0_cs[uint(20)] = _e399;
+    int _e403 = index;
+    _group_0_binding_0_cs[uint(21)] = _e403;
+    int _e409 = left[0];
+    int _e414 = right[0];
+    _group_0_binding_0_cs[uint(22)] = ((_e409 * 100) + _e414);
     if (choose) {
         right[1] = 9;
-        int _e430 = right[1];
-        right[1] = (_e430 + 1);
-        local_6 = _e430;
+        int _e422 = right[1];
+        right[1] = (_e422 + 1);
+        local_6 = _e422;
     } else {
         left[1] = 9;
-        int _e437 = left[1];
-        left[1] = (_e437 + 1);
-        local_6 = _e437;
+        int _e429 = left[1];
+        left[1] = (_e429 + 1);
+        local_6 = _e429;
     }
-    int _e442 = local_6;
-    _group_0_binding_0_cs[uint(23)] = _e442;
-    int _e448 = left[1];
-    int _e453 = right[1];
-    _group_0_binding_0_cs[uint(24)] = ((_e448 * 100) + _e453);
+    int _e434 = local_6;
+    _group_0_binding_0_cs[uint(23)] = _e434;
+    int _e440 = left[1];
+    int _e445 = right[1];
+    _group_0_binding_0_cs[uint(24)] = ((_e440 * 100) + _e445);
 }
 

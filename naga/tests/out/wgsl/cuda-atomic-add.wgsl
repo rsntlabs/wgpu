@@ -7,23 +7,11 @@ fn kernel() {
     var amount: i32;
     var local: bool;
     var local_1: u32;
-    var local_2: i32;
-    var local_3: bool;
+    var local_2: bool;
+    var local_3: u32;
     var local_4: u32;
-    var local_5: i32;
-    var local_6: u32;
-    var local_7: i32;
-    var local_8: u32;
-    var local_9: i32;
-    var local_10: i32;
-    var local_11: u32;
-    var local_12: i32;
-    var local_13: u32;
-    var local_14: i32;
-    var local_15: u32;
-    var local_16: i32;
-    var local_17: u32;
-    var local_18: i32;
+    var local_5: u32;
+    var local_6: i32;
 
     let before = atomicLoad((&output[u32(0i)]));
     let previous = atomicAdd((&output[u32(0u)]), -(3i));
@@ -53,62 +41,38 @@ fn kernel() {
     if false {
         local_1 = u32(8i);
         let _e80 = local_1;
-        local_11 = _e80;
-        let _e82 = local_11;
-        let _e85 = atomicAdd((&output[_e82]), 100i);
-        local_12 = _e85;
-        let _e87 = local_12;
-        local_2 = _e87;
-        let _e89 = local_2;
-        local = (_e89 != 0i);
+        let _e83 = atomicAdd((&output[_e80]), 100i);
+        local = (_e83 != 0i);
     }
     let skipped = local;
-    local_3 = true;
+    local_2 = true;
     if true {
     } else {
-        local_4 = u32(8i);
-        let _e98 = local_4;
-        local_13 = _e98;
-        let _e100 = local_13;
-        let _e103 = atomicAdd((&output[_e100]), 100i);
-        local_14 = _e103;
-        let _e105 = local_14;
-        local_5 = _e105;
-        let _e107 = local_5;
-        local_3 = (_e107 != 0i);
+        local_3 = u32(8i);
+        let _e92 = local_3;
+        let _e95 = atomicAdd((&output[_e92]), 100i);
+        local_2 = (_e95 != 0i);
     }
-    let ready = local_3;
+    let ready = local_2;
     atomicStore((&output[u32(10i)]), (i32(skipped) + i32(ready)));
-    let _e122 = atomicAdd((&output[u32(0u)]), -(20i));
-    atomicStore((&output[u32(11i)]), _e122);
-    let _e129 = atomicLoad((&output[u32(0i)]));
-    atomicStore((&output[u32(12i)]), _e129);
-    let _e136 = atomicLoad((&output[u32(7i)]));
-    if (_e136 == 9i) {
-        local_6 = u32(8i);
-        let _e142 = local_6;
-        local_15 = _e142;
-        let _e144 = local_15;
-        let _e147 = atomicAdd((&output[_e144]), 2i);
-        local_16 = _e147;
-        let _e149 = local_16;
-        local_7 = _e149;
-        let _e151 = local_7;
-        local_10 = _e151;
+    let _e110 = atomicAdd((&output[u32(0u)]), -(20i));
+    atomicStore((&output[u32(11i)]), _e110);
+    let _e117 = atomicLoad((&output[u32(0i)]));
+    atomicStore((&output[u32(12i)]), _e117);
+    let _e124 = atomicLoad((&output[u32(7i)]));
+    if (_e124 == 9i) {
+        local_4 = u32(8i);
+        let _e130 = local_4;
+        let _e133 = atomicAdd((&output[_e130]), 2i);
+        local_6 = _e133;
     } else {
-        local_8 = u32(15i);
-        let _e156 = local_8;
-        local_17 = _e156;
-        let _e158 = local_17;
-        let _e161 = atomicAdd((&output[_e158]), 100i);
-        local_18 = _e161;
-        let _e163 = local_18;
-        local_9 = _e163;
-        let _e165 = local_9;
-        local_10 = _e165;
+        local_5 = u32(15i);
+        let _e138 = local_5;
+        let _e141 = atomicAdd((&output[_e138]), 100i);
+        local_6 = _e141;
     }
-    let _e168 = local_10;
-    atomicStore((&output[u32(13i)]), _e168);
-    let _e175 = atomicLoad((&output[u32(8i)]));
-    atomicStore((&output[u32(14i)]), _e175);
+    let _e144 = local_6;
+    atomicStore((&output[u32(13i)]), _e144);
+    let _e151 = atomicLoad((&output[u32(8i)]));
+    atomicStore((&output[u32(14i)]), _e151);
 }

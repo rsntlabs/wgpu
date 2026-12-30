@@ -10,21 +10,21 @@ fn unsigned_conversion(first_2: f32, second_2: f32) -> u32 {
 }
 
 fn _mul24_(first_3: bool, second_3: bool) -> i32 {
-    var local_4: i32;
-    var local_5: i32;
+    var local_2: i32;
+    var local_3: i32;
 
     if first_3 {
         if second_3 {
-            local_4 = 71i;
+            local_2 = 71i;
         } else {
-            local_4 = 73i;
+            local_2 = 73i;
         }
-        let _e7 = local_4;
-        local_5 = _e7;
+        let _e7 = local_2;
+        local_3 = _e7;
     } else {
-        local_5 = 79i;
+        local_3 = 79i;
     }
-    let _e12 = local_5;
+    let _e12 = local_3;
     return _e12;
 }
 
@@ -47,13 +47,11 @@ fn multiply24_() {
     var local: i32;
     var values: array<i32, 2>;
     var Count: i32;
-    var local_1: i32;
     var scratch: array<i32, 2>;
     var counter: i32;
     var total: i32;
     var index: i32;
-    var local_2: u32;
-    var local_3: u32;
+    var local_1: u32;
 
     out[u32(0i)] = u32(bitcast<i32>((bitcast<u32>(extractBits(8388608i, 0u, 24u)) * bitcast<u32>(extractBits(1i, 0u, 24u)))));
     out[u32(1i)] = (extractBits(16777215u, 0u, 24u) * extractBits(16777215u, 0u, 24u));
@@ -141,11 +139,9 @@ fn multiply24_() {
     let _e390 = total;
     out[u32(29i)] = u32(_e390);
     {
-        local_2 = u32(30i);
-        let _e401 = local_2;
-        local_3 = _e401;
-        let _e403 = local_3;
-        out[_e403] = u32(i32(9.75f));
+        local_1 = u32(30i);
+        let _e401 = local_1;
+        out[_e401] = u32(i32(9.75f));
     }
     out[u32(31i)] = u32(bitcast<i32>((bitcast<u32>(extractBits(16777215i, 0u, 24u)) * bitcast<u32>(extractBits(3i, 0u, 24u)))));
 }

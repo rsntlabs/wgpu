@@ -77,13 +77,13 @@ float sample_remainder(float numerator, float denominator_1) {
 }
 
 int fmodf(bool numerator_1, bool denominator_2) {
-    int local_32 = 0;
+    int local_30 = 0;
     if (numerator_1) {
-        local_32 = 7;
+        local_30 = 7;
     } else {
-        local_32 = 9;
+        local_30 = 9;
     }
-    int _e6 = local_32;
+    int _e6 = local_30;
     return _e6;
 }
 
@@ -122,17 +122,15 @@ void main() {
     float local_19 = 0.0;
     bool local_20 = false;
     bool local_21 = false;
-    float local_22 = 0.0;
     int iteration = 0;
-    uint local_23 = 0u;
-    bool local_24 = false;
+    uint local_22 = 0u;
+    bool local_23 = false;
+    uint local_24 = 0u;
     uint local_25 = 0u;
     uint local_26 = 0u;
     uint local_27 = 0u;
     uint local_28 = 0u;
     uint local_29 = 0u;
-    uint local_30 = 0u;
-    uint local_31 = 0u;
     uint _e4 = _naga_fmodf(floatBitsToUint(5.5), floatBitsToUint(2.0));
     _group_0_binding_0_cs[uint(0)] = floatBitsToUint(uintBitsToFloat(_e4));
     uint _e16 = _naga_fmodf(floatBitsToUint(-(5.5)), floatBitsToUint(2.0));
@@ -310,88 +308,84 @@ void main() {
     float _e541 = value;
     value = (_e541 + float(1));
     uint _e548 = _naga_fmodf(floatBitsToUint(_e541), floatBitsToUint(3.0));
-    local_22 = uintBitsToFloat(_e548);
-    float _e551 = local_22;
-    _group_0_binding_0_cs[uint(45)] = floatBitsToUint(_e551);
-    float _e556 = value;
-    _group_0_binding_0_cs[uint(46)] = floatBitsToUint(_e556);
+    _group_0_binding_0_cs[uint(45)] = floatBitsToUint(uintBitsToFloat(_e548));
+    float _e554 = value;
+    _group_0_binding_0_cs[uint(46)] = floatBitsToUint(_e554);
     {
         iteration = 0;
         bool loop_init = true;
         while(true) {
             if (!loop_init) {
-                int _e586 = iteration;
-                iteration = (_e586 + 1);
+                int _e582 = iteration;
+                iteration = (_e582 + 1);
             }
             loop_init = false;
-            int _e563 = iteration;
-            if ((_e563 < 2)) {
+            int _e561 = iteration;
+            if ((_e561 < 2)) {
             } else {
                 break;
             }
-            int _e566 = iteration;
-            if ((_e566 == 0)) {
+            int _e564 = iteration;
+            if ((_e564 == 0)) {
                 continue;
             }
-            float _e569 = value;
-            value = (_e569 + float(1));
-            uint _e576 = _naga_fmodf(floatBitsToUint(_e569), floatBitsToUint(2.0));
-            local_23 = uint(47);
-            uint _e582 = local_23;
-            local_31 = _e582;
-            uint _e584 = local_31;
-            _group_0_binding_0_cs[_e584] = floatBitsToUint(uintBitsToFloat(_e576));
+            float _e567 = value;
+            value = (_e567 + float(1));
+            uint _e574 = _naga_fmodf(floatBitsToUint(_e567), floatBitsToUint(2.0));
+            local_22 = uint(47);
+            uint _e580 = local_22;
+            _group_0_binding_0_cs[_e580] = floatBitsToUint(uintBitsToFloat(_e574));
         }
     }
-    float _e589 = value;
-    _group_0_binding_0_cs[uint(48)] = floatBitsToUint(_e589);
-    local_24 = true;
+    float _e585 = value;
+    _group_0_binding_0_cs[uint(48)] = floatBitsToUint(_e585);
+    local_23 = true;
     if (true) {
-        float _e596 = value;
-        value = (_e596 + float(1));
-        uint _e603 = _naga_fmodf(floatBitsToUint(_e596), floatBitsToUint(2.0));
-        uint _e606 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e603)));
-        local_24 = (_e606 != 0u);
+        float _e592 = value;
+        value = (_e592 + float(1));
+        uint _e599 = _naga_fmodf(floatBitsToUint(_e592), floatBitsToUint(2.0));
+        uint _e602 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e599)));
+        local_23 = (_e602 != 0u);
     }
-    bool _e609 = local_24;
-    _group_0_binding_0_cs[uint(49)] = uint(_e609);
-    float _e614 = value;
-    _group_0_binding_0_cs[uint(50)] = floatBitsToUint(_e614);
-    float _e623 = sample_remainder(float(4294967295u), float(3u));
-    _group_0_binding_0_cs[uint(51)] = floatBitsToUint(_e623);
-    float _e635 = sample_remainder(float((-(2147483647) - 1)), float(3));
-    _group_0_binding_0_cs[uint(52)] = floatBitsToUint(_e635);
-    uint _e644 = _naga_fmodf(floatBitsToUint(0.5), floatBitsToUint(0.25));
-    _group_0_binding_0_cs[uint(53)] = floatBitsToUint(uintBitsToFloat(_e644));
-    uint _e655 = _naga_fmodf(floatBitsToUint(-(0.5)), floatBitsToUint(0.25));
-    _group_0_binding_0_cs[uint(54)] = floatBitsToUint(uintBitsToFloat(_e655));
-    local_25 = 2147483647u;
-    uint _e663 = local_25;
-    uint _e668 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e663)), floatBitsToUint(1.0));
-    _group_0_binding_0_cs[uint(55)] = floatBitsToUint(uintBitsToFloat(_e668));
-    float _e676 = sample_remainder(3.25, 2.0);
-    _group_0_binding_0_cs[uint(56)] = floatBitsToUint(_e676);
-    uint _e685 = _naga_fmodf(floatBitsToUint(5.5), floatBitsToUint(2.0));
-    uint _e690 = _naga_fmodf(floatBitsToUint(1.5), floatBitsToUint(uintBitsToFloat(_e685)));
-    _group_0_binding_0_cs[uint(57)] = floatBitsToUint(uintBitsToFloat(_e690));
-    uint _e700 = _naga_fmodf(floatBitsToUint(8.5), floatBitsToUint(3.0));
-    uint _e705 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e700)), floatBitsToUint(2.0));
-    _group_0_binding_0_cs[uint(58)] = floatBitsToUint(uintBitsToFloat(_e705));
-    local_26 = 2139095040u;
-    uint _e715 = local_26;
-    uint _e719 = _naga_fmodf(floatBitsToUint(-(0.0)), floatBitsToUint(uintBitsToFloat(_e715)));
-    _group_0_binding_0_cs[uint(59)] = floatBitsToUint(uintBitsToFloat(_e719));
-    local_27 = 1u;
+    bool _e605 = local_23;
+    _group_0_binding_0_cs[uint(49)] = uint(_e605);
+    float _e610 = value;
+    _group_0_binding_0_cs[uint(50)] = floatBitsToUint(_e610);
+    float _e619 = sample_remainder(float(4294967295u), float(3u));
+    _group_0_binding_0_cs[uint(51)] = floatBitsToUint(_e619);
+    float _e631 = sample_remainder(float((-(2147483647) - 1)), float(3));
+    _group_0_binding_0_cs[uint(52)] = floatBitsToUint(_e631);
+    uint _e640 = _naga_fmodf(floatBitsToUint(0.5), floatBitsToUint(0.25));
+    _group_0_binding_0_cs[uint(53)] = floatBitsToUint(uintBitsToFloat(_e640));
+    uint _e651 = _naga_fmodf(floatBitsToUint(-(0.5)), floatBitsToUint(0.25));
+    _group_0_binding_0_cs[uint(54)] = floatBitsToUint(uintBitsToFloat(_e651));
+    local_24 = 2147483647u;
+    uint _e659 = local_24;
+    uint _e664 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e659)), floatBitsToUint(1.0));
+    _group_0_binding_0_cs[uint(55)] = floatBitsToUint(uintBitsToFloat(_e664));
+    float _e672 = sample_remainder(3.25, 2.0);
+    _group_0_binding_0_cs[uint(56)] = floatBitsToUint(_e672);
+    uint _e681 = _naga_fmodf(floatBitsToUint(5.5), floatBitsToUint(2.0));
+    uint _e686 = _naga_fmodf(floatBitsToUint(1.5), floatBitsToUint(uintBitsToFloat(_e681)));
+    _group_0_binding_0_cs[uint(57)] = floatBitsToUint(uintBitsToFloat(_e686));
+    uint _e696 = _naga_fmodf(floatBitsToUint(8.5), floatBitsToUint(3.0));
+    uint _e701 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e696)), floatBitsToUint(2.0));
+    _group_0_binding_0_cs[uint(58)] = floatBitsToUint(uintBitsToFloat(_e701));
+    local_25 = 2139095040u;
+    uint _e711 = local_25;
+    uint _e715 = _naga_fmodf(floatBitsToUint(-(0.0)), floatBitsToUint(uintBitsToFloat(_e711)));
+    _group_0_binding_0_cs[uint(59)] = floatBitsToUint(uintBitsToFloat(_e715));
+    local_26 = 1u;
+    uint _e723 = local_26;
+    local_27 = 4286578688u;
     uint _e727 = local_27;
-    local_28 = 4286578688u;
-    uint _e731 = local_28;
-    uint _e735 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e727)), floatBitsToUint(uintBitsToFloat(_e731)));
-    _group_0_binding_0_cs[uint(60)] = floatBitsToUint(uintBitsToFloat(_e735));
-    local_29 = 8388609u;
+    uint _e731 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e723)), floatBitsToUint(uintBitsToFloat(_e727)));
+    _group_0_binding_0_cs[uint(60)] = floatBitsToUint(uintBitsToFloat(_e731));
+    local_28 = 8388609u;
+    uint _e739 = local_28;
+    local_29 = 8388607u;
     uint _e743 = local_29;
-    local_30 = 8388607u;
-    uint _e747 = local_30;
-    uint _e751 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e743)), floatBitsToUint(uintBitsToFloat(_e747)));
-    _group_0_binding_0_cs[uint(61)] = floatBitsToUint(uintBitsToFloat(_e751));
+    uint _e747 = _naga_fmodf(floatBitsToUint(uintBitsToFloat(_e739)), floatBitsToUint(uintBitsToFloat(_e743)));
+    _group_0_binding_0_cs[uint(61)] = floatBitsToUint(uintBitsToFloat(_e747));
 }
 

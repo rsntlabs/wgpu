@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.1
 ; Generator: rspirv
-; Bound: 1021
+; Bound: 901
 OpCapability Shader
 OpExtension "SPV_KHR_storage_buffer_storage_class"
 %1 = OpExtInstImport "GLSL.std.450"
@@ -80,831 +80,806 @@ OpDecorate %14 BuiltIn LocalInvocationId
 %69 = OpConstantNull  %3
 %71 = OpConstantNull  %3
 %73 = OpConstantNull  %3
-%75 = OpConstantNull  %3
-%77 = OpConstantNull  %3
-%79 = OpConstantNull  %3
-%81 = OpConstantNull  %3
-%83 = OpConstantNull  %3
-%85 = OpConstantNull  %3
-%87 = OpConstantNull  %3
-%89 = OpConstantNull  %3
-%91 = OpConstantNull  %3
-%93 = OpConstantNull  %3
-%95 = OpConstantNull  %3
-%97 = OpConstantNull  %3
-%99 = OpConstantNull  %3
-%101 = OpConstantNull  %3
-%103 = OpConstantNull  %3
-%105 = OpConstantNull  %3
-%107 = OpConstantNull  %3
-%109 = OpConstantNull  %3
-%111 = OpConstantNull  %3
-%113 = OpTypePointer Function %6
-%114 = OpConstantNull  %6
-%116 = OpConstantNull  %6
-%118 = OpConstantNull  %3
-%120 = OpConstantNull  %3
-%122 = OpConstantNull  %3
-%124 = OpConstantNull  %3
-%126 = OpConstantNull  %3
-%128 = OpConstantNull  %3
-%130 = OpConstantNull  %3
-%132 = OpConstantNull  %3
-%134 = OpConstantNull  %3
-%136 = OpConstantNull  %3
-%138 = OpConstantNull  %3
-%140 = OpConstantNull  %3
-%142 = OpConstantNull  %3
-%144 = OpConstantNull  %3
-%146 = OpConstantNull  %3
-%148 = OpConstantNull  %3
-%150 = OpConstantNull  %3
-%152 = OpConstantNull  %3
-%154 = OpConstantNull  %3
-%156 = OpConstantNull  %3
-%158 = OpConstantNull  %3
-%160 = OpConstantNull  %3
-%162 = OpConstantNull  %3
-%164 = OpConstantNull  %3
-%166 = OpConstantNull  %3
-%168 = OpConstantNull  %3
-%170 = OpConstantNull  %3
-%172 = OpConstantNull  %3
-%174 = OpConstantNull  %3
-%176 = OpConstantNull  %3
-%178 = OpConstantNull  %3
-%180 = OpConstantNull  %3
-%182 = OpConstantNull  %3
-%184 = OpConstantNull  %3
-%186 = OpConstantNull  %3
-%188 = OpConstantNull  %3
-%190 = OpConstantNull  %3
-%192 = OpConstantNull  %3
-%196 = OpTypePointer StorageBuffer %3
-%205 = OpTypeVector %3 2
-%206 = OpTypePointer Function %205
-%207 = OpTypeVector %6 2
-%208 = OpConstantComposite  %205  %20 %20
-%209 = OpConstantComposite  %205  %57 %57
+%75 = OpTypePointer Function %6
+%76 = OpConstantNull  %6
+%78 = OpConstantNull  %6
+%80 = OpConstantNull  %3
+%82 = OpConstantNull  %3
+%84 = OpConstantNull  %3
+%86 = OpConstantNull  %3
+%88 = OpConstantNull  %3
+%90 = OpConstantNull  %3
+%92 = OpConstantNull  %3
+%94 = OpConstantNull  %3
+%96 = OpConstantNull  %3
+%98 = OpConstantNull  %3
+%100 = OpConstantNull  %3
+%102 = OpConstantNull  %3
+%104 = OpConstantNull  %3
+%106 = OpConstantNull  %3
+%108 = OpConstantNull  %3
+%110 = OpConstantNull  %3
+%112 = OpConstantNull  %3
+%116 = OpTypePointer StorageBuffer %3
+%125 = OpTypeVector %3 2
+%126 = OpTypePointer Function %125
+%127 = OpTypeVector %6 2
+%128 = OpConstantComposite  %125  %20 %20
+%129 = OpConstantComposite  %125  %57 %57
 %17 = OpFunction  %2  None %18
 %13 = OpLabel
-%183 = OpVariable  %62  Function %184
-%171 = OpVariable  %62  Function %172
-%159 = OpVariable  %62  Function %160
-%147 = OpVariable  %62  Function %148
-%135 = OpVariable  %62  Function %136
-%123 = OpVariable  %62  Function %124
-%110 = OpVariable  %62  Function %111
-%98 = OpVariable  %62  Function %99
-%86 = OpVariable  %62  Function %87
-%74 = OpVariable  %62  Function %75
-%61 = OpVariable  %62  Function %63
-%185 = OpVariable  %62  Function %186
-%173 = OpVariable  %62  Function %174
-%161 = OpVariable  %62  Function %162
-%149 = OpVariable  %62  Function %150
-%137 = OpVariable  %62  Function %138
-%125 = OpVariable  %62  Function %126
-%112 = OpVariable  %113  Function %114
-%100 = OpVariable  %62  Function %101
-%88 = OpVariable  %62  Function %89
-%76 = OpVariable  %62  Function %77
-%64 = OpVariable  %62  Function %65
-%187 = OpVariable  %62  Function %188
-%175 = OpVariable  %62  Function %176
-%163 = OpVariable  %62  Function %164
-%151 = OpVariable  %62  Function %152
-%139 = OpVariable  %62  Function %140
-%127 = OpVariable  %62  Function %128
-%115 = OpVariable  %113  Function %116
-%102 = OpVariable  %62  Function %103
-%90 = OpVariable  %62  Function %91
-%78 = OpVariable  %62  Function %79
-%66 = OpVariable  %62  Function %67
-%189 = OpVariable  %62  Function %190
-%177 = OpVariable  %62  Function %178
-%165 = OpVariable  %62  Function %166
-%153 = OpVariable  %62  Function %154
-%141 = OpVariable  %62  Function %142
-%129 = OpVariable  %62  Function %130
-%117 = OpVariable  %62  Function %118
-%104 = OpVariable  %62  Function %105
-%92 = OpVariable  %62  Function %93
-%80 = OpVariable  %62  Function %81
-%68 = OpVariable  %62  Function %69
-%191 = OpVariable  %62  Function %192
-%179 = OpVariable  %62  Function %180
-%167 = OpVariable  %62  Function %168
-%155 = OpVariable  %62  Function %156
-%143 = OpVariable  %62  Function %144
-%131 = OpVariable  %62  Function %132
-%119 = OpVariable  %62  Function %120
-%106 = OpVariable  %62  Function %107
-%94 = OpVariable  %62  Function %95
-%82 = OpVariable  %62  Function %83
+%107 = OpVariable  %62  Function %108
+%101 = OpVariable  %62  Function %102
+%95 = OpVariable  %62  Function %96
+%89 = OpVariable  %62  Function %90
+%83 = OpVariable  %62  Function %84
+%77 = OpVariable  %75  Function %78
 %70 = OpVariable  %62  Function %71
-%181 = OpVariable  %62  Function %182
-%169 = OpVariable  %62  Function %170
-%157 = OpVariable  %62  Function %158
-%145 = OpVariable  %62  Function %146
-%133 = OpVariable  %62  Function %134
-%121 = OpVariable  %62  Function %122
-%108 = OpVariable  %62  Function %109
-%96 = OpVariable  %62  Function %97
-%84 = OpVariable  %62  Function %85
+%64 = OpVariable  %62  Function %65
+%111 = OpVariable  %62  Function %112
+%105 = OpVariable  %62  Function %106
+%99 = OpVariable  %62  Function %100
+%93 = OpVariable  %62  Function %94
+%87 = OpVariable  %62  Function %88
+%81 = OpVariable  %62  Function %82
+%74 = OpVariable  %75  Function %76
+%68 = OpVariable  %62  Function %69
+%61 = OpVariable  %62  Function %63
+%109 = OpVariable  %62  Function %110
+%103 = OpVariable  %62  Function %104
+%97 = OpVariable  %62  Function %98
+%91 = OpVariable  %62  Function %92
+%85 = OpVariable  %62  Function %86
+%79 = OpVariable  %62  Function %80
 %72 = OpVariable  %62  Function %73
-%210 = OpVariable  %206  Function %209
+%66 = OpVariable  %62  Function %67
+%130 = OpVariable  %126  Function %129
 %16 = OpLoad  %5  %14
 %21 = OpAccessChain  %19  %7 %20
 %22 = OpAccessChain  %19  %10 %20
-OpBranch %193
-%193 = OpLabel
-%194 = OpCompositeExtract  %3  %16 0
-%195 = OpBitcast  %3  %24
-%197 = OpAccessChain  %196  %22 %195
-%198 = OpLoad  %3  %197
-OpBranch %199
-%199 = OpLabel
-OpStore %61 %194
-OpBranch %201
-%201 = OpLabel
-OpLoopMerge %202 %204 None
-OpBranch %211
-%211 = OpLabel
-%212 = OpLoad  %205  %210
-%213 = OpIEqual  %207  %208 %212
-%214 = OpAll  %6  %213
-OpSelectionMerge %215 None
-OpBranchConditional %214 %202 %215
-%215 = OpLabel
-%216 = OpCompositeExtract  %3  %212 1
-%217 = OpIEqual  %6  %216 %20
-%218 = OpSelect  %3  %217 %26 %20
-%219 = OpCompositeConstruct  %205  %218 %26
-%220 = OpISub  %205  %212 %219
-OpStore %210 %220
-OpBranch %203
-%203 = OpLabel
-%221 = OpLoad  %3  %61
-%222 = OpULessThan  %6  %221 %198
-OpSelectionMerge %223 None
-OpBranchConditional %222 %223 %224
-%224 = OpLabel
-OpBranch %202
-%223 = OpLabel
-%225 = OpLoad  %3  %61
-%226 = OpIMul  %3  %225 %25
-%227 = OpIAdd  %3  %26 %226
-OpStore %66 %227
+OpBranch %113
+%113 = OpLabel
+%114 = OpCompositeExtract  %3  %16 0
+%115 = OpBitcast  %3  %24
+%117 = OpAccessChain  %116  %22 %115
+%118 = OpLoad  %3  %117
+OpBranch %119
+%119 = OpLabel
+OpStore %61 %114
+OpBranch %121
+%121 = OpLabel
+OpLoopMerge %122 %124 None
+OpBranch %131
+%131 = OpLabel
+%132 = OpLoad  %125  %130
+%133 = OpIEqual  %127  %128 %132
+%134 = OpAll  %6  %133
+OpSelectionMerge %135 None
+OpBranchConditional %134 %122 %135
+%135 = OpLabel
+%136 = OpCompositeExtract  %3  %132 1
+%137 = OpIEqual  %6  %136 %20
+%138 = OpSelect  %3  %137 %26 %20
+%139 = OpCompositeConstruct  %125  %138 %26
+%140 = OpISub  %125  %132 %139
+OpStore %130 %140
+OpBranch %123
+%123 = OpLabel
+%141 = OpLoad  %3  %61
+%142 = OpULessThan  %6  %141 %118
+OpSelectionMerge %143 None
+OpBranchConditional %142 %143 %144
+%144 = OpLabel
+OpBranch %122
+%143 = OpLabel
+%145 = OpLoad  %3  %61
+%146 = OpIMul  %3  %145 %25
+%147 = OpIAdd  %3  %26 %146
+%148 = OpAccessChain  %116  %22 %147
+%149 = OpLoad  %3  %148
+OpStore %64 %149
+%150 = OpLoad  %3  %61
+%151 = OpIMul  %3  %150 %25
+%152 = OpIAdd  %3  %25 %151
+%153 = OpAccessChain  %116  %22 %152
+%154 = OpLoad  %3  %153
+OpStore %66 %154
+%155 = OpLoad  %3  %61
+%156 = OpIMul  %3  %155 %27
+%157 = OpIAdd  %3  %27 %156
+OpStore %68 %157
+%158 = OpLoad  %3  %64
+%159 = OpLoad  %3  %66
+%160 = OpBitwiseAnd  %3  %158 %28
+%161 = OpBitwiseAnd  %3  %159 %28
+%162 = OpBitwiseXor  %3  %160 %29
+%163 = OpBitwiseXor  %3  %161 %29
+%164 = OpExtInst  %3  %1 UMax %162 %163
+%165 = OpExtInst  %3  %1 UMin %162 %163
+%166 = OpISub  %3  %164 %165
+%167 = OpBitwiseAnd  %3  %166 %28
+%168 = OpShiftRightLogical  %3  %158 %30
+%169 = OpShiftRightLogical  %3  %159 %30
+%170 = OpBitwiseAnd  %3  %168 %28
+%171 = OpBitwiseAnd  %3  %169 %28
+%172 = OpBitwiseXor  %3  %170 %29
+%173 = OpBitwiseXor  %3  %171 %29
+%174 = OpExtInst  %3  %1 UMax %172 %173
+%175 = OpExtInst  %3  %1 UMin %172 %173
+%176 = OpISub  %3  %174 %175
+%177 = OpBitwiseAnd  %3  %176 %28
+%178 = OpIAdd  %3  %167 %177
+%179 = OpLoad  %3  %68
+%180 = OpAccessChain  %116  %21 %179
+OpStore %180 %178
+%181 = OpLoad  %3  %64
+%182 = OpLoad  %3  %66
+%183 = OpBitwiseAnd  %3  %181 %31
+%184 = OpBitwiseAnd  %3  %182 %31
+%185 = OpBitwiseXor  %3  %183 %32
+%186 = OpBitwiseXor  %3  %184 %32
+%187 = OpExtInst  %3  %1 UMax %185 %186
+%188 = OpExtInst  %3  %1 UMin %185 %186
+%189 = OpISub  %3  %187 %188
+%190 = OpBitwiseAnd  %3  %189 %31
+%191 = OpShiftRightLogical  %3  %181 %33
+%192 = OpShiftRightLogical  %3  %182 %33
+%193 = OpBitwiseAnd  %3  %191 %31
+%194 = OpBitwiseAnd  %3  %192 %31
+%195 = OpBitwiseXor  %3  %193 %32
+%196 = OpBitwiseXor  %3  %194 %32
+%197 = OpExtInst  %3  %1 UMax %195 %196
+%198 = OpExtInst  %3  %1 UMin %195 %196
+%199 = OpISub  %3  %197 %198
+%200 = OpBitwiseAnd  %3  %199 %31
+%201 = OpIAdd  %3  %190 %200
+%202 = OpShiftRightLogical  %3  %181 %30
+%203 = OpShiftRightLogical  %3  %182 %30
+%204 = OpBitwiseAnd  %3  %202 %31
+%205 = OpBitwiseAnd  %3  %203 %31
+%206 = OpBitwiseXor  %3  %204 %32
+%207 = OpBitwiseXor  %3  %205 %32
+%208 = OpExtInst  %3  %1 UMax %206 %207
+%209 = OpExtInst  %3  %1 UMin %206 %207
+%210 = OpISub  %3  %208 %209
+%211 = OpBitwiseAnd  %3  %210 %31
+%212 = OpIAdd  %3  %201 %211
+%213 = OpShiftRightLogical  %3  %181 %34
+%214 = OpShiftRightLogical  %3  %182 %34
+%215 = OpBitwiseAnd  %3  %213 %31
+%216 = OpBitwiseAnd  %3  %214 %31
+%217 = OpBitwiseXor  %3  %215 %32
+%218 = OpBitwiseXor  %3  %216 %32
+%219 = OpExtInst  %3  %1 UMax %217 %218
+%220 = OpExtInst  %3  %1 UMin %217 %218
+%221 = OpISub  %3  %219 %220
+%222 = OpBitwiseAnd  %3  %221 %31
+%223 = OpIAdd  %3  %212 %222
+%224 = OpLoad  %3  %68
+%225 = OpIAdd  %3  %224 %26
+%226 = OpAccessChain  %116  %21 %225
+OpStore %226 %223
+%227 = OpLoad  %3  %64
 %228 = OpLoad  %3  %66
-OpStore %177 %228
-%229 = OpLoad  %3  %177
-%230 = OpAccessChain  %196  %22 %229
-%231 = OpLoad  %3  %230
-OpStore %179 %231
-%232 = OpLoad  %3  %179
-OpStore %141 %232
-%233 = OpLoad  %3  %141
-OpStore %64 %233
-%234 = OpLoad  %3  %61
-%235 = OpIMul  %3  %234 %25
-%236 = OpIAdd  %3  %25 %235
-OpStore %70 %236
-%237 = OpLoad  %3  %70
-OpStore %181 %237
-%238 = OpLoad  %3  %181
-%239 = OpAccessChain  %196  %22 %238
-%240 = OpLoad  %3  %239
-OpStore %183 %240
-%241 = OpLoad  %3  %183
-OpStore %143 %241
-%242 = OpLoad  %3  %143
-OpStore %68 %242
-%243 = OpLoad  %3  %61
-%244 = OpIMul  %3  %243 %27
-%245 = OpIAdd  %3  %27 %244
-OpStore %72 %245
-%246 = OpLoad  %3  %64
-%247 = OpLoad  %3  %68
-%248 = OpBitwiseAnd  %3  %246 %28
-%249 = OpBitwiseAnd  %3  %247 %28
-%250 = OpBitwiseXor  %3  %248 %29
-%251 = OpBitwiseXor  %3  %249 %29
-%252 = OpExtInst  %3  %1 UMax %250 %251
-%253 = OpExtInst  %3  %1 UMin %250 %251
-%254 = OpISub  %3  %252 %253
-%255 = OpBitwiseAnd  %3  %254 %28
-%256 = OpShiftRightLogical  %3  %246 %30
-%257 = OpShiftRightLogical  %3  %247 %30
-%258 = OpBitwiseAnd  %3  %256 %28
-%259 = OpBitwiseAnd  %3  %257 %28
-%260 = OpBitwiseXor  %3  %258 %29
-%261 = OpBitwiseXor  %3  %259 %29
-%262 = OpExtInst  %3  %1 UMax %260 %261
-%263 = OpExtInst  %3  %1 UMin %260 %261
-%264 = OpISub  %3  %262 %263
-%265 = OpBitwiseAnd  %3  %264 %28
-%266 = OpIAdd  %3  %255 %265
-%267 = OpLoad  %3  %72
-OpStore %74 %267
-%268 = OpLoad  %3  %74
-OpStore %185 %268
-%269 = OpLoad  %3  %185
-%270 = OpAccessChain  %196  %21 %269
-OpStore %270 %266
-%271 = OpLoad  %3  %64
-%272 = OpLoad  %3  %68
-%273 = OpBitwiseAnd  %3  %271 %31
-%274 = OpBitwiseAnd  %3  %272 %31
-%275 = OpBitwiseXor  %3  %273 %32
-%276 = OpBitwiseXor  %3  %274 %32
+%229 = OpBitwiseAnd  %3  %227 %28
+%230 = OpBitwiseAnd  %3  %228 %28
+%231 = OpExtInst  %3  %1 UMax %229 %230
+%232 = OpExtInst  %3  %1 UMin %229 %230
+%233 = OpISub  %3  %231 %232
+%234 = OpBitwiseAnd  %3  %233 %28
+%235 = OpShiftRightLogical  %3  %227 %30
+%236 = OpShiftRightLogical  %3  %228 %30
+%237 = OpBitwiseAnd  %3  %235 %28
+%238 = OpBitwiseAnd  %3  %236 %28
+%239 = OpExtInst  %3  %1 UMax %237 %238
+%240 = OpExtInst  %3  %1 UMin %237 %238
+%241 = OpISub  %3  %239 %240
+%242 = OpBitwiseAnd  %3  %241 %28
+%243 = OpIAdd  %3  %234 %242
+%244 = OpLoad  %3  %68
+%245 = OpIAdd  %3  %244 %25
+%246 = OpAccessChain  %116  %21 %245
+OpStore %246 %243
+%247 = OpLoad  %3  %64
+%248 = OpLoad  %3  %66
+%249 = OpBitwiseAnd  %3  %247 %31
+%250 = OpBitwiseAnd  %3  %248 %31
+%251 = OpExtInst  %3  %1 UMax %249 %250
+%252 = OpExtInst  %3  %1 UMin %249 %250
+%253 = OpISub  %3  %251 %252
+%254 = OpBitwiseAnd  %3  %253 %31
+%255 = OpShiftRightLogical  %3  %247 %33
+%256 = OpShiftRightLogical  %3  %248 %33
+%257 = OpBitwiseAnd  %3  %255 %31
+%258 = OpBitwiseAnd  %3  %256 %31
+%259 = OpExtInst  %3  %1 UMax %257 %258
+%260 = OpExtInst  %3  %1 UMin %257 %258
+%261 = OpISub  %3  %259 %260
+%262 = OpBitwiseAnd  %3  %261 %31
+%263 = OpIAdd  %3  %254 %262
+%264 = OpShiftRightLogical  %3  %247 %30
+%265 = OpShiftRightLogical  %3  %248 %30
+%266 = OpBitwiseAnd  %3  %264 %31
+%267 = OpBitwiseAnd  %3  %265 %31
+%268 = OpExtInst  %3  %1 UMax %266 %267
+%269 = OpExtInst  %3  %1 UMin %266 %267
+%270 = OpISub  %3  %268 %269
+%271 = OpBitwiseAnd  %3  %270 %31
+%272 = OpIAdd  %3  %263 %271
+%273 = OpShiftRightLogical  %3  %247 %34
+%274 = OpShiftRightLogical  %3  %248 %34
+%275 = OpBitwiseAnd  %3  %273 %31
+%276 = OpBitwiseAnd  %3  %274 %31
 %277 = OpExtInst  %3  %1 UMax %275 %276
 %278 = OpExtInst  %3  %1 UMin %275 %276
 %279 = OpISub  %3  %277 %278
 %280 = OpBitwiseAnd  %3  %279 %31
-%281 = OpShiftRightLogical  %3  %271 %33
-%282 = OpShiftRightLogical  %3  %272 %33
-%283 = OpBitwiseAnd  %3  %281 %31
-%284 = OpBitwiseAnd  %3  %282 %31
-%285 = OpBitwiseXor  %3  %283 %32
-%286 = OpBitwiseXor  %3  %284 %32
-%287 = OpExtInst  %3  %1 UMax %285 %286
-%288 = OpExtInst  %3  %1 UMin %285 %286
-%289 = OpISub  %3  %287 %288
-%290 = OpBitwiseAnd  %3  %289 %31
-%291 = OpIAdd  %3  %280 %290
-%292 = OpShiftRightLogical  %3  %271 %30
-%293 = OpShiftRightLogical  %3  %272 %30
-%294 = OpBitwiseAnd  %3  %292 %31
-%295 = OpBitwiseAnd  %3  %293 %31
-%296 = OpBitwiseXor  %3  %294 %32
-%297 = OpBitwiseXor  %3  %295 %32
-%298 = OpExtInst  %3  %1 UMax %296 %297
-%299 = OpExtInst  %3  %1 UMin %296 %297
-%300 = OpISub  %3  %298 %299
-%301 = OpBitwiseAnd  %3  %300 %31
-%302 = OpIAdd  %3  %291 %301
-%303 = OpShiftRightLogical  %3  %271 %34
-%304 = OpShiftRightLogical  %3  %272 %34
-%305 = OpBitwiseAnd  %3  %303 %31
-%306 = OpBitwiseAnd  %3  %304 %31
-%307 = OpBitwiseXor  %3  %305 %32
-%308 = OpBitwiseXor  %3  %306 %32
+%281 = OpIAdd  %3  %272 %280
+%282 = OpLoad  %3  %68
+%283 = OpIAdd  %3  %282 %35
+%284 = OpAccessChain  %116  %21 %283
+OpStore %284 %281
+OpBranch %124
+%124 = OpLabel
+%285 = OpLoad  %3  %61
+%286 = OpIAdd  %3  %285 %36
+OpStore %61 %286
+OpBranch %121
+%122 = OpLabel
+OpBranch %120
+%120 = OpLabel
+%287 = OpIMul  %3  %118 %27
+%288 = OpIAdd  %3  %27 %287
+%289 = OpIMul  %3  %114 %37
+%290 = OpIAdd  %3  %288 %289
+OpStore %70 %26
+OpStore %81 %38
+OpStore %83 %38
+OpStore %81 %39
+OpStore %83 %40
+%291 = OpLoad  %3  %70
+%292 = OpBitcast  %3  %41
+%293 = OpIAdd  %3  %291 %292
+OpStore %70 %293
+%294 = OpLoad  %3  %81
+%295 = OpIMul  %3  %291 %294
+%296 = OpLoad  %3  %83
+%297 = OpBitwiseXor  %3  %295 %296
+OpStore %85 %38
+OpStore %87 %38
+OpStore %85 %42
+OpStore %87 %43
+%298 = OpLoad  %3  %70
+%299 = OpBitcast  %3  %41
+%300 = OpIAdd  %3  %298 %299
+OpStore %70 %300
+%301 = OpLoad  %3  %85
+%302 = OpIMul  %3  %298 %301
+%303 = OpLoad  %3  %87
+%304 = OpBitwiseXor  %3  %302 %303
+%305 = OpBitwiseAnd  %3  %297 %28
+%306 = OpBitwiseAnd  %3  %304 %28
+%307 = OpBitwiseXor  %3  %305 %29
+%308 = OpBitwiseXor  %3  %306 %29
 %309 = OpExtInst  %3  %1 UMax %307 %308
 %310 = OpExtInst  %3  %1 UMin %307 %308
 %311 = OpISub  %3  %309 %310
-%312 = OpBitwiseAnd  %3  %311 %31
-%313 = OpIAdd  %3  %302 %312
-%314 = OpLoad  %3  %72
-%315 = OpIAdd  %3  %314 %26
-OpStore %76 %315
-%316 = OpLoad  %3  %76
-OpStore %187 %316
-%317 = OpLoad  %3  %187
-%318 = OpAccessChain  %196  %21 %317
-OpStore %318 %313
-%319 = OpLoad  %3  %64
-%320 = OpLoad  %3  %68
-%321 = OpBitwiseAnd  %3  %319 %28
-%322 = OpBitwiseAnd  %3  %320 %28
-%323 = OpExtInst  %3  %1 UMax %321 %322
-%324 = OpExtInst  %3  %1 UMin %321 %322
-%325 = OpISub  %3  %323 %324
-%326 = OpBitwiseAnd  %3  %325 %28
-%327 = OpShiftRightLogical  %3  %319 %30
-%328 = OpShiftRightLogical  %3  %320 %30
-%329 = OpBitwiseAnd  %3  %327 %28
-%330 = OpBitwiseAnd  %3  %328 %28
-%331 = OpExtInst  %3  %1 UMax %329 %330
-%332 = OpExtInst  %3  %1 UMin %329 %330
-%333 = OpISub  %3  %331 %332
-%334 = OpBitwiseAnd  %3  %333 %28
-%335 = OpIAdd  %3  %326 %334
-%336 = OpLoad  %3  %72
-%337 = OpIAdd  %3  %336 %25
-OpStore %78 %337
-%338 = OpLoad  %3  %78
-OpStore %189 %338
-%339 = OpLoad  %3  %189
-%340 = OpAccessChain  %196  %21 %339
-OpStore %340 %335
-%341 = OpLoad  %3  %64
-%342 = OpLoad  %3  %68
-%343 = OpBitwiseAnd  %3  %341 %31
-%344 = OpBitwiseAnd  %3  %342 %31
-%345 = OpExtInst  %3  %1 UMax %343 %344
-%346 = OpExtInst  %3  %1 UMin %343 %344
-%347 = OpISub  %3  %345 %346
-%348 = OpBitwiseAnd  %3  %347 %31
-%349 = OpShiftRightLogical  %3  %341 %33
-%350 = OpShiftRightLogical  %3  %342 %33
-%351 = OpBitwiseAnd  %3  %349 %31
-%352 = OpBitwiseAnd  %3  %350 %31
+%312 = OpBitwiseAnd  %3  %311 %28
+%313 = OpShiftRightLogical  %3  %297 %30
+%314 = OpShiftRightLogical  %3  %304 %30
+%315 = OpBitwiseAnd  %3  %313 %28
+%316 = OpBitwiseAnd  %3  %314 %28
+%317 = OpBitwiseXor  %3  %315 %29
+%318 = OpBitwiseXor  %3  %316 %29
+%319 = OpExtInst  %3  %1 UMax %317 %318
+%320 = OpExtInst  %3  %1 UMin %317 %318
+%321 = OpISub  %3  %319 %320
+%322 = OpBitwiseAnd  %3  %321 %28
+%323 = OpIAdd  %3  %312 %322
+%324 = OpAccessChain  %116  %21 %290
+OpStore %324 %323
+OpStore %89 %38
+OpStore %91 %38
+OpStore %89 %39
+OpStore %91 %40
+%325 = OpLoad  %3  %70
+%326 = OpBitcast  %3  %41
+%327 = OpIAdd  %3  %325 %326
+OpStore %70 %327
+%328 = OpLoad  %3  %89
+%329 = OpIMul  %3  %325 %328
+%330 = OpLoad  %3  %91
+%331 = OpBitwiseXor  %3  %329 %330
+OpStore %93 %38
+OpStore %95 %38
+OpStore %93 %42
+OpStore %95 %43
+%332 = OpLoad  %3  %70
+%333 = OpBitcast  %3  %41
+%334 = OpIAdd  %3  %332 %333
+OpStore %70 %334
+%335 = OpLoad  %3  %93
+%336 = OpIMul  %3  %332 %335
+%337 = OpLoad  %3  %95
+%338 = OpBitwiseXor  %3  %336 %337
+%339 = OpBitwiseAnd  %3  %331 %31
+%340 = OpBitwiseAnd  %3  %338 %31
+%341 = OpBitwiseXor  %3  %339 %32
+%342 = OpBitwiseXor  %3  %340 %32
+%343 = OpExtInst  %3  %1 UMax %341 %342
+%344 = OpExtInst  %3  %1 UMin %341 %342
+%345 = OpISub  %3  %343 %344
+%346 = OpBitwiseAnd  %3  %345 %31
+%347 = OpShiftRightLogical  %3  %331 %33
+%348 = OpShiftRightLogical  %3  %338 %33
+%349 = OpBitwiseAnd  %3  %347 %31
+%350 = OpBitwiseAnd  %3  %348 %31
+%351 = OpBitwiseXor  %3  %349 %32
+%352 = OpBitwiseXor  %3  %350 %32
 %353 = OpExtInst  %3  %1 UMax %351 %352
 %354 = OpExtInst  %3  %1 UMin %351 %352
 %355 = OpISub  %3  %353 %354
 %356 = OpBitwiseAnd  %3  %355 %31
-%357 = OpIAdd  %3  %348 %356
-%358 = OpShiftRightLogical  %3  %341 %30
-%359 = OpShiftRightLogical  %3  %342 %30
+%357 = OpIAdd  %3  %346 %356
+%358 = OpShiftRightLogical  %3  %331 %30
+%359 = OpShiftRightLogical  %3  %338 %30
 %360 = OpBitwiseAnd  %3  %358 %31
 %361 = OpBitwiseAnd  %3  %359 %31
-%362 = OpExtInst  %3  %1 UMax %360 %361
-%363 = OpExtInst  %3  %1 UMin %360 %361
-%364 = OpISub  %3  %362 %363
-%365 = OpBitwiseAnd  %3  %364 %31
-%366 = OpIAdd  %3  %357 %365
-%367 = OpShiftRightLogical  %3  %341 %34
-%368 = OpShiftRightLogical  %3  %342 %34
-%369 = OpBitwiseAnd  %3  %367 %31
-%370 = OpBitwiseAnd  %3  %368 %31
-%371 = OpExtInst  %3  %1 UMax %369 %370
-%372 = OpExtInst  %3  %1 UMin %369 %370
-%373 = OpISub  %3  %371 %372
-%374 = OpBitwiseAnd  %3  %373 %31
-%375 = OpIAdd  %3  %366 %374
-%376 = OpLoad  %3  %72
-%377 = OpIAdd  %3  %376 %35
-OpStore %80 %377
-%378 = OpLoad  %3  %80
-OpStore %191 %378
-%379 = OpLoad  %3  %191
-%380 = OpAccessChain  %196  %21 %379
-OpStore %380 %375
-OpBranch %204
-%204 = OpLabel
-%381 = OpLoad  %3  %61
-%382 = OpIAdd  %3  %381 %36
-OpStore %61 %382
-OpBranch %201
-%202 = OpLabel
-OpBranch %200
-%200 = OpLabel
-%383 = OpIMul  %3  %198 %27
-%384 = OpIAdd  %3  %27 %383
-%385 = OpIMul  %3  %194 %37
-%386 = OpIAdd  %3  %384 %385
-OpStore %82 %26
-OpStore %145 %38
-OpStore %147 %38
-OpStore %145 %39
-OpStore %147 %40
-%387 = OpLoad  %3  %82
-%388 = OpBitcast  %3  %41
-%389 = OpIAdd  %3  %387 %388
-OpStore %82 %389
-%390 = OpLoad  %3  %145
-%391 = OpIMul  %3  %387 %390
-%392 = OpLoad  %3  %147
-%393 = OpBitwiseXor  %3  %391 %392
-OpStore %84 %393
-%394 = OpLoad  %3  %84
-OpStore %149 %38
-OpStore %151 %38
-OpStore %149 %42
-OpStore %151 %43
-%395 = OpLoad  %3  %82
-%396 = OpBitcast  %3  %41
-%397 = OpIAdd  %3  %395 %396
-OpStore %82 %397
-%398 = OpLoad  %3  %149
-%399 = OpIMul  %3  %395 %398
-%400 = OpLoad  %3  %151
-%401 = OpBitwiseXor  %3  %399 %400
-OpStore %86 %401
-%402 = OpLoad  %3  %86
-%403 = OpBitwiseAnd  %3  %394 %28
+%362 = OpBitwiseXor  %3  %360 %32
+%363 = OpBitwiseXor  %3  %361 %32
+%364 = OpExtInst  %3  %1 UMax %362 %363
+%365 = OpExtInst  %3  %1 UMin %362 %363
+%366 = OpISub  %3  %364 %365
+%367 = OpBitwiseAnd  %3  %366 %31
+%368 = OpIAdd  %3  %357 %367
+%369 = OpShiftRightLogical  %3  %331 %34
+%370 = OpShiftRightLogical  %3  %338 %34
+%371 = OpBitwiseAnd  %3  %369 %31
+%372 = OpBitwiseAnd  %3  %370 %31
+%373 = OpBitwiseXor  %3  %371 %32
+%374 = OpBitwiseXor  %3  %372 %32
+%375 = OpExtInst  %3  %1 UMax %373 %374
+%376 = OpExtInst  %3  %1 UMin %373 %374
+%377 = OpISub  %3  %375 %376
+%378 = OpBitwiseAnd  %3  %377 %31
+%379 = OpIAdd  %3  %368 %378
+%380 = OpIAdd  %3  %290 %26
+%381 = OpAccessChain  %116  %21 %380
+OpStore %381 %379
+OpStore %97 %38
+OpStore %99 %38
+OpStore %97 %39
+OpStore %99 %40
+%382 = OpLoad  %3  %70
+%383 = OpBitcast  %3  %41
+%384 = OpIAdd  %3  %382 %383
+OpStore %70 %384
+%385 = OpLoad  %3  %97
+%386 = OpIMul  %3  %382 %385
+%387 = OpLoad  %3  %99
+%388 = OpBitwiseXor  %3  %386 %387
+OpStore %101 %38
+OpStore %103 %38
+OpStore %101 %42
+OpStore %103 %43
+%389 = OpLoad  %3  %70
+%390 = OpBitcast  %3  %41
+%391 = OpIAdd  %3  %389 %390
+OpStore %70 %391
+%392 = OpLoad  %3  %101
+%393 = OpIMul  %3  %389 %392
+%394 = OpLoad  %3  %103
+%395 = OpBitwiseXor  %3  %393 %394
+%396 = OpBitwiseAnd  %3  %388 %28
+%397 = OpBitwiseAnd  %3  %395 %28
+%398 = OpExtInst  %3  %1 UMax %396 %397
+%399 = OpExtInst  %3  %1 UMin %396 %397
+%400 = OpISub  %3  %398 %399
+%401 = OpBitwiseAnd  %3  %400 %28
+%402 = OpShiftRightLogical  %3  %388 %30
+%403 = OpShiftRightLogical  %3  %395 %30
 %404 = OpBitwiseAnd  %3  %402 %28
-%405 = OpBitwiseXor  %3  %403 %29
-%406 = OpBitwiseXor  %3  %404 %29
-%407 = OpExtInst  %3  %1 UMax %405 %406
-%408 = OpExtInst  %3  %1 UMin %405 %406
-%409 = OpISub  %3  %407 %408
-%410 = OpBitwiseAnd  %3  %409 %28
-%411 = OpShiftRightLogical  %3  %394 %30
-%412 = OpShiftRightLogical  %3  %402 %30
-%413 = OpBitwiseAnd  %3  %411 %28
-%414 = OpBitwiseAnd  %3  %412 %28
-%415 = OpBitwiseXor  %3  %413 %29
-%416 = OpBitwiseXor  %3  %414 %29
-%417 = OpExtInst  %3  %1 UMax %415 %416
-%418 = OpExtInst  %3  %1 UMin %415 %416
-%419 = OpISub  %3  %417 %418
-%420 = OpBitwiseAnd  %3  %419 %28
-%421 = OpIAdd  %3  %410 %420
-%422 = OpAccessChain  %196  %21 %386
-OpStore %422 %421
-OpStore %153 %38
-OpStore %155 %38
-OpStore %153 %39
-OpStore %155 %40
-%423 = OpLoad  %3  %82
-%424 = OpBitcast  %3  %41
-%425 = OpIAdd  %3  %423 %424
-OpStore %82 %425
-%426 = OpLoad  %3  %153
-%427 = OpIMul  %3  %423 %426
-%428 = OpLoad  %3  %155
-%429 = OpBitwiseXor  %3  %427 %428
-OpStore %90 %429
-%430 = OpLoad  %3  %90
-OpStore %157 %38
-OpStore %159 %38
-OpStore %157 %42
-OpStore %159 %43
-%431 = OpLoad  %3  %82
-%432 = OpBitcast  %3  %41
-%433 = OpIAdd  %3  %431 %432
-OpStore %82 %433
-%434 = OpLoad  %3  %157
-%435 = OpIMul  %3  %431 %434
-%436 = OpLoad  %3  %159
-%437 = OpBitwiseXor  %3  %435 %436
-OpStore %92 %437
-%438 = OpLoad  %3  %92
-%439 = OpBitwiseAnd  %3  %430 %31
-%440 = OpBitwiseAnd  %3  %438 %31
-%441 = OpBitwiseXor  %3  %439 %32
-%442 = OpBitwiseXor  %3  %440 %32
-%443 = OpExtInst  %3  %1 UMax %441 %442
-%444 = OpExtInst  %3  %1 UMin %441 %442
-%445 = OpISub  %3  %443 %444
-%446 = OpBitwiseAnd  %3  %445 %31
-%447 = OpShiftRightLogical  %3  %430 %33
-%448 = OpShiftRightLogical  %3  %438 %33
-%449 = OpBitwiseAnd  %3  %447 %31
-%450 = OpBitwiseAnd  %3  %448 %31
-%451 = OpBitwiseXor  %3  %449 %32
-%452 = OpBitwiseXor  %3  %450 %32
-%453 = OpExtInst  %3  %1 UMax %451 %452
-%454 = OpExtInst  %3  %1 UMin %451 %452
-%455 = OpISub  %3  %453 %454
-%456 = OpBitwiseAnd  %3  %455 %31
-%457 = OpIAdd  %3  %446 %456
-%458 = OpShiftRightLogical  %3  %430 %30
-%459 = OpShiftRightLogical  %3  %438 %30
-%460 = OpBitwiseAnd  %3  %458 %31
-%461 = OpBitwiseAnd  %3  %459 %31
-%462 = OpBitwiseXor  %3  %460 %32
-%463 = OpBitwiseXor  %3  %461 %32
-%464 = OpExtInst  %3  %1 UMax %462 %463
-%465 = OpExtInst  %3  %1 UMin %462 %463
-%466 = OpISub  %3  %464 %465
-%467 = OpBitwiseAnd  %3  %466 %31
-%468 = OpIAdd  %3  %457 %467
-%469 = OpShiftRightLogical  %3  %430 %34
-%470 = OpShiftRightLogical  %3  %438 %34
-%471 = OpBitwiseAnd  %3  %469 %31
-%472 = OpBitwiseAnd  %3  %470 %31
-%473 = OpBitwiseXor  %3  %471 %32
-%474 = OpBitwiseXor  %3  %472 %32
-%475 = OpExtInst  %3  %1 UMax %473 %474
-%476 = OpExtInst  %3  %1 UMin %473 %474
-%477 = OpISub  %3  %475 %476
-%478 = OpBitwiseAnd  %3  %477 %31
-%479 = OpIAdd  %3  %468 %478
-%480 = OpIAdd  %3  %386 %26
-OpStore %88 %480
-%481 = OpLoad  %3  %88
-%482 = OpAccessChain  %196  %21 %481
-OpStore %482 %479
-OpStore %161 %38
-OpStore %163 %38
-OpStore %161 %39
-OpStore %163 %40
-%483 = OpLoad  %3  %82
-%484 = OpBitcast  %3  %41
-%485 = OpIAdd  %3  %483 %484
-OpStore %82 %485
-%486 = OpLoad  %3  %161
-%487 = OpIMul  %3  %483 %486
-%488 = OpLoad  %3  %163
-%489 = OpBitwiseXor  %3  %487 %488
-OpStore %96 %489
-%490 = OpLoad  %3  %96
-OpStore %165 %38
-OpStore %167 %38
-OpStore %165 %42
-OpStore %167 %43
-%491 = OpLoad  %3  %82
-%492 = OpBitcast  %3  %41
-%493 = OpIAdd  %3  %491 %492
-OpStore %82 %493
-%494 = OpLoad  %3  %165
-%495 = OpIMul  %3  %491 %494
-%496 = OpLoad  %3  %167
-%497 = OpBitwiseXor  %3  %495 %496
-OpStore %98 %497
-%498 = OpLoad  %3  %98
-%499 = OpBitwiseAnd  %3  %490 %28
-%500 = OpBitwiseAnd  %3  %498 %28
-%501 = OpExtInst  %3  %1 UMax %499 %500
-%502 = OpExtInst  %3  %1 UMin %499 %500
-%503 = OpISub  %3  %501 %502
-%504 = OpBitwiseAnd  %3  %503 %28
-%505 = OpShiftRightLogical  %3  %490 %30
-%506 = OpShiftRightLogical  %3  %498 %30
-%507 = OpBitwiseAnd  %3  %505 %28
-%508 = OpBitwiseAnd  %3  %506 %28
-%509 = OpExtInst  %3  %1 UMax %507 %508
-%510 = OpExtInst  %3  %1 UMin %507 %508
-%511 = OpISub  %3  %509 %510
-%512 = OpBitwiseAnd  %3  %511 %28
-%513 = OpIAdd  %3  %504 %512
-%514 = OpIAdd  %3  %386 %25
-OpStore %94 %514
-%515 = OpLoad  %3  %94
-%516 = OpAccessChain  %196  %21 %515
-OpStore %516 %513
-OpStore %169 %38
-OpStore %171 %38
-OpStore %169 %39
-OpStore %171 %40
-%517 = OpLoad  %3  %82
-%518 = OpBitcast  %3  %41
-%519 = OpIAdd  %3  %517 %518
-OpStore %82 %519
-%520 = OpLoad  %3  %169
-%521 = OpIMul  %3  %517 %520
-%522 = OpLoad  %3  %171
-%523 = OpBitwiseXor  %3  %521 %522
-OpStore %102 %523
-%524 = OpLoad  %3  %102
-OpStore %173 %38
-OpStore %175 %38
-OpStore %173 %42
-OpStore %175 %43
-%525 = OpLoad  %3  %82
-%526 = OpBitcast  %3  %41
-%527 = OpIAdd  %3  %525 %526
-OpStore %82 %527
-%528 = OpLoad  %3  %173
-%529 = OpIMul  %3  %525 %528
-%530 = OpLoad  %3  %175
-%531 = OpBitwiseXor  %3  %529 %530
-OpStore %104 %531
-%532 = OpLoad  %3  %104
-%533 = OpBitwiseAnd  %3  %524 %31
-%534 = OpBitwiseAnd  %3  %532 %31
-%535 = OpExtInst  %3  %1 UMax %533 %534
-%536 = OpExtInst  %3  %1 UMin %533 %534
-%537 = OpISub  %3  %535 %536
-%538 = OpBitwiseAnd  %3  %537 %31
-%539 = OpShiftRightLogical  %3  %524 %33
-%540 = OpShiftRightLogical  %3  %532 %33
-%541 = OpBitwiseAnd  %3  %539 %31
-%542 = OpBitwiseAnd  %3  %540 %31
-%543 = OpExtInst  %3  %1 UMax %541 %542
-%544 = OpExtInst  %3  %1 UMin %541 %542
-%545 = OpISub  %3  %543 %544
-%546 = OpBitwiseAnd  %3  %545 %31
-%547 = OpIAdd  %3  %538 %546
-%548 = OpShiftRightLogical  %3  %524 %30
-%549 = OpShiftRightLogical  %3  %532 %30
-%550 = OpBitwiseAnd  %3  %548 %31
-%551 = OpBitwiseAnd  %3  %549 %31
-%552 = OpExtInst  %3  %1 UMax %550 %551
-%553 = OpExtInst  %3  %1 UMin %550 %551
-%554 = OpISub  %3  %552 %553
-%555 = OpBitwiseAnd  %3  %554 %31
-%556 = OpIAdd  %3  %547 %555
-%557 = OpShiftRightLogical  %3  %524 %34
-%558 = OpShiftRightLogical  %3  %532 %34
-%559 = OpBitwiseAnd  %3  %557 %31
-%560 = OpBitwiseAnd  %3  %558 %31
-%561 = OpExtInst  %3  %1 UMax %559 %560
-%562 = OpExtInst  %3  %1 UMin %559 %560
-%563 = OpISub  %3  %561 %562
-%564 = OpBitwiseAnd  %3  %563 %31
-%565 = OpIAdd  %3  %556 %564
-%566 = OpIAdd  %3  %386 %35
-OpStore %100 %566
-%567 = OpLoad  %3  %100
-%568 = OpAccessChain  %196  %21 %567
-OpStore %568 %565
-%569 = OpLoad  %3  %82
-%570 = OpBitcast  %3  %41
-%571 = OpIAdd  %3  %569 %570
-OpStore %82 %571
-%572 = OpBitwiseAnd  %3  %569 %28
-%573 = OpBitwiseAnd  %3  %20 %28
-%574 = OpBitwiseXor  %3  %572 %29
-%575 = OpBitwiseXor  %3  %573 %29
-%576 = OpExtInst  %3  %1 UMax %574 %575
-%577 = OpExtInst  %3  %1 UMin %574 %575
-%578 = OpISub  %3  %576 %577
-%579 = OpBitwiseAnd  %3  %578 %28
-%580 = OpShiftRightLogical  %3  %569 %30
-%581 = OpShiftRightLogical  %3  %20 %30
-%582 = OpBitwiseAnd  %3  %580 %28
-%583 = OpBitwiseAnd  %3  %581 %28
-%584 = OpBitwiseXor  %3  %582 %29
-%585 = OpBitwiseXor  %3  %583 %29
-%586 = OpExtInst  %3  %1 UMax %584 %585
-%587 = OpExtInst  %3  %1 UMin %584 %585
-%588 = OpISub  %3  %586 %587
-%589 = OpBitwiseAnd  %3  %588 %28
-%590 = OpIAdd  %3  %579 %589
-%591 = OpBitwiseAnd  %3  %590 %28
-%592 = OpBitwiseAnd  %3  %20 %28
-%593 = OpBitwiseXor  %3  %591 %29
-%594 = OpBitwiseXor  %3  %592 %29
-%595 = OpExtInst  %3  %1 UMax %593 %594
-%596 = OpExtInst  %3  %1 UMin %593 %594
-%597 = OpISub  %3  %595 %596
-%598 = OpBitwiseAnd  %3  %597 %28
-%599 = OpShiftRightLogical  %3  %590 %30
-%600 = OpShiftRightLogical  %3  %20 %30
-%601 = OpBitwiseAnd  %3  %599 %28
-%602 = OpBitwiseAnd  %3  %600 %28
-%603 = OpBitwiseXor  %3  %601 %29
-%604 = OpBitwiseXor  %3  %602 %29
-%605 = OpExtInst  %3  %1 UMax %603 %604
-%606 = OpExtInst  %3  %1 UMin %603 %604
-%607 = OpISub  %3  %605 %606
-%608 = OpBitwiseAnd  %3  %607 %28
-%609 = OpIAdd  %3  %598 %608
-%610 = OpIAdd  %3  %386 %27
-OpStore %106 %610
-%611 = OpLoad  %3  %106
-%612 = OpAccessChain  %196  %21 %611
-OpStore %612 %609
-%613 = OpBitwiseAnd  %3  %194 %26
-%614 = OpIEqual  %6  %613 %20
-OpSelectionMerge %615 None
-OpBranchConditional %614 %616 %617
-%616 = OpLabel
-%618 = OpLoad  %3  %82
-%619 = OpBitcast  %3  %41
-%620 = OpIAdd  %3  %618 %619
-OpStore %82 %620
-%621 = OpLoad  %3  %82
+%405 = OpBitwiseAnd  %3  %403 %28
+%406 = OpExtInst  %3  %1 UMax %404 %405
+%407 = OpExtInst  %3  %1 UMin %404 %405
+%408 = OpISub  %3  %406 %407
+%409 = OpBitwiseAnd  %3  %408 %28
+%410 = OpIAdd  %3  %401 %409
+%411 = OpIAdd  %3  %290 %25
+%412 = OpAccessChain  %116  %21 %411
+OpStore %412 %410
+OpStore %105 %38
+OpStore %107 %38
+OpStore %105 %39
+OpStore %107 %40
+%413 = OpLoad  %3  %70
+%414 = OpBitcast  %3  %41
+%415 = OpIAdd  %3  %413 %414
+OpStore %70 %415
+%416 = OpLoad  %3  %105
+%417 = OpIMul  %3  %413 %416
+%418 = OpLoad  %3  %107
+%419 = OpBitwiseXor  %3  %417 %418
+OpStore %109 %38
+OpStore %111 %38
+OpStore %109 %42
+OpStore %111 %43
+%420 = OpLoad  %3  %70
+%421 = OpBitcast  %3  %41
+%422 = OpIAdd  %3  %420 %421
+OpStore %70 %422
+%423 = OpLoad  %3  %109
+%424 = OpIMul  %3  %420 %423
+%425 = OpLoad  %3  %111
+%426 = OpBitwiseXor  %3  %424 %425
+%427 = OpBitwiseAnd  %3  %419 %31
+%428 = OpBitwiseAnd  %3  %426 %31
+%429 = OpExtInst  %3  %1 UMax %427 %428
+%430 = OpExtInst  %3  %1 UMin %427 %428
+%431 = OpISub  %3  %429 %430
+%432 = OpBitwiseAnd  %3  %431 %31
+%433 = OpShiftRightLogical  %3  %419 %33
+%434 = OpShiftRightLogical  %3  %426 %33
+%435 = OpBitwiseAnd  %3  %433 %31
+%436 = OpBitwiseAnd  %3  %434 %31
+%437 = OpExtInst  %3  %1 UMax %435 %436
+%438 = OpExtInst  %3  %1 UMin %435 %436
+%439 = OpISub  %3  %437 %438
+%440 = OpBitwiseAnd  %3  %439 %31
+%441 = OpIAdd  %3  %432 %440
+%442 = OpShiftRightLogical  %3  %419 %30
+%443 = OpShiftRightLogical  %3  %426 %30
+%444 = OpBitwiseAnd  %3  %442 %31
+%445 = OpBitwiseAnd  %3  %443 %31
+%446 = OpExtInst  %3  %1 UMax %444 %445
+%447 = OpExtInst  %3  %1 UMin %444 %445
+%448 = OpISub  %3  %446 %447
+%449 = OpBitwiseAnd  %3  %448 %31
+%450 = OpIAdd  %3  %441 %449
+%451 = OpShiftRightLogical  %3  %419 %34
+%452 = OpShiftRightLogical  %3  %426 %34
+%453 = OpBitwiseAnd  %3  %451 %31
+%454 = OpBitwiseAnd  %3  %452 %31
+%455 = OpExtInst  %3  %1 UMax %453 %454
+%456 = OpExtInst  %3  %1 UMin %453 %454
+%457 = OpISub  %3  %455 %456
+%458 = OpBitwiseAnd  %3  %457 %31
+%459 = OpIAdd  %3  %450 %458
+%460 = OpIAdd  %3  %290 %35
+%461 = OpAccessChain  %116  %21 %460
+OpStore %461 %459
+%462 = OpLoad  %3  %70
+%463 = OpBitcast  %3  %41
+%464 = OpIAdd  %3  %462 %463
+OpStore %70 %464
+%465 = OpBitwiseAnd  %3  %462 %28
+%466 = OpBitwiseAnd  %3  %20 %28
+%467 = OpBitwiseXor  %3  %465 %29
+%468 = OpBitwiseXor  %3  %466 %29
+%469 = OpExtInst  %3  %1 UMax %467 %468
+%470 = OpExtInst  %3  %1 UMin %467 %468
+%471 = OpISub  %3  %469 %470
+%472 = OpBitwiseAnd  %3  %471 %28
+%473 = OpShiftRightLogical  %3  %462 %30
+%474 = OpShiftRightLogical  %3  %20 %30
+%475 = OpBitwiseAnd  %3  %473 %28
+%476 = OpBitwiseAnd  %3  %474 %28
+%477 = OpBitwiseXor  %3  %475 %29
+%478 = OpBitwiseXor  %3  %476 %29
+%479 = OpExtInst  %3  %1 UMax %477 %478
+%480 = OpExtInst  %3  %1 UMin %477 %478
+%481 = OpISub  %3  %479 %480
+%482 = OpBitwiseAnd  %3  %481 %28
+%483 = OpIAdd  %3  %472 %482
+%484 = OpBitwiseAnd  %3  %483 %28
+%485 = OpBitwiseAnd  %3  %20 %28
+%486 = OpBitwiseXor  %3  %484 %29
+%487 = OpBitwiseXor  %3  %485 %29
+%488 = OpExtInst  %3  %1 UMax %486 %487
+%489 = OpExtInst  %3  %1 UMin %486 %487
+%490 = OpISub  %3  %488 %489
+%491 = OpBitwiseAnd  %3  %490 %28
+%492 = OpShiftRightLogical  %3  %483 %30
+%493 = OpShiftRightLogical  %3  %20 %30
+%494 = OpBitwiseAnd  %3  %492 %28
+%495 = OpBitwiseAnd  %3  %493 %28
+%496 = OpBitwiseXor  %3  %494 %29
+%497 = OpBitwiseXor  %3  %495 %29
+%498 = OpExtInst  %3  %1 UMax %496 %497
+%499 = OpExtInst  %3  %1 UMin %496 %497
+%500 = OpISub  %3  %498 %499
+%501 = OpBitwiseAnd  %3  %500 %28
+%502 = OpIAdd  %3  %491 %501
+%503 = OpIAdd  %3  %290 %27
+%504 = OpAccessChain  %116  %21 %503
+OpStore %504 %502
+%505 = OpBitwiseAnd  %3  %114 %26
+%506 = OpIEqual  %6  %505 %20
+OpSelectionMerge %507 None
+OpBranchConditional %506 %508 %509
+%508 = OpLabel
+%510 = OpLoad  %3  %70
+%511 = OpBitcast  %3  %41
+%512 = OpIAdd  %3  %510 %511
+OpStore %70 %512
+%513 = OpLoad  %3  %70
+%514 = OpBitcast  %3  %41
+%515 = OpIAdd  %3  %513 %514
+OpStore %70 %515
+%516 = OpBitwiseAnd  %3  %510 %28
+%517 = OpBitwiseAnd  %3  %513 %28
+%518 = OpBitwiseXor  %3  %516 %29
+%519 = OpBitwiseXor  %3  %517 %29
+%520 = OpExtInst  %3  %1 UMax %518 %519
+%521 = OpExtInst  %3  %1 UMin %518 %519
+%522 = OpISub  %3  %520 %521
+%523 = OpBitwiseAnd  %3  %522 %28
+%524 = OpShiftRightLogical  %3  %510 %30
+%525 = OpShiftRightLogical  %3  %513 %30
+%526 = OpBitwiseAnd  %3  %524 %28
+%527 = OpBitwiseAnd  %3  %525 %28
+%528 = OpBitwiseXor  %3  %526 %29
+%529 = OpBitwiseXor  %3  %527 %29
+%530 = OpExtInst  %3  %1 UMax %528 %529
+%531 = OpExtInst  %3  %1 UMin %528 %529
+%532 = OpISub  %3  %530 %531
+%533 = OpBitwiseAnd  %3  %532 %28
+%534 = OpIAdd  %3  %523 %533
+OpStore %72 %534
+OpBranch %507
+%509 = OpLabel
+OpStore %72 %20
+OpBranch %507
+%507 = OpLabel
+%535 = OpLoad  %3  %70
+%536 = OpIAdd  %3  %290 %44
+%537 = OpAccessChain  %116  %21 %536
+OpStore %537 %535
+OpStore %74 %45
+OpSelectionMerge %538 None
+OpBranchConditional %45 %539 %538
+%539 = OpLabel
+%540 = OpLoad  %3  %70
+%541 = OpBitcast  %3  %41
+%542 = OpIAdd  %3  %540 %541
+OpStore %70 %542
+%543 = OpLoad  %3  %70
+%544 = OpBitcast  %3  %41
+%545 = OpIAdd  %3  %543 %544
+OpStore %70 %545
+%546 = OpBitwiseAnd  %3  %540 %31
+%547 = OpBitwiseAnd  %3  %543 %31
+%548 = OpBitwiseXor  %3  %546 %32
+%549 = OpBitwiseXor  %3  %547 %32
+%550 = OpExtInst  %3  %1 UMax %548 %549
+%551 = OpExtInst  %3  %1 UMin %548 %549
+%552 = OpISub  %3  %550 %551
+%553 = OpBitwiseAnd  %3  %552 %31
+%554 = OpShiftRightLogical  %3  %540 %33
+%555 = OpShiftRightLogical  %3  %543 %33
+%556 = OpBitwiseAnd  %3  %554 %31
+%557 = OpBitwiseAnd  %3  %555 %31
+%558 = OpBitwiseXor  %3  %556 %32
+%559 = OpBitwiseXor  %3  %557 %32
+%560 = OpExtInst  %3  %1 UMax %558 %559
+%561 = OpExtInst  %3  %1 UMin %558 %559
+%562 = OpISub  %3  %560 %561
+%563 = OpBitwiseAnd  %3  %562 %31
+%564 = OpIAdd  %3  %553 %563
+%565 = OpShiftRightLogical  %3  %540 %30
+%566 = OpShiftRightLogical  %3  %543 %30
+%567 = OpBitwiseAnd  %3  %565 %31
+%568 = OpBitwiseAnd  %3  %566 %31
+%569 = OpBitwiseXor  %3  %567 %32
+%570 = OpBitwiseXor  %3  %568 %32
+%571 = OpExtInst  %3  %1 UMax %569 %570
+%572 = OpExtInst  %3  %1 UMin %569 %570
+%573 = OpISub  %3  %571 %572
+%574 = OpBitwiseAnd  %3  %573 %31
+%575 = OpIAdd  %3  %564 %574
+%576 = OpShiftRightLogical  %3  %540 %34
+%577 = OpShiftRightLogical  %3  %543 %34
+%578 = OpBitwiseAnd  %3  %576 %31
+%579 = OpBitwiseAnd  %3  %577 %31
+%580 = OpBitwiseXor  %3  %578 %32
+%581 = OpBitwiseXor  %3  %579 %32
+%582 = OpExtInst  %3  %1 UMax %580 %581
+%583 = OpExtInst  %3  %1 UMin %580 %581
+%584 = OpISub  %3  %582 %583
+%585 = OpBitwiseAnd  %3  %584 %31
+%586 = OpIAdd  %3  %575 %585
+%587 = OpINotEqual  %6  %586 %20
+OpStore %74 %587
+OpBranch %538
+%538 = OpLabel
+OpStore %77 %46
+OpSelectionMerge %588 None
+OpBranchConditional %46 %588 %589
+%589 = OpLabel
+%590 = OpLoad  %3  %70
+%591 = OpBitcast  %3  %41
+%592 = OpIAdd  %3  %590 %591
+OpStore %70 %592
+%593 = OpLoad  %3  %70
+%594 = OpBitcast  %3  %41
+%595 = OpIAdd  %3  %593 %594
+OpStore %70 %595
+%596 = OpBitwiseAnd  %3  %590 %28
+%597 = OpBitwiseAnd  %3  %593 %28
+%598 = OpExtInst  %3  %1 UMax %596 %597
+%599 = OpExtInst  %3  %1 UMin %596 %597
+%600 = OpISub  %3  %598 %599
+%601 = OpBitwiseAnd  %3  %600 %28
+%602 = OpShiftRightLogical  %3  %590 %30
+%603 = OpShiftRightLogical  %3  %593 %30
+%604 = OpBitwiseAnd  %3  %602 %28
+%605 = OpBitwiseAnd  %3  %603 %28
+%606 = OpExtInst  %3  %1 UMax %604 %605
+%607 = OpExtInst  %3  %1 UMin %604 %605
+%608 = OpISub  %3  %606 %607
+%609 = OpBitwiseAnd  %3  %608 %28
+%610 = OpIAdd  %3  %601 %609
+%611 = OpINotEqual  %6  %610 %20
+OpStore %77 %611
+OpBranch %588
+%588 = OpLabel
+%612 = OpLoad  %3  %70
+%613 = OpBitcast  %3  %41
+%614 = OpIAdd  %3  %612 %613
+OpStore %70 %614
+%615 = OpLoad  %3  %70
+%616 = OpBitcast  %3  %41
+%617 = OpIAdd  %3  %615 %616
+OpStore %70 %617
+%618 = OpLoad  %3  %70
+%619 = OpIAdd  %3  %290 %47
+%620 = OpAccessChain  %116  %21 %619
+OpStore %620 %618
+OpStore %79 %26
+%621 = OpLoad  %3  %79
 %622 = OpBitcast  %3  %41
 %623 = OpIAdd  %3  %621 %622
-OpStore %82 %623
-%624 = OpBitwiseAnd  %3  %618 %28
-%625 = OpBitwiseAnd  %3  %621 %28
-%626 = OpBitwiseXor  %3  %624 %29
-%627 = OpBitwiseXor  %3  %625 %29
-%628 = OpExtInst  %3  %1 UMax %626 %627
-%629 = OpExtInst  %3  %1 UMin %626 %627
-%630 = OpISub  %3  %628 %629
-%631 = OpBitwiseAnd  %3  %630 %28
-%632 = OpShiftRightLogical  %3  %618 %30
-%633 = OpShiftRightLogical  %3  %621 %30
-%634 = OpBitwiseAnd  %3  %632 %28
-%635 = OpBitwiseAnd  %3  %633 %28
-%636 = OpBitwiseXor  %3  %634 %29
-%637 = OpBitwiseXor  %3  %635 %29
-%638 = OpExtInst  %3  %1 UMax %636 %637
-%639 = OpExtInst  %3  %1 UMin %636 %637
-%640 = OpISub  %3  %638 %639
-%641 = OpBitwiseAnd  %3  %640 %28
-%642 = OpIAdd  %3  %631 %641
-OpStore %108 %642
-OpBranch %615
-%617 = OpLabel
-OpStore %108 %20
-OpBranch %615
-%615 = OpLabel
-%643 = OpLoad  %3  %82
-%644 = OpIAdd  %3  %386 %44
-OpStore %110 %644
-%645 = OpLoad  %3  %110
-%646 = OpAccessChain  %196  %21 %645
-OpStore %646 %643
-OpStore %112 %45
-OpSelectionMerge %647 None
-OpBranchConditional %45 %648 %647
-%648 = OpLabel
-%649 = OpLoad  %3  %82
-%650 = OpBitcast  %3  %41
-%651 = OpIAdd  %3  %649 %650
-OpStore %82 %651
-%652 = OpLoad  %3  %82
-%653 = OpBitcast  %3  %41
-%654 = OpIAdd  %3  %652 %653
-OpStore %82 %654
-%655 = OpBitwiseAnd  %3  %649 %31
-%656 = OpBitwiseAnd  %3  %652 %31
-%657 = OpBitwiseXor  %3  %655 %32
-%658 = OpBitwiseXor  %3  %656 %32
+OpStore %79 %623
+%624 = OpAccessChain  %116  %22 %621
+%625 = OpLoad  %3  %624
+%626 = OpLoad  %3  %79
+%627 = OpBitcast  %3  %41
+%628 = OpIAdd  %3  %626 %627
+OpStore %79 %628
+%629 = OpAccessChain  %116  %22 %626
+%630 = OpLoad  %3  %629
+%631 = OpBitwiseAnd  %3  %625 %31
+%632 = OpBitwiseAnd  %3  %630 %31
+%633 = OpExtInst  %3  %1 UMax %631 %632
+%634 = OpExtInst  %3  %1 UMin %631 %632
+%635 = OpISub  %3  %633 %634
+%636 = OpBitwiseAnd  %3  %635 %31
+%637 = OpShiftRightLogical  %3  %625 %33
+%638 = OpShiftRightLogical  %3  %630 %33
+%639 = OpBitwiseAnd  %3  %637 %31
+%640 = OpBitwiseAnd  %3  %638 %31
+%641 = OpExtInst  %3  %1 UMax %639 %640
+%642 = OpExtInst  %3  %1 UMin %639 %640
+%643 = OpISub  %3  %641 %642
+%644 = OpBitwiseAnd  %3  %643 %31
+%645 = OpIAdd  %3  %636 %644
+%646 = OpShiftRightLogical  %3  %625 %30
+%647 = OpShiftRightLogical  %3  %630 %30
+%648 = OpBitwiseAnd  %3  %646 %31
+%649 = OpBitwiseAnd  %3  %647 %31
+%650 = OpExtInst  %3  %1 UMax %648 %649
+%651 = OpExtInst  %3  %1 UMin %648 %649
+%652 = OpISub  %3  %650 %651
+%653 = OpBitwiseAnd  %3  %652 %31
+%654 = OpIAdd  %3  %645 %653
+%655 = OpShiftRightLogical  %3  %625 %34
+%656 = OpShiftRightLogical  %3  %630 %34
+%657 = OpBitwiseAnd  %3  %655 %31
+%658 = OpBitwiseAnd  %3  %656 %31
 %659 = OpExtInst  %3  %1 UMax %657 %658
 %660 = OpExtInst  %3  %1 UMin %657 %658
 %661 = OpISub  %3  %659 %660
 %662 = OpBitwiseAnd  %3  %661 %31
-%663 = OpShiftRightLogical  %3  %649 %33
-%664 = OpShiftRightLogical  %3  %652 %33
-%665 = OpBitwiseAnd  %3  %663 %31
-%666 = OpBitwiseAnd  %3  %664 %31
-%667 = OpBitwiseXor  %3  %665 %32
-%668 = OpBitwiseXor  %3  %666 %32
-%669 = OpExtInst  %3  %1 UMax %667 %668
-%670 = OpExtInst  %3  %1 UMin %667 %668
-%671 = OpISub  %3  %669 %670
-%672 = OpBitwiseAnd  %3  %671 %31
-%673 = OpIAdd  %3  %662 %672
-%674 = OpShiftRightLogical  %3  %649 %30
-%675 = OpShiftRightLogical  %3  %652 %30
-%676 = OpBitwiseAnd  %3  %674 %31
-%677 = OpBitwiseAnd  %3  %675 %31
-%678 = OpBitwiseXor  %3  %676 %32
-%679 = OpBitwiseXor  %3  %677 %32
-%680 = OpExtInst  %3  %1 UMax %678 %679
-%681 = OpExtInst  %3  %1 UMin %678 %679
-%682 = OpISub  %3  %680 %681
-%683 = OpBitwiseAnd  %3  %682 %31
-%684 = OpIAdd  %3  %673 %683
-%685 = OpShiftRightLogical  %3  %649 %34
-%686 = OpShiftRightLogical  %3  %652 %34
-%687 = OpBitwiseAnd  %3  %685 %31
-%688 = OpBitwiseAnd  %3  %686 %31
-%689 = OpBitwiseXor  %3  %687 %32
-%690 = OpBitwiseXor  %3  %688 %32
-%691 = OpExtInst  %3  %1 UMax %689 %690
-%692 = OpExtInst  %3  %1 UMin %689 %690
-%693 = OpISub  %3  %691 %692
-%694 = OpBitwiseAnd  %3  %693 %31
-%695 = OpIAdd  %3  %684 %694
-%696 = OpINotEqual  %6  %695 %20
-OpStore %112 %696
-OpBranch %647
-%647 = OpLabel
-OpStore %115 %46
-OpSelectionMerge %697 None
-OpBranchConditional %46 %697 %698
-%698 = OpLabel
-%699 = OpLoad  %3  %82
-%700 = OpBitcast  %3  %41
-%701 = OpIAdd  %3  %699 %700
-OpStore %82 %701
-%702 = OpLoad  %3  %82
-%703 = OpBitcast  %3  %41
-%704 = OpIAdd  %3  %702 %703
-OpStore %82 %704
-%705 = OpBitwiseAnd  %3  %699 %28
-%706 = OpBitwiseAnd  %3  %702 %28
-%707 = OpExtInst  %3  %1 UMax %705 %706
-%708 = OpExtInst  %3  %1 UMin %705 %706
-%709 = OpISub  %3  %707 %708
-%710 = OpBitwiseAnd  %3  %709 %28
-%711 = OpShiftRightLogical  %3  %699 %30
-%712 = OpShiftRightLogical  %3  %702 %30
-%713 = OpBitwiseAnd  %3  %711 %28
-%714 = OpBitwiseAnd  %3  %712 %28
+%663 = OpIAdd  %3  %654 %662
+%664 = OpIAdd  %3  %290 %48
+%665 = OpAccessChain  %116  %21 %664
+OpStore %665 %663
+%666 = OpLoad  %3  %79
+%667 = OpIAdd  %3  %290 %33
+%668 = OpAccessChain  %116  %21 %667
+OpStore %668 %666
+%669 = OpBitwiseAnd  %3  %49 %28
+%670 = OpBitwiseAnd  %3  %50 %28
+%671 = OpBitwiseXor  %3  %669 %29
+%672 = OpBitwiseXor  %3  %670 %29
+%673 = OpExtInst  %3  %1 UMax %671 %672
+%674 = OpExtInst  %3  %1 UMin %671 %672
+%675 = OpISub  %3  %673 %674
+%676 = OpBitwiseAnd  %3  %675 %28
+%677 = OpShiftRightLogical  %3  %49 %30
+%678 = OpShiftRightLogical  %3  %50 %30
+%679 = OpBitwiseAnd  %3  %677 %28
+%680 = OpBitwiseAnd  %3  %678 %28
+%681 = OpBitwiseXor  %3  %679 %29
+%682 = OpBitwiseXor  %3  %680 %29
+%683 = OpExtInst  %3  %1 UMax %681 %682
+%684 = OpExtInst  %3  %1 UMin %681 %682
+%685 = OpISub  %3  %683 %684
+%686 = OpBitwiseAnd  %3  %685 %28
+%687 = OpIAdd  %3  %676 %686
+%688 = OpIAdd  %3  %290 %51
+%689 = OpAccessChain  %116  %21 %688
+OpStore %689 %687
+%690 = OpBitwiseAnd  %3  %52 %31
+%691 = OpBitwiseAnd  %3  %53 %31
+%692 = OpBitwiseXor  %3  %690 %32
+%693 = OpBitwiseXor  %3  %691 %32
+%694 = OpExtInst  %3  %1 UMax %692 %693
+%695 = OpExtInst  %3  %1 UMin %692 %693
+%696 = OpISub  %3  %694 %695
+%697 = OpBitwiseAnd  %3  %696 %31
+%698 = OpShiftRightLogical  %3  %52 %33
+%699 = OpShiftRightLogical  %3  %53 %33
+%700 = OpBitwiseAnd  %3  %698 %31
+%701 = OpBitwiseAnd  %3  %699 %31
+%702 = OpBitwiseXor  %3  %700 %32
+%703 = OpBitwiseXor  %3  %701 %32
+%704 = OpExtInst  %3  %1 UMax %702 %703
+%705 = OpExtInst  %3  %1 UMin %702 %703
+%706 = OpISub  %3  %704 %705
+%707 = OpBitwiseAnd  %3  %706 %31
+%708 = OpIAdd  %3  %697 %707
+%709 = OpShiftRightLogical  %3  %52 %30
+%710 = OpShiftRightLogical  %3  %53 %30
+%711 = OpBitwiseAnd  %3  %709 %31
+%712 = OpBitwiseAnd  %3  %710 %31
+%713 = OpBitwiseXor  %3  %711 %32
+%714 = OpBitwiseXor  %3  %712 %32
 %715 = OpExtInst  %3  %1 UMax %713 %714
 %716 = OpExtInst  %3  %1 UMin %713 %714
 %717 = OpISub  %3  %715 %716
-%718 = OpBitwiseAnd  %3  %717 %28
-%719 = OpIAdd  %3  %710 %718
-%720 = OpINotEqual  %6  %719 %20
-OpStore %115 %720
-OpBranch %697
-%697 = OpLabel
-%721 = OpLoad  %3  %82
-%722 = OpBitcast  %3  %41
-%723 = OpIAdd  %3  %721 %722
-OpStore %82 %723
-%724 = OpLoad  %3  %82
-%725 = OpBitcast  %3  %41
-%726 = OpIAdd  %3  %724 %725
-OpStore %82 %726
-%727 = OpLoad  %3  %82
-%728 = OpIAdd  %3  %386 %47
-OpStore %117 %728
-%729 = OpLoad  %3  %117
-%730 = OpAccessChain  %196  %21 %729
-OpStore %730 %727
-OpStore %119 %26
-%731 = OpLoad  %3  %119
-%732 = OpBitcast  %3  %41
-%733 = OpIAdd  %3  %731 %732
-OpStore %119 %733
-%734 = OpAccessChain  %196  %22 %731
-%735 = OpLoad  %3  %734
-%736 = OpLoad  %3  %119
-%737 = OpBitcast  %3  %41
-%738 = OpIAdd  %3  %736 %737
-OpStore %119 %738
-%739 = OpAccessChain  %196  %22 %736
-%740 = OpLoad  %3  %739
-%741 = OpBitwiseAnd  %3  %735 %31
-%742 = OpBitwiseAnd  %3  %740 %31
+%718 = OpBitwiseAnd  %3  %717 %31
+%719 = OpIAdd  %3  %708 %718
+%720 = OpShiftRightLogical  %3  %52 %34
+%721 = OpShiftRightLogical  %3  %53 %34
+%722 = OpBitwiseAnd  %3  %720 %31
+%723 = OpBitwiseAnd  %3  %721 %31
+%724 = OpBitwiseXor  %3  %722 %32
+%725 = OpBitwiseXor  %3  %723 %32
+%726 = OpExtInst  %3  %1 UMax %724 %725
+%727 = OpExtInst  %3  %1 UMin %724 %725
+%728 = OpISub  %3  %726 %727
+%729 = OpBitwiseAnd  %3  %728 %31
+%730 = OpIAdd  %3  %719 %729
+%731 = OpIAdd  %3  %290 %54
+%732 = OpAccessChain  %116  %21 %731
+OpStore %732 %730
+%733 = OpBitwiseAnd  %3  %49 %28
+%734 = OpBitwiseAnd  %3  %50 %28
+%735 = OpExtInst  %3  %1 UMax %733 %734
+%736 = OpExtInst  %3  %1 UMin %733 %734
+%737 = OpISub  %3  %735 %736
+%738 = OpBitwiseAnd  %3  %737 %28
+%739 = OpShiftRightLogical  %3  %49 %30
+%740 = OpShiftRightLogical  %3  %50 %30
+%741 = OpBitwiseAnd  %3  %739 %28
+%742 = OpBitwiseAnd  %3  %740 %28
 %743 = OpExtInst  %3  %1 UMax %741 %742
 %744 = OpExtInst  %3  %1 UMin %741 %742
 %745 = OpISub  %3  %743 %744
-%746 = OpBitwiseAnd  %3  %745 %31
-%747 = OpShiftRightLogical  %3  %735 %33
-%748 = OpShiftRightLogical  %3  %740 %33
-%749 = OpBitwiseAnd  %3  %747 %31
-%750 = OpBitwiseAnd  %3  %748 %31
-%751 = OpExtInst  %3  %1 UMax %749 %750
-%752 = OpExtInst  %3  %1 UMin %749 %750
-%753 = OpISub  %3  %751 %752
-%754 = OpBitwiseAnd  %3  %753 %31
-%755 = OpIAdd  %3  %746 %754
-%756 = OpShiftRightLogical  %3  %735 %30
-%757 = OpShiftRightLogical  %3  %740 %30
+%746 = OpBitwiseAnd  %3  %745 %28
+%747 = OpIAdd  %3  %738 %746
+%748 = OpIAdd  %3  %290 %55
+%749 = OpAccessChain  %116  %21 %748
+OpStore %749 %747
+%750 = OpBitwiseAnd  %3  %52 %31
+%751 = OpBitwiseAnd  %3  %53 %31
+%752 = OpExtInst  %3  %1 UMax %750 %751
+%753 = OpExtInst  %3  %1 UMin %750 %751
+%754 = OpISub  %3  %752 %753
+%755 = OpBitwiseAnd  %3  %754 %31
+%756 = OpShiftRightLogical  %3  %52 %33
+%757 = OpShiftRightLogical  %3  %53 %33
 %758 = OpBitwiseAnd  %3  %756 %31
 %759 = OpBitwiseAnd  %3  %757 %31
 %760 = OpExtInst  %3  %1 UMax %758 %759
@@ -912,8 +887,8 @@ OpStore %119 %738
 %762 = OpISub  %3  %760 %761
 %763 = OpBitwiseAnd  %3  %762 %31
 %764 = OpIAdd  %3  %755 %763
-%765 = OpShiftRightLogical  %3  %735 %34
-%766 = OpShiftRightLogical  %3  %740 %34
+%765 = OpShiftRightLogical  %3  %52 %30
+%766 = OpShiftRightLogical  %3  %53 %30
 %767 = OpBitwiseAnd  %3  %765 %31
 %768 = OpBitwiseAnd  %3  %766 %31
 %769 = OpExtInst  %3  %1 UMax %767 %768
@@ -921,272 +896,137 @@ OpStore %119 %738
 %771 = OpISub  %3  %769 %770
 %772 = OpBitwiseAnd  %3  %771 %31
 %773 = OpIAdd  %3  %764 %772
-%774 = OpIAdd  %3  %386 %48
-OpStore %121 %774
-%775 = OpLoad  %3  %121
-%776 = OpAccessChain  %196  %21 %775
-OpStore %776 %773
-%777 = OpLoad  %3  %119
-%778 = OpIAdd  %3  %386 %33
-OpStore %123 %778
-%779 = OpLoad  %3  %123
-%780 = OpAccessChain  %196  %21 %779
-OpStore %780 %777
-%781 = OpBitwiseAnd  %3  %49 %28
-%782 = OpBitwiseAnd  %3  %50 %28
-%783 = OpBitwiseXor  %3  %781 %29
-%784 = OpBitwiseXor  %3  %782 %29
-%785 = OpExtInst  %3  %1 UMax %783 %784
-%786 = OpExtInst  %3  %1 UMin %783 %784
-%787 = OpISub  %3  %785 %786
-%788 = OpBitwiseAnd  %3  %787 %28
-%789 = OpShiftRightLogical  %3  %49 %30
-%790 = OpShiftRightLogical  %3  %50 %30
-%791 = OpBitwiseAnd  %3  %789 %28
-%792 = OpBitwiseAnd  %3  %790 %28
-%793 = OpBitwiseXor  %3  %791 %29
-%794 = OpBitwiseXor  %3  %792 %29
-%795 = OpExtInst  %3  %1 UMax %793 %794
-%796 = OpExtInst  %3  %1 UMin %793 %794
-%797 = OpISub  %3  %795 %796
-%798 = OpBitwiseAnd  %3  %797 %28
-%799 = OpIAdd  %3  %788 %798
-%800 = OpIAdd  %3  %386 %51
-OpStore %125 %800
-%801 = OpLoad  %3  %125
-%802 = OpAccessChain  %196  %21 %801
-OpStore %802 %799
-%803 = OpBitwiseAnd  %3  %52 %31
-%804 = OpBitwiseAnd  %3  %53 %31
-%805 = OpBitwiseXor  %3  %803 %32
-%806 = OpBitwiseXor  %3  %804 %32
-%807 = OpExtInst  %3  %1 UMax %805 %806
-%808 = OpExtInst  %3  %1 UMin %805 %806
-%809 = OpISub  %3  %807 %808
-%810 = OpBitwiseAnd  %3  %809 %31
-%811 = OpShiftRightLogical  %3  %52 %33
-%812 = OpShiftRightLogical  %3  %53 %33
-%813 = OpBitwiseAnd  %3  %811 %31
-%814 = OpBitwiseAnd  %3  %812 %31
-%815 = OpBitwiseXor  %3  %813 %32
-%816 = OpBitwiseXor  %3  %814 %32
-%817 = OpExtInst  %3  %1 UMax %815 %816
-%818 = OpExtInst  %3  %1 UMin %815 %816
-%819 = OpISub  %3  %817 %818
-%820 = OpBitwiseAnd  %3  %819 %31
-%821 = OpIAdd  %3  %810 %820
-%822 = OpShiftRightLogical  %3  %52 %30
-%823 = OpShiftRightLogical  %3  %53 %30
-%824 = OpBitwiseAnd  %3  %822 %31
-%825 = OpBitwiseAnd  %3  %823 %31
-%826 = OpBitwiseXor  %3  %824 %32
-%827 = OpBitwiseXor  %3  %825 %32
-%828 = OpExtInst  %3  %1 UMax %826 %827
-%829 = OpExtInst  %3  %1 UMin %826 %827
-%830 = OpISub  %3  %828 %829
-%831 = OpBitwiseAnd  %3  %830 %31
-%832 = OpIAdd  %3  %821 %831
-%833 = OpShiftRightLogical  %3  %52 %34
-%834 = OpShiftRightLogical  %3  %53 %34
-%835 = OpBitwiseAnd  %3  %833 %31
-%836 = OpBitwiseAnd  %3  %834 %31
-%837 = OpBitwiseXor  %3  %835 %32
-%838 = OpBitwiseXor  %3  %836 %32
-%839 = OpExtInst  %3  %1 UMax %837 %838
-%840 = OpExtInst  %3  %1 UMin %837 %838
-%841 = OpISub  %3  %839 %840
-%842 = OpBitwiseAnd  %3  %841 %31
-%843 = OpIAdd  %3  %832 %842
-%844 = OpIAdd  %3  %386 %54
-OpStore %127 %844
-%845 = OpLoad  %3  %127
-%846 = OpAccessChain  %196  %21 %845
-OpStore %846 %843
-%847 = OpBitwiseAnd  %3  %49 %28
-%848 = OpBitwiseAnd  %3  %50 %28
-%849 = OpExtInst  %3  %1 UMax %847 %848
-%850 = OpExtInst  %3  %1 UMin %847 %848
-%851 = OpISub  %3  %849 %850
-%852 = OpBitwiseAnd  %3  %851 %28
-%853 = OpShiftRightLogical  %3  %49 %30
-%854 = OpShiftRightLogical  %3  %50 %30
-%855 = OpBitwiseAnd  %3  %853 %28
-%856 = OpBitwiseAnd  %3  %854 %28
-%857 = OpExtInst  %3  %1 UMax %855 %856
-%858 = OpExtInst  %3  %1 UMin %855 %856
-%859 = OpISub  %3  %857 %858
-%860 = OpBitwiseAnd  %3  %859 %28
-%861 = OpIAdd  %3  %852 %860
-%862 = OpIAdd  %3  %386 %55
-OpStore %129 %862
-%863 = OpLoad  %3  %129
-%864 = OpAccessChain  %196  %21 %863
-OpStore %864 %861
-%865 = OpBitwiseAnd  %3  %52 %31
-%866 = OpBitwiseAnd  %3  %53 %31
-%867 = OpExtInst  %3  %1 UMax %865 %866
-%868 = OpExtInst  %3  %1 UMin %865 %866
-%869 = OpISub  %3  %867 %868
-%870 = OpBitwiseAnd  %3  %869 %31
-%871 = OpShiftRightLogical  %3  %52 %33
-%872 = OpShiftRightLogical  %3  %53 %33
-%873 = OpBitwiseAnd  %3  %871 %31
-%874 = OpBitwiseAnd  %3  %872 %31
-%875 = OpExtInst  %3  %1 UMax %873 %874
-%876 = OpExtInst  %3  %1 UMin %873 %874
-%877 = OpISub  %3  %875 %876
-%878 = OpBitwiseAnd  %3  %877 %31
-%879 = OpIAdd  %3  %870 %878
-%880 = OpShiftRightLogical  %3  %52 %30
-%881 = OpShiftRightLogical  %3  %53 %30
-%882 = OpBitwiseAnd  %3  %880 %31
-%883 = OpBitwiseAnd  %3  %881 %31
-%884 = OpExtInst  %3  %1 UMax %882 %883
-%885 = OpExtInst  %3  %1 UMin %882 %883
-%886 = OpISub  %3  %884 %885
-%887 = OpBitwiseAnd  %3  %886 %31
-%888 = OpIAdd  %3  %879 %887
+%774 = OpShiftRightLogical  %3  %52 %34
+%775 = OpShiftRightLogical  %3  %53 %34
+%776 = OpBitwiseAnd  %3  %774 %31
+%777 = OpBitwiseAnd  %3  %775 %31
+%778 = OpExtInst  %3  %1 UMax %776 %777
+%779 = OpExtInst  %3  %1 UMin %776 %777
+%780 = OpISub  %3  %778 %779
+%781 = OpBitwiseAnd  %3  %780 %31
+%782 = OpIAdd  %3  %773 %781
+%783 = OpIAdd  %3  %290 %56
+%784 = OpAccessChain  %116  %21 %783
+OpStore %784 %782
+%785 = OpBitwiseAnd  %3  %57 %28
+%786 = OpBitwiseAnd  %3  %20 %28
+%787 = OpBitwiseXor  %3  %785 %29
+%788 = OpBitwiseXor  %3  %786 %29
+%789 = OpExtInst  %3  %1 UMax %787 %788
+%790 = OpExtInst  %3  %1 UMin %787 %788
+%791 = OpISub  %3  %789 %790
+%792 = OpBitwiseAnd  %3  %791 %28
+%793 = OpShiftRightLogical  %3  %57 %30
+%794 = OpShiftRightLogical  %3  %20 %30
+%795 = OpBitwiseAnd  %3  %793 %28
+%796 = OpBitwiseAnd  %3  %794 %28
+%797 = OpBitwiseXor  %3  %795 %29
+%798 = OpBitwiseXor  %3  %796 %29
+%799 = OpExtInst  %3  %1 UMax %797 %798
+%800 = OpExtInst  %3  %1 UMin %797 %798
+%801 = OpISub  %3  %799 %800
+%802 = OpBitwiseAnd  %3  %801 %28
+%803 = OpIAdd  %3  %792 %802
+%804 = OpIAdd  %3  %290 %58
+%805 = OpAccessChain  %116  %21 %804
+OpStore %805 %803
+%806 = OpBitwiseAnd  %3  %57 %28
+%807 = OpBitwiseAnd  %3  %20 %28
+%808 = OpExtInst  %3  %1 UMax %806 %807
+%809 = OpExtInst  %3  %1 UMin %806 %807
+%810 = OpISub  %3  %808 %809
+%811 = OpBitwiseAnd  %3  %810 %28
+%812 = OpShiftRightLogical  %3  %57 %30
+%813 = OpShiftRightLogical  %3  %20 %30
+%814 = OpBitwiseAnd  %3  %812 %28
+%815 = OpBitwiseAnd  %3  %813 %28
+%816 = OpExtInst  %3  %1 UMax %814 %815
+%817 = OpExtInst  %3  %1 UMin %814 %815
+%818 = OpISub  %3  %816 %817
+%819 = OpBitwiseAnd  %3  %818 %28
+%820 = OpIAdd  %3  %811 %819
+%821 = OpIAdd  %3  %290 %59
+%822 = OpAccessChain  %116  %21 %821
+OpStore %822 %820
+%823 = OpBitwiseAnd  %3  %40 %31
+%824 = OpBitwiseAnd  %3  %40 %31
+%825 = OpExtInst  %3  %1 UMax %823 %824
+%826 = OpExtInst  %3  %1 UMin %823 %824
+%827 = OpISub  %3  %825 %826
+%828 = OpBitwiseAnd  %3  %827 %31
+%829 = OpShiftRightLogical  %3  %40 %33
+%830 = OpShiftRightLogical  %3  %40 %33
+%831 = OpBitwiseAnd  %3  %829 %31
+%832 = OpBitwiseAnd  %3  %830 %31
+%833 = OpExtInst  %3  %1 UMax %831 %832
+%834 = OpExtInst  %3  %1 UMin %831 %832
+%835 = OpISub  %3  %833 %834
+%836 = OpBitwiseAnd  %3  %835 %31
+%837 = OpIAdd  %3  %828 %836
+%838 = OpShiftRightLogical  %3  %40 %30
+%839 = OpShiftRightLogical  %3  %40 %30
+%840 = OpBitwiseAnd  %3  %838 %31
+%841 = OpBitwiseAnd  %3  %839 %31
+%842 = OpExtInst  %3  %1 UMax %840 %841
+%843 = OpExtInst  %3  %1 UMin %840 %841
+%844 = OpISub  %3  %842 %843
+%845 = OpBitwiseAnd  %3  %844 %31
+%846 = OpIAdd  %3  %837 %845
+%847 = OpShiftRightLogical  %3  %40 %34
+%848 = OpShiftRightLogical  %3  %40 %34
+%849 = OpBitwiseAnd  %3  %847 %31
+%850 = OpBitwiseAnd  %3  %848 %31
+%851 = OpExtInst  %3  %1 UMax %849 %850
+%852 = OpExtInst  %3  %1 UMin %849 %850
+%853 = OpISub  %3  %851 %852
+%854 = OpBitwiseAnd  %3  %853 %31
+%855 = OpIAdd  %3  %846 %854
+%856 = OpIAdd  %3  %290 %60
+%857 = OpAccessChain  %116  %21 %856
+OpStore %857 %855
+%858 = OpBitwiseAnd  %3  %53 %31
+%859 = OpBitwiseAnd  %3  %52 %31
+%860 = OpBitwiseXor  %3  %858 %32
+%861 = OpBitwiseXor  %3  %859 %32
+%862 = OpExtInst  %3  %1 UMax %860 %861
+%863 = OpExtInst  %3  %1 UMin %860 %861
+%864 = OpISub  %3  %862 %863
+%865 = OpBitwiseAnd  %3  %864 %31
+%866 = OpShiftRightLogical  %3  %53 %33
+%867 = OpShiftRightLogical  %3  %52 %33
+%868 = OpBitwiseAnd  %3  %866 %31
+%869 = OpBitwiseAnd  %3  %867 %31
+%870 = OpBitwiseXor  %3  %868 %32
+%871 = OpBitwiseXor  %3  %869 %32
+%872 = OpExtInst  %3  %1 UMax %870 %871
+%873 = OpExtInst  %3  %1 UMin %870 %871
+%874 = OpISub  %3  %872 %873
+%875 = OpBitwiseAnd  %3  %874 %31
+%876 = OpIAdd  %3  %865 %875
+%877 = OpShiftRightLogical  %3  %53 %30
+%878 = OpShiftRightLogical  %3  %52 %30
+%879 = OpBitwiseAnd  %3  %877 %31
+%880 = OpBitwiseAnd  %3  %878 %31
+%881 = OpBitwiseXor  %3  %879 %32
+%882 = OpBitwiseXor  %3  %880 %32
+%883 = OpExtInst  %3  %1 UMax %881 %882
+%884 = OpExtInst  %3  %1 UMin %881 %882
+%885 = OpISub  %3  %883 %884
+%886 = OpBitwiseAnd  %3  %885 %31
+%887 = OpIAdd  %3  %876 %886
+%888 = OpShiftRightLogical  %3  %53 %34
 %889 = OpShiftRightLogical  %3  %52 %34
-%890 = OpShiftRightLogical  %3  %53 %34
+%890 = OpBitwiseAnd  %3  %888 %31
 %891 = OpBitwiseAnd  %3  %889 %31
-%892 = OpBitwiseAnd  %3  %890 %31
-%893 = OpExtInst  %3  %1 UMax %891 %892
-%894 = OpExtInst  %3  %1 UMin %891 %892
-%895 = OpISub  %3  %893 %894
-%896 = OpBitwiseAnd  %3  %895 %31
-%897 = OpIAdd  %3  %888 %896
-%898 = OpIAdd  %3  %386 %56
-OpStore %131 %898
-%899 = OpLoad  %3  %131
-%900 = OpAccessChain  %196  %21 %899
-OpStore %900 %897
-%901 = OpBitwiseAnd  %3  %57 %28
-%902 = OpBitwiseAnd  %3  %20 %28
-%903 = OpBitwiseXor  %3  %901 %29
-%904 = OpBitwiseXor  %3  %902 %29
-%905 = OpExtInst  %3  %1 UMax %903 %904
-%906 = OpExtInst  %3  %1 UMin %903 %904
-%907 = OpISub  %3  %905 %906
-%908 = OpBitwiseAnd  %3  %907 %28
-%909 = OpShiftRightLogical  %3  %57 %30
-%910 = OpShiftRightLogical  %3  %20 %30
-%911 = OpBitwiseAnd  %3  %909 %28
-%912 = OpBitwiseAnd  %3  %910 %28
-%913 = OpBitwiseXor  %3  %911 %29
-%914 = OpBitwiseXor  %3  %912 %29
-%915 = OpExtInst  %3  %1 UMax %913 %914
-%916 = OpExtInst  %3  %1 UMin %913 %914
-%917 = OpISub  %3  %915 %916
-%918 = OpBitwiseAnd  %3  %917 %28
-%919 = OpIAdd  %3  %908 %918
-%920 = OpIAdd  %3  %386 %58
-OpStore %133 %920
-%921 = OpLoad  %3  %133
-%922 = OpAccessChain  %196  %21 %921
-OpStore %922 %919
-%923 = OpBitwiseAnd  %3  %57 %28
-%924 = OpBitwiseAnd  %3  %20 %28
-%925 = OpExtInst  %3  %1 UMax %923 %924
-%926 = OpExtInst  %3  %1 UMin %923 %924
-%927 = OpISub  %3  %925 %926
-%928 = OpBitwiseAnd  %3  %927 %28
-%929 = OpShiftRightLogical  %3  %57 %30
-%930 = OpShiftRightLogical  %3  %20 %30
-%931 = OpBitwiseAnd  %3  %929 %28
-%932 = OpBitwiseAnd  %3  %930 %28
-%933 = OpExtInst  %3  %1 UMax %931 %932
-%934 = OpExtInst  %3  %1 UMin %931 %932
-%935 = OpISub  %3  %933 %934
-%936 = OpBitwiseAnd  %3  %935 %28
-%937 = OpIAdd  %3  %928 %936
-%938 = OpIAdd  %3  %386 %59
-OpStore %135 %938
-%939 = OpLoad  %3  %135
-%940 = OpAccessChain  %196  %21 %939
-OpStore %940 %937
-%941 = OpBitwiseAnd  %3  %40 %31
-%942 = OpBitwiseAnd  %3  %40 %31
-%943 = OpExtInst  %3  %1 UMax %941 %942
-%944 = OpExtInst  %3  %1 UMin %941 %942
-%945 = OpISub  %3  %943 %944
-%946 = OpBitwiseAnd  %3  %945 %31
-%947 = OpShiftRightLogical  %3  %40 %33
-%948 = OpShiftRightLogical  %3  %40 %33
-%949 = OpBitwiseAnd  %3  %947 %31
-%950 = OpBitwiseAnd  %3  %948 %31
-%951 = OpExtInst  %3  %1 UMax %949 %950
-%952 = OpExtInst  %3  %1 UMin %949 %950
-%953 = OpISub  %3  %951 %952
-%954 = OpBitwiseAnd  %3  %953 %31
-%955 = OpIAdd  %3  %946 %954
-%956 = OpShiftRightLogical  %3  %40 %30
-%957 = OpShiftRightLogical  %3  %40 %30
-%958 = OpBitwiseAnd  %3  %956 %31
-%959 = OpBitwiseAnd  %3  %957 %31
-%960 = OpExtInst  %3  %1 UMax %958 %959
-%961 = OpExtInst  %3  %1 UMin %958 %959
-%962 = OpISub  %3  %960 %961
-%963 = OpBitwiseAnd  %3  %962 %31
-%964 = OpIAdd  %3  %955 %963
-%965 = OpShiftRightLogical  %3  %40 %34
-%966 = OpShiftRightLogical  %3  %40 %34
-%967 = OpBitwiseAnd  %3  %965 %31
-%968 = OpBitwiseAnd  %3  %966 %31
-%969 = OpExtInst  %3  %1 UMax %967 %968
-%970 = OpExtInst  %3  %1 UMin %967 %968
-%971 = OpISub  %3  %969 %970
-%972 = OpBitwiseAnd  %3  %971 %31
-%973 = OpIAdd  %3  %964 %972
-%974 = OpIAdd  %3  %386 %60
-OpStore %137 %974
-%975 = OpLoad  %3  %137
-%976 = OpAccessChain  %196  %21 %975
-OpStore %976 %973
-%977 = OpBitwiseAnd  %3  %53 %31
-%978 = OpBitwiseAnd  %3  %52 %31
-%979 = OpBitwiseXor  %3  %977 %32
-%980 = OpBitwiseXor  %3  %978 %32
-%981 = OpExtInst  %3  %1 UMax %979 %980
-%982 = OpExtInst  %3  %1 UMin %979 %980
-%983 = OpISub  %3  %981 %982
-%984 = OpBitwiseAnd  %3  %983 %31
-%985 = OpShiftRightLogical  %3  %53 %33
-%986 = OpShiftRightLogical  %3  %52 %33
-%987 = OpBitwiseAnd  %3  %985 %31
-%988 = OpBitwiseAnd  %3  %986 %31
-%989 = OpBitwiseXor  %3  %987 %32
-%990 = OpBitwiseXor  %3  %988 %32
-%991 = OpExtInst  %3  %1 UMax %989 %990
-%992 = OpExtInst  %3  %1 UMin %989 %990
-%993 = OpISub  %3  %991 %992
-%994 = OpBitwiseAnd  %3  %993 %31
-%995 = OpIAdd  %3  %984 %994
-%996 = OpShiftRightLogical  %3  %53 %30
-%997 = OpShiftRightLogical  %3  %52 %30
-%998 = OpBitwiseAnd  %3  %996 %31
-%999 = OpBitwiseAnd  %3  %997 %31
-%1000 = OpBitwiseXor  %3  %998 %32
-%1001 = OpBitwiseXor  %3  %999 %32
-%1002 = OpExtInst  %3  %1 UMax %1000 %1001
-%1003 = OpExtInst  %3  %1 UMin %1000 %1001
-%1004 = OpISub  %3  %1002 %1003
-%1005 = OpBitwiseAnd  %3  %1004 %31
-%1006 = OpIAdd  %3  %995 %1005
-%1007 = OpShiftRightLogical  %3  %53 %34
-%1008 = OpShiftRightLogical  %3  %52 %34
-%1009 = OpBitwiseAnd  %3  %1007 %31
-%1010 = OpBitwiseAnd  %3  %1008 %31
-%1011 = OpBitwiseXor  %3  %1009 %32
-%1012 = OpBitwiseXor  %3  %1010 %32
-%1013 = OpExtInst  %3  %1 UMax %1011 %1012
-%1014 = OpExtInst  %3  %1 UMin %1011 %1012
-%1015 = OpISub  %3  %1013 %1014
-%1016 = OpBitwiseAnd  %3  %1015 %31
-%1017 = OpIAdd  %3  %1006 %1016
-%1018 = OpIAdd  %3  %386 %30
-OpStore %139 %1018
-%1019 = OpLoad  %3  %139
-%1020 = OpAccessChain  %196  %21 %1019
-OpStore %1020 %1017
+%892 = OpBitwiseXor  %3  %890 %32
+%893 = OpBitwiseXor  %3  %891 %32
+%894 = OpExtInst  %3  %1 UMax %892 %893
+%895 = OpExtInst  %3  %1 UMin %892 %893
+%896 = OpISub  %3  %894 %895
+%897 = OpBitwiseAnd  %3  %896 %31
+%898 = OpIAdd  %3  %887 %897
+%899 = OpIAdd  %3  %290 %30
+%900 = OpAccessChain  %116  %21 %899
+OpStore %900 %898
 OpReturn
 OpFunctionEnd

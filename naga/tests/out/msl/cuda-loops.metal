@@ -9,7 +9,7 @@ struct _mslBufferSizes {
 };
 
 typedef int type_1[1];
-struct type_3 {
+struct type_2 {
     int value;
     char _pad1[12];
 };
@@ -19,13 +19,12 @@ struct loopsInput {
 kernel void loops(
   metal::uint3 threadIdx [[thread_position_in_threadgroup]]
 , device type_1& out [[user(fake0)]]
-, constant type_3& n [[user(fake0)]]
+, constant type_2& n [[user(fake0)]]
 , constant _mslBufferSizes& _buffer_sizes [[user(fake0)]]
 ) {
     int sum = {};
     int i = {};
     int i_1 = {};
-    uint local = {};
     int n_1 = n.value;
     sum = 0;
     {
@@ -99,7 +98,5 @@ kernel void loops(
         }
     }
     int _e46 = sum;
-    local = static_cast<uint>(threadIdx.x);
-    uint _e50 = local;
-    out[_e50] = _e46;
+    out[static_cast<uint>(threadIdx.x)] = _e46;
 }

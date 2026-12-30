@@ -28,13 +28,13 @@ float truncated(
 int truncf(
     bool value_1
 ) {
-    int local_15 = {};
+    int local_3 = {};
     if (value_1) {
-        local_15 = 7;
+        local_3 = 7;
     } else {
-        local_15 = 9;
+        local_3 = 9;
     }
-    int _e6 = local_15;
+    int _e6 = local_3;
     return _e6;
 }
 
@@ -54,22 +54,10 @@ kernel void truncations(
 , device type_4& output [[buffer(1)]]
 , constant _mslBufferSizes& _buffer_sizes [[buffer(2)]]
 ) {
-    uint local = {};
     int cursor = {};
-    uint local_1 = {};
-    uint local_2 = {};
-    bool local_3 = {};
-    bool local_4 = {};
-    uint local_5 = {};
-    uint local_6 = {};
-    uint local_7 = {};
-    uint local_8 = {};
-    uint local_9 = {};
-    uint local_10 = {};
-    uint local_11 = {};
-    float local_12 = {};
-    uint local_13 = {};
-    uint local_14 = {};
+    bool local = {};
+    bool local_1 = {};
+    float local_2 = {};
     uint index = threadIdx.x + (blockIdx.x * 32u);
     if (index >= 4096u) {
         return;
@@ -80,80 +68,56 @@ kernel void truncations(
     uint _e18 = _naga_truncf(as_type<uint>(value_2));
     output[base] = as_type<uint>(as_type<float>(_e18));
     float _e23 = truncated(value_2);
-    local = static_cast<uint>(base + 1u);
-    uint _e29 = local;
-    output[_e29] = as_type<uint>(_e23);
+    output[static_cast<uint>(base + 1u)] = as_type<uint>(_e23);
     cursor = 0;
-    int _e33 = cursor;
-    cursor = as_type<int>(as_type<uint>(_e33) + as_type<uint>(1));
-    local_2 = static_cast<uint>(index + static_cast<uint>(_e33));
-    uint _e40 = local_2;
-    uint _e42 = input[_e40];
-    float _e44 = truncated(as_type<float>(_e42));
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e50 = local_1;
-    output[_e50] = as_type<uint>(_e44);
-    local_3 = false;
+    int _e31 = cursor;
+    cursor = as_type<int>(as_type<uint>(_e31) + as_type<uint>(1));
+    uint _e38 = input[static_cast<uint>(index + static_cast<uint>(_e31))];
+    float _e40 = truncated(as_type<float>(_e38));
+    output[static_cast<uint>(base + 2u)] = as_type<uint>(_e40);
+    local = false;
     if (false) {
-        int _e54 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e54) + as_type<uint>(1));
-        uint _e59 = _naga_truncf(as_type<uint>(static_cast<float>(_e54)));
-        uint _e62 = _naga_fabsf(as_type<uint>(as_type<float>(_e59)));
-        local_3 = _e62 != 0u;
+        int _e48 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e48) + as_type<uint>(1));
+        uint _e53 = _naga_truncf(as_type<uint>(static_cast<float>(_e48)));
+        uint _e56 = _naga_fabsf(as_type<uint>(as_type<float>(_e53)));
+        local = _e56 != 0u;
     }
-    local_4 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e67 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e67) + as_type<uint>(1));
-        uint _e72 = _naga_truncf(as_type<uint>(static_cast<float>(_e67)));
-        uint _e75 = _naga_fabsf(as_type<uint>(as_type<float>(_e72)));
-        local_4 = _e75 != 0u;
+        int _e61 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e61) + as_type<uint>(1));
+        uint _e66 = _naga_truncf(as_type<uint>(static_cast<float>(_e61)));
+        uint _e69 = _naga_fabsf(as_type<uint>(as_type<float>(_e66)));
+        local_1 = _e69 != 0u;
     }
-    int _e78 = cursor;
-    local_5 = static_cast<uint>(base + 3u);
-    uint _e84 = local_5;
-    output[_e84] = static_cast<uint>(_e78);
-    uint _e89 = _naga_truncf(as_type<uint>(-(0.0)));
-    local_6 = static_cast<uint>(base + 4u);
-    uint _e96 = local_6;
-    output[_e96] = as_type<uint>(as_type<float>(_e89));
-    uint _e101 = _naga_truncf(as_type<uint>(-(0.25)));
-    local_7 = static_cast<uint>(base + 5u);
-    uint _e108 = local_7;
-    output[_e108] = as_type<uint>(as_type<float>(_e101));
-    uint _e113 = _naga_truncf(as_type<uint>(-(1.75)));
-    local_8 = static_cast<uint>(base + 6u);
-    uint _e120 = local_8;
-    output[_e120] = as_type<uint>(as_type<float>(_e113));
-    float _e124 = truncated(static_cast<float>(3u));
-    local_9 = static_cast<uint>(base + 7u);
-    uint _e130 = local_9;
-    output[_e130] = as_type<uint>(_e124);
-    int _e133 = truncf(true);
-    local_10 = static_cast<uint>(base + 8u);
-    uint _e139 = local_10;
-    output[_e139] = static_cast<uint>(_e133);
+    int _e72 = cursor;
+    output[static_cast<uint>(base + 3u)] = static_cast<uint>(_e72);
+    uint _e81 = _naga_truncf(as_type<uint>(-(0.0)));
+    output[static_cast<uint>(base + 4u)] = as_type<uint>(as_type<float>(_e81));
+    uint _e91 = _naga_truncf(as_type<uint>(-(0.25)));
+    output[static_cast<uint>(base + 5u)] = as_type<uint>(as_type<float>(_e91));
+    uint _e101 = _naga_truncf(as_type<uint>(-(1.75)));
+    output[static_cast<uint>(base + 6u)] = as_type<uint>(as_type<float>(_e101));
+    float _e110 = truncated(static_cast<float>(3u));
+    output[static_cast<uint>(base + 7u)] = as_type<uint>(_e110);
+    int _e117 = truncf(true);
+    output[static_cast<uint>(base + 8u)] = static_cast<uint>(_e117);
     if (true) {
-        uint _e143 = _naga_truncf(as_type<uint>(value_2));
-        local_12 = as_type<float>(_e143);
+        uint _e125 = _naga_truncf(as_type<uint>(value_2));
+        local_2 = as_type<float>(_e125);
     } else {
-        int _e146 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e146) + as_type<uint>(1));
-        uint _e151 = _naga_truncf(as_type<uint>(static_cast<float>(_e146)));
-        local_12 = as_type<float>(_e151);
+        int _e128 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e128) + as_type<uint>(1));
+        uint _e133 = _naga_truncf(as_type<uint>(static_cast<float>(_e128)));
+        local_2 = as_type<float>(_e133);
     }
-    float _e155 = local_12;
-    local_11 = static_cast<uint>(base + 9u);
-    uint _e161 = local_11;
-    output[_e161] = as_type<uint>(_e155);
-    uint _e164 = _naga_truncf(as_type<uint>(value_2));
-    uint _e167 = _naga_truncf(as_type<uint>(as_type<float>(_e164)));
-    local_13 = static_cast<uint>(base + 10u);
-    uint _e174 = local_13;
-    output[_e174] = as_type<uint>(as_type<float>(_e167));
-    int _e176 = cursor;
-    local_14 = static_cast<uint>(base + 11u);
-    uint _e182 = local_14;
-    output[_e182] = static_cast<uint>(_e176);
+    float _e137 = local_2;
+    output[static_cast<uint>(base + 9u)] = as_type<uint>(_e137);
+    uint _e144 = _naga_truncf(as_type<uint>(value_2));
+    uint _e147 = _naga_truncf(as_type<uint>(as_type<float>(_e144)));
+    output[static_cast<uint>(base + 10u)] = as_type<uint>(as_type<float>(_e147));
+    int _e154 = cursor;
+    output[static_cast<uint>(base + 11u)] = static_cast<uint>(_e154);
 }

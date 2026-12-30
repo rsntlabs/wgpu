@@ -101,14 +101,14 @@ fn reciprocal_value(value: f32) -> f32 {
 }
 
 fn _frcp_rn(value_1: bool) -> i32 {
-    var local_14: i32;
+    var local_4: i32;
 
     if value_1 {
-        local_14 = 7i;
+        local_4 = 7i;
     } else {
-        local_14 = 9i;
+        local_4 = 9i;
     }
-    let _e6 = local_14;
+    let _e6 = local_4;
     return _e6;
 }
 
@@ -119,21 +119,11 @@ fn gen__naga_fabsf(input_bits: u32) -> u32 {
 
 @compute @workgroup_size(32, 1, 1)
 fn reciprocal_round_nearest(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
     var cursor: i32;
-    var local_1: u32;
+    var local: bool;
+    var local_1: bool;
     var local_2: u32;
-    var local_3: bool;
-    var local_4: bool;
-    var local_5: u32;
-    var local_6: u32;
-    var local_7: u32;
-    var local_8: u32;
-    var local_9: u32;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: f32;
-    var local_13: u32;
+    var local_3: f32;
 
     let index = (threadIdx.x + (blockIdx.x * 32u));
     if (index >= 4096u) {
@@ -145,73 +135,53 @@ fn reciprocal_round_nearest(@builtin(local_invocation_id) threadIdx: vec3<u32>, 
     let _e20 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(value_2));
     output[base] = bitcast<u32>(bitcast<f32>(_e20));
     let _e25 = reciprocal_value(value_2);
-    local = u32((base + 1u));
-    let _e31 = local;
-    output[_e31] = bitcast<u32>(_e25);
+    output[u32((base + 1u))] = bitcast<u32>(_e25);
     cursor = 0i;
-    let _e35 = cursor;
-    cursor = (_e35 + 1i);
-    local_2 = u32((index + u32(_e35)));
-    let _e42 = local_2;
-    let _e44 = input[_e42];
-    let _e46 = reciprocal_value(bitcast<f32>(_e44));
-    local_1 = u32((base + 2u));
-    let _e52 = local_1;
-    output[_e52] = bitcast<u32>(_e46);
-    local_3 = false;
+    let _e33 = cursor;
+    cursor = (_e33 + 1i);
+    let _e40 = input[u32((index + u32(_e33)))];
+    let _e42 = reciprocal_value(bitcast<f32>(_e40));
+    output[u32((base + 2u))] = bitcast<u32>(_e42);
+    local = false;
     if false {
-        let _e56 = cursor;
-        cursor = (_e56 + 1i);
-        let _e63 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(f32(_e56)));
-        let _e66 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e63)));
-        local_3 = (_e66 != 0u);
+        let _e50 = cursor;
+        cursor = (_e50 + 1i);
+        let _e57 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(f32(_e50)));
+        let _e60 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e57)));
+        local = (_e60 != 0u);
     }
-    local_4 = true;
+    local_1 = true;
     if true {
     } else {
-        let _e71 = cursor;
-        cursor = (_e71 + 1i);
-        let _e78 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(f32(_e71)));
-        let _e81 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e78)));
-        local_4 = (_e81 != 0u);
+        let _e65 = cursor;
+        cursor = (_e65 + 1i);
+        let _e72 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(f32(_e65)));
+        let _e75 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e72)));
+        local_1 = (_e75 != 0u);
     }
-    let _e84 = cursor;
-    local_5 = u32((base + 3u));
-    let _e90 = local_5;
-    output[_e90] = u32(_e84);
-    let _e97 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(-(0f)));
-    local_6 = u32((base + 4u));
-    let _e104 = local_6;
-    output[_e104] = bitcast<u32>(bitcast<f32>(_e97));
-    local_8 = 4286578688u;
-    let _e108 = local_8;
-    let _e113 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e108)));
-    local_7 = u32((base + 5u));
-    let _e120 = local_7;
-    output[_e120] = bitcast<u32>(bitcast<f32>(_e113));
-    let _e124 = reciprocal_value(f32(2u));
-    local_9 = u32((base + 6u));
-    let _e130 = local_9;
-    output[_e130] = bitcast<u32>(_e124);
-    let _e133 = _frcp_rn(true);
-    local_10 = u32((base + 7u));
-    let _e139 = local_10;
-    output[_e139] = u32(_e133);
+    let _e78 = cursor;
+    output[u32((base + 3u))] = u32(_e78);
+    let _e89 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(-(0f)));
+    output[u32((base + 4u))] = bitcast<u32>(bitcast<f32>(_e89));
+    local_2 = 4286578688u;
+    let _e98 = local_2;
+    let _e103 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e98)));
+    output[u32((base + 5u))] = bitcast<u32>(bitcast<f32>(_e103));
+    let _e112 = reciprocal_value(f32(2u));
+    output[u32((base + 6u))] = bitcast<u32>(_e112);
+    let _e119 = _frcp_rn(true);
+    output[u32((base + 7u))] = u32(_e119);
     if true {
-        let _e145 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(value_2));
-        local_12 = bitcast<f32>(_e145);
+        let _e129 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(value_2));
+        local_3 = bitcast<f32>(_e129);
     } else {
-        let _e148 = cursor;
-        cursor = (_e148 + 1i);
-        let _e155 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(f32(_e148)));
-        local_12 = bitcast<f32>(_e155);
+        let _e132 = cursor;
+        cursor = (_e132 + 1i);
+        let _e139 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(f32(_e132)));
+        local_3 = bitcast<f32>(_e139);
     }
-    let _e159 = local_12;
-    local_11 = u32((base + 8u));
-    let _e165 = local_11;
-    output[_e165] = bitcast<u32>(_e159);
-    let _e167 = cursor;
-    local_13 = u32((base + 9u));
-    let _e173 = local_13;
-    output[_e173] = u32(_e167);
+    let _e143 = local_3;
+    output[u32((base + 8u))] = bitcast<u32>(_e143);
+    let _e149 = cursor;
+    output[u32((base + 9u))] = u32(_e149);
 }

@@ -2,6 +2,7 @@
 
 use alloc::string::String;
 
+mod cleanup;
 mod lexer;
 mod number;
 mod parser;

@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.1
 ; Generator: rspirv
-; Bound: 165
+; Bound: 147
 OpCapability Shader
 OpExtension "SPV_KHR_storage_buffer_storage_class"
 %1 = OpExtInstImport "GLSL.std.450"
@@ -68,14 +68,8 @@ OpDecorate %95 BuiltIn WorkgroupId
 %104 = OpConstant  %3  10
 %105 = OpConstant  %3  4
 %106 = OpConstant  %3  8
-%108 = OpConstantNull  %3
-%110 = OpConstantNull  %3
-%112 = OpConstantNull  %3
-%114 = OpConstantNull  %3
-%116 = OpConstantNull  %3
-%118 = OpConstantNull  %3
-%120 = OpTypePointer Uniform %3
-%134 = OpTypePointer StorageBuffer %3
+%108 = OpTypePointer Uniform %3
+%121 = OpTypePointer StorageBuffer %3
 %17 = OpFunction  %2  None %18
 %16 = OpLabel
 OpBranch %19
@@ -168,71 +162,53 @@ OpReturnValue %90
 OpFunctionEnd
 %97 = OpFunction  %2  None %18
 %91 = OpLabel
-%115 = OpVariable  %32  Function %116
-%109 = OpVariable  %32  Function %110
-%113 = OpVariable  %32  Function %114
-%107 = OpVariable  %32  Function %108
-%117 = OpVariable  %32  Function %118
-%111 = OpVariable  %32  Function %112
 %94 = OpLoad  %6  %92
 %96 = OpLoad  %6  %95
 %99 = OpAccessChain  %98  %7 %28
 %101 = OpAccessChain  %100  %10 %28
 %102 = OpAccessChain  %100  %13 %28
-OpBranch %119
-%119 = OpLabel
-%121 = OpAccessChain  %120  %101 %28
-%122 = OpLoad  %3  %121
-%123 = OpAccessChain  %120  %102 %28
-%124 = OpLoad  %3  %123
-%125 = OpCompositeExtract  %3  %94 0
-%126 = OpCompositeExtract  %3  %96 0
-%127 = OpIMul  %3  %126 %103
-%128 = OpCompositeExtract  %3  %96 0
-%129 = OpIMul  %3  %128 %104
-%130 = OpIAdd  %3  %129 %125
-%131 = OpIAdd  %3  %130 %21
-%132 = OpIAdd  %3  %127 %125
-OpStore %107 %132
-%133 = OpLoad  %3  %107
-%135 = OpAccessChain  %134  %99 %133
-OpStore %135 %131
-%136 = OpFunctionCall  %2  %17
-%137 = OpIAdd  %3  %125 %21
-%138 = OpFunctionCall  %3  %83 %137 %105
-%139 = OpIAdd  %3  %127 %138
-OpStore %109 %139
-%140 = OpLoad  %3  %109
-%141 = OpAccessChain  %134  %99 %140
-%142 = OpLoad  %3  %141
-%143 = OpFunctionCall  %2  %17
-%144 = OpIAdd  %3  %142 %104
-%145 = OpIAdd  %3  %127 %125
-OpStore %111 %145
-%146 = OpLoad  %3  %111
-%147 = OpAccessChain  %134  %99 %146
-OpStore %147 %144
-%148 = OpFunctionCall  %2  %26 %124 %122
-%149 = OpIAdd  %3  %125 %21
-%150 = OpFunctionCall  %3  %83 %149 %105
-%151 = OpIAdd  %3  %127 %150
-OpStore %115 %151
-%152 = OpLoad  %3  %115
-%153 = OpAccessChain  %134  %99 %152
-%154 = OpLoad  %3  %153
-%155 = OpIAdd  %3  %127 %105
-%156 = OpIAdd  %3  %155 %125
-OpStore %113 %156
-%157 = OpLoad  %3  %113
-%158 = OpAccessChain  %134  %99 %157
-OpStore %158 %154
-%159 = OpFunctionCall  %3  %72 %125
-%160 = OpIAdd  %3  %127 %106
-%161 = OpIAdd  %3  %160 %125
-OpStore %117 %161
-%162 = OpLoad  %3  %117
-%163 = OpAccessChain  %134  %99 %162
-OpStore %163 %159
-%164 = OpFunctionCall  %2  %17
+OpBranch %107
+%107 = OpLabel
+%109 = OpAccessChain  %108  %101 %28
+%110 = OpLoad  %3  %109
+%111 = OpAccessChain  %108  %102 %28
+%112 = OpLoad  %3  %111
+%113 = OpCompositeExtract  %3  %94 0
+%114 = OpCompositeExtract  %3  %96 0
+%115 = OpIMul  %3  %114 %103
+%116 = OpCompositeExtract  %3  %96 0
+%117 = OpIMul  %3  %116 %104
+%118 = OpIAdd  %3  %117 %113
+%119 = OpIAdd  %3  %118 %21
+%120 = OpIAdd  %3  %115 %113
+%122 = OpAccessChain  %121  %99 %120
+OpStore %122 %119
+%123 = OpFunctionCall  %2  %17
+%124 = OpIAdd  %3  %113 %21
+%125 = OpFunctionCall  %3  %83 %124 %105
+%126 = OpIAdd  %3  %115 %125
+%127 = OpAccessChain  %121  %99 %126
+%128 = OpLoad  %3  %127
+%129 = OpFunctionCall  %2  %17
+%130 = OpIAdd  %3  %128 %104
+%131 = OpIAdd  %3  %115 %113
+%132 = OpAccessChain  %121  %99 %131
+OpStore %132 %130
+%133 = OpFunctionCall  %2  %26 %112 %110
+%134 = OpIAdd  %3  %113 %21
+%135 = OpFunctionCall  %3  %83 %134 %105
+%136 = OpIAdd  %3  %115 %135
+%137 = OpAccessChain  %121  %99 %136
+%138 = OpLoad  %3  %137
+%139 = OpIAdd  %3  %115 %105
+%140 = OpIAdd  %3  %139 %113
+%141 = OpAccessChain  %121  %99 %140
+OpStore %141 %138
+%142 = OpFunctionCall  %3  %72 %113
+%143 = OpIAdd  %3  %115 %106
+%144 = OpIAdd  %3  %143 %113
+%145 = OpAccessChain  %121  %99 %144
+OpStore %145 %142
+%146 = OpFunctionCall  %2  %17
 OpReturn
 OpFunctionEnd

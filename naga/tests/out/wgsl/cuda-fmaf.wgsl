@@ -164,14 +164,14 @@ fn plain_fused_value(first: f32, second: f32, third: f32) -> f32 {
 }
 
 fn fmaf(first_1: bool, second_1: bool, third_1: bool) -> i32 {
-    var local_19: i32;
+    var local_3: i32;
 
     if first_1 {
-        local_19 = 7i;
+        local_3 = 7i;
     } else {
-        local_19 = 9i;
+        local_3 = 9i;
     }
-    let _e6 = local_19;
+    let _e6 = local_3;
     return _e6;
 }
 
@@ -182,126 +182,78 @@ fn gen__naga_fabsf(input_bits: u32) -> u32 {
 
 @compute @workgroup_size(32, 1, 1)
 fn plain_fused(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
-    var local_3: u32;
     var cursor: i32;
-    var local_4: u32;
-    var local_5: u32;
-    var local_6: u32;
-    var local_7: u32;
-    var local_8: bool;
-    var local_9: bool;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: u32;
-    var local_13: u32;
-    var local_14: u32;
-    var local_15: u32;
-    var local_16: f32;
-    var local_17: u32;
-    var local_18: u32;
+    var local: bool;
+    var local_1: bool;
+    var local_2: f32;
 
     let index = (threadIdx.x + (blockIdx.x * 32u));
     if (index >= 4096u) {
         return;
     }
     let base = (4u + (index * 11u));
-    local = u32((index * 3u));
-    let _e17 = local;
-    let _e20 = input[_e17];
-    let first_2 = bitcast<f32>(_e20);
-    local_1 = u32(((index * 3u) + 1u));
-    let _e28 = local_1;
-    let _e30 = input[_e28];
-    let second_2 = bitcast<f32>(_e30);
-    local_2 = u32(((index * 3u) + 2u));
-    let _e38 = local_2;
-    let _e40 = input[_e38];
-    let third_2 = bitcast<f32>(_e40);
-    let _e45 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(second_2), bitcast<u32>(third_2));
-    output[base] = bitcast<u32>(bitcast<f32>(_e45));
-    let _e50 = plain_fused_value(first_2, second_2, third_2);
-    local_3 = u32((base + 1u));
-    let _e56 = local_3;
-    output[_e56] = bitcast<u32>(_e50);
+    let _e18 = input[u32((index * 3u))];
+    let first_2 = bitcast<f32>(_e18);
+    let _e26 = input[u32(((index * 3u) + 1u))];
+    let second_2 = bitcast<f32>(_e26);
+    let _e34 = input[u32(((index * 3u) + 2u))];
+    let third_2 = bitcast<f32>(_e34);
+    let _e39 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(second_2), bitcast<u32>(third_2));
+    output[base] = bitcast<u32>(bitcast<f32>(_e39));
+    let _e44 = plain_fused_value(first_2, second_2, third_2);
+    output[u32((base + 1u))] = bitcast<u32>(_e44);
     cursor = 0i;
-    let _e62 = cursor;
-    cursor = (_e62 + 1i);
-    local_5 = u32(((index * 3u) + u32(_e62)));
-    let _e69 = local_5;
-    let _e71 = input[_e69];
-    let _e75 = cursor;
-    cursor = (_e75 + 1i);
-    local_6 = u32(((index * 3u) + u32(_e75)));
-    let _e82 = local_6;
-    let _e84 = input[_e82];
-    let _e88 = cursor;
-    cursor = (_e88 + 1i);
-    local_7 = u32(((index * 3u) + u32(_e88)));
-    let _e95 = local_7;
-    let _e97 = input[_e95];
-    let _e99 = plain_fused_value(bitcast<f32>(_e71), bitcast<f32>(_e84), bitcast<f32>(_e97));
-    local_4 = u32((base + 2u));
-    let _e105 = local_4;
-    output[_e105] = bitcast<u32>(_e99);
-    local_8 = false;
+    let _e54 = cursor;
+    cursor = (_e54 + 1i);
+    let _e61 = input[u32(((index * 3u) + u32(_e54)))];
+    let _e65 = cursor;
+    cursor = (_e65 + 1i);
+    let _e72 = input[u32(((index * 3u) + u32(_e65)))];
+    let _e76 = cursor;
+    cursor = (_e76 + 1i);
+    let _e83 = input[u32(((index * 3u) + u32(_e76)))];
+    let _e85 = plain_fused_value(bitcast<f32>(_e61), bitcast<f32>(_e72), bitcast<f32>(_e83));
+    output[u32((base + 2u))] = bitcast<u32>(_e85);
+    local = false;
     if false {
-        let _e109 = cursor;
-        cursor = (_e109 + 1i);
-        let _e116 = gen__naga_fmaf_rn(bitcast<u32>(f32(_e109)), bitcast<u32>(first_2), bitcast<u32>(second_2));
-        let _e119 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e116)));
-        local_8 = (_e119 != 0u);
+        let _e93 = cursor;
+        cursor = (_e93 + 1i);
+        let _e100 = gen__naga_fmaf_rn(bitcast<u32>(f32(_e93)), bitcast<u32>(first_2), bitcast<u32>(second_2));
+        let _e103 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e100)));
+        local = (_e103 != 0u);
     }
-    local_9 = true;
+    local_1 = true;
     if true {
     } else {
-        let _e124 = cursor;
-        cursor = (_e124 + 1i);
-        let _e131 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(f32(_e124)), bitcast<u32>(second_2));
-        let _e134 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e131)));
-        local_9 = (_e134 != 0u);
+        let _e108 = cursor;
+        cursor = (_e108 + 1i);
+        let _e115 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(f32(_e108)), bitcast<u32>(second_2));
+        let _e118 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e115)));
+        local_1 = (_e118 != 0u);
     }
-    let _e137 = cursor;
-    local_10 = u32((base + 3u));
-    let _e143 = local_10;
-    output[_e143] = u32(_e137);
-    let _e153 = gen__naga_fmaf_rn(bitcast<u32>(-(0f)), bitcast<u32>(1f), bitcast<u32>(-(0f)));
-    local_11 = u32((base + 4u));
-    let _e160 = local_11;
-    output[_e160] = bitcast<u32>(bitcast<f32>(_e153));
-    let _e169 = gen__naga_fmaf_rn(bitcast<u32>(-(0f)), bitcast<u32>(1f), bitcast<u32>(0f));
-    local_12 = u32((base + 5u));
-    let _e176 = local_12;
-    output[_e176] = bitcast<u32>(bitcast<f32>(_e169));
-    let _e184 = plain_fused_value(f32(2i), f32(3u), f32(4i));
-    local_13 = u32((base + 6u));
-    let _e190 = local_13;
-    output[_e190] = bitcast<u32>(_e184);
-    let _e195 = fmaf(true, false, true);
-    local_14 = u32((base + 7u));
-    let _e201 = local_14;
-    output[_e201] = u32(_e195);
+    let _e121 = cursor;
+    output[u32((base + 3u))] = u32(_e121);
+    let _e135 = gen__naga_fmaf_rn(bitcast<u32>(-(0f)), bitcast<u32>(1f), bitcast<u32>(-(0f)));
+    output[u32((base + 4u))] = bitcast<u32>(bitcast<f32>(_e135));
+    let _e149 = gen__naga_fmaf_rn(bitcast<u32>(-(0f)), bitcast<u32>(1f), bitcast<u32>(0f));
+    output[u32((base + 5u))] = bitcast<u32>(bitcast<f32>(_e149));
+    let _e162 = plain_fused_value(f32(2i), f32(3u), f32(4i));
+    output[u32((base + 6u))] = bitcast<u32>(_e162);
+    let _e171 = fmaf(true, false, true);
+    output[u32((base + 7u))] = u32(_e171);
     if true {
-        let _e207 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(second_2), bitcast<u32>(third_2));
-        local_16 = bitcast<f32>(_e207);
+        let _e181 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(second_2), bitcast<u32>(third_2));
+        local_2 = bitcast<f32>(_e181);
     } else {
-        let _e210 = cursor;
-        cursor = (_e210 + 1i);
-        let _e217 = gen__naga_fmaf_rn(bitcast<u32>(f32(_e210)), bitcast<u32>(first_2), bitcast<u32>(second_2));
-        local_16 = bitcast<f32>(_e217);
+        let _e184 = cursor;
+        cursor = (_e184 + 1i);
+        let _e191 = gen__naga_fmaf_rn(bitcast<u32>(f32(_e184)), bitcast<u32>(first_2), bitcast<u32>(second_2));
+        local_2 = bitcast<f32>(_e191);
     }
-    let _e221 = local_16;
-    local_15 = u32((base + 8u));
-    let _e227 = local_15;
-    output[_e227] = bitcast<u32>(_e221);
-    let _e229 = cursor;
-    local_17 = u32((base + 9u));
-    let _e235 = local_17;
-    output[_e235] = u32(_e229);
-    let _e240 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(second_2), bitcast<u32>(third_2));
-    local_18 = u32((base + 10u));
-    let _e247 = local_18;
-    output[_e247] = bitcast<u32>(bitcast<f32>(_e240));
+    let _e195 = local_2;
+    output[u32((base + 8u))] = bitcast<u32>(_e195);
+    let _e201 = cursor;
+    output[u32((base + 9u))] = u32(_e201);
+    let _e210 = gen__naga_fmaf_rn(bitcast<u32>(first_2), bitcast<u32>(second_2), bitcast<u32>(third_2));
+    output[u32((base + 10u))] = bitcast<u32>(bitcast<f32>(_e210));
 }

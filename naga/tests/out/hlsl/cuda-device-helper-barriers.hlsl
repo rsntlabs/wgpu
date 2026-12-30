@@ -66,38 +66,19 @@ uint naga_mod(uint lhs, uint rhs) {
 [numthreads(4, 1, 1)]
 void exchange(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID)
 {
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
-    uint local_5 = (uint)0;
-
     uint mode_2 = mode_1.value;
     uint count_2 = count_1.value;
     uint lane_1 = threadIdx.x;
     uint base = (blockIdx.x * 12u);
-    local = uint((base + lane_1));
-    uint _e21 = local;
-    output.Store(_e21*4, asuint((((blockIdx.x * 10u) + lane_1) + 1u)));
+    output.Store(uint((base + lane_1))*4, asuint((((blockIdx.x * 10u) + lane_1) + 1u)));
     synchronize();
-    local_1 = uint((base + naga_mod((lane_1 + 1u), 4u)));
-    uint _e31 = local_1;
-    uint next = asuint(output.Load(_e31*4));
+    uint next = asuint(output.Load(uint((base + naga_mod((lane_1 + 1u), 4u)))*4));
     synchronize();
-    local_2 = uint((base + lane_1));
-    uint _e39 = local_2;
-    output.Store(_e39*4, asuint((next + 10u)));
+    output.Store(uint((base + lane_1))*4, asuint((next + 10u)));
     rounds(count_2, mode_2);
-    local_4 = uint((base + naga_mod((lane_1 + 1u), 4u)));
-    uint _e48 = local_4;
-    uint _e50 = asuint(output.Load(_e48*4));
-    local_3 = uint(((base + 4u) + lane_1));
-    uint _e56 = local_3;
-    output.Store(_e56*4, asuint(_e50));
-    const uint _e58 = finish(lane_1);
-    local_5 = uint(((base + 8u) + lane_1));
-    uint _e64 = local_5;
-    output.Store(_e64*4, asuint(_e58));
+    uint _e42 = asuint(output.Load(uint((base + naga_mod((lane_1 + 1u), 4u)))*4));
+    output.Store(uint(((base + 4u) + lane_1))*4, asuint(_e42));
+    const uint _e48 = finish(lane_1);
+    output.Store(uint(((base + 8u) + lane_1))*4, asuint(_e48));
     synchronize();
 }

@@ -28,42 +28,24 @@ layout(std140) uniform type_3_block_2Compute { type_3 _group_0_binding_2_cs; };
 
 Pair_cuda_record_0_ rotated_pair(Pair_cuda_record_0_ value) {
     Pair_cuda_record_0_ value_1 = Pair_cuda_record_0_(0u, 0u);
-    Pair_cuda_record_0_ local_14 = Pair_cuda_record_0_(0u, 0u);
+    Pair_cuda_record_0_ local = Pair_cuda_record_0_(0u, 0u);
     value_1 = value;
     uint _e4 = value_1.high;
-    local_14.low = _e4;
+    local.low = _e4;
     uint _e8 = value_1.low;
-    local_14.high = _e8;
-    Pair_cuda_record_0_ _e9 = local_14;
+    local.high = _e8;
+    Pair_cuda_record_0_ _e9 = local;
     return _e9;
 }
 
 void main() {
     uvec3 blockIdx_1 = gl_WorkGroupID;
     uvec3 threadIdx_1 = gl_LocalInvocationID;
-    uint local_6 = 0u;
-    uint local_7 = 0u;
-    PacketTag_cuda_record_1_ local_8 = PacketTag_cuda_record_1_(Pair_cuda_record_0_(0u, 0u), uint[2](0u, 0u));
-    uint local_9 = 0u;
-    PacketTag_cuda_record_1_ local_10 = PacketTag_cuda_record_1_(Pair_cuda_record_0_(0u, 0u), uint[2](0u, 0u));
-    uint local_11 = 0u;
     uint count_3 = _group_0_binding_2_cs.value;
     uint index = ((blockIdx_1.x * 4u) + threadIdx_1.x);
     if ((index < count_3)) {
-        local_7 = index;
-        uint _e12 = local_7;
-        local_9 = _e12;
-        uint _e14 = local_9;
-        PacketTag_cuda_record_1_ _e17 = _group_0_binding_1_cs[_e14];
-        local_10 = _e17;
-        PacketTag_cuda_record_1_ _e19 = local_10;
-        local_8 = _e19;
-        PacketTag_cuda_record_1_ _e21 = local_8;
-        local_6 = index;
-        uint _e23 = local_6;
-        local_11 = _e23;
-        uint _e25 = local_11;
-        _group_0_binding_0_cs[_e25] = _e21;
+        PacketTag_cuda_record_1_ _e13 = _group_0_binding_1_cs[index];
+        _group_0_binding_0_cs[index] = _e13;
     }
 }
 

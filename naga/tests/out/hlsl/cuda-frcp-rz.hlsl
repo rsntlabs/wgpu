@@ -96,14 +96,14 @@ float truncated_reciprocal(float value)
 
 int _frcp_rz(bool value_1)
 {
-    int local_14 = (int)0;
+    int local_4 = (int)0;
 
     if (value_1) {
-        local_14 = int(7);
+        local_4 = int(7);
     } else {
-        local_14 = int(9);
+        local_4 = int(9);
     }
-    int _e6 = local_14;
+    int _e6 = local_4;
     return _e6;
 }
 
@@ -214,21 +214,11 @@ uint _naga_divide_f32_(uint numerator_bits_1, uint denominator_bits_1)
 [numthreads(32, 1, 1)]
 void reciprocal_round_zero(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID)
 {
-    uint local = (uint)0;
     int cursor = (int)0;
-    uint local_1 = (uint)0;
+    bool local = (bool)0;
+    bool local_1 = (bool)0;
     uint local_2 = (uint)0;
-    bool local_3 = (bool)0;
-    bool local_4 = (bool)0;
-    uint local_5 = (uint)0;
-    uint local_6 = (uint)0;
-    uint local_7 = (uint)0;
-    uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
-    uint local_10 = (uint)0;
-    uint local_11 = (uint)0;
-    float local_12 = (float)0;
-    uint local_13 = (uint)0;
+    float local_3 = (float)0;
 
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 4096u)) {
@@ -240,73 +230,53 @@ void reciprocal_round_zero(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : 
     const uint _e20 = _naga_divide_f32_rz(asuint(1.0), asuint(value_2));
     output.Store(base*4, asuint(asuint(asfloat(_e20))));
     const float _e25 = truncated_reciprocal(value_2);
-    local = uint((base + 1u));
-    uint _e31 = local;
-    output.Store(_e31*4, asuint(asuint(_e25)));
+    output.Store(uint((base + 1u))*4, asuint(asuint(_e25)));
     cursor = int(0);
-    int _e35 = cursor;
-    cursor = asint(asuint(_e35) + asuint(int(1)));
-    local_2 = uint((index + uint(_e35)));
-    uint _e42 = local_2;
-    uint _e44 = asuint(input.Load(_e42*4));
-    const float _e46 = truncated_reciprocal(asfloat(_e44));
-    local_1 = uint((base + 2u));
-    uint _e52 = local_1;
-    output.Store(_e52*4, asuint(asuint(_e46)));
-    local_3 = false;
+    int _e33 = cursor;
+    cursor = asint(asuint(_e33) + asuint(int(1)));
+    uint _e40 = asuint(input.Load(uint((index + uint(_e33)))*4));
+    const float _e42 = truncated_reciprocal(asfloat(_e40));
+    output.Store(uint((base + 2u))*4, asuint(asuint(_e42)));
+    local = false;
     if (false) {
-        int _e56 = cursor;
-        cursor = asint(asuint(_e56) + asuint(int(1)));
-        const uint _e63 = _naga_divide_f32_rz(asuint(1.0), asuint(float(_e56)));
-        const uint _e66 = _naga_fabsf(asuint(asfloat(_e63)));
-        local_3 = (_e66 != 0u);
+        int _e50 = cursor;
+        cursor = asint(asuint(_e50) + asuint(int(1)));
+        const uint _e57 = _naga_divide_f32_rz(asuint(1.0), asuint(float(_e50)));
+        const uint _e60 = _naga_fabsf(asuint(asfloat(_e57)));
+        local = (_e60 != 0u);
     }
-    local_4 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e71 = cursor;
-        cursor = asint(asuint(_e71) + asuint(int(1)));
-        const uint _e78 = _naga_divide_f32_rz(asuint(1.0), asuint(float(_e71)));
-        const uint _e81 = _naga_fabsf(asuint(asfloat(_e78)));
-        local_4 = (_e81 != 0u);
+        int _e65 = cursor;
+        cursor = asint(asuint(_e65) + asuint(int(1)));
+        const uint _e72 = _naga_divide_f32_rz(asuint(1.0), asuint(float(_e65)));
+        const uint _e75 = _naga_fabsf(asuint(asfloat(_e72)));
+        local_1 = (_e75 != 0u);
     }
-    int _e84 = cursor;
-    local_5 = uint((base + 3u));
-    uint _e90 = local_5;
-    output.Store(_e90*4, asuint(uint(_e84)));
-    const uint _e97 = _naga_divide_f32_rz(asuint(1.0), asuint(-(0.0)));
-    local_6 = uint((base + 4u));
-    uint _e104 = local_6;
-    output.Store(_e104*4, asuint(asuint(asfloat(_e97))));
-    local_8 = 4286578688u;
-    uint _e108 = local_8;
-    const uint _e113 = _naga_divide_f32_rz(asuint(1.0), asuint(asfloat(_e108)));
-    local_7 = uint((base + 5u));
-    uint _e120 = local_7;
-    output.Store(_e120*4, asuint(asuint(asfloat(_e113))));
-    const float _e124 = truncated_reciprocal(float(2u));
-    local_9 = uint((base + 6u));
-    uint _e130 = local_9;
-    output.Store(_e130*4, asuint(asuint(_e124)));
-    const int _e133 = _frcp_rz(true);
-    local_10 = uint((base + 7u));
-    uint _e139 = local_10;
-    output.Store(_e139*4, asuint(uint(_e133)));
+    int _e78 = cursor;
+    output.Store(uint((base + 3u))*4, asuint(uint(_e78)));
+    const uint _e89 = _naga_divide_f32_rz(asuint(1.0), asuint(-(0.0)));
+    output.Store(uint((base + 4u))*4, asuint(asuint(asfloat(_e89))));
+    local_2 = 4286578688u;
+    uint _e98 = local_2;
+    const uint _e103 = _naga_divide_f32_rz(asuint(1.0), asuint(asfloat(_e98)));
+    output.Store(uint((base + 5u))*4, asuint(asuint(asfloat(_e103))));
+    const float _e112 = truncated_reciprocal(float(2u));
+    output.Store(uint((base + 6u))*4, asuint(asuint(_e112)));
+    const int _e119 = _frcp_rz(true);
+    output.Store(uint((base + 7u))*4, asuint(uint(_e119)));
     if (true) {
-        const uint _e145 = _naga_divide_f32_rz(asuint(1.0), asuint(value_2));
-        local_12 = asfloat(_e145);
+        const uint _e129 = _naga_divide_f32_rz(asuint(1.0), asuint(value_2));
+        local_3 = asfloat(_e129);
     } else {
-        int _e148 = cursor;
-        cursor = asint(asuint(_e148) + asuint(int(1)));
-        const uint _e155 = _naga_divide_f32_rz(asuint(1.0), asuint(float(_e148)));
-        local_12 = asfloat(_e155);
+        int _e132 = cursor;
+        cursor = asint(asuint(_e132) + asuint(int(1)));
+        const uint _e139 = _naga_divide_f32_rz(asuint(1.0), asuint(float(_e132)));
+        local_3 = asfloat(_e139);
     }
-    float _e159 = local_12;
-    local_11 = uint((base + 8u));
-    uint _e165 = local_11;
-    output.Store(_e165*4, asuint(asuint(_e159)));
-    const uint _e170 = _naga_divide_f32_(asuint(1.0), asuint(value_2));
-    local_13 = uint((base + 9u));
-    uint _e177 = local_13;
-    output.Store(_e177*4, asuint(asuint(asfloat(_e170))));
+    float _e143 = local_3;
+    output.Store(uint((base + 8u))*4, asuint(asuint(_e143)));
+    const uint _e152 = _naga_divide_f32_(asuint(1.0), asuint(value_2));
+    output.Store(uint((base + 9u))*4, asuint(asuint(asfloat(_e152))));
 }

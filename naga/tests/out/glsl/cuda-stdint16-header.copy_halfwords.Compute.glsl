@@ -17,15 +17,12 @@ layout(std140) uniform type_5_block_2Compute { type_5 _group_0_binding_2_cs; };
 void main() {
     uvec3 blockIdx = gl_WorkGroupID;
     uvec3 threadIdx = gl_LocalInvocationID;
-    uint local = 0u;
     uint count_1 = _group_0_binding_2_cs.value;
     uint index = ((blockIdx.x * 4u) + threadIdx.x);
     if ((index >= count_1)) {
         return;
     }
     int16_t _e13 = _group_0_binding_0_cs[index];
-    local = uint((2u + index));
-    uint _e19 = local;
-    _group_0_binding_1_cs[_e19] = uint16_t(_e13);
+    _group_0_binding_1_cs[uint((2u + index))] = uint16_t(_e13);
 }
 

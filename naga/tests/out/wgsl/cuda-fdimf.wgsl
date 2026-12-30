@@ -65,9 +65,6 @@ fn gen__naga_fadd_rn(left_bits: u32, right_bits: u32) -> u32 {
 @compute @workgroup_size(4, 1, 1)
 fn positive_differences(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
     var counter: u32;
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
     var value: f32;
     var value_1: f32;
 
@@ -98,18 +95,12 @@ fn positive_differences(@builtin(local_invocation_id) threadIdx: vec3<u32>, @bui
     let _e59 = bitcast<u32>(_e50);
     let _e60 = bitcast<u32>(_e58);
     let _e69 = gen__naga_fadd_rn(_e59, (_e60 ^ 2147483648u));
-    local = u32((base + 1u));
-    let _e80 = local;
-    output[_e80] = bitcast<u32>(bitcast<f32>(select(_e69, 0u, ((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))))));
-    let _e82 = counter;
-    local_1 = u32((base + 2u));
-    let _e87 = local_1;
-    output[_e87] = _e82;
-    let _e89 = bitcast<u32>(x);
-    let _e90 = bitcast<u32>(y);
-    let _e99 = gen__naga_fadd_rn(_e89, (_e90 ^ 2147483648u));
-    let _e105 = kind(bitcast<f32>(select(_e99, 0u, ((_e99 >= 2147483648u) || ((_e89 == _e90) && ((_e89 & 2147483647u) == 2139095040u))))));
-    local_2 = u32((base + 3u));
-    let _e110 = local_2;
-    output[_e110] = _e105;
+    output[u32((base + 1u))] = bitcast<u32>(bitcast<f32>(select(_e69, 0u, ((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))))));
+    let _e80 = counter;
+    output[u32((base + 2u))] = _e80;
+    let _e85 = bitcast<u32>(x);
+    let _e86 = bitcast<u32>(y);
+    let _e95 = gen__naga_fadd_rn(_e85, (_e86 ^ 2147483648u));
+    let _e101 = kind(bitcast<f32>(select(_e95, 0u, ((_e95 >= 2147483648u) || ((_e85 == _e86) && ((_e85 & 2147483647u) == 2139095040u))))));
+    output[u32((base + 3u))] = _e101;
 }

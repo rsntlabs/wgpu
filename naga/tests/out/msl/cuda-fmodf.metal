@@ -91,13 +91,13 @@ int fmodf(
     bool numerator_1,
     bool denominator_2
 ) {
-    int local_32 = {};
+    int local_30 = {};
     if (numerator_1) {
-        local_32 = 7;
+        local_30 = 7;
     } else {
-        local_32 = 9;
+        local_30 = 9;
     }
-    int _e6 = local_32;
+    int _e6 = local_30;
     return _e6;
 }
 
@@ -149,17 +149,15 @@ kernel void remainders(
     float local_19 = {};
     bool local_20 = {};
     bool local_21 = {};
-    float local_22 = {};
     int iteration = {};
-    uint local_23 = {};
-    bool local_24 = {};
+    uint local_22 = {};
+    bool local_23 = {};
+    uint local_24 = {};
     uint local_25 = {};
     uint local_26 = {};
     uint local_27 = {};
     uint local_28 = {};
     uint local_29 = {};
-    uint local_30 = {};
-    uint local_31 = {};
     uint _e4 = _naga_fmodf(as_type<uint>(5.5), as_type<uint>(2.0));
     output[static_cast<uint>(0)] = as_type<uint>(as_type<float>(_e4));
     uint _e16 = _naga_fmodf(as_type<uint>(-(5.5)), as_type<uint>(2.0));
@@ -337,11 +335,9 @@ kernel void remainders(
     float _e541 = value;
     value = _e541 + static_cast<float>(1);
     uint _e548 = _naga_fmodf(as_type<uint>(_e541), as_type<uint>(3.0));
-    local_22 = as_type<float>(_e548);
-    float _e551 = local_22;
-    output[static_cast<uint>(45)] = as_type<uint>(_e551);
-    float _e556 = value;
-    output[static_cast<uint>(46)] = as_type<uint>(_e556);
+    output[static_cast<uint>(45)] = as_type<uint>(as_type<float>(_e548));
+    float _e554 = value;
+    output[static_cast<uint>(46)] = as_type<uint>(_e554);
     {
         iteration = 0;
         uint2 loop_bound_1 = uint2(4294967295u);
@@ -350,77 +346,75 @@ kernel void remainders(
             if (metal::all(loop_bound_1 == uint2(0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init) {
-                int _e586 = iteration;
-                iteration = as_type<int>(as_type<uint>(_e586) + as_type<uint>(1));
+                int _e582 = iteration;
+                iteration = as_type<int>(as_type<uint>(_e582) + as_type<uint>(1));
             }
             loop_init = false;
-            int _e563 = iteration;
-            if (_e563 < 2) {
+            int _e561 = iteration;
+            if (_e561 < 2) {
             } else {
                 break;
             }
-            int _e566 = iteration;
-            if (_e566 == 0) {
+            int _e564 = iteration;
+            if (_e564 == 0) {
                 continue;
             }
-            float _e569 = value;
-            value = _e569 + static_cast<float>(1);
-            uint _e576 = _naga_fmodf(as_type<uint>(_e569), as_type<uint>(2.0));
-            local_23 = static_cast<uint>(47);
-            uint _e582 = local_23;
-            local_31 = _e582;
-            uint _e584 = local_31;
-            output[_e584] = as_type<uint>(as_type<float>(_e576));
+            float _e567 = value;
+            value = _e567 + static_cast<float>(1);
+            uint _e574 = _naga_fmodf(as_type<uint>(_e567), as_type<uint>(2.0));
+            local_22 = static_cast<uint>(47);
+            uint _e580 = local_22;
+            output[_e580] = as_type<uint>(as_type<float>(_e574));
         }
     }
-    float _e589 = value;
-    output[static_cast<uint>(48)] = as_type<uint>(_e589);
-    local_24 = true;
+    float _e585 = value;
+    output[static_cast<uint>(48)] = as_type<uint>(_e585);
+    local_23 = true;
     if (true) {
-        float _e596 = value;
-        value = _e596 + static_cast<float>(1);
-        uint _e603 = _naga_fmodf(as_type<uint>(_e596), as_type<uint>(2.0));
-        uint _e606 = _naga_fabsf(as_type<uint>(as_type<float>(_e603)));
-        local_24 = _e606 != 0u;
+        float _e592 = value;
+        value = _e592 + static_cast<float>(1);
+        uint _e599 = _naga_fmodf(as_type<uint>(_e592), as_type<uint>(2.0));
+        uint _e602 = _naga_fabsf(as_type<uint>(as_type<float>(_e599)));
+        local_23 = _e602 != 0u;
     }
-    bool _e609 = local_24;
-    output[static_cast<uint>(49)] = static_cast<uint>(_e609);
-    float _e614 = value;
-    output[static_cast<uint>(50)] = as_type<uint>(_e614);
-    float _e623 = sample_remainder(static_cast<float>(4294967295u), static_cast<float>(3u));
-    output[static_cast<uint>(51)] = as_type<uint>(_e623);
-    float _e635 = sample_remainder(static_cast<float>(as_type<int>(as_type<uint>(naga_neg(2147483647)) - as_type<uint>(1))), static_cast<float>(3));
-    output[static_cast<uint>(52)] = as_type<uint>(_e635);
-    uint _e644 = _naga_fmodf(as_type<uint>(0.5), as_type<uint>(0.25));
-    output[static_cast<uint>(53)] = as_type<uint>(as_type<float>(_e644));
-    uint _e655 = _naga_fmodf(as_type<uint>(-(0.5)), as_type<uint>(0.25));
-    output[static_cast<uint>(54)] = as_type<uint>(as_type<float>(_e655));
-    local_25 = 2147483647u;
-    uint _e663 = local_25;
-    uint _e668 = _naga_fmodf(as_type<uint>(as_type<float>(_e663)), as_type<uint>(1.0));
-    output[static_cast<uint>(55)] = as_type<uint>(as_type<float>(_e668));
-    float _e676 = sample_remainder(3.25, 2.0);
-    output[static_cast<uint>(56)] = as_type<uint>(_e676);
-    uint _e685 = _naga_fmodf(as_type<uint>(5.5), as_type<uint>(2.0));
-    uint _e690 = _naga_fmodf(as_type<uint>(1.5), as_type<uint>(as_type<float>(_e685)));
-    output[static_cast<uint>(57)] = as_type<uint>(as_type<float>(_e690));
-    uint _e700 = _naga_fmodf(as_type<uint>(8.5), as_type<uint>(3.0));
-    uint _e705 = _naga_fmodf(as_type<uint>(as_type<float>(_e700)), as_type<uint>(2.0));
-    output[static_cast<uint>(58)] = as_type<uint>(as_type<float>(_e705));
-    local_26 = 2139095040u;
-    uint _e715 = local_26;
-    uint _e719 = _naga_fmodf(as_type<uint>(-(0.0)), as_type<uint>(as_type<float>(_e715)));
-    output[static_cast<uint>(59)] = as_type<uint>(as_type<float>(_e719));
-    local_27 = 1u;
+    bool _e605 = local_23;
+    output[static_cast<uint>(49)] = static_cast<uint>(_e605);
+    float _e610 = value;
+    output[static_cast<uint>(50)] = as_type<uint>(_e610);
+    float _e619 = sample_remainder(static_cast<float>(4294967295u), static_cast<float>(3u));
+    output[static_cast<uint>(51)] = as_type<uint>(_e619);
+    float _e631 = sample_remainder(static_cast<float>(as_type<int>(as_type<uint>(naga_neg(2147483647)) - as_type<uint>(1))), static_cast<float>(3));
+    output[static_cast<uint>(52)] = as_type<uint>(_e631);
+    uint _e640 = _naga_fmodf(as_type<uint>(0.5), as_type<uint>(0.25));
+    output[static_cast<uint>(53)] = as_type<uint>(as_type<float>(_e640));
+    uint _e651 = _naga_fmodf(as_type<uint>(-(0.5)), as_type<uint>(0.25));
+    output[static_cast<uint>(54)] = as_type<uint>(as_type<float>(_e651));
+    local_24 = 2147483647u;
+    uint _e659 = local_24;
+    uint _e664 = _naga_fmodf(as_type<uint>(as_type<float>(_e659)), as_type<uint>(1.0));
+    output[static_cast<uint>(55)] = as_type<uint>(as_type<float>(_e664));
+    float _e672 = sample_remainder(3.25, 2.0);
+    output[static_cast<uint>(56)] = as_type<uint>(_e672);
+    uint _e681 = _naga_fmodf(as_type<uint>(5.5), as_type<uint>(2.0));
+    uint _e686 = _naga_fmodf(as_type<uint>(1.5), as_type<uint>(as_type<float>(_e681)));
+    output[static_cast<uint>(57)] = as_type<uint>(as_type<float>(_e686));
+    uint _e696 = _naga_fmodf(as_type<uint>(8.5), as_type<uint>(3.0));
+    uint _e701 = _naga_fmodf(as_type<uint>(as_type<float>(_e696)), as_type<uint>(2.0));
+    output[static_cast<uint>(58)] = as_type<uint>(as_type<float>(_e701));
+    local_25 = 2139095040u;
+    uint _e711 = local_25;
+    uint _e715 = _naga_fmodf(as_type<uint>(-(0.0)), as_type<uint>(as_type<float>(_e711)));
+    output[static_cast<uint>(59)] = as_type<uint>(as_type<float>(_e715));
+    local_26 = 1u;
+    uint _e723 = local_26;
+    local_27 = 4286578688u;
     uint _e727 = local_27;
-    local_28 = 4286578688u;
-    uint _e731 = local_28;
-    uint _e735 = _naga_fmodf(as_type<uint>(as_type<float>(_e727)), as_type<uint>(as_type<float>(_e731)));
-    output[static_cast<uint>(60)] = as_type<uint>(as_type<float>(_e735));
-    local_29 = 8388609u;
+    uint _e731 = _naga_fmodf(as_type<uint>(as_type<float>(_e723)), as_type<uint>(as_type<float>(_e727)));
+    output[static_cast<uint>(60)] = as_type<uint>(as_type<float>(_e731));
+    local_28 = 8388609u;
+    uint _e739 = local_28;
+    local_29 = 8388607u;
     uint _e743 = local_29;
-    local_30 = 8388607u;
-    uint _e747 = local_30;
-    uint _e751 = _naga_fmodf(as_type<uint>(as_type<float>(_e743)), as_type<uint>(as_type<float>(_e747)));
-    output[static_cast<uint>(61)] = as_type<uint>(as_type<float>(_e751));
+    uint _e747 = _naga_fmodf(as_type<uint>(as_type<float>(_e739)), as_type<uint>(as_type<float>(_e743)));
+    output[static_cast<uint>(61)] = as_type<uint>(as_type<float>(_e747));
 }

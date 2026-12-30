@@ -13,18 +13,12 @@ RWByteAddressBuffer output : register(u2);
 void scale(uint3 threadIdx : SV_GroupThreadID)
 {
     float factor = (float)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
 
     float _e3 = factor_1.value;
     factor = _e3;
     float _e5 = factor;
     factor = (_e5 * 2.0);
-    local_1 = uint(threadIdx.x);
-    uint _e11 = local_1;
-    float _e14 = asfloat(input.Load(_e11*4));
-    float _e15 = factor;
-    local = uint(threadIdx.x);
-    uint _e20 = local;
-    output.Store(_e20*4, asuint((_e14 * _e15)));
+    float _e12 = asfloat(input.Load(uint(threadIdx.x)*4));
+    float _e13 = factor;
+    output.Store(uint(threadIdx.x)*4, asuint((_e12 * _e13)));
 }

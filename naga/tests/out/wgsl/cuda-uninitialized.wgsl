@@ -65,229 +65,145 @@ fn accumulate(limit: u32) -> u32 {
 fn uninitialized(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var base: u32;
     var value: i32;
-    var local: u32;
     var chosen: i32;
-    var local_1: u32;
-    var local_2: u32;
     var weighted: f32;
-    var local_3: u32;
     var negative: bool;
-    var local_4: u32;
     var magnitude: u32;
-    var local_5: u32;
-    var local_6: u32;
     var total: i32;
     var iteration: i32;
     var copied: i32;
-    var local_7: u32;
     var descending: i32;
     var iteration_1: i32;
     var staged: i32;
-    var local_8: u32;
     var remaining: i32;
     var partial: i32;
     var next: i32;
-    var local_9: u32;
     var shadow: i32;
     var shadow_1: i32;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: u32;
-    var local_13: i32;
-    var local_14: u32;
-    var local_15: i32;
-    var local_16: u32;
-    var local_17: u32;
-    var local_18: u32;
-    var local_19: u32;
-    var local_20: u32;
-    var local_21: u32;
-    var local_22: u32;
-    var local_23: u32;
-    var local_24: u32;
-    var local_25: u32;
-    var local_26: u32;
-    var local_27: u32;
 
     let n_1 = n.value;
     let i_1 = ((blockIdx.x * 64u) + threadIdx.x);
     if (i_1 < n_1) {
         base = (i_1 * 12u);
-        local = i_1;
-        let _e15 = local;
-        local_14 = _e15;
-        let _e17 = local_14;
-        let _e20 = input[_e17];
-        local_15 = _e20;
-        let _e22 = local_15;
-        local_13 = _e22;
-        let _e24 = local_13;
-        value = _e24;
+        let _e16 = input[i_1];
+        value = _e16;
         if ((i_1 % 2u) == 0u) {
-            let _e30 = value;
-            chosen = (_e30 + 7i);
+            let _e22 = value;
+            chosen = (_e22 + 7i);
         } else {
-            let _e34 = value;
-            chosen = (_e34 - 4i);
+            let _e26 = value;
+            chosen = (_e26 - 4i);
         }
-        let _e39 = chosen;
-        let _e40 = base;
-        local_1 = _e40;
-        let _e42 = local_1;
-        local_16 = _e42;
-        let _e44 = local_16;
-        out[_e44] = _e39;
-        let _e47 = value;
-        let _e52 = select_value(_e47, ((i_1 % 3u) == 0u));
-        let _e53 = base;
-        local_2 = u32((_e53 + 1u));
-        let _e58 = local_2;
-        local_17 = _e58;
-        let _e60 = local_17;
-        out[_e60] = _e52;
-        let _e62 = value;
-        weighted = ((f32(_e62) * 1.5f) + 2f);
-        let _e69 = weighted;
-        let _e71 = base;
-        local_3 = u32((_e71 + 2u));
-        let _e76 = local_3;
-        local_18 = _e76;
-        let _e78 = local_18;
-        out[_e78] = i32(_e69);
-        let _e80 = value;
-        negative = (_e80 < 0i);
-        let _e84 = negative;
-        let _e85 = base;
-        local_4 = u32((_e85 + 3u));
-        let _e91 = local_4;
-        local_19 = _e91;
-        let _e93 = local_19;
-        out[_e93] = i32(_e84);
-        let _e95 = value;
-        magnitude = u32((_e95 + 5i));
-        let _e100 = magnitude;
-        let _e103 = base;
-        local_5 = u32((_e103 + 4u));
-        let _e109 = local_5;
-        local_20 = _e109;
-        let _e111 = local_20;
-        out[_e111] = i32((_e100 * 3u));
-        let _e115 = accumulate((i_1 % 5u));
-        let _e116 = base;
-        local_6 = u32((_e116 + 5u));
-        let _e122 = local_6;
-        local_21 = _e122;
-        let _e124 = local_21;
-        out[_e124] = i32(_e115);
+        let _e31 = chosen;
+        let _e32 = base;
+        out[_e32] = _e31;
+        let _e35 = value;
+        let _e40 = select_value(_e35, ((i_1 % 3u) == 0u));
+        let _e41 = base;
+        out[u32((_e41 + 1u))] = _e40;
+        let _e46 = value;
+        weighted = ((f32(_e46) * 1.5f) + 2f);
+        let _e53 = weighted;
+        let _e55 = base;
+        out[u32((_e55 + 2u))] = i32(_e53);
+        let _e60 = value;
+        negative = (_e60 < 0i);
+        let _e64 = negative;
+        let _e65 = base;
+        out[u32((_e65 + 3u))] = i32(_e64);
+        let _e71 = value;
+        magnitude = u32((_e71 + 5i));
+        let _e76 = magnitude;
+        let _e79 = base;
+        out[u32((_e79 + 4u))] = i32((_e76 * 3u));
+        let _e87 = accumulate((i_1 % 5u));
+        let _e88 = base;
+        out[u32((_e88 + 5u))] = i32(_e87);
         total = 0i;
         {
             iteration = 0i;
             loop {
-                let _e130 = iteration;
-                if (_e130 < 3i) {
+                let _e98 = iteration;
+                if (_e98 < 3i) {
                 } else {
                     break;
                 }
-                let _e133 = value;
-                let _e134 = iteration;
-                copied = (_e133 + _e134);
-                let _e137 = copied;
-                let _e138 = total;
-                total = (_e138 + _e137);
+                let _e101 = value;
+                let _e102 = iteration;
+                copied = (_e101 + _e102);
+                let _e105 = copied;
+                let _e106 = total;
+                total = (_e106 + _e105);
                 continuing {
-                    let _e140 = iteration;
-                    iteration = (_e140 + 1i);
+                    let _e108 = iteration;
+                    iteration = (_e108 + 1i);
                 }
             }
         }
-        let _e143 = total;
-        let _e144 = base;
-        local_7 = u32((_e144 + 6u));
-        let _e149 = local_7;
-        local_22 = _e149;
-        let _e151 = local_22;
-        out[_e151] = _e143;
+        let _e111 = total;
+        let _e112 = base;
+        out[u32((_e112 + 6u))] = _e111;
         descending = 0i;
         iteration_1 = 0i;
         {
             loop {
-                let _e157 = iteration_1;
-                if (_e157 < 3i) {
+                let _e121 = iteration_1;
+                if (_e121 < 3i) {
                 } else {
                     break;
                 }
-                let _e160 = value;
-                let _e161 = iteration_1;
-                staged = (_e160 - _e161);
-                let _e164 = staged;
-                let _e165 = descending;
-                descending = (_e165 + _e164);
+                let _e124 = value;
+                let _e125 = iteration_1;
+                staged = (_e124 - _e125);
+                let _e128 = staged;
+                let _e129 = descending;
+                descending = (_e129 + _e128);
                 continuing {
-                    let _e167 = iteration_1;
-                    iteration_1 = (_e167 + 1i);
+                    let _e131 = iteration_1;
+                    iteration_1 = (_e131 + 1i);
                 }
             }
         }
-        let _e170 = descending;
-        let _e171 = base;
-        local_8 = u32((_e171 + 7u));
-        let _e176 = local_8;
-        local_23 = _e176;
-        let _e178 = local_23;
-        out[_e178] = _e170;
+        let _e134 = descending;
+        let _e135 = base;
+        out[u32((_e135 + 7u))] = _e134;
         remaining = 2i;
-        let _e182 = value;
-        partial = _e182;
+        let _e142 = value;
+        partial = _e142;
         loop {
-            let _e184 = remaining;
-            if (_e184 > 0i) {
+            let _e144 = remaining;
+            if (_e144 > 0i) {
             } else {
                 break;
             }
             {
-                let _e187 = partial;
-                let _e188 = remaining;
-                next = (_e187 + _e188);
-                let _e191 = next;
-                partial = _e191;
-                let _e192 = remaining;
-                remaining = (_e192 - 1i);
+                let _e147 = partial;
+                let _e148 = remaining;
+                next = (_e147 + _e148);
+                let _e151 = next;
+                partial = _e151;
+                let _e152 = remaining;
+                remaining = (_e152 - 1i);
             }
         }
-        let _e195 = partial;
-        let _e196 = base;
-        local_9 = u32((_e196 + 8u));
-        let _e201 = local_9;
-        local_24 = _e201;
-        let _e203 = local_24;
-        out[_e203] = _e195;
-        let _e205 = value;
-        shadow = _e205;
+        let _e155 = partial;
+        let _e156 = base;
+        out[u32((_e156 + 8u))] = _e155;
+        let _e161 = value;
+        shadow = _e161;
         {
-            let _e207 = value;
-            shadow_1 = (_e207 + 10i);
-            let _e211 = shadow_1;
-            let _e212 = base;
-            local_10 = u32((_e212 + 9u));
-            let _e217 = local_10;
-            local_25 = _e217;
-            let _e219 = local_25;
-            out[_e219] = _e211;
+            let _e163 = value;
+            shadow_1 = (_e163 + 10i);
+            let _e167 = shadow_1;
+            let _e168 = base;
+            out[u32((_e168 + 9u))] = _e167;
         }
-        let _e221 = shadow;
-        let _e222 = base;
-        local_11 = u32((_e222 + 10u));
-        let _e227 = local_11;
-        local_26 = _e227;
-        let _e229 = local_26;
-        out[_e229] = _e221;
-        let _e231 = value;
-        let _e233 = scaled(f32(_e231));
-        let _e234 = base;
-        local_12 = u32((_e234 + 11u));
-        let _e240 = local_12;
-        local_27 = _e240;
-        let _e242 = local_27;
-        out[_e242] = i32(_e233);
+        let _e173 = shadow;
+        let _e174 = base;
+        out[u32((_e174 + 10u))] = _e173;
+        let _e179 = value;
+        let _e181 = scaled(f32(_e179));
+        let _e182 = base;
+        out[u32((_e182 + 11u))] = i32(_e181);
     }
 }

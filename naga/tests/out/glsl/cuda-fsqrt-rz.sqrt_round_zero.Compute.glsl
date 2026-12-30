@@ -76,13 +76,13 @@ float truncated_sqrt(float value) {
 }
 
 int _fsqrt_rz(bool value_1) {
-    int local_20 = 0;
+    int local_4 = 0;
     if (value_1) {
-        local_20 = 7;
+        local_4 = 7;
     } else {
-        local_20 = 9;
+        local_4 = 9;
     }
-    int _e6 = local_20;
+    int _e6 = local_4;
     return _e6;
 }
 
@@ -217,28 +217,12 @@ uint _naga_sqrtf_ru(uint input_bits_3) {
 void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
     int cursor = 0;
-    uint local_1 = 0u;
+    bool local = false;
+    bool local_1 = false;
     uint local_2 = 0u;
-    bool local_3 = false;
-    bool local_4 = false;
-    uint local_5 = 0u;
-    uint local_6 = 0u;
-    uint local_7 = 0u;
-    uint local_8 = 0u;
-    uint local_9 = 0u;
-    uint local_10 = 0u;
-    uint local_11 = 0u;
-    float local_12 = 0.0;
-    uint local_13 = 0u;
+    float local_3 = 0.0;
     int directed_cursor = 0;
-    uint local_14 = 0u;
-    uint local_15 = 0u;
-    uint local_16 = 0u;
-    uint local_17 = 0u;
-    uint local_18 = 0u;
-    uint local_19 = 0u;
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 4096u)) {
         return;
@@ -249,102 +233,70 @@ void main() {
     uint _e18 = _naga_sqrtf_rz(floatBitsToUint(value_2));
     _group_0_binding_1_cs[base] = floatBitsToUint(uintBitsToFloat(_e18));
     float _e23 = truncated_sqrt(value_2);
-    local = uint((base + 1u));
-    uint _e29 = local;
-    _group_0_binding_1_cs[_e29] = floatBitsToUint(_e23);
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(_e23);
     cursor = 0;
-    int _e33 = cursor;
-    cursor = (_e33 + 1);
-    local_2 = uint((index + uint(_e33)));
-    uint _e40 = local_2;
-    uint _e42 = _group_0_binding_0_cs[_e40];
-    float _e44 = truncated_sqrt(uintBitsToFloat(_e42));
-    local_1 = uint((base + 2u));
-    uint _e50 = local_1;
-    _group_0_binding_1_cs[_e50] = floatBitsToUint(_e44);
-    local_3 = false;
+    int _e31 = cursor;
+    cursor = (_e31 + 1);
+    uint _e38 = _group_0_binding_0_cs[uint((index + uint(_e31)))];
+    float _e40 = truncated_sqrt(uintBitsToFloat(_e38));
+    _group_0_binding_1_cs[uint((base + 2u))] = floatBitsToUint(_e40);
+    local = false;
     if (false) {
-        int _e54 = cursor;
-        cursor = (_e54 + 1);
-        uint _e59 = _naga_sqrtf_rz(floatBitsToUint(float(_e54)));
-        uint _e62 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e59)));
-        local_3 = (_e62 != 0u);
+        int _e48 = cursor;
+        cursor = (_e48 + 1);
+        uint _e53 = _naga_sqrtf_rz(floatBitsToUint(float(_e48)));
+        uint _e56 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e53)));
+        local = (_e56 != 0u);
     }
-    local_4 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e67 = cursor;
-        cursor = (_e67 + 1);
-        uint _e72 = _naga_sqrtf_rz(floatBitsToUint(float(_e67)));
-        uint _e75 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e72)));
-        local_4 = (_e75 != 0u);
+        int _e61 = cursor;
+        cursor = (_e61 + 1);
+        uint _e66 = _naga_sqrtf_rz(floatBitsToUint(float(_e61)));
+        uint _e69 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e66)));
+        local_1 = (_e69 != 0u);
     }
-    int _e78 = cursor;
-    local_5 = uint((base + 3u));
-    uint _e84 = local_5;
-    _group_0_binding_1_cs[_e84] = uint(_e78);
-    uint _e89 = _naga_sqrtf_rz(floatBitsToUint(-(0.0)));
-    local_6 = uint((base + 4u));
-    uint _e96 = local_6;
-    _group_0_binding_1_cs[_e96] = floatBitsToUint(uintBitsToFloat(_e89));
-    local_8 = 2139095040u;
-    uint _e100 = local_8;
-    uint _e103 = _naga_sqrtf_rz(floatBitsToUint(uintBitsToFloat(_e100)));
-    local_7 = uint((base + 5u));
-    uint _e110 = local_7;
-    _group_0_binding_1_cs[_e110] = floatBitsToUint(uintBitsToFloat(_e103));
-    float _e114 = truncated_sqrt(float(4u));
-    local_9 = uint((base + 6u));
-    uint _e120 = local_9;
-    _group_0_binding_1_cs[_e120] = floatBitsToUint(_e114);
-    int _e123 = _fsqrt_rz(true);
-    local_10 = uint((base + 7u));
-    uint _e129 = local_10;
-    _group_0_binding_1_cs[_e129] = uint(_e123);
+    int _e72 = cursor;
+    _group_0_binding_1_cs[uint((base + 3u))] = uint(_e72);
+    uint _e81 = _naga_sqrtf_rz(floatBitsToUint(-(0.0)));
+    _group_0_binding_1_cs[uint((base + 4u))] = floatBitsToUint(uintBitsToFloat(_e81));
+    local_2 = 2139095040u;
+    uint _e90 = local_2;
+    uint _e93 = _naga_sqrtf_rz(floatBitsToUint(uintBitsToFloat(_e90)));
+    _group_0_binding_1_cs[uint((base + 5u))] = floatBitsToUint(uintBitsToFloat(_e93));
+    float _e102 = truncated_sqrt(float(4u));
+    _group_0_binding_1_cs[uint((base + 6u))] = floatBitsToUint(_e102);
+    int _e109 = _fsqrt_rz(true);
+    _group_0_binding_1_cs[uint((base + 7u))] = uint(_e109);
     if (true) {
-        uint _e133 = _naga_sqrtf_rz(floatBitsToUint(value_2));
-        local_12 = uintBitsToFloat(_e133);
+        uint _e117 = _naga_sqrtf_rz(floatBitsToUint(value_2));
+        local_3 = uintBitsToFloat(_e117);
     } else {
-        int _e136 = cursor;
-        cursor = (_e136 + 1);
-        uint _e141 = _naga_sqrtf_rz(floatBitsToUint(float(_e136)));
-        local_12 = uintBitsToFloat(_e141);
+        int _e120 = cursor;
+        cursor = (_e120 + 1);
+        uint _e125 = _naga_sqrtf_rz(floatBitsToUint(float(_e120)));
+        local_3 = uintBitsToFloat(_e125);
     }
-    float _e145 = local_12;
-    local_11 = uint((base + 8u));
-    uint _e151 = local_11;
-    _group_0_binding_1_cs[_e151] = floatBitsToUint(_e145);
-    uint _e154 = _naga_sqrtf(floatBitsToUint(value_2));
-    local_13 = uint((base + 9u));
-    uint _e161 = local_13;
-    _group_0_binding_1_cs[_e161] = floatBitsToUint(uintBitsToFloat(_e154));
+    float _e129 = local_3;
+    _group_0_binding_1_cs[uint((base + 8u))] = floatBitsToUint(_e129);
+    uint _e136 = _naga_sqrtf(floatBitsToUint(value_2));
+    _group_0_binding_1_cs[uint((base + 9u))] = floatBitsToUint(uintBitsToFloat(_e136));
     directed_cursor = 0;
-    int _e165 = directed_cursor;
-    directed_cursor = (_e165 + 1);
-    local_15 = uint((index + uint(_e165)));
-    uint _e172 = local_15;
-    uint _e174 = _group_0_binding_0_cs[_e172];
-    uint _e177 = _naga_sqrtf_rz(floatBitsToUint(uintBitsToFloat(_e174)));
-    local_14 = uint((base + 10u));
-    uint _e184 = local_14;
-    _group_0_binding_1_cs[_e184] = floatBitsToUint(uintBitsToFloat(_e177));
+    int _e145 = directed_cursor;
+    directed_cursor = (_e145 + 1);
+    uint _e152 = _group_0_binding_0_cs[uint((index + uint(_e145)))];
+    uint _e155 = _naga_sqrtf_rz(floatBitsToUint(uintBitsToFloat(_e152)));
+    _group_0_binding_1_cs[uint((base + 10u))] = floatBitsToUint(uintBitsToFloat(_e155));
+    int _e162 = directed_cursor;
+    _group_0_binding_1_cs[uint((base + 11u))] = uint(_e162);
+    directed_cursor = 0;
+    int _e169 = directed_cursor;
+    directed_cursor = (_e169 + 1);
+    uint _e176 = _group_0_binding_0_cs[uint((index + uint(_e169)))];
+    uint _e179 = _naga_sqrtf_ru(floatBitsToUint(uintBitsToFloat(_e176)));
+    _group_0_binding_1_cs[uint((base + 12u))] = floatBitsToUint(uintBitsToFloat(_e179));
     int _e186 = directed_cursor;
-    local_16 = uint((base + 11u));
-    uint _e192 = local_16;
-    _group_0_binding_1_cs[_e192] = uint(_e186);
-    directed_cursor = 0;
-    int _e195 = directed_cursor;
-    directed_cursor = (_e195 + 1);
-    local_18 = uint((index + uint(_e195)));
-    uint _e202 = local_18;
-    uint _e204 = _group_0_binding_0_cs[_e202];
-    uint _e207 = _naga_sqrtf_ru(floatBitsToUint(uintBitsToFloat(_e204)));
-    local_17 = uint((base + 12u));
-    uint _e214 = local_17;
-    _group_0_binding_1_cs[_e214] = floatBitsToUint(uintBitsToFloat(_e207));
-    int _e216 = directed_cursor;
-    local_19 = uint((base + 13u));
-    uint _e222 = local_19;
-    _group_0_binding_1_cs[_e222] = uint(_e216);
+    _group_0_binding_1_cs[uint((base + 13u))] = uint(_e186);
 }
 

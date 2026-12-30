@@ -71,14 +71,14 @@ fn sample_remainder(numerator: f32, denominator_1: f32) -> f32 {
 }
 
 fn fmodf(numerator_1: bool, denominator_2: bool) -> i32 {
-    var local_32: i32;
+    var local_30: i32;
 
     if numerator_1 {
-        local_32 = 7i;
+        local_30 = 7i;
     } else {
-        local_32 = 9i;
+        local_30 = 9i;
     }
-    let _e6 = local_32;
+    let _e6 = local_30;
     return _e6;
 }
 
@@ -118,17 +118,15 @@ fn remainders() {
     var local_19: f32;
     var local_20: bool;
     var local_21: bool;
-    var local_22: f32;
     var iteration: i32;
-    var local_23: u32;
-    var local_24: bool;
+    var local_22: u32;
+    var local_23: bool;
+    var local_24: u32;
     var local_25: u32;
     var local_26: u32;
     var local_27: u32;
     var local_28: u32;
     var local_29: u32;
-    var local_30: u32;
-    var local_31: u32;
 
     let _e4 = gen__naga_fmodf(bitcast<u32>(5.5f), bitcast<u32>(2f));
     output[u32(0i)] = bitcast<u32>(bitcast<f32>(_e4));
@@ -307,85 +305,81 @@ fn remainders() {
     let _e541 = value;
     value = (_e541 + f32(1i));
     let _e548 = gen__naga_fmodf(bitcast<u32>(_e541), bitcast<u32>(3f));
-    local_22 = bitcast<f32>(_e548);
-    let _e551 = local_22;
-    output[u32(45i)] = bitcast<u32>(_e551);
-    let _e556 = value;
-    output[u32(46i)] = bitcast<u32>(_e556);
+    output[u32(45i)] = bitcast<u32>(bitcast<f32>(_e548));
+    let _e554 = value;
+    output[u32(46i)] = bitcast<u32>(_e554);
     {
         iteration = 0i;
         loop {
-            let _e563 = iteration;
-            if (_e563 < 2i) {
+            let _e561 = iteration;
+            if (_e561 < 2i) {
             } else {
                 break;
             }
-            let _e566 = iteration;
-            if (_e566 == 0i) {
+            let _e564 = iteration;
+            if (_e564 == 0i) {
                 continue;
             }
-            let _e569 = value;
-            value = (_e569 + f32(1i));
-            let _e576 = gen__naga_fmodf(bitcast<u32>(_e569), bitcast<u32>(2f));
-            local_23 = u32(47i);
-            let _e582 = local_23;
-            local_31 = _e582;
-            let _e584 = local_31;
-            output[_e584] = bitcast<u32>(bitcast<f32>(_e576));
+            let _e567 = value;
+            value = (_e567 + f32(1i));
+            let _e574 = gen__naga_fmodf(bitcast<u32>(_e567), bitcast<u32>(2f));
+            local_22 = u32(47i);
+            let _e580 = local_22;
+            output[_e580] = bitcast<u32>(bitcast<f32>(_e574));
             continuing {
-                let _e586 = iteration;
-                iteration = (_e586 + 1i);
+                let _e582 = iteration;
+                iteration = (_e582 + 1i);
             }
         }
     }
-    let _e589 = value;
-    output[u32(48i)] = bitcast<u32>(_e589);
-    local_24 = true;
+    let _e585 = value;
+    output[u32(48i)] = bitcast<u32>(_e585);
+    local_23 = true;
     if true {
-        let _e596 = value;
-        value = (_e596 + f32(1i));
-        let _e603 = gen__naga_fmodf(bitcast<u32>(_e596), bitcast<u32>(2f));
-        let _e606 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e603)));
-        local_24 = (_e606 != 0u);
+        let _e592 = value;
+        value = (_e592 + f32(1i));
+        let _e599 = gen__naga_fmodf(bitcast<u32>(_e592), bitcast<u32>(2f));
+        let _e602 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e599)));
+        local_23 = (_e602 != 0u);
     }
-    let _e609 = local_24;
-    output[u32(49i)] = u32(_e609);
-    let _e614 = value;
-    output[u32(50i)] = bitcast<u32>(_e614);
-    let _e623 = sample_remainder(f32(4294967295u), f32(3u));
-    output[u32(51i)] = bitcast<u32>(_e623);
-    let _e635 = sample_remainder(f32((-(2147483647i) - 1i)), f32(3i));
-    output[u32(52i)] = bitcast<u32>(_e635);
-    let _e644 = gen__naga_fmodf(bitcast<u32>(0.5f), bitcast<u32>(0.25f));
-    output[u32(53i)] = bitcast<u32>(bitcast<f32>(_e644));
-    let _e655 = gen__naga_fmodf(bitcast<u32>(-(0.5f)), bitcast<u32>(0.25f));
-    output[u32(54i)] = bitcast<u32>(bitcast<f32>(_e655));
-    local_25 = 2147483647u;
-    let _e663 = local_25;
-    let _e668 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e663)), bitcast<u32>(1f));
-    output[u32(55i)] = bitcast<u32>(bitcast<f32>(_e668));
-    let _e676 = sample_remainder(3.25f, 2f);
-    output[u32(56i)] = bitcast<u32>(_e676);
-    let _e685 = gen__naga_fmodf(bitcast<u32>(5.5f), bitcast<u32>(2f));
-    let _e690 = gen__naga_fmodf(bitcast<u32>(1.5f), bitcast<u32>(bitcast<f32>(_e685)));
-    output[u32(57i)] = bitcast<u32>(bitcast<f32>(_e690));
-    let _e700 = gen__naga_fmodf(bitcast<u32>(8.5f), bitcast<u32>(3f));
-    let _e705 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e700)), bitcast<u32>(2f));
-    output[u32(58i)] = bitcast<u32>(bitcast<f32>(_e705));
-    local_26 = 2139095040u;
-    let _e715 = local_26;
-    let _e719 = gen__naga_fmodf(bitcast<u32>(-(0f)), bitcast<u32>(bitcast<f32>(_e715)));
-    output[u32(59i)] = bitcast<u32>(bitcast<f32>(_e719));
-    local_27 = 1u;
+    let _e605 = local_23;
+    output[u32(49i)] = u32(_e605);
+    let _e610 = value;
+    output[u32(50i)] = bitcast<u32>(_e610);
+    let _e619 = sample_remainder(f32(4294967295u), f32(3u));
+    output[u32(51i)] = bitcast<u32>(_e619);
+    let _e631 = sample_remainder(f32((-(2147483647i) - 1i)), f32(3i));
+    output[u32(52i)] = bitcast<u32>(_e631);
+    let _e640 = gen__naga_fmodf(bitcast<u32>(0.5f), bitcast<u32>(0.25f));
+    output[u32(53i)] = bitcast<u32>(bitcast<f32>(_e640));
+    let _e651 = gen__naga_fmodf(bitcast<u32>(-(0.5f)), bitcast<u32>(0.25f));
+    output[u32(54i)] = bitcast<u32>(bitcast<f32>(_e651));
+    local_24 = 2147483647u;
+    let _e659 = local_24;
+    let _e664 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e659)), bitcast<u32>(1f));
+    output[u32(55i)] = bitcast<u32>(bitcast<f32>(_e664));
+    let _e672 = sample_remainder(3.25f, 2f);
+    output[u32(56i)] = bitcast<u32>(_e672);
+    let _e681 = gen__naga_fmodf(bitcast<u32>(5.5f), bitcast<u32>(2f));
+    let _e686 = gen__naga_fmodf(bitcast<u32>(1.5f), bitcast<u32>(bitcast<f32>(_e681)));
+    output[u32(57i)] = bitcast<u32>(bitcast<f32>(_e686));
+    let _e696 = gen__naga_fmodf(bitcast<u32>(8.5f), bitcast<u32>(3f));
+    let _e701 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e696)), bitcast<u32>(2f));
+    output[u32(58i)] = bitcast<u32>(bitcast<f32>(_e701));
+    local_25 = 2139095040u;
+    let _e711 = local_25;
+    let _e715 = gen__naga_fmodf(bitcast<u32>(-(0f)), bitcast<u32>(bitcast<f32>(_e711)));
+    output[u32(59i)] = bitcast<u32>(bitcast<f32>(_e715));
+    local_26 = 1u;
+    let _e723 = local_26;
+    local_27 = 4286578688u;
     let _e727 = local_27;
-    local_28 = 4286578688u;
-    let _e731 = local_28;
-    let _e735 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e727)), bitcast<u32>(bitcast<f32>(_e731)));
-    output[u32(60i)] = bitcast<u32>(bitcast<f32>(_e735));
-    local_29 = 8388609u;
+    let _e731 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e723)), bitcast<u32>(bitcast<f32>(_e727)));
+    output[u32(60i)] = bitcast<u32>(bitcast<f32>(_e731));
+    local_28 = 8388609u;
+    let _e739 = local_28;
+    local_29 = 8388607u;
     let _e743 = local_29;
-    local_30 = 8388607u;
-    let _e747 = local_30;
-    let _e751 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e743)), bitcast<u32>(bitcast<f32>(_e747)));
-    output[u32(61i)] = bitcast<u32>(bitcast<f32>(_e751));
+    let _e747 = gen__naga_fmodf(bitcast<u32>(bitcast<f32>(_e739)), bitcast<u32>(bitcast<f32>(_e743)));
+    output[u32(61i)] = bitcast<u32>(bitcast<f32>(_e747));
 }

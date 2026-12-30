@@ -20,14 +20,14 @@ float nearby_value(float value)
 
 int nearbyintf(bool value_1)
 {
-    int local_15 = (int)0;
+    int local_3 = (int)0;
 
     if (value_1) {
-        local_15 = int(7);
+        local_3 = int(7);
     } else {
-        local_15 = int(9);
+        local_3 = int(9);
     }
-    int _e6 = local_15;
+    int _e6 = local_3;
     return _e6;
 }
 
@@ -51,22 +51,10 @@ uint _naga_roundf(uint input_bits_2)
 [numthreads(32, 1, 1)]
 void nearby_integers(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID)
 {
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
     int cursor = (int)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
-    bool local_4 = (bool)0;
-    bool local_5 = (bool)0;
-    uint local_6 = (uint)0;
-    uint local_7 = (uint)0;
-    uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
-    uint local_10 = (uint)0;
-    uint local_11 = (uint)0;
-    uint local_12 = (uint)0;
-    float local_13 = (float)0;
-    uint local_14 = (uint)0;
+    bool local = (bool)0;
+    bool local_1 = (bool)0;
+    float local_2 = (float)0;
 
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 32u)) {
@@ -78,80 +66,56 @@ void nearby_integers(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_Gro
     const uint _e18 = _naga_rintf(asuint(value_2));
     output.Store(base*4, asuint(asuint(asfloat(_e18))));
     const uint _e24 = _naga_rintf(asuint(value_2));
-    local = uint((base + 1u));
-    uint _e31 = local;
-    output.Store(_e31*4, asuint(asuint(asfloat(_e24))));
-    const float _e33 = nearby_value(value_2);
-    local_1 = uint((base + 2u));
-    uint _e39 = local_1;
-    output.Store(_e39*4, asuint(asuint(_e33)));
+    output.Store(uint((base + 1u))*4, asuint(asuint(asfloat(_e24))));
+    const float _e31 = nearby_value(value_2);
+    output.Store(uint((base + 2u))*4, asuint(asuint(_e31)));
     cursor = int(0);
-    int _e43 = cursor;
-    cursor = asint(asuint(_e43) + asuint(int(1)));
-    local_3 = uint((index + uint(_e43)));
-    uint _e50 = local_3;
-    uint _e52 = asuint(input.Load(_e50*4));
-    const float _e54 = nearby_value(asfloat(_e52));
-    local_2 = uint((base + 3u));
-    uint _e60 = local_2;
-    output.Store(_e60*4, asuint(asuint(_e54)));
-    local_4 = false;
+    int _e39 = cursor;
+    cursor = asint(asuint(_e39) + asuint(int(1)));
+    uint _e46 = asuint(input.Load(uint((index + uint(_e39)))*4));
+    const float _e48 = nearby_value(asfloat(_e46));
+    output.Store(uint((base + 3u))*4, asuint(asuint(_e48)));
+    local = false;
     if (false) {
-        int _e64 = cursor;
-        cursor = asint(asuint(_e64) + asuint(int(1)));
-        const uint _e69 = _naga_rintf(asuint(float(_e64)));
-        const uint _e72 = _naga_fabsf(asuint(asfloat(_e69)));
-        local_4 = (_e72 != 0u);
+        int _e56 = cursor;
+        cursor = asint(asuint(_e56) + asuint(int(1)));
+        const uint _e61 = _naga_rintf(asuint(float(_e56)));
+        const uint _e64 = _naga_fabsf(asuint(asfloat(_e61)));
+        local = (_e64 != 0u);
     }
-    local_5 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e77 = cursor;
-        cursor = asint(asuint(_e77) + asuint(int(1)));
-        const uint _e82 = _naga_rintf(asuint(float(_e77)));
-        const uint _e85 = _naga_fabsf(asuint(asfloat(_e82)));
-        local_5 = (_e85 != 0u);
+        int _e69 = cursor;
+        cursor = asint(asuint(_e69) + asuint(int(1)));
+        const uint _e74 = _naga_rintf(asuint(float(_e69)));
+        const uint _e77 = _naga_fabsf(asuint(asfloat(_e74)));
+        local_1 = (_e77 != 0u);
     }
-    int _e88 = cursor;
-    local_6 = uint((base + 4u));
-    uint _e94 = local_6;
-    output.Store(_e94*4, asuint(uint(_e88)));
-    const uint _e99 = _naga_rintf(asuint(-(0.5)));
-    local_7 = uint((base + 5u));
-    uint _e106 = local_7;
-    output.Store(_e106*4, asuint(asuint(asfloat(_e99))));
-    const uint _e110 = _naga_rintf(asuint(2.5));
-    local_8 = uint((base + 6u));
-    uint _e117 = local_8;
-    output.Store(_e117*4, asuint(asuint(asfloat(_e110))));
-    const uint _e121 = _naga_roundf(asuint(2.5));
-    local_9 = uint((base + 7u));
-    uint _e128 = local_9;
-    output.Store(_e128*4, asuint(asuint(asfloat(_e121))));
-    const float _e132 = nearby_value(float(3u));
-    local_10 = uint((base + 8u));
-    uint _e138 = local_10;
-    output.Store(_e138*4, asuint(asuint(_e132)));
-    const int _e141 = nearbyintf(true);
-    local_11 = uint((base + 9u));
-    uint _e147 = local_11;
-    output.Store(_e147*4, asuint(uint(_e141)));
+    int _e80 = cursor;
+    output.Store(uint((base + 4u))*4, asuint(uint(_e80)));
+    const uint _e89 = _naga_rintf(asuint(-(0.5)));
+    output.Store(uint((base + 5u))*4, asuint(asuint(asfloat(_e89))));
+    const uint _e98 = _naga_rintf(asuint(2.5));
+    output.Store(uint((base + 6u))*4, asuint(asuint(asfloat(_e98))));
+    const uint _e107 = _naga_roundf(asuint(2.5));
+    output.Store(uint((base + 7u))*4, asuint(asuint(asfloat(_e107))));
+    const float _e116 = nearby_value(float(3u));
+    output.Store(uint((base + 8u))*4, asuint(asuint(_e116)));
+    const int _e123 = nearbyintf(true);
+    output.Store(uint((base + 9u))*4, asuint(uint(_e123)));
     if (true) {
-        const uint _e151 = _naga_rintf(asuint(value_2));
-        const uint _e154 = _naga_rintf(asuint(asfloat(_e151)));
-        local_13 = asfloat(_e154);
+        const uint _e131 = _naga_rintf(asuint(value_2));
+        const uint _e134 = _naga_rintf(asuint(asfloat(_e131)));
+        local_2 = asfloat(_e134);
     } else {
-        int _e157 = cursor;
-        cursor = asint(asuint(_e157) + asuint(int(1)));
-        const uint _e162 = _naga_rintf(asuint(float(_e157)));
-        local_13 = asfloat(_e162);
+        int _e137 = cursor;
+        cursor = asint(asuint(_e137) + asuint(int(1)));
+        const uint _e142 = _naga_rintf(asuint(float(_e137)));
+        local_2 = asfloat(_e142);
     }
-    float _e166 = local_13;
-    local_12 = uint((base + 10u));
-    uint _e172 = local_12;
-    output.Store(_e172*4, asuint(asuint(_e166)));
-    int _e174 = cursor;
-    local_14 = uint((base + 11u));
-    uint _e180 = local_14;
-    output.Store(_e180*4, asuint(uint(_e174)));
+    float _e146 = local_2;
+    output.Store(uint((base + 10u))*4, asuint(asuint(_e146)));
+    int _e152 = cursor;
+    output.Store(uint((base + 11u))*4, asuint(uint(_e152)));
 }

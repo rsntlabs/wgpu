@@ -38,10 +38,6 @@ kernel void inline_spellings(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
     uint counter = {};
-    uint local = {};
-    int local_1 = {};
-    uint local_2 = {};
-    uint local_3 = {};
     uint count_1 = count.value;
     uint lane = (blockIdx.x * 4u) + threadIdx.x;
     if (lane >= count_1) {
@@ -55,17 +51,9 @@ kernel void inline_spellings(
     uint _e25 = counter;
     counter = _e25 + static_cast<uint>(1);
     uint _e29 = counter;
-    local_1 = static_cast<int>(_e29);
-    int _e32 = local_1;
-    local = static_cast<uint>(base + 1u);
-    uint _e38 = local;
-    output[_e38] = static_cast<uint>(_e32);
-    uint _e40 = counter;
-    local_2 = static_cast<uint>(base + 2u);
-    uint _e45 = local_2;
-    output[_e45] = _e40;
-    uint _e47 = inline_copy_unsigned(seed);
-    local_3 = static_cast<uint>(base + 3u);
-    uint _e52 = local_3;
-    output[_e52] = _e47;
+    output[static_cast<uint>(base + 1u)] = static_cast<uint>(static_cast<int>(_e29));
+    uint _e36 = counter;
+    output[static_cast<uint>(base + 2u)] = _e36;
+    uint _e41 = inline_copy_unsigned(seed);
+    output[static_cast<uint>(base + 3u)] = _e41;
 }

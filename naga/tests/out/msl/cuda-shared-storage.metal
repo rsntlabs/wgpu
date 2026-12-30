@@ -39,32 +39,17 @@ kernel void shared_storage(
         float_value = {};
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    uint local_4 = {};
     uint lane = threadIdx.x;
     uint base = blockIdx.x * 128u;
     values.inner[lane] = ((blockIdx.x * 1000u) + lane) + 10u;
     uint _e15 = values.inner[lane];
-    local = static_cast<uint>(base + lane);
-    uint _e19 = local;
-    out[_e19] = _e15;
+    out[static_cast<uint>(base + lane)] = _e15;
     if (lane == 0u) {
         signed_value = naga_neg(7);
         float_value = 3.5;
-        int _e29 = signed_value;
-        local_1 = static_cast<uint>(base + 64u);
-        uint _e37 = local_1;
-        local_3 = _e37;
-        uint _e39 = local_3;
-        out[_e39] = static_cast<uint>(as_type<int>(as_type<uint>(_e29) + as_type<uint>(10)));
-        float _e41 = float_value;
-        local_2 = static_cast<uint>(base + 65u);
-        uint _e49 = local_2;
-        local_4 = _e49;
-        uint _e51 = local_4;
-        out[_e51] = naga_f2u32(_e41 * 2.0);
+        int _e27 = signed_value;
+        out[static_cast<uint>(base + 64u)] = static_cast<uint>(as_type<int>(as_type<uint>(_e27) + as_type<uint>(10)));
+        float _e35 = float_value;
+        out[static_cast<uint>(base + 65u)] = naga_f2u32(_e35 * 2.0);
     }
 }

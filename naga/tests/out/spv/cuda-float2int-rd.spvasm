@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.1
 ; Generator: rspirv
-; Bound: 235
+; Bound: 192
 OpCapability Shader
 OpExtension "SPV_KHR_storage_buffer_storage_class"
 %1 = OpExtInstImport "GLSL.std.450"
@@ -78,30 +78,15 @@ OpDecorate %71 BuiltIn WorkgroupId
 %92 = OpConstant  %4  7
 %94 = OpTypePointer Function %4
 %95 = OpConstantNull  %4
-%97 = OpConstantNull  %4
-%99 = OpConstantNull  %4
-%101 = OpConstantNull  %4
-%103 = OpConstantNull  %4
-%105 = OpTypePointer Function %3
-%106 = OpConstantNull  %3
-%108 = OpConstantNull  %3
-%110 = OpTypePointer Function %5
-%111 = OpConstantNull  %5
-%113 = OpConstantNull  %4
-%115 = OpConstantNull  %4
-%117 = OpConstantNull  %5
-%119 = OpConstantNull  %4
-%121 = OpConstantNull  %5
-%123 = OpConstantNull  %4
-%125 = OpConstantNull  %3
-%127 = OpConstantNull  %4
-%129 = OpConstantNull  %3
-%131 = OpConstantNull  %5
-%133 = OpTypePointer Uniform %4
-%145 = OpTypePointer StorageBuffer %4
-%152 = OpConstant  %3  -2147483600
-%153 = OpConstant  %3  2147483500
-%156 = OpTypePointer StorageBuffer %5
+%97 = OpTypePointer Function %5
+%98 = OpConstantNull  %5
+%100 = OpConstantNull  %5
+%102 = OpConstantNull  %5
+%104 = OpTypePointer Uniform %4
+%116 = OpTypePointer StorageBuffer %4
+%123 = OpConstant  %3  -2147483600
+%124 = OpConstant  %3  2147483500
+%127 = OpTypePointer StorageBuffer %5
 %21 = OpFunction  %3  None %22
 %20 = OpFunctionParameter  %3
 %19 = OpLabel
@@ -144,165 +129,123 @@ OpReturnValue %66
 OpFunctionEnd
 %73 = OpFunction  %2  None %74
 %67 = OpLabel
-%128 = OpVariable  %105  Function %129
-%122 = OpVariable  %94  Function %123
-%116 = OpVariable  %110  Function %117
-%109 = OpVariable  %110  Function %111
-%102 = OpVariable  %94  Function %103
-%96 = OpVariable  %94  Function %97
-%126 = OpVariable  %94  Function %127
-%120 = OpVariable  %110  Function %121
-%114 = OpVariable  %94  Function %115
-%107 = OpVariable  %105  Function %108
-%100 = OpVariable  %94  Function %101
+%96 = OpVariable  %97  Function %98
+%101 = OpVariable  %97  Function %102
 %93 = OpVariable  %94  Function %95
-%130 = OpVariable  %110  Function %131
-%124 = OpVariable  %105  Function %125
-%118 = OpVariable  %94  Function %119
-%112 = OpVariable  %94  Function %113
-%104 = OpVariable  %105  Function %106
-%98 = OpVariable  %94  Function %99
+%99 = OpVariable  %97  Function %100
 %70 = OpLoad  %9  %68
 %72 = OpLoad  %9  %71
 %76 = OpAccessChain  %75  %10 %28
 %78 = OpAccessChain  %77  %13 %28
 %80 = OpAccessChain  %79  %16 %28
-OpBranch %132
-%132 = OpLabel
-%134 = OpAccessChain  %133  %80 %28
-%135 = OpLoad  %4  %134
-%136 = OpCompositeExtract  %4  %70 0
-%137 = OpCompositeExtract  %4  %72 0
-%138 = OpIMul  %4  %137 %81
-%139 = OpIAdd  %4  %136 %138
-%140 = OpUGreaterThanEqual  %42  %139 %135
-OpSelectionMerge %141 None
-OpBranchConditional %140 %142 %141
-%142 = OpLabel
+OpBranch %103
+%103 = OpLabel
+%105 = OpAccessChain  %104  %80 %28
+%106 = OpLoad  %4  %105
+%107 = OpCompositeExtract  %4  %70 0
+%108 = OpCompositeExtract  %4  %72 0
+%109 = OpIMul  %4  %108 %81
+%110 = OpIAdd  %4  %107 %109
+%111 = OpUGreaterThanEqual  %42  %110 %106
+OpSelectionMerge %112 None
+OpBranchConditional %111 %113 %112
+%113 = OpLabel
 OpReturn
-%141 = OpLabel
-%143 = OpIMul  %4  %139 %82
-%144 = OpIAdd  %4  %81 %143
-%146 = OpAccessChain  %145  %76 %139
-%147 = OpLoad  %4  %146
-%148 = OpBitcast  %3  %147
+%112 = OpLabel
+%114 = OpIMul  %4  %110 %82
+%115 = OpIAdd  %4  %81 %114
+%117 = OpAccessChain  %116  %76 %110
+%118 = OpLoad  %4  %117
+%119 = OpBitcast  %3  %118
 OpStore %93 %28
-%149 = OpBitcast  %4  %148
-%150 = OpFunctionCall  %4  %26 %149
-%151 = OpBitcast  %3  %150
-%154 = OpExtInst  %3  %1 FClamp %151 %152 %153
-%155 = OpConvertFToS  %5  %154
-%157 = OpAccessChain  %156  %78 %144
-OpStore %157 %155
-%158 = OpFunctionCall  %3  %21 %148
-%159 = OpBitcast  %4  %158
+%120 = OpBitcast  %4  %119
+%121 = OpFunctionCall  %4  %26 %120
+%122 = OpBitcast  %3  %121
+%125 = OpExtInst  %3  %1 FClamp %122 %123 %124
+%126 = OpConvertFToS  %5  %125
+%128 = OpAccessChain  %127  %78 %115
+OpStore %128 %126
+%129 = OpFunctionCall  %3  %21 %119
+%130 = OpBitcast  %4  %129
+%131 = OpFunctionCall  %4  %26 %130
+%132 = OpBitcast  %3  %131
+%133 = OpExtInst  %3  %1 FClamp %132 %123 %124
+%134 = OpConvertFToS  %5  %133
+%135 = OpIAdd  %4  %115 %29
+%136 = OpAccessChain  %127  %78 %135
+OpStore %136 %134
+%137 = OpLoad  %4  %93
+%138 = OpBitcast  %4  %83
+%139 = OpIAdd  %4  %137 %138
+OpStore %93 %139
+%140 = OpBitcast  %4  %119
+%141 = OpFunctionCall  %4  %26 %140
+%142 = OpBitcast  %3  %141
+%143 = OpExtInst  %3  %1 FClamp %142 %123 %124
+%144 = OpConvertFToS  %5  %143
+%145 = OpIAdd  %4  %115 %84
+%146 = OpAccessChain  %127  %78 %145
+OpStore %146 %144
+%147 = OpLoad  %4  %93
+%148 = OpBitcast  %5  %147
+%149 = OpIAdd  %4  %115 %85
+%150 = OpAccessChain  %127  %78 %149
+OpStore %150 %148
+%151 = OpBitwiseAnd  %4  %110 %29
+%152 = OpINotEqual  %42  %151 %28
+OpSelectionMerge %153 None
+OpBranchConditional %152 %154 %155
+%154 = OpLabel
+%156 = OpLoad  %4  %93
+%157 = OpBitcast  %4  %83
+%158 = OpIAdd  %4  %156 %157
+OpStore %93 %158
+%159 = OpBitcast  %4  %119
 %160 = OpFunctionCall  %4  %26 %159
 %161 = OpBitcast  %3  %160
-%162 = OpExtInst  %3  %1 FClamp %161 %152 %153
+%162 = OpExtInst  %3  %1 FClamp %161 %123 %124
 %163 = OpConvertFToS  %5  %162
-%164 = OpIAdd  %4  %144 %29
-OpStore %96 %164
-%165 = OpLoad  %4  %96
-%166 = OpAccessChain  %156  %78 %165
-OpStore %166 %163
-%167 = OpLoad  %4  %93
-%168 = OpBitcast  %4  %83
-%169 = OpIAdd  %4  %167 %168
-OpStore %93 %169
-%170 = OpBitcast  %4  %148
-%171 = OpFunctionCall  %4  %26 %170
-%172 = OpBitcast  %3  %171
-%173 = OpExtInst  %3  %1 FClamp %172 %152 %153
-%174 = OpConvertFToS  %5  %173
-%175 = OpIAdd  %4  %144 %84
-OpStore %98 %175
-%176 = OpLoad  %4  %98
-%177 = OpAccessChain  %156  %78 %176
-OpStore %177 %174
-%178 = OpLoad  %4  %93
-%179 = OpBitcast  %5  %178
-%180 = OpIAdd  %4  %144 %85
-OpStore %100 %180
-%181 = OpLoad  %4  %100
-%182 = OpAccessChain  %156  %78 %181
-OpStore %182 %179
-%183 = OpBitwiseAnd  %4  %139 %29
-%184 = OpINotEqual  %42  %183 %28
-OpSelectionMerge %185 None
-OpBranchConditional %184 %186 %187
-%186 = OpLabel
-%188 = OpLoad  %4  %93
-OpStore %122 %188
-%189 = OpLoad  %4  %122
-%190 = OpBitcast  %4  %83
-%191 = OpIAdd  %4  %189 %190
-OpStore %93 %191
-OpStore %124 %148
-%192 = OpLoad  %3  %124
-OpStore %104 %192
-%193 = OpLoad  %3  %104
-%194 = OpBitcast  %4  %193
-%195 = OpFunctionCall  %4  %26 %194
-%196 = OpBitcast  %3  %195
-%197 = OpExtInst  %3  %1 FClamp %196 %152 %153
-%198 = OpConvertFToS  %5  %197
-OpStore %109 %198
-OpBranch %185
-%187 = OpLabel
-%199 = OpLoad  %4  %93
-OpStore %126 %199
-%200 = OpLoad  %4  %126
-%201 = OpBitcast  %4  %83
-%202 = OpIAdd  %4  %200 %201
-OpStore %93 %202
-OpStore %128 %148
-%203 = OpLoad  %3  %128
-OpStore %107 %203
-%204 = OpLoad  %3  %107
-%205 = OpBitcast  %4  %204
-%206 = OpFunctionCall  %4  %26 %205
-%207 = OpBitcast  %3  %206
-%208 = OpExtInst  %3  %1 FClamp %207 %152 %153
-%209 = OpConvertFToS  %5  %208
-OpStore %109 %209
-OpBranch %185
-%185 = OpLabel
-%210 = OpLoad  %5  %109
-%211 = OpIAdd  %4  %144 %81
-OpStore %102 %211
-%212 = OpLoad  %4  %102
-%213 = OpAccessChain  %156  %78 %212
-OpStore %213 %210
-%214 = OpLoad  %4  %93
-%215 = OpBitcast  %5  %214
-%216 = OpIAdd  %4  %144 %86
-OpStore %112 %216
-%217 = OpLoad  %4  %112
-%218 = OpAccessChain  %156  %78 %217
-OpStore %218 %215
-%219 = OpConvertSToF  %3  %87
-%220 = OpBitcast  %4  %219
-%221 = OpFunctionCall  %4  %26 %220
-%222 = OpBitcast  %3  %221
-%223 = OpExtInst  %3  %1 FClamp %222 %152 %153
-%224 = OpConvertFToS  %5  %223
-%225 = OpIAdd  %4  %144 %88
-OpStore %114 %225
-%226 = OpLoad  %4  %114
-%227 = OpAccessChain  %156  %78 %226
-OpStore %227 %224
-OpStore %116 %89
-OpStore %130 %90
-OpStore %130 %91
-%228 = OpLoad  %5  %116
-%229 = OpLoad  %5  %130
-%230 = OpIAdd  %5  %228 %229
-OpStore %120 %230
-%231 = OpLoad  %5  %120
-%232 = OpIAdd  %4  %144 %92
-OpStore %118 %232
-%233 = OpLoad  %4  %118
-%234 = OpAccessChain  %156  %78 %233
-OpStore %234 %231
+OpStore %96 %163
+OpBranch %153
+%155 = OpLabel
+%164 = OpLoad  %4  %93
+%165 = OpBitcast  %4  %83
+%166 = OpIAdd  %4  %164 %165
+OpStore %93 %166
+%167 = OpBitcast  %4  %119
+%168 = OpFunctionCall  %4  %26 %167
+%169 = OpBitcast  %3  %168
+%170 = OpExtInst  %3  %1 FClamp %169 %123 %124
+%171 = OpConvertFToS  %5  %170
+OpStore %96 %171
+OpBranch %153
+%153 = OpLabel
+%172 = OpLoad  %5  %96
+%173 = OpIAdd  %4  %115 %81
+%174 = OpAccessChain  %127  %78 %173
+OpStore %174 %172
+%175 = OpLoad  %4  %93
+%176 = OpBitcast  %5  %175
+%177 = OpIAdd  %4  %115 %86
+%178 = OpAccessChain  %127  %78 %177
+OpStore %178 %176
+%179 = OpConvertSToF  %3  %87
+%180 = OpBitcast  %4  %179
+%181 = OpFunctionCall  %4  %26 %180
+%182 = OpBitcast  %3  %181
+%183 = OpExtInst  %3  %1 FClamp %182 %123 %124
+%184 = OpConvertFToS  %5  %183
+%185 = OpIAdd  %4  %115 %88
+%186 = OpAccessChain  %127  %78 %185
+OpStore %186 %184
+OpStore %99 %89
+OpStore %101 %90
+OpStore %101 %91
+%187 = OpLoad  %5  %99
+%188 = OpLoad  %5  %101
+%189 = OpIAdd  %5  %187 %188
+%190 = OpIAdd  %4  %115 %92
+%191 = OpAccessChain  %127  %78 %190
+OpStore %191 %189
 OpReturn
 OpFunctionEnd

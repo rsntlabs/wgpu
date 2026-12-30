@@ -21,7 +21,6 @@ uint64_t reverse_word(uint64_t value) {
 void main() {
     uvec3 blockIdx = gl_WorkGroupID;
     uvec3 threadIdx = gl_LocalInvocationID;
-    uint local = 0u;
     uint count_1 = _group_0_binding_2_cs.value;
     uint index = ((blockIdx.x * 64u) + threadIdx.x);
     if ((index >= count_1)) {
@@ -29,8 +28,6 @@ void main() {
     }
     uint64_t _e13 = _group_0_binding_1_cs[index];
     uint64_t _e14 = reverse_word(_e13);
-    local = uint((index + 4u));
-    uint _e19 = local;
-    _group_0_binding_0_cs[_e19] = _e14;
+    _group_0_binding_0_cs[uint((index + 4u))] = _e14;
 }
 

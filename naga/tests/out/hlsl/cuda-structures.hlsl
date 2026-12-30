@@ -112,53 +112,40 @@ void structures(uint3 threadIdx : SV_GroupThreadID)
     Packet_cuda_record_2_ local = (Packet_cuda_record_2_)0;
     Packet_cuda_record_1_ combined = (Packet_cuda_record_1_)0;
     int sample_ = (int)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
     int row = (int)0;
     int column = (int)0;
-    uint local_3 = (uint)0;
-    uint local_4 = (uint)0;
-    uint local_5 = (uint)0;
-    Packet_cuda_record_1_ local_6 = (Packet_cuda_record_1_)0;
-    Packet_cuda_record_1_ local_7 = (Packet_cuda_record_1_)0;
-    uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
 
     uint lane = threadIdx.x;
     if ((lane >= 2u)) {
         return;
     }
     Packet_cuda_record_1_ _e6 = ConstructPacket_cuda_record_1_(asuint(input.Load(lane*80+0)), asfloat(input.Load2(lane*80+8)), Constructarray2_Sample_cuda_record_0__(ConstructSample_cuda_record_0_(Constructfloat3_(asfloat(input.Load(lane*80+16+0+0+0)), asfloat(input.Load(lane*80+16+0+0+4)), asfloat(input.Load(lane*80+16+0+0+8))), asuint(input.Load(lane*80+16+0+12))), ConstructSample_cuda_record_0_(Constructfloat3_(asfloat(input.Load(lane*80+16+16+0+0)), asfloat(input.Load(lane*80+16+16+0+4)), asfloat(input.Load(lane*80+16+16+0+8))), asuint(input.Load(lane*80+16+16+12)))), Constructarray2_array2_float__(Constructarray2_float_(asfloat(input.Load(lane*80+48+0+0)), asfloat(input.Load(lane*80+48+0+4))), Constructarray2_float_(asfloat(input.Load(lane*80+48+8+0)), asfloat(input.Load(lane*80+48+8+4)))), asfloat(input.Load4(lane*80+64)));
-    local_7 = _e6;
-    Packet_cuda_record_1_ _e8 = local_7;
-    local_6 = _e8;
-    Packet_cuda_record_1_ _e10 = local_6;
-    original = _e10;
-    Packet_cuda_record_1_ _e12 = original;
-    const Packet_cuda_record_1_ _e16 = adjust(_e12, asint(asuint(int(3)) + asuint(int(lane))));
-    changed = _e16;
+    original = _e6;
+    Packet_cuda_record_1_ _e8 = original;
+    const Packet_cuda_record_1_ _e12 = adjust(_e8, asint(asuint(int(3)) + asuint(int(lane))));
+    changed = _e12;
     {
         local.w = int(7);
         local.x = int(11);
-        int _e25 = local.w;
-        int _e26 = local.x;
-        uint _e33 = changed.samples[int(0)].tag;
-        changed.samples[int(0)].tag = (_e33 + uint(asint(asuint(_e25) + asuint(_e26))));
+        int _e21 = local.w;
+        int _e22 = local.x;
+        uint _e29 = changed.samples[int(0)].tag;
+        changed.samples[int(0)].tag = (_e29 + uint(asint(asuint(_e21) + asuint(_e22))));
     }
-    Packet_cuda_record_1_ _e35 = changed;
-    Packet_cuda_record_1_ _e36 = original;
-    const Packet_cuda_record_1_ _e37 = operator_u002b(_e35, _e36);
-    combined = _e37;
-    uint _e40 = original.serial;
-    float _e47 = combined.weights[int(0)][int(0)];
-    combined.weights[int(0)][int(0)] = (_e47 + float(_e40));
-    uint _e50 = combined.serial;
-    combined.colour.w = float(_e50);
+    Packet_cuda_record_1_ _e31 = changed;
+    Packet_cuda_record_1_ _e32 = original;
+    const Packet_cuda_record_1_ _e33 = operator_u002b(_e31, _e32);
+    combined = _e33;
+    uint _e36 = original.serial;
+    float _e43 = combined.weights[int(0)][int(0)];
+    combined.weights[int(0)][int(0)] = (_e43 + float(_e36));
+    uint _e46 = combined.serial;
+    combined.colour.w = float(_e46);
     uint slot = (lane + 1u);
-    uint _e57 = combined.serial;
-    output.Store(0+slot*80, asuint(_e57));
-    float2 _e62 = combined.uv;
-    output.Store2(8+slot*80, asuint(_e62));
+    uint _e53 = combined.serial;
+    output.Store(0+slot*80, asuint(_e53));
+    float2 _e58 = combined.uv;
+    output.Store2(8+slot*80, asuint(_e58));
     {
         sample_ = int(0);
         uint2 loop_bound = uint2(4294967295u, 4294967295u);
@@ -167,33 +154,27 @@ void structures(uint3 threadIdx : SV_GroupThreadID)
             if (all(loop_bound == uint2(0u, 0u))) { break; }
             loop_bound -= uint2(loop_bound.y == 0u, 1u);
             if (!loop_init) {
-                int _e85 = sample_;
-                sample_ = asint(asuint(_e85) + asuint(int(1)));
+                int _e75 = sample_;
+                sample_ = asint(asuint(_e75) + asuint(int(1)));
             }
             loop_init = false;
-            int _e67 = sample_;
-            if ((_e67 < int(2))) {
+            int _e63 = sample_;
+            if ((_e63 < int(2))) {
             } else {
                 break;
             }
-            int _e71 = sample_;
-            Sample_cuda_record_0_ _e73 = combined.samples[min(uint(_e71), 1u)];
-            local_1 = slot;
-            int _e75 = sample_;
-            local_2 = uint(_e75);
-            uint _e78 = local_1;
-            local_8 = _e78;
-            uint _e80 = local_8;
-            uint _e83 = local_2;
+            int _e67 = sample_;
+            Sample_cuda_record_0_ _e69 = combined.samples[min(uint(_e67), 1u)];
+            int _e70 = sample_;
             {
-                Sample_cuda_record_0_ _value4 = _e73;
+                Sample_cuda_record_0_ _value4 = _e69;
                 {
                     float3_ _value5 = _value4.position;
-                    output.Store(_e83*16+16+_e80*80+0+0, asuint(_value5.x));
-                    output.Store(_e83*16+16+_e80*80+0+4, asuint(_value5.y));
-                    output.Store(_e83*16+16+_e80*80+0+8, asuint(_value5.z));
+                    output.Store(uint(_e70)*16+16+slot*80+0+0, asuint(_value5.x));
+                    output.Store(uint(_e70)*16+16+slot*80+0+4, asuint(_value5.y));
+                    output.Store(uint(_e70)*16+16+slot*80+0+8, asuint(_value5.z));
                 }
-                output.Store(_e83*16+16+_e80*80+12, asuint(_value4.tag));
+                output.Store(uint(_e70)*16+16+slot*80+12, asuint(_value4.tag));
             }
         }
     }
@@ -205,12 +186,12 @@ void structures(uint3 threadIdx : SV_GroupThreadID)
             if (all(loop_bound_1 == uint2(0u, 0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                int _e123 = row;
-                row = asint(asuint(_e123) + asuint(int(1)));
+                int _e105 = row;
+                row = asint(asuint(_e105) + asuint(int(1)));
             }
             loop_init_1 = false;
-            int _e90 = row;
-            if ((_e90 < int(2))) {
+            int _e80 = row;
+            if ((_e80 < int(2))) {
             } else {
                 break;
             }
@@ -222,33 +203,25 @@ void structures(uint3 threadIdx : SV_GroupThreadID)
                     if (all(loop_bound_2 == uint2(0u, 0u))) { break; }
                     loop_bound_2 -= uint2(loop_bound_2.y == 0u, 1u);
                     if (!loop_init_2) {
-                        int _e120 = column;
-                        column = asint(asuint(_e120) + asuint(int(1)));
+                        int _e102 = column;
+                        column = asint(asuint(_e102) + asuint(int(1)));
                     }
                     loop_init_2 = false;
-                    int _e95 = column;
-                    if ((_e95 < int(2))) {
+                    int _e85 = column;
+                    if ((_e85 < int(2))) {
                     } else {
                         break;
                     }
-                    int _e99 = row;
-                    int _e101 = column;
-                    float _e103 = combined.weights[min(uint(_e99), 1u)][min(uint(_e101), 1u)];
-                    local_3 = slot;
-                    int _e105 = row;
-                    local_4 = uint(_e105);
-                    int _e108 = column;
-                    local_5 = uint(_e108);
-                    uint _e111 = local_3;
-                    local_9 = _e111;
-                    uint _e113 = local_9;
-                    uint _e116 = local_4;
-                    uint _e118 = local_5;
-                    output.Store(_e118*4+_e116*8+48+_e113*80, asuint(_e103));
+                    int _e89 = row;
+                    int _e91 = column;
+                    float _e93 = combined.weights[min(uint(_e89), 1u)][min(uint(_e91), 1u)];
+                    int _e94 = row;
+                    int _e96 = column;
+                    output.Store(uint(_e96)*4+uint(_e94)*8+48+slot*80, asuint(_e93));
                 }
             }
         }
     }
-    float4 _e127 = combined.colour;
-    output.Store4(64+slot*80, asuint(_e127));
+    float4 _e109 = combined.colour;
+    output.Store4(64+slot*80, asuint(_e109));
 }

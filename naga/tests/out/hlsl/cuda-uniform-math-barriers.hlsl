@@ -796,8 +796,6 @@ void uniform_math_barriers(uint3 threadIdx : SV_GroupThreadID, uint local_invoca
     }
     GroupMemoryBarrierWithGroupSync();
     uint flags = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
 
     float value_2 = value_1.value;
     uint lane = threadIdx.x;
@@ -876,11 +874,7 @@ void uniform_math_barriers(uint3 threadIdx : SV_GroupThreadID, uint local_invoca
         flags = (_e100 | 512u);
     }
     uint _e108 = shared_values[min(uint(((lane + 1u) & 3u)), 3u)];
-    local = uint((4u + (lane * 2u)));
-    uint _e115 = local;
-    output.Store(_e115*4, asuint(_e108));
-    uint _e118 = flags;
-    local_1 = uint((5u + (lane * 2u)));
-    uint _e125 = local_1;
-    output.Store(_e125*4, asuint(_e118));
+    output.Store(uint((4u + (lane * 2u)))*4, asuint(_e108));
+    uint _e116 = flags;
+    output.Store(uint((5u + (lane * 2u)))*4, asuint(_e116));
 }

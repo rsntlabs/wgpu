@@ -15,11 +15,8 @@ uint verified_unsigned_4u(uint value) {
 void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uint VectorBytes = 0u;
-    uint local = 0u;
     VectorBytes = 12u;
     uint _e6 = verified_unsigned_4u((threadIdx.x + 7u));
-    local = uint(threadIdx.x);
-    uint _e10 = local;
-    _group_0_binding_0_cs[_e10] = _e6;
+    _group_0_binding_0_cs[uint(threadIdx.x)] = _e6;
 }
 

@@ -91,9 +91,6 @@ fn gen__naga_remainderf(dividend_bits: u32, divisor_bits: u32) -> u32 {
 @compute @workgroup_size(4, 1, 1)
 fn nearest_remainders(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
     var counter: u32;
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
     var value: f32;
     var value_1: f32;
 
@@ -121,16 +118,10 @@ fn nearest_remainders(@builtin(local_invocation_id) threadIdx: vec3<u32>, @built
     counter = (_e44 + u32(1i));
     let _e48 = value_1;
     let _e51 = gen__naga_remainderf(bitcast<u32>(_e40), bitcast<u32>(_e48));
-    local = u32((base + 1u));
-    let _e58 = local;
-    output[_e58] = bitcast<u32>(bitcast<f32>(_e51));
-    let _e60 = counter;
-    local_1 = u32((base + 2u));
-    let _e65 = local_1;
-    output[_e65] = _e60;
-    let _e69 = gen__naga_remainderf(bitcast<u32>(x), bitcast<u32>(y));
-    let _e71 = kind(bitcast<f32>(_e69));
-    local_2 = u32((base + 3u));
-    let _e76 = local_2;
-    output[_e76] = _e71;
+    output[u32((base + 1u))] = bitcast<u32>(bitcast<f32>(_e51));
+    let _e58 = counter;
+    output[u32((base + 2u))] = _e58;
+    let _e65 = gen__naga_remainderf(bitcast<u32>(x), bitcast<u32>(y));
+    let _e67 = kind(bitcast<f32>(_e65));
+    output[u32((base + 3u))] = _e67;
 }

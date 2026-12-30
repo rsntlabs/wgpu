@@ -64,14 +64,14 @@ fn subtract_value(first: f32, second: f32) -> f32 {
 }
 
 fn _fsub_rn(first_1: bool, second_1: bool) -> i32 {
-    var local_17: i32;
+    var local_4: i32;
 
     if first_1 {
-        local_17 = 7i;
+        local_4 = 7i;
     } else {
-        local_17 = 9i;
+        local_4 = 9i;
     }
-    let _e6 = local_17;
+    let _e6 = local_4;
     return _e6;
 }
 
@@ -82,106 +82,67 @@ fn gen__naga_fabsf(input_bits: u32) -> u32 {
 
 @compute @workgroup_size(32, 1, 1)
 fn subtract_round_nearest(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
     var cursor: i32;
+    var local: bool;
+    var local_1: bool;
+    var local_2: u32;
     var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
-    var local_6: bool;
-    var local_7: bool;
-    var local_8: u32;
-    var local_9: u32;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: u32;
-    var local_13: u32;
-    var local_14: u32;
-    var local_15: u32;
-    var local_16: u32;
 
     let index = (threadIdx.x + (blockIdx.x * 32u));
     if (index >= 4096u) {
         return;
     }
     let base = (4u + (index * 10u));
-    local = u32((index * 2u));
-    let _e17 = local;
-    let _e20 = input[_e17];
-    let first_2 = bitcast<f32>(_e20);
-    local_1 = u32(((index * 2u) + 1u));
-    let _e28 = local_1;
-    let _e30 = input[_e28];
-    let second_2 = bitcast<f32>(_e30);
-    let _e36 = gen__naga_fadd_rn(bitcast<u32>(first_2), (bitcast<u32>(second_2) ^ 2147483648u));
-    output[base] = bitcast<u32>(bitcast<f32>(_e36));
-    let _e41 = subtract_value(first_2, second_2);
-    local_2 = u32((base + 1u));
-    let _e47 = local_2;
-    output[_e47] = bitcast<u32>(_e41);
+    let _e18 = input[u32((index * 2u))];
+    let first_2 = bitcast<f32>(_e18);
+    let _e26 = input[u32(((index * 2u) + 1u))];
+    let second_2 = bitcast<f32>(_e26);
+    let _e32 = gen__naga_fadd_rn(bitcast<u32>(first_2), (bitcast<u32>(second_2) ^ 2147483648u));
+    output[base] = bitcast<u32>(bitcast<f32>(_e32));
+    let _e37 = subtract_value(first_2, second_2);
+    output[u32((base + 1u))] = bitcast<u32>(_e37);
     cursor = 0i;
-    let _e53 = cursor;
-    cursor = (_e53 + 1i);
-    local_4 = u32(((index * 2u) + u32(_e53)));
-    let _e60 = local_4;
-    let _e62 = input[_e60];
-    let _e66 = cursor;
-    cursor = (_e66 + 1i);
-    local_5 = u32(((index * 2u) + u32(_e66)));
-    let _e73 = local_5;
-    let _e75 = input[_e73];
-    let _e77 = subtract_value(bitcast<f32>(_e62), bitcast<f32>(_e75));
-    local_3 = u32((base + 2u));
-    let _e83 = local_3;
-    output[_e83] = bitcast<u32>(_e77);
-    local_6 = false;
+    let _e47 = cursor;
+    cursor = (_e47 + 1i);
+    let _e54 = input[u32(((index * 2u) + u32(_e47)))];
+    let _e58 = cursor;
+    cursor = (_e58 + 1i);
+    let _e65 = input[u32(((index * 2u) + u32(_e58)))];
+    let _e67 = subtract_value(bitcast<f32>(_e54), bitcast<f32>(_e65));
+    output[u32((base + 2u))] = bitcast<u32>(_e67);
+    local = false;
     if false {
-        let _e87 = cursor;
-        cursor = (_e87 + 1i);
-        let _e95 = gen__naga_fadd_rn(bitcast<u32>(f32(_e87)), (bitcast<u32>(first_2) ^ 2147483648u));
-        let _e98 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e95)));
-        local_6 = (_e98 != 0u);
+        let _e75 = cursor;
+        cursor = (_e75 + 1i);
+        let _e83 = gen__naga_fadd_rn(bitcast<u32>(f32(_e75)), (bitcast<u32>(first_2) ^ 2147483648u));
+        let _e86 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e83)));
+        local = (_e86 != 0u);
     }
-    local_7 = true;
+    local_1 = true;
     if true {
     } else {
-        let _e103 = cursor;
-        cursor = (_e103 + 1i);
-        let _e111 = gen__naga_fadd_rn(bitcast<u32>(first_2), (bitcast<u32>(f32(_e103)) ^ 2147483648u));
-        let _e114 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e111)));
-        local_7 = (_e114 != 0u);
+        let _e91 = cursor;
+        cursor = (_e91 + 1i);
+        let _e99 = gen__naga_fadd_rn(bitcast<u32>(first_2), (bitcast<u32>(f32(_e91)) ^ 2147483648u));
+        let _e102 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e99)));
+        local_1 = (_e102 != 0u);
     }
-    let _e117 = cursor;
-    local_8 = u32((base + 3u));
-    let _e123 = local_8;
-    output[_e123] = u32(_e117);
-    let _e133 = gen__naga_fadd_rn(bitcast<u32>(-(0f)), (bitcast<u32>(-(0f)) ^ 2147483648u));
-    local_9 = u32((base + 4u));
-    let _e140 = local_9;
-    output[_e140] = bitcast<u32>(bitcast<f32>(_e133));
-    let _e149 = gen__naga_fadd_rn(bitcast<u32>(-(0f)), (bitcast<u32>(0f) ^ 2147483648u));
-    local_10 = u32((base + 5u));
-    let _e156 = local_10;
-    output[_e156] = bitcast<u32>(bitcast<f32>(_e149));
-    let _e162 = subtract_value(f32(1i), f32(2u));
-    local_11 = u32((base + 6u));
-    let _e168 = local_11;
-    output[_e168] = bitcast<u32>(_e162);
-    let _e172 = _fsub_rn(true, false);
-    local_12 = u32((base + 7u));
-    let _e178 = local_12;
-    output[_e178] = u32(_e172);
-    let _e184 = gen__naga_fadd_rn(bitcast<u32>(second_2), (bitcast<u32>(first_2) ^ 2147483648u));
-    local_13 = u32((base + 8u));
-    let _e191 = local_13;
-    output[_e191] = bitcast<u32>(bitcast<f32>(_e184));
-    local_15 = 1065353217u;
-    let _e195 = local_15;
-    local_16 = 1065353214u;
-    let _e199 = local_16;
-    let _e207 = gen__naga_fadd_rn(bitcast<u32>((bitcast<f32>(_e195) * bitcast<f32>(_e199))), (bitcast<u32>(1f) ^ 2147483648u));
-    local_14 = u32((base + 9u));
-    let _e214 = local_14;
-    output[_e214] = bitcast<u32>(bitcast<f32>(_e207));
+    let _e105 = cursor;
+    output[u32((base + 3u))] = u32(_e105);
+    let _e119 = gen__naga_fadd_rn(bitcast<u32>(-(0f)), (bitcast<u32>(-(0f)) ^ 2147483648u));
+    output[u32((base + 4u))] = bitcast<u32>(bitcast<f32>(_e119));
+    let _e133 = gen__naga_fadd_rn(bitcast<u32>(-(0f)), (bitcast<u32>(0f) ^ 2147483648u));
+    output[u32((base + 5u))] = bitcast<u32>(bitcast<f32>(_e133));
+    let _e144 = subtract_value(f32(1i), f32(2u));
+    output[u32((base + 6u))] = bitcast<u32>(_e144);
+    let _e152 = _fsub_rn(true, false);
+    output[u32((base + 7u))] = u32(_e152);
+    let _e162 = gen__naga_fadd_rn(bitcast<u32>(second_2), (bitcast<u32>(first_2) ^ 2147483648u));
+    output[u32((base + 8u))] = bitcast<u32>(bitcast<f32>(_e162));
+    local_2 = 1065353217u;
+    let _e171 = local_2;
+    local_3 = 1065353214u;
+    let _e175 = local_3;
+    let _e183 = gen__naga_fadd_rn(bitcast<u32>((bitcast<f32>(_e171) * bitcast<f32>(_e175))), (bitcast<u32>(1f) ^ 2147483648u));
+    output[u32((base + 9u))] = bitcast<u32>(bitcast<f32>(_e183));
 }

@@ -45,9 +45,7 @@ void exchange_tiles(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThrea
         staged[zero_index_1] = (uint)0;
     }
     GroupMemoryBarrierWithGroupSync();
-    uint local = (uint)0;
     uint neighbor = (uint)0;
-    uint local_1 = (uint)0;
 
     uint tiles_1 = tiles.value;
     uint enabled_2 = enabled_1.value;
@@ -64,24 +62,20 @@ void exchange_tiles(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThrea
     }
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
-    local = uint((base + lane));
-    uint _e17 = local;
-    uint _e20 = asuint(input.Load(_e17*4));
-    tile[min(uint(lane), 3u)] = _e20;
+    uint _e18 = asuint(input.Load(uint((base + lane))*4));
+    tile[min(uint(lane), 3u)] = _e18;
     DeviceMemoryBarrierWithGroupSync();
     GroupMemoryBarrierWithGroupSync();
-    uint _e28 = tile[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
-    neighbor = _e28;
-    uint _e30 = neighbor;
-    staged[min(uint(lane), 3u)] = _e30;
+    uint _e26 = tile[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
+    neighbor = _e26;
+    uint _e28 = neighbor;
+    staged[min(uint(lane), 3u)] = _e28;
     uint remaining = ((tiles_1 - blockIdx.x) - 1u);
     synchronize(remaining);
     if ((remaining != 0u)) {
-        uint _e44 = staged[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
-        neighbor = _e44;
+        uint _e42 = staged[min(uint(naga_mod((lane + 1u), 4u)), 3u)];
+        neighbor = _e42;
     }
-    uint _e45 = neighbor;
-    local_1 = uint(((4u + base) + lane));
-    uint _e51 = local_1;
-    output.Store(_e51*4, asuint(_e45));
+    uint _e43 = neighbor;
+    output.Store(uint(((4u + base) + lane))*4, asuint(_e43));
 }

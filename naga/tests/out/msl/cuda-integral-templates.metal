@@ -46,15 +46,11 @@ kernel void reduce_4_(
         values = {};
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint local = {};
     uint stride = {};
-    uint local_1 = {};
     uint lane = threadIdx.x;
     uint base = blockIdx.x * 4u;
-    local = static_cast<uint>(base + lane);
-    uint _e9 = local;
-    uint _e12 = input[_e9];
-    values.inner[lane] = _e12;
+    uint _e10 = input[static_cast<uint>(base + lane)];
+    values.inner[lane] = _e10;
     metal::threadgroup_barrier(metal::mem_flags::mem_device);
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
     {
@@ -65,31 +61,29 @@ kernel void reduce_4_(
             if (metal::all(loop_bound == uint2(0u))) { break; }
             loop_bound -= uint2(loop_bound.y == 0u, 1u);
             if (!loop_init) {
-                uint _e29 = stride;
-                stride = _e29 >> 1u;
+                uint _e27 = stride;
+                stride = _e27 >> 1u;
             }
             loop_init = false;
-            uint _e17 = stride;
-            if (_e17 > 0u) {
+            uint _e15 = stride;
+            if (_e15 > 0u) {
             } else {
                 break;
             }
-            uint _e20 = stride;
-            if (lane < _e20) {
-                uint _e22 = stride;
-                uint _e25 = values.inner[lane + _e22];
-                uint _e27 = values.inner[lane];
-                values.inner[lane] = _e27 + _e25;
+            uint _e18 = stride;
+            if (lane < _e18) {
+                uint _e20 = stride;
+                uint _e23 = values.inner[lane + _e20];
+                uint _e25 = values.inner[lane];
+                values.inner[lane] = _e25 + _e23;
             }
             metal::threadgroup_barrier(metal::mem_flags::mem_device);
             metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
         }
     }
-    uint _e34 = values.inner[0];
-    uint _e35 = adjusted_4_(_e34);
-    local_1 = static_cast<uint>(base + lane);
-    uint _e39 = local_1;
-    output[_e39] = _e35;
+    uint _e32 = values.inner[0];
+    uint _e33 = adjusted_4_(_e32);
+    output[static_cast<uint>(base + lane)] = _e33;
 }
 
 
@@ -108,15 +102,11 @@ kernel void reduce_8_(
         values_1 = {};
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint local_2 = {};
     uint stride_1 = {};
-    uint local_3 = {};
     uint lane_1 = threadIdx_1.x;
     uint base_1 = blockIdx_1.x * 4u;
-    local_2 = static_cast<uint>(base_1 + lane_1);
-    uint _e9 = local_2;
-    uint _e12 = input_1[_e9];
-    values_1.inner[lane_1] = _e12;
+    uint _e10 = input_1[static_cast<uint>(base_1 + lane_1)];
+    values_1.inner[lane_1] = _e10;
     metal::threadgroup_barrier(metal::mem_flags::mem_device);
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
     {
@@ -127,29 +117,27 @@ kernel void reduce_8_(
             if (metal::all(loop_bound_1 == uint2(0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                uint _e29 = stride_1;
-                stride_1 = _e29 >> 1u;
+                uint _e27 = stride_1;
+                stride_1 = _e27 >> 1u;
             }
             loop_init_1 = false;
-            uint _e17 = stride_1;
-            if (_e17 > 0u) {
+            uint _e15 = stride_1;
+            if (_e15 > 0u) {
             } else {
                 break;
             }
-            uint _e20 = stride_1;
-            if (lane_1 < _e20) {
-                uint _e22 = stride_1;
-                uint _e25 = values_1.inner[lane_1 + _e22];
-                uint _e27 = values_1.inner[lane_1];
-                values_1.inner[lane_1] = _e27 + _e25;
+            uint _e18 = stride_1;
+            if (lane_1 < _e18) {
+                uint _e20 = stride_1;
+                uint _e23 = values_1.inner[lane_1 + _e20];
+                uint _e25 = values_1.inner[lane_1];
+                values_1.inner[lane_1] = _e25 + _e23;
             }
             metal::threadgroup_barrier(metal::mem_flags::mem_device);
             metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
         }
     }
-    uint _e34 = values_1.inner[0];
-    uint _e35 = adjusted_8_(_e34);
-    local_3 = static_cast<uint>(base_1 + lane_1);
-    uint _e39 = local_3;
-    output_1[_e39] = _e35;
+    uint _e32 = values_1.inner[0];
+    uint _e33 = adjusted_8_(_e32);
+    output_1[static_cast<uint>(base_1 + lane_1)] = _e33;
 }

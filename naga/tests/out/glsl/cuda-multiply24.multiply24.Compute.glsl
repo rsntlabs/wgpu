@@ -17,20 +17,20 @@ uint unsigned_conversion(float first_2, float second_2) {
 }
 
 int _mul24_(bool first_3, bool second_3) {
-    int local_4 = 0;
-    int local_5 = 0;
+    int local_2 = 0;
+    int local_3 = 0;
     if (first_3) {
         if (second_3) {
-            local_4 = 71;
+            local_2 = 71;
         } else {
-            local_4 = 73;
+            local_2 = 73;
         }
-        int _e7 = local_4;
-        local_5 = _e7;
+        int _e7 = local_2;
+        local_3 = _e7;
     } else {
-        local_5 = 79;
+        local_3 = 79;
     }
-    int _e12 = local_5;
+    int _e12 = local_3;
     return _e12;
 }
 
@@ -52,13 +52,11 @@ void main() {
     int local = 0;
     int values[2] = int[2](0, 0);
     int Count = 0;
-    int local_1 = 0;
     int scratch[2] = int[2](0, 0);
     int counter = 0;
     int total = 0;
     int index = 0;
-    uint local_2 = 0u;
-    uint local_3 = 0u;
+    uint local_1 = 0u;
     _group_0_binding_0_cs[uint(0)] = uint(int((uint(bitfieldExtract(8388608, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u))))) * uint(bitfieldExtract(1, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u))))))));
     _group_0_binding_0_cs[uint(1)] = (bitfieldExtract(16777215u, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u)))) * bitfieldExtract(16777215u, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u)))));
     _group_0_binding_0_cs[uint(2)] = uint(int((uint(bitfieldExtract(8388607, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u))))) * uint(bitfieldExtract(8388607, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u))))))));
@@ -147,11 +145,9 @@ void main() {
     int _e390 = total;
     _group_0_binding_0_cs[uint(29)] = uint(_e390);
     {
-        local_2 = uint(30);
-        uint _e401 = local_2;
-        local_3 = _e401;
-        uint _e403 = local_3;
-        _group_0_binding_0_cs[_e403] = uint(int(9.75));
+        local_1 = uint(30);
+        uint _e401 = local_1;
+        _group_0_binding_0_cs[_e401] = uint(int(9.75));
     }
     _group_0_binding_0_cs[uint(31)] = uint(int((uint(bitfieldExtract(16777215, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u))))) * uint(bitfieldExtract(3, int(min(0u, 32u)), int(min(24u, 32u - min(0u, 32u))))))));
 }

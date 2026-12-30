@@ -65,119 +65,92 @@ fn structures(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var local: Packet_cuda_record_2_;
     var combined: Packet_cuda_record_1_;
     var sample: i32;
-    var local_1: u32;
-    var local_2: u32;
     var row: i32;
     var column: i32;
-    var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
-    var local_6: Packet_cuda_record_1_;
-    var local_7: Packet_cuda_record_1_;
-    var local_8: u32;
-    var local_9: u32;
 
     let lane = threadIdx.x;
     if (lane >= 2u) {
         return;
     }
     let _e6 = input[lane];
-    local_7 = _e6;
-    let _e8 = local_7;
-    local_6 = _e8;
-    let _e10 = local_6;
-    original = _e10;
-    let _e12 = original;
-    let _e16 = adjust(_e12, (3i + i32(lane)));
-    changed = _e16;
+    original = _e6;
+    let _e8 = original;
+    let _e12 = adjust(_e8, (3i + i32(lane)));
+    changed = _e12;
     {
         local.w = 7i;
         local.x = 11i;
-        let _e25 = local.w;
-        let _e26 = local.x;
-        let _e33 = changed.samples[0i].tag;
-        changed.samples[0i].tag = (_e33 + u32((_e25 + _e26)));
+        let _e21 = local.w;
+        let _e22 = local.x;
+        let _e29 = changed.samples[0i].tag;
+        changed.samples[0i].tag = (_e29 + u32((_e21 + _e22)));
     }
-    let _e35 = changed;
-    let _e36 = original;
-    let _e37 = operator_u002b(_e35, _e36);
-    combined = _e37;
-    let _e40 = original.serial;
-    let _e47 = combined.weights[0i][0i];
-    combined.weights[0i][0i] = (_e47 + f32(_e40));
-    let _e50 = combined.serial;
-    combined.colour.w = f32(_e50);
+    let _e31 = changed;
+    let _e32 = original;
+    let _e33 = operator_u002b(_e31, _e32);
+    combined = _e33;
+    let _e36 = original.serial;
+    let _e43 = combined.weights[0i][0i];
+    combined.weights[0i][0i] = (_e43 + f32(_e36));
+    let _e46 = combined.serial;
+    combined.colour.w = f32(_e46);
     let slot = (lane + 1u);
-    let _e57 = combined.serial;
-    output[slot].serial = _e57;
-    let _e62 = combined.uv;
-    output[slot].uv = _e62;
+    let _e53 = combined.serial;
+    output[slot].serial = _e53;
+    let _e58 = combined.uv;
+    output[slot].uv = _e58;
     {
         sample = 0i;
         loop {
-            let _e67 = sample;
-            if (_e67 < 2i) {
+            let _e63 = sample;
+            if (_e63 < 2i) {
             } else {
                 break;
             }
-            let _e71 = sample;
-            let _e73 = combined.samples[_e71];
-            local_1 = slot;
-            let _e75 = sample;
-            local_2 = u32(_e75);
-            let _e78 = local_1;
-            local_8 = _e78;
-            let _e80 = local_8;
-            let _e83 = local_2;
-            output[_e80].samples[_e83] = _e73;
+            let _e67 = sample;
+            let _e69 = combined.samples[_e67];
+            let _e70 = sample;
+            output[slot].samples[u32(_e70)] = _e69;
             continuing {
-                let _e85 = sample;
-                sample = (_e85 + 1i);
+                let _e75 = sample;
+                sample = (_e75 + 1i);
             }
         }
     }
     {
         row = 0i;
         loop {
-            let _e90 = row;
-            if (_e90 < 2i) {
+            let _e80 = row;
+            if (_e80 < 2i) {
             } else {
                 break;
             }
             {
                 column = 0i;
                 loop {
-                    let _e95 = column;
-                    if (_e95 < 2i) {
+                    let _e85 = column;
+                    if (_e85 < 2i) {
                     } else {
                         break;
                     }
-                    let _e99 = row;
-                    let _e101 = column;
-                    let _e103 = combined.weights[_e99][_e101];
-                    local_3 = slot;
-                    let _e105 = row;
-                    local_4 = u32(_e105);
-                    let _e108 = column;
-                    local_5 = u32(_e108);
-                    let _e111 = local_3;
-                    local_9 = _e111;
-                    let _e113 = local_9;
-                    let _e116 = local_4;
-                    let _e118 = local_5;
-                    output[_e113].weights[_e116][_e118] = _e103;
+                    let _e89 = row;
+                    let _e91 = column;
+                    let _e93 = combined.weights[_e89][_e91];
+                    let _e94 = row;
+                    let _e96 = column;
+                    output[slot].weights[u32(_e94)][u32(_e96)] = _e93;
                     continuing {
-                        let _e120 = column;
-                        column = (_e120 + 1i);
+                        let _e102 = column;
+                        column = (_e102 + 1i);
                     }
                 }
             }
             continuing {
-                let _e123 = row;
-                row = (_e123 + 1i);
+                let _e105 = row;
+                row = (_e105 + 1i);
             }
         }
     }
-    let _e127 = combined.colour;
-    output[slot].colour = _e127;
+    let _e109 = combined.colour;
+    output[slot].colour = _e109;
 }

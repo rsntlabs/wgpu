@@ -40,21 +40,21 @@ uint unsigned_conversion(float first_2, float second_2)
 
 int _mul24_(bool first_3, bool second_3)
 {
-    int local_4 = (int)0;
-    int local_5 = (int)0;
+    int local_2 = (int)0;
+    int local_3 = (int)0;
 
     if (first_3) {
         if (second_3) {
-            local_4 = int(71);
+            local_2 = int(71);
         } else {
-            local_4 = int(73);
+            local_2 = int(73);
         }
-        int _e7 = local_4;
-        local_5 = _e7;
+        int _e7 = local_2;
+        local_3 = _e7;
     } else {
-        local_5 = int(79);
+        local_3 = int(79);
     }
-    int _e12 = local_5;
+    int _e12 = local_3;
     return _e12;
 }
 
@@ -90,13 +90,11 @@ void multiply24_()
     int local = (int)0;
     int values[2] = (int[2])0;
     int Count = (int)0;
-    int local_1 = (int)0;
     int scratch[2] = (int[2])0;
     int counter = (int)0;
     int total = (int)0;
     int index = (int)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
+    uint local_1 = (uint)0;
 
     out_.Store(uint(int(0))*4, asuint(uint(asint((asuint(naga_extractBits(int(8388608), 0u, 24u)) * asuint(naga_extractBits(int(1), 0u, 24u)))))));
     out_.Store(uint(int(1))*4, asuint((naga_extractBits(16777215u, 0u, 24u) * naga_extractBits(16777215u, 0u, 24u))));
@@ -189,11 +187,9 @@ void multiply24_()
     int _e390 = total;
     out_.Store(uint(int(29))*4, asuint(uint(_e390)));
     {
-        local_2 = uint(int(30));
-        uint _e401 = local_2;
-        local_3 = _e401;
-        uint _e403 = local_3;
-        out_.Store(_e403*4, asuint(uint(naga_f2i32(9.75))));
+        local_1 = uint(int(30));
+        uint _e401 = local_1;
+        out_.Store(_e401*4, asuint(uint(naga_f2i32(9.75))));
     }
     out_.Store(uint(int(31))*4, asuint(uint(asint((asuint(naga_extractBits(int(16777215), 0u, 24u)) * asuint(naga_extractBits(int(3), 0u, 24u)))))));
 }

@@ -34,9 +34,6 @@ void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
     uint counter = 0u;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
     float value = 0.0;
     float value_1 = 0.0;
     uint index = (threadIdx.x + (blockIdx.x * 4u));
@@ -62,17 +59,11 @@ void main() {
     counter = (_e42 + uint(1));
     float _e46 = value_1;
     uint _e49 = _naga_nextafterf(floatBitsToUint(_e38), floatBitsToUint(_e46));
-    local = uint((base + 1u));
-    uint _e56 = local;
-    _group_0_binding_1_cs[_e56] = floatBitsToUint(uintBitsToFloat(_e49));
-    uint _e58 = counter;
-    local_1 = uint((base + 2u));
-    uint _e63 = local_1;
-    _group_0_binding_1_cs[_e63] = _e58;
-    uint _e67 = _naga_nextafterf(floatBitsToUint(x), floatBitsToUint(y));
-    uint _e69 = kind(uintBitsToFloat(_e67));
-    local_2 = uint((base + 3u));
-    uint _e74 = local_2;
-    _group_0_binding_1_cs[_e74] = _e69;
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(uintBitsToFloat(_e49));
+    uint _e56 = counter;
+    _group_0_binding_1_cs[uint((base + 2u))] = _e56;
+    uint _e63 = _naga_nextafterf(floatBitsToUint(x), floatBitsToUint(y));
+    uint _e65 = kind(uintBitsToFloat(_e63));
+    _group_0_binding_1_cs[uint((base + 3u))] = _e65;
 }
 

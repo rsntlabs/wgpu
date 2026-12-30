@@ -39,13 +39,13 @@ int accumulate(
 ) {
     int runtime_1 = {};
     int Size_1 = {};
-    int local_12 = {};
-    type_3 local_13 = {};
+    int local_1 = {};
+    type_3 local_2 = {};
     int total = {};
     int i_1 = {};
     runtime_1 = runtime;
     Size_1 = 3;
-    local_13 = type_3 {};
+    local_2 = type_3 {};
     total = 0;
     {
         i_1 = 0;
@@ -68,9 +68,9 @@ int accumulate(
             int _e18 = runtime_1;
             int _e19 = i_1;
             int _e16 = i_1;
-            local_13.inner[_e16] = as_type<int>(as_type<uint>(_e18) + as_type<uint>(_e19));
+            local_2.inner[_e16] = as_type<int>(as_type<uint>(_e18) + as_type<uint>(_e19));
             int _e21 = i_1;
-            int _e23 = local_13.inner[_e21];
+            int _e23 = local_2.inner[_e21];
             int _e24 = total;
             total = as_type<int>(as_type<uint>(_e24) + as_type<uint>(_e23));
         }
@@ -89,39 +89,28 @@ kernel void constant_expressions(
 , constant _mslBufferSizes& _buffer_sizes [[user(fake0)]]
 ) {
     int Chosen = {};
-    int local = {};
     int Size = {};
     type_6 values = {};
     int SignedHigh = {};
-    uint local_1 = {};
     int Negative = {};
-    uint local_2 = {};
     uint All = {};
     uint Wrapped = {};
-    uint local_3 = {};
     uint TruncatedZero = {};
     int Minimum = {};
     uint Large = {};
     bool Ready = {};
     int Comma = {};
     int Lazy = {};
-    int local_4 = {};
     bool Skipped = {};
-    bool local_5 = {};
     bool Yes = {};
-    bool local_6 = {};
     int VectorCount = {};
     type_8 vectors = {};
     type_9 Base = {};
-    uint local_7 = {};
+    uint local = {};
     int i = {};
     int Count = {};
     type_3 scratch = {};
-    uint local_8 = {};
     int Safe = {};
-    int local_9 = {};
-    uint local_10 = {};
-    uint local_11 = {};
     int runtime_2 = input[static_cast<uint>(0)];
     Chosen = 3;
     Size = 4;
@@ -190,11 +179,9 @@ kernel void constant_expressions(
     {
         Base = type_9 {};
         int _e177 = Base.inner[1];
-        local_7 = static_cast<uint>(23);
-        uint _e182 = local_7;
-        local_10 = _e182;
-        uint _e184 = local_10;
-        out[_e184] = static_cast<uint>(_e177);
+        local = static_cast<uint>(23);
+        uint _e182 = local;
+        out[_e182] = static_cast<uint>(_e177);
     }
     {
         i = 0;
@@ -204,34 +191,30 @@ kernel void constant_expressions(
             if (metal::all(loop_bound_1 == uint2(0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                int _e212 = i;
-                i = as_type<int>(as_type<uint>(_e212) + as_type<uint>(1));
+                int _e206 = i;
+                i = as_type<int>(as_type<uint>(_e206) + as_type<uint>(1));
             }
             loop_init_1 = false;
-            int _e188 = i;
-            if (_e188 < 3) {
+            int _e186 = i;
+            if (_e186 < 3) {
             } else {
                 break;
             }
             Count = 3;
             scratch = type_3 {};
-            int _e197 = scratch.inner[2];
-            int _e199 = i;
-            local_8 = static_cast<uint>(as_type<int>(as_type<uint>(24) + as_type<uint>(_e199)));
-            uint _e204 = local_8;
-            local_11 = _e204;
-            uint _e206 = local_11;
-            out[_e206] = static_cast<uint>(_e197);
-            int _e208 = i;
-            scratch.inner[2] = as_type<int>(as_type<uint>(runtime_2) + as_type<uint>(_e208));
+            int _e195 = scratch.inner[2];
+            int _e197 = i;
+            out[static_cast<uint>(as_type<int>(as_type<uint>(24) + as_type<uint>(_e197)))] = static_cast<uint>(_e195);
+            int _e202 = i;
+            scratch.inner[2] = as_type<int>(as_type<uint>(runtime_2) + as_type<uint>(_e202));
         }
     }
-    int _e218 = input[static_cast<uint>(1)];
-    int _e219 = accumulate(_e218);
-    out[static_cast<uint>(27)] = static_cast<uint>(_e219);
+    int _e212 = input[static_cast<uint>(1)];
+    int _e213 = accumulate(_e212);
+    out[static_cast<uint>(27)] = static_cast<uint>(_e213);
     out[static_cast<uint>(28)] = static_cast<uint>(Second);
     Safe = 3;
-    int _e234 = input[static_cast<uint>(1)];
-    int _e236 = Safe;
-    out[static_cast<uint>(29)] = static_cast<uint>(as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(runtime_2) + as_type<uint>(_e234))) + as_type<uint>(_e236))) - as_type<uint>(3)));
+    int _e228 = input[static_cast<uint>(1)];
+    int _e230 = Safe;
+    out[static_cast<uint>(29)] = static_cast<uint>(as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(runtime_2) + as_type<uint>(_e228))) + as_type<uint>(_e230))) - as_type<uint>(3)));
 }

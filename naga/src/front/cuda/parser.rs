@@ -520,6 +520,7 @@ impl<'a> Parser<'a> {
         self.check_dynamic_shared_views()?;
         self.check_workgroup_barriers()?;
         self.promote_scalar_locals()?;
+        super::cleanup::clean_module(&mut self.module);
         // Remove call results from source statements discarded after a jump.
         let keep_unused = if self.has_helper_barriers {
             crate::compact::KeepUnused::No

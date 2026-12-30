@@ -70,9 +70,6 @@ float ZeroValuefloat() {
 void positive_differences(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID)
 {
     uint counter = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
     float value = (float)0;
     float value_1 = (float)0;
 
@@ -103,18 +100,12 @@ void positive_differences(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : S
     uint _e59 = asuint(_e50);
     uint _e60 = asuint(_e58);
     const uint _e69 = _naga_fadd_rn(_e59, (_e60 ^ 2147483648u));
-    local = uint((base + 1u));
-    uint _e80 = local;
-    output.Store(_e80*4, asuint(asuint(asfloat((((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))) ? 0u : _e69)))));
-    uint _e82 = counter;
-    local_1 = uint((base + 2u));
-    uint _e87 = local_1;
-    output.Store(_e87*4, asuint(_e82));
-    uint _e89 = asuint(x);
-    uint _e90 = asuint(y);
-    const uint _e99 = _naga_fadd_rn(_e89, (_e90 ^ 2147483648u));
-    const uint _e105 = kind(asfloat((((_e99 >= 2147483648u) || ((_e89 == _e90) && ((_e89 & 2147483647u) == 2139095040u))) ? 0u : _e99)));
-    local_2 = uint((base + 3u));
-    uint _e110 = local_2;
-    output.Store(_e110*4, asuint(_e105));
+    output.Store(uint((base + 1u))*4, asuint(asuint(asfloat((((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))) ? 0u : _e69)))));
+    uint _e80 = counter;
+    output.Store(uint((base + 2u))*4, asuint(_e80));
+    uint _e85 = asuint(x);
+    uint _e86 = asuint(y);
+    const uint _e95 = _naga_fadd_rn(_e85, (_e86 ^ 2147483648u));
+    const uint _e101 = kind(asfloat((((_e95 >= 2147483648u) || ((_e85 == _e86) && ((_e85 & 2147483647u) == 2139095040u))) ? 0u : _e95)));
+    output.Store(uint((base + 3u))*4, asuint(_e101));
 }

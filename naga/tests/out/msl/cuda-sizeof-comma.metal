@@ -50,25 +50,8 @@ kernel void sizeof_comma(
     uint NoRead = {};
     uint InvalidMath = {};
     uint NullArm = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    uint local_4 = {};
-    uint local_5 = {};
-    uint local_6 = {};
-    uint local_7 = {};
-    uint local_8 = {};
-    uint local_9 = {};
-    uint local_10 = {};
-    uint local_11 = {};
-    uint local_12 = {};
-    uint local_13 = {};
-    uint local_14 = {};
-    uint local_15 = {};
-    uint local_16 = {};
     uint lane = threadIdx.x;
     uint base = 4u + (lane * 16u);
-    int seed = input[lane];
-    bool flag = seed != 0;
     counter = 7;
     local = 0u;
     uint2 loop_bound = uint2(4294967295u);
@@ -77,12 +60,12 @@ kernel void sizeof_comma(
         if (metal::all(loop_bound == uint2(0u))) { break; }
         loop_bound -= uint2(loop_bound.y == 0u, 1u);
         if (!loop_init) {
-            uint _e30 = local;
-            local = _e30 + 1u;
+            uint _e26 = local;
+            local = _e26 + 1u;
         }
         loop_init = false;
-        uint _e15 = local;
-        if (_e15 >= 2u) {
+        uint _e11 = local;
+        if (_e11 >= 2u) {
             break;
         }
         local_1 = 0u;
@@ -92,15 +75,15 @@ kernel void sizeof_comma(
             if (metal::all(loop_bound_1 == uint2(0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                uint _e27 = local_1;
-                local_1 = _e27 + 1u;
+                uint _e23 = local_1;
+                local_1 = _e23 + 1u;
             }
             loop_init_1 = false;
-            uint _e22 = local_1;
-            if (_e22 >= 3u) {
+            uint _e18 = local_1;
+            if (_e18 >= 3u) {
                 break;
             }
-            matrix_.inner[_e15].inner[_e22] = int {};
+            matrix_.inner[_e11].inner[_e18] = int {};
         }
     }
     record = Record_cuda_record_0_ {};
@@ -118,66 +101,36 @@ kernel void sizeof_comma(
     NoRead = 4u;
     InvalidMath = 1u;
     NullArm = 8u;
-    uint _e63 = Scalar;
-    output[base] = _e63;
-    uint _e66 = Boolean;
-    local_2 = static_cast<uint>(base + 1u);
-    uint _e71 = local_2;
-    output[_e71] = _e66;
-    uint _e73 = Array;
-    local_3 = static_cast<uint>(base + 2u);
-    uint _e78 = local_3;
-    output[_e78] = _e73;
-    uint _e80 = Row;
-    local_4 = static_cast<uint>(base + 3u);
-    uint _e85 = local_4;
-    output[_e85] = _e80;
-    uint _e87 = Element;
-    local_5 = static_cast<uint>(base + 4u);
-    uint _e92 = local_5;
-    output[_e92] = _e87;
-    uint _e94 = Member;
-    local_6 = static_cast<uint>(base + 5u);
-    uint _e99 = local_6;
-    output[_e99] = _e94;
-    uint _e101 = Pointer;
-    local_7 = static_cast<uint>(base + 6u);
-    uint _e106 = local_7;
-    output[_e106] = _e101;
-    uint _e108 = Null;
-    local_8 = static_cast<uint>(base + 7u);
-    uint _e113 = local_8;
-    output[_e113] = _e108;
-    uint _e115 = Middle;
-    local_9 = static_cast<uint>(base + 8u);
-    uint _e120 = local_9;
-    output[_e120] = _e115;
-    uint _e122 = Outer;
-    local_10 = static_cast<uint>(base + 9u);
-    uint _e127 = local_10;
-    output[_e127] = _e122;
-    uint _e129 = Nested;
-    local_11 = static_cast<uint>(base + 10u);
-    uint _e134 = local_11;
-    output[_e134] = _e129;
-    uint _e136 = NoRead;
-    local_12 = static_cast<uint>(base + 11u);
-    uint _e141 = local_12;
-    output[_e141] = _e136;
-    uint _e143 = InvalidMath;
-    local_13 = static_cast<uint>(base + 12u);
-    uint _e148 = local_13;
-    output[_e148] = _e143;
-    uint _e150 = NullArm;
-    local_14 = static_cast<uint>(base + 13u);
-    uint _e155 = local_14;
-    output[_e155] = _e150;
-    int _e157 = counter;
-    local_15 = static_cast<uint>(base + 14u);
-    uint _e163 = local_15;
-    output[_e163] = static_cast<uint>(_e157);
-    int _e166 = input[lane];
-    local_16 = static_cast<uint>(base + 15u);
-    uint _e172 = local_16;
-    output[_e172] = static_cast<uint>(_e166);
+    uint _e59 = Scalar;
+    output[base] = _e59;
+    uint _e62 = Boolean;
+    output[static_cast<uint>(base + 1u)] = _e62;
+    uint _e67 = Array;
+    output[static_cast<uint>(base + 2u)] = _e67;
+    uint _e72 = Row;
+    output[static_cast<uint>(base + 3u)] = _e72;
+    uint _e77 = Element;
+    output[static_cast<uint>(base + 4u)] = _e77;
+    uint _e82 = Member;
+    output[static_cast<uint>(base + 5u)] = _e82;
+    uint _e87 = Pointer;
+    output[static_cast<uint>(base + 6u)] = _e87;
+    uint _e92 = Null;
+    output[static_cast<uint>(base + 7u)] = _e92;
+    uint _e97 = Middle;
+    output[static_cast<uint>(base + 8u)] = _e97;
+    uint _e102 = Outer;
+    output[static_cast<uint>(base + 9u)] = _e102;
+    uint _e107 = Nested;
+    output[static_cast<uint>(base + 10u)] = _e107;
+    uint _e112 = NoRead;
+    output[static_cast<uint>(base + 11u)] = _e112;
+    uint _e117 = InvalidMath;
+    output[static_cast<uint>(base + 12u)] = _e117;
+    uint _e122 = NullArm;
+    output[static_cast<uint>(base + 13u)] = _e122;
+    int _e127 = counter;
+    output[static_cast<uint>(base + 14u)] = static_cast<uint>(_e127);
+    int _e134 = input[lane];
+    output[static_cast<uint>(base + 15u)] = static_cast<uint>(_e134);
 }

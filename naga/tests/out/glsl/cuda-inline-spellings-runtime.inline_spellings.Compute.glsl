@@ -27,10 +27,6 @@ void main() {
     uvec3 blockIdx = gl_WorkGroupID;
     uvec3 threadIdx = gl_LocalInvocationID;
     uint counter = 0u;
-    uint local = 0u;
-    int local_1 = 0;
-    uint local_2 = 0u;
-    uint local_3 = 0u;
     uint count_1 = _group_0_binding_2_cs.value;
     uint lane = ((blockIdx.x * 4u) + threadIdx.x);
     if ((lane >= count_1)) {
@@ -44,18 +40,10 @@ void main() {
     uint _e25 = counter;
     counter = (_e25 + uint(1));
     uint _e29 = counter;
-    local_1 = int(_e29);
-    int _e32 = local_1;
-    local = uint((base + 1u));
-    uint _e38 = local;
-    _group_0_binding_1_cs[_e38] = uint(_e32);
-    uint _e40 = counter;
-    local_2 = uint((base + 2u));
-    uint _e45 = local_2;
-    _group_0_binding_1_cs[_e45] = _e40;
-    uint _e47 = inline_copy_unsigned(seed);
-    local_3 = uint((base + 3u));
-    uint _e52 = local_3;
-    _group_0_binding_1_cs[_e52] = _e47;
+    _group_0_binding_1_cs[uint((base + 1u))] = uint(int(_e29));
+    uint _e36 = counter;
+    _group_0_binding_1_cs[uint((base + 2u))] = _e36;
+    uint _e41 = inline_copy_unsigned(seed);
+    _group_0_binding_1_cs[uint((base + 3u))] = _e41;
 }
 

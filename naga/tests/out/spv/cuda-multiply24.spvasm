@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.1
 ; Generator: rspirv
-; Bound: 632
+; Bound: 627
 OpCapability Shader
 OpExtension "SPV_KHR_storage_buffer_storage_class"
 %1 = OpExtInstImport "GLSL.std.450"
@@ -109,21 +109,19 @@ OpMemberDecorate %11 0 Offset 0
 %189 = OpTypePointer Function %8
 %190 = OpConstantNull  %8
 %192 = OpConstantNull  %3
-%194 = OpConstantNull  %3
-%196 = OpConstantNull  %8
+%194 = OpConstantNull  %8
+%196 = OpConstantNull  %3
 %198 = OpConstantNull  %3
 %200 = OpConstantNull  %3
-%202 = OpConstantNull  %3
-%204 = OpConstantNull  %4
-%206 = OpConstantNull  %4
-%222 = OpTypePointer StorageBuffer %4
-%519 = OpConstant  %4  1
-%565 = OpTypeVector %4 2
-%566 = OpTypePointer Function %565
-%567 = OpTypeVector %6 2
-%568 = OpConstantComposite  %565  %18 %18
-%569 = OpConstant  %4  4294967295
-%570 = OpConstantComposite  %565  %569 %569
+%202 = OpConstantNull  %4
+%218 = OpTypePointer StorageBuffer %4
+%515 = OpConstant  %4  1
+%561 = OpTypeVector %4 2
+%562 = OpTypePointer Function %561
+%563 = OpTypeVector %6 2
+%564 = OpConstantComposite  %561  %18 %18
+%565 = OpConstant  %4  4294967295
+%566 = OpConstantComposite  %561  %565 %565
 %16 = OpFunction  %3  None %17
 %14 = OpFunctionParameter  %5
 %15 = OpFunctionParameter  %5
@@ -244,505 +242,501 @@ OpReturnValue %120
 OpFunctionEnd
 %122 = OpFunction  %2  None %123
 %121 = OpLabel
-%201 = OpVariable  %70  Function %202
-%195 = OpVariable  %189  Function %196
+%201 = OpVariable  %184  Function %202
+%195 = OpVariable  %70  Function %196
 %188 = OpVariable  %189  Function %190
 %181 = OpVariable  %70  Function %182
-%203 = OpVariable  %184  Function %204
 %197 = OpVariable  %70  Function %198
 %191 = OpVariable  %70  Function %192
 %183 = OpVariable  %184  Function %185
-%205 = OpVariable  %184  Function %206
 %199 = OpVariable  %70  Function %200
-%193 = OpVariable  %70  Function %194
+%193 = OpVariable  %189  Function %194
 %186 = OpVariable  %70  Function %187
-%571 = OpVariable  %566  Function %570
+%567 = OpVariable  %562  Function %566
 %125 = OpAccessChain  %124  %10 %18
-OpBranch %207
-%207 = OpLabel
-%209 = OpExtInst  %4  %1 UMin %18 %28
-%210 = OpISub  %4  %28 %209
-%211 = OpExtInst  %4  %1 UMin %19 %210
-%208 = OpBitFieldSExtract  %3  %126 %209 %211
-%212 = OpBitcast  %4  %208
-%214 = OpExtInst  %4  %1 UMin %18 %28
-%215 = OpISub  %4  %28 %214
-%216 = OpExtInst  %4  %1 UMin %19 %215
-%213 = OpBitFieldSExtract  %3  %127 %214 %216
-%217 = OpBitcast  %4  %213
-%218 = OpIMul  %4  %212 %217
-%219 = OpBitcast  %3  %218
-%220 = OpBitcast  %4  %219
-%221 = OpBitcast  %4  %128
-%223 = OpAccessChain  %222  %125 %221
-OpStore %223 %220
+OpBranch %203
+%203 = OpLabel
+%205 = OpExtInst  %4  %1 UMin %18 %28
+%206 = OpISub  %4  %28 %205
+%207 = OpExtInst  %4  %1 UMin %19 %206
+%204 = OpBitFieldSExtract  %3  %126 %205 %207
+%208 = OpBitcast  %4  %204
+%210 = OpExtInst  %4  %1 UMin %18 %28
+%211 = OpISub  %4  %28 %210
+%212 = OpExtInst  %4  %1 UMin %19 %211
+%209 = OpBitFieldSExtract  %3  %127 %210 %212
+%213 = OpBitcast  %4  %209
+%214 = OpIMul  %4  %208 %213
+%215 = OpBitcast  %3  %214
+%216 = OpBitcast  %4  %215
+%217 = OpBitcast  %4  %128
+%219 = OpAccessChain  %218  %125 %217
+OpStore %219 %216
+%221 = OpExtInst  %4  %1 UMin %18 %28
+%222 = OpISub  %4  %28 %221
+%223 = OpExtInst  %4  %1 UMin %19 %222
+%220 = OpBitFieldUExtract  %4  %129 %221 %223
 %225 = OpExtInst  %4  %1 UMin %18 %28
 %226 = OpISub  %4  %28 %225
 %227 = OpExtInst  %4  %1 UMin %19 %226
 %224 = OpBitFieldUExtract  %4  %129 %225 %227
-%229 = OpExtInst  %4  %1 UMin %18 %28
-%230 = OpISub  %4  %28 %229
-%231 = OpExtInst  %4  %1 UMin %19 %230
-%228 = OpBitFieldUExtract  %4  %129 %229 %231
-%232 = OpIMul  %4  %224 %228
-%233 = OpBitcast  %4  %127
-%234 = OpAccessChain  %222  %125 %233
-OpStore %234 %232
-%236 = OpExtInst  %4  %1 UMin %18 %28
-%237 = OpISub  %4  %28 %236
-%238 = OpExtInst  %4  %1 UMin %19 %237
-%235 = OpBitFieldSExtract  %3  %130 %236 %238
-%239 = OpBitcast  %4  %235
-%241 = OpExtInst  %4  %1 UMin %18 %28
-%242 = OpISub  %4  %28 %241
-%243 = OpExtInst  %4  %1 UMin %19 %242
-%240 = OpBitFieldSExtract  %3  %130 %241 %243
-%244 = OpBitcast  %4  %240
-%245 = OpIMul  %4  %239 %244
-%246 = OpBitcast  %3  %245
-%247 = OpBitcast  %4  %246
-%248 = OpBitcast  %4  %131
-%249 = OpAccessChain  %222  %125 %248
-OpStore %249 %247
+%228 = OpIMul  %4  %220 %224
+%229 = OpBitcast  %4  %127
+%230 = OpAccessChain  %218  %125 %229
+OpStore %230 %228
+%232 = OpExtInst  %4  %1 UMin %18 %28
+%233 = OpISub  %4  %28 %232
+%234 = OpExtInst  %4  %1 UMin %19 %233
+%231 = OpBitFieldSExtract  %3  %130 %232 %234
+%235 = OpBitcast  %4  %231
+%237 = OpExtInst  %4  %1 UMin %18 %28
+%238 = OpISub  %4  %28 %237
+%239 = OpExtInst  %4  %1 UMin %19 %238
+%236 = OpBitFieldSExtract  %3  %130 %237 %239
+%240 = OpBitcast  %4  %236
+%241 = OpIMul  %4  %235 %240
+%242 = OpBitcast  %3  %241
+%243 = OpBitcast  %4  %242
+%244 = OpBitcast  %4  %131
+%245 = OpAccessChain  %218  %125 %244
+OpStore %245 %243
+%247 = OpExtInst  %4  %1 UMin %18 %28
+%248 = OpISub  %4  %28 %247
+%249 = OpExtInst  %4  %1 UMin %19 %248
+%246 = OpBitFieldUExtract  %4  %132 %247 %249
 %251 = OpExtInst  %4  %1 UMin %18 %28
 %252 = OpISub  %4  %28 %251
 %253 = OpExtInst  %4  %1 UMin %19 %252
-%250 = OpBitFieldUExtract  %4  %132 %251 %253
-%255 = OpExtInst  %4  %1 UMin %18 %28
-%256 = OpISub  %4  %28 %255
-%257 = OpExtInst  %4  %1 UMin %19 %256
-%254 = OpBitFieldUExtract  %4  %133 %255 %257
-%258 = OpIMul  %4  %250 %254
-%259 = OpBitcast  %4  %134
-%260 = OpAccessChain  %222  %125 %259
-OpStore %260 %258
-%261 = OpFNegate  %5  %135
-%262 = OpFunctionCall  %3  %16 %136 %261
-%263 = OpBitcast  %4  %262
-%264 = OpBitcast  %4  %137
-%265 = OpAccessChain  %222  %125 %264
-OpStore %265 %263
-%266 = OpFNegate  %5  %136
-%267 = OpFunctionCall  %3  %16 %266 %135
-%268 = OpBitcast  %4  %267
-%269 = OpBitcast  %4  %138
-%270 = OpAccessChain  %222  %125 %269
-OpStore %270 %268
-%271 = OpFunctionCall  %4  %43 %136 %135
-%272 = OpBitcast  %4  %139
-%273 = OpAccessChain  %222  %125 %272
-OpStore %273 %271
-%274 = OpFunctionCall  %4  %43 %140 %141
-%275 = OpBitcast  %4  %142
-%276 = OpAccessChain  %222  %125 %275
+%250 = OpBitFieldUExtract  %4  %133 %251 %253
+%254 = OpIMul  %4  %246 %250
+%255 = OpBitcast  %4  %134
+%256 = OpAccessChain  %218  %125 %255
+OpStore %256 %254
+%257 = OpFNegate  %5  %135
+%258 = OpFunctionCall  %3  %16 %136 %257
+%259 = OpBitcast  %4  %258
+%260 = OpBitcast  %4  %137
+%261 = OpAccessChain  %218  %125 %260
+OpStore %261 %259
+%262 = OpFNegate  %5  %136
+%263 = OpFunctionCall  %3  %16 %262 %135
+%264 = OpBitcast  %4  %263
+%265 = OpBitcast  %4  %138
+%266 = OpAccessChain  %218  %125 %265
+OpStore %266 %264
+%267 = OpFunctionCall  %4  %43 %136 %135
+%268 = OpBitcast  %4  %139
+%269 = OpAccessChain  %218  %125 %268
+OpStore %269 %267
+%270 = OpFunctionCall  %4  %43 %140 %141
+%271 = OpBitcast  %4  %142
+%272 = OpAccessChain  %218  %125 %271
+OpStore %272 %270
+%273 = OpFunctionCall  %3  %64 %143 %143
+%274 = OpBitcast  %4  %273
+%275 = OpBitcast  %4  %144
+%276 = OpAccessChain  %218  %125 %275
 OpStore %276 %274
-%277 = OpFunctionCall  %3  %64 %143 %143
+%277 = OpFunctionCall  %3  %64 %145 %143
 %278 = OpBitcast  %4  %277
-%279 = OpBitcast  %4  %144
-%280 = OpAccessChain  %222  %125 %279
+%279 = OpBitcast  %4  %146
+%280 = OpAccessChain  %218  %125 %279
 OpStore %280 %278
-%281 = OpFunctionCall  %3  %64 %145 %143
-%282 = OpBitcast  %4  %281
-%283 = OpBitcast  %4  %146
-%284 = OpAccessChain  %222  %125 %283
-OpStore %284 %282
-%285 = OpSelect  %3  %143 %127 %128
-%287 = OpExtInst  %4  %1 UMin %18 %28
-%288 = OpISub  %4  %28 %287
-%289 = OpExtInst  %4  %1 UMin %19 %288
-%286 = OpBitFieldSExtract  %3  %134 %287 %289
-%290 = OpBitcast  %4  %286
-%292 = OpExtInst  %4  %1 UMin %18 %28
-%293 = OpISub  %4  %28 %292
-%294 = OpExtInst  %4  %1 UMin %19 %293
-%291 = OpBitFieldSExtract  %3  %285 %292 %294
-%295 = OpBitcast  %4  %291
-%296 = OpIMul  %4  %290 %295
-%297 = OpBitcast  %3  %296
-%298 = OpBitcast  %4  %297
-%299 = OpBitcast  %4  %147
-%300 = OpAccessChain  %222  %125 %299
-OpStore %300 %298
-%301 = OpSelect  %3  %143 %127 %128
-%303 = OpExtInst  %4  %1 UMin %18 %28
-%304 = OpISub  %4  %28 %303
-%305 = OpExtInst  %4  %1 UMin %19 %304
-%302 = OpBitFieldSExtract  %3  %301 %303 %305
-%306 = OpBitcast  %4  %302
-%308 = OpExtInst  %4  %1 UMin %18 %28
-%309 = OpISub  %4  %28 %308
-%310 = OpExtInst  %4  %1 UMin %19 %309
-%307 = OpBitFieldSExtract  %3  %134 %308 %310
-%311 = OpBitcast  %4  %307
-%312 = OpIMul  %4  %306 %311
-%313 = OpBitcast  %3  %312
+%281 = OpSelect  %3  %143 %127 %128
+%283 = OpExtInst  %4  %1 UMin %18 %28
+%284 = OpISub  %4  %28 %283
+%285 = OpExtInst  %4  %1 UMin %19 %284
+%282 = OpBitFieldSExtract  %3  %134 %283 %285
+%286 = OpBitcast  %4  %282
+%288 = OpExtInst  %4  %1 UMin %18 %28
+%289 = OpISub  %4  %28 %288
+%290 = OpExtInst  %4  %1 UMin %19 %289
+%287 = OpBitFieldSExtract  %3  %281 %288 %290
+%291 = OpBitcast  %4  %287
+%292 = OpIMul  %4  %286 %291
+%293 = OpBitcast  %3  %292
+%294 = OpBitcast  %4  %293
+%295 = OpBitcast  %4  %147
+%296 = OpAccessChain  %218  %125 %295
+OpStore %296 %294
+%297 = OpSelect  %3  %143 %127 %128
+%299 = OpExtInst  %4  %1 UMin %18 %28
+%300 = OpISub  %4  %28 %299
+%301 = OpExtInst  %4  %1 UMin %19 %300
+%298 = OpBitFieldSExtract  %3  %297 %299 %301
+%302 = OpBitcast  %4  %298
+%304 = OpExtInst  %4  %1 UMin %18 %28
+%305 = OpISub  %4  %28 %304
+%306 = OpExtInst  %4  %1 UMin %19 %305
+%303 = OpBitFieldSExtract  %3  %134 %304 %306
+%307 = OpBitcast  %4  %303
+%308 = OpIMul  %4  %302 %307
+%309 = OpBitcast  %3  %308
+%310 = OpBitcast  %4  %309
+%311 = OpBitcast  %4  %148
+%312 = OpAccessChain  %218  %125 %311
+OpStore %312 %310
+%313 = OpFunctionCall  %3  %86 %136 %149
 %314 = OpBitcast  %4  %313
-%315 = OpBitcast  %4  %148
-%316 = OpAccessChain  %222  %125 %315
+%315 = OpBitcast  %4  %150
+%316 = OpAccessChain  %218  %125 %315
 OpStore %316 %314
-%317 = OpFunctionCall  %3  %86 %136 %149
-%318 = OpBitcast  %4  %317
-%319 = OpBitcast  %4  %150
-%320 = OpAccessChain  %222  %125 %319
-OpStore %320 %318
-%321 = OpFunctionCall  %4  %96 %134 %137
-%322 = OpBitcast  %4  %151
-%323 = OpAccessChain  %222  %125 %322
-OpStore %323 %321
+%317 = OpFunctionCall  %4  %96 %134 %137
+%318 = OpBitcast  %4  %151
+%319 = OpAccessChain  %218  %125 %318
+OpStore %319 %317
+%321 = OpExtInst  %4  %1 UMin %18 %28
+%322 = OpISub  %4  %28 %321
+%323 = OpExtInst  %4  %1 UMin %19 %322
+%320 = OpBitFieldUExtract  %4  %152 %321 %323
 %325 = OpExtInst  %4  %1 UMin %18 %28
 %326 = OpISub  %4  %28 %325
 %327 = OpExtInst  %4  %1 UMin %19 %326
-%324 = OpBitFieldUExtract  %4  %152 %325 %327
-%329 = OpExtInst  %4  %1 UMin %18 %28
-%330 = OpISub  %4  %28 %329
-%331 = OpExtInst  %4  %1 UMin %19 %330
-%328 = OpBitFieldUExtract  %4  %153 %329 %331
-%332 = OpIMul  %4  %324 %328
-%333 = OpBitcast  %4  %154
-%334 = OpAccessChain  %222  %125 %333
-OpStore %334 %332
-%335 = OpSelect  %3  %143 %127 %128
-%336 = OpSelect  %3  %143 %127 %128
-%337 = OpFunctionCall  %4  %96 %335 %336
-%338 = OpBitcast  %4  %155
-%339 = OpAccessChain  %222  %125 %338
-OpStore %339 %337
-%340 = OpBitcast  %4  %137
+%324 = OpBitFieldUExtract  %4  %153 %325 %327
+%328 = OpIMul  %4  %320 %324
+%329 = OpBitcast  %4  %154
+%330 = OpAccessChain  %218  %125 %329
+OpStore %330 %328
+%331 = OpSelect  %3  %143 %127 %128
+%332 = OpSelect  %3  %143 %127 %128
+%333 = OpFunctionCall  %4  %96 %331 %332
+%334 = OpBitcast  %4  %155
+%335 = OpAccessChain  %218  %125 %334
+OpStore %335 %333
+%336 = OpBitcast  %4  %137
+%338 = OpExtInst  %4  %1 UMin %18 %28
+%339 = OpISub  %4  %28 %338
+%340 = OpExtInst  %4  %1 UMin %19 %339
+%337 = OpBitFieldUExtract  %4  %152 %338 %340
 %342 = OpExtInst  %4  %1 UMin %18 %28
 %343 = OpISub  %4  %28 %342
 %344 = OpExtInst  %4  %1 UMin %19 %343
-%341 = OpBitFieldUExtract  %4  %152 %342 %344
-%346 = OpExtInst  %4  %1 UMin %18 %28
-%347 = OpISub  %4  %28 %346
-%348 = OpExtInst  %4  %1 UMin %19 %347
-%345 = OpBitFieldUExtract  %4  %340 %346 %348
-%349 = OpIMul  %4  %341 %345
-%350 = OpBitcast  %4  %156
-%351 = OpAccessChain  %222  %125 %350
-OpStore %351 %349
-%352 = OpSNegate  %3  %142
-%353 = OpFunctionCall  %3  %106 %352 %134
-%354 = OpBitcast  %4  %353
-%355 = OpBitcast  %4  %157
-%356 = OpAccessChain  %222  %125 %355
-OpStore %356 %354
-%358 = OpExtInst  %4  %1 UMin %18 %28
-%359 = OpISub  %4  %28 %358
-%360 = OpExtInst  %4  %1 UMin %19 %359
-%357 = OpBitFieldSExtract  %3  %134 %358 %360
-%361 = OpBitcast  %4  %357
-%363 = OpExtInst  %4  %1 UMin %18 %28
-%364 = OpISub  %4  %28 %363
-%365 = OpExtInst  %4  %1 UMin %19 %364
-%362 = OpBitFieldSExtract  %3  %137 %363 %365
-%366 = OpBitcast  %4  %362
-%367 = OpIMul  %4  %361 %366
-%368 = OpBitcast  %3  %367
-%370 = OpExtInst  %4  %1 UMin %18 %28
-%371 = OpISub  %4  %28 %370
-%372 = OpExtInst  %4  %1 UMin %19 %371
-%369 = OpBitFieldSExtract  %3  %368 %370 %372
-%373 = OpBitcast  %4  %369
-%375 = OpExtInst  %4  %1 UMin %18 %28
-%376 = OpISub  %4  %28 %375
-%377 = OpExtInst  %4  %1 UMin %19 %376
-%374 = OpBitFieldSExtract  %3  %138 %375 %377
-%378 = OpBitcast  %4  %374
-%379 = OpIMul  %4  %373 %378
-%380 = OpBitcast  %3  %379
-%381 = OpBitcast  %4  %380
-%382 = OpBitcast  %4  %158
-%383 = OpAccessChain  %222  %125 %382
-OpStore %383 %381
+%341 = OpBitFieldUExtract  %4  %336 %342 %344
+%345 = OpIMul  %4  %337 %341
+%346 = OpBitcast  %4  %156
+%347 = OpAccessChain  %218  %125 %346
+OpStore %347 %345
+%348 = OpSNegate  %3  %142
+%349 = OpFunctionCall  %3  %106 %348 %134
+%350 = OpBitcast  %4  %349
+%351 = OpBitcast  %4  %157
+%352 = OpAccessChain  %218  %125 %351
+OpStore %352 %350
+%354 = OpExtInst  %4  %1 UMin %18 %28
+%355 = OpISub  %4  %28 %354
+%356 = OpExtInst  %4  %1 UMin %19 %355
+%353 = OpBitFieldSExtract  %3  %134 %354 %356
+%357 = OpBitcast  %4  %353
+%359 = OpExtInst  %4  %1 UMin %18 %28
+%360 = OpISub  %4  %28 %359
+%361 = OpExtInst  %4  %1 UMin %19 %360
+%358 = OpBitFieldSExtract  %3  %137 %359 %361
+%362 = OpBitcast  %4  %358
+%363 = OpIMul  %4  %357 %362
+%364 = OpBitcast  %3  %363
+%366 = OpExtInst  %4  %1 UMin %18 %28
+%367 = OpISub  %4  %28 %366
+%368 = OpExtInst  %4  %1 UMin %19 %367
+%365 = OpBitFieldSExtract  %3  %364 %366 %368
+%369 = OpBitcast  %4  %365
+%371 = OpExtInst  %4  %1 UMin %18 %28
+%372 = OpISub  %4  %28 %371
+%373 = OpExtInst  %4  %1 UMin %19 %372
+%370 = OpBitFieldSExtract  %3  %138 %371 %373
+%374 = OpBitcast  %4  %370
+%375 = OpIMul  %4  %369 %374
+%376 = OpBitcast  %3  %375
+%377 = OpBitcast  %4  %376
+%378 = OpBitcast  %4  %158
+%379 = OpAccessChain  %218  %125 %378
+OpStore %379 %377
+%381 = OpExtInst  %4  %1 UMin %18 %28
+%382 = OpISub  %4  %28 %381
+%383 = OpExtInst  %4  %1 UMin %19 %382
+%380 = OpBitFieldUExtract  %4  %129 %381 %383
 %385 = OpExtInst  %4  %1 UMin %18 %28
 %386 = OpISub  %4  %28 %385
 %387 = OpExtInst  %4  %1 UMin %19 %386
-%384 = OpBitFieldUExtract  %4  %129 %385 %387
-%389 = OpExtInst  %4  %1 UMin %18 %28
-%390 = OpISub  %4  %28 %389
-%391 = OpExtInst  %4  %1 UMin %19 %390
-%388 = OpBitFieldUExtract  %4  %9 %389 %391
-%392 = OpIMul  %4  %384 %388
+%384 = OpBitFieldUExtract  %4  %9 %385 %387
+%388 = OpIMul  %4  %380 %384
+%390 = OpExtInst  %4  %1 UMin %18 %28
+%391 = OpISub  %4  %28 %390
+%392 = OpExtInst  %4  %1 UMin %19 %391
+%389 = OpBitFieldUExtract  %4  %388 %390 %392
 %394 = OpExtInst  %4  %1 UMin %18 %28
 %395 = OpISub  %4  %28 %394
 %396 = OpExtInst  %4  %1 UMin %19 %395
-%393 = OpBitFieldUExtract  %4  %392 %394 %396
-%398 = OpExtInst  %4  %1 UMin %18 %28
-%399 = OpISub  %4  %28 %398
-%400 = OpExtInst  %4  %1 UMin %19 %399
-%397 = OpBitFieldUExtract  %4  %9 %398 %400
-%401 = OpIMul  %4  %393 %397
-%402 = OpBitcast  %4  %159
-%403 = OpAccessChain  %222  %125 %402
-OpStore %403 %401
+%393 = OpBitFieldUExtract  %4  %9 %394 %396
+%397 = OpIMul  %4  %389 %393
+%398 = OpBitcast  %4  %159
+%399 = OpAccessChain  %218  %125 %398
+OpStore %399 %397
 OpStore %181 %160
 OpStore %183 %161
-%404 = OpLoad  %3  %181
-%405 = OpLoad  %4  %183
-%406 = OpBitcast  %3  %405
-%408 = OpExtInst  %4  %1 UMin %18 %28
-%409 = OpISub  %4  %28 %408
-%410 = OpExtInst  %4  %1 UMin %19 %409
-%407 = OpBitFieldSExtract  %3  %404 %408 %410
-%411 = OpBitcast  %4  %407
-%413 = OpExtInst  %4  %1 UMin %18 %28
-%414 = OpISub  %4  %28 %413
-%415 = OpExtInst  %4  %1 UMin %19 %414
-%412 = OpBitFieldSExtract  %3  %406 %413 %415
-%416 = OpBitcast  %4  %412
-%417 = OpIMul  %4  %411 %416
-%418 = OpBitcast  %3  %417
+%400 = OpLoad  %3  %181
+%401 = OpLoad  %4  %183
+%402 = OpBitcast  %3  %401
+%404 = OpExtInst  %4  %1 UMin %18 %28
+%405 = OpISub  %4  %28 %404
+%406 = OpExtInst  %4  %1 UMin %19 %405
+%403 = OpBitFieldSExtract  %3  %400 %404 %406
+%407 = OpBitcast  %4  %403
+%409 = OpExtInst  %4  %1 UMin %18 %28
+%410 = OpISub  %4  %28 %409
+%411 = OpExtInst  %4  %1 UMin %19 %410
+%408 = OpBitFieldSExtract  %3  %402 %409 %411
+%412 = OpBitcast  %4  %408
+%413 = OpIMul  %4  %407 %412
+%414 = OpBitcast  %3  %413
+%415 = OpBitcast  %4  %414
+%416 = OpBitcast  %4  %162
+%417 = OpAccessChain  %218  %125 %416
+OpStore %417 %415
+%418 = OpLoad  %3  %181
 %419 = OpBitcast  %4  %418
-%420 = OpBitcast  %4  %162
-%421 = OpAccessChain  %222  %125 %420
-OpStore %421 %419
-%422 = OpLoad  %3  %181
-%423 = OpBitcast  %4  %422
-%424 = OpLoad  %4  %183
+%420 = OpLoad  %4  %183
+%422 = OpExtInst  %4  %1 UMin %18 %28
+%423 = OpISub  %4  %28 %422
+%424 = OpExtInst  %4  %1 UMin %19 %423
+%421 = OpBitFieldUExtract  %4  %419 %422 %424
 %426 = OpExtInst  %4  %1 UMin %18 %28
 %427 = OpISub  %4  %28 %426
 %428 = OpExtInst  %4  %1 UMin %19 %427
-%425 = OpBitFieldUExtract  %4  %423 %426 %428
-%430 = OpExtInst  %4  %1 UMin %18 %28
-%431 = OpISub  %4  %28 %430
-%432 = OpExtInst  %4  %1 UMin %19 %431
-%429 = OpBitFieldUExtract  %4  %424 %430 %432
-%433 = OpIMul  %4  %425 %429
-%434 = OpBitcast  %4  %163
-%435 = OpAccessChain  %222  %125 %434
-OpStore %435 %433
-%437 = OpExtInst  %4  %1 UMin %18 %28
-%438 = OpISub  %4  %28 %437
-%439 = OpExtInst  %4  %1 UMin %19 %438
-%436 = OpBitFieldSExtract  %3  %164 %437 %439
-%440 = OpBitcast  %4  %436
-%442 = OpExtInst  %4  %1 UMin %18 %28
-%443 = OpISub  %4  %28 %442
-%444 = OpExtInst  %4  %1 UMin %19 %443
-%441 = OpBitFieldSExtract  %3  %165 %442 %444
-%445 = OpBitcast  %4  %441
-%446 = OpIMul  %4  %440 %445
-%447 = OpBitcast  %3  %446
-%448 = OpBitcast  %4  %447
-%449 = OpBitcast  %4  %166
-%450 = OpAccessChain  %222  %125 %449
-OpStore %450 %448
+%425 = OpBitFieldUExtract  %4  %420 %426 %428
+%429 = OpIMul  %4  %421 %425
+%430 = OpBitcast  %4  %163
+%431 = OpAccessChain  %218  %125 %430
+OpStore %431 %429
+%433 = OpExtInst  %4  %1 UMin %18 %28
+%434 = OpISub  %4  %28 %433
+%435 = OpExtInst  %4  %1 UMin %19 %434
+%432 = OpBitFieldSExtract  %3  %164 %433 %435
+%436 = OpBitcast  %4  %432
+%438 = OpExtInst  %4  %1 UMin %18 %28
+%439 = OpISub  %4  %28 %438
+%440 = OpExtInst  %4  %1 UMin %19 %439
+%437 = OpBitFieldSExtract  %3  %165 %438 %440
+%441 = OpBitcast  %4  %437
+%442 = OpIMul  %4  %436 %441
+%443 = OpBitcast  %3  %442
+%444 = OpBitcast  %4  %443
+%445 = OpBitcast  %4  %166
+%446 = OpAccessChain  %218  %125 %445
+OpStore %446 %444
+%448 = OpExtInst  %4  %1 UMin %18 %28
+%449 = OpISub  %4  %28 %448
+%450 = OpExtInst  %4  %1 UMin %19 %449
+%447 = OpBitFieldUExtract  %4  %167 %448 %450
 %452 = OpExtInst  %4  %1 UMin %18 %28
 %453 = OpISub  %4  %28 %452
 %454 = OpExtInst  %4  %1 UMin %19 %453
-%451 = OpBitFieldUExtract  %4  %167 %452 %454
-%456 = OpExtInst  %4  %1 UMin %18 %28
-%457 = OpISub  %4  %28 %456
-%458 = OpExtInst  %4  %1 UMin %19 %457
-%455 = OpBitFieldUExtract  %4  %168 %456 %458
-%459 = OpIMul  %4  %451 %455
-%460 = OpBitcast  %4  %169
-%461 = OpAccessChain  %222  %125 %460
-OpStore %461 %459
-OpSelectionMerge %462 None
-OpBranchConditional %143 %463 %464
-%463 = OpLabel
-%465 = OpSNegate  %3  %134
-%467 = OpExtInst  %4  %1 UMin %18 %28
-%468 = OpISub  %4  %28 %467
-%469 = OpExtInst  %4  %1 UMin %19 %468
-%466 = OpBitFieldSExtract  %3  %465 %467 %469
-%470 = OpBitcast  %4  %466
-%472 = OpExtInst  %4  %1 UMin %18 %28
-%473 = OpISub  %4  %28 %472
-%474 = OpExtInst  %4  %1 UMin %19 %473
-%471 = OpBitFieldSExtract  %3  %142 %472 %474
-%475 = OpBitcast  %4  %471
-%476 = OpIMul  %4  %470 %475
-%477 = OpBitcast  %3  %476
-OpStore %186 %477
-OpBranch %462
-%464 = OpLabel
-%479 = OpExtInst  %4  %1 UMin %18 %28
-%480 = OpISub  %4  %28 %479
-%481 = OpExtInst  %4  %1 UMin %19 %480
-%478 = OpBitFieldSExtract  %3  %128 %479 %481
-%482 = OpBitcast  %4  %478
-%484 = OpExtInst  %4  %1 UMin %18 %28
-%485 = OpISub  %4  %28 %484
-%486 = OpExtInst  %4  %1 UMin %19 %485
-%483 = OpBitFieldSExtract  %3  %128 %484 %486
-%487 = OpBitcast  %4  %483
-%488 = OpIMul  %4  %482 %487
-%489 = OpBitcast  %3  %488
-OpStore %186 %489
-OpBranch %462
-%462 = OpLabel
-%490 = OpLoad  %3  %186
-%491 = OpBitcast  %4  %490
-%492 = OpBitcast  %4  %170
-%493 = OpAccessChain  %222  %125 %492
-OpStore %493 %491
-%495 = OpExtInst  %4  %1 UMin %18 %28
-%496 = OpISub  %4  %28 %495
-%497 = OpExtInst  %4  %1 UMin %19 %496
-%494 = OpBitFieldSExtract  %3  %131 %495 %497
-%498 = OpBitcast  %4  %494
-%500 = OpExtInst  %4  %1 UMin %18 %28
-%501 = OpISub  %4  %28 %500
-%502 = OpExtInst  %4  %1 UMin %19 %501
-%499 = OpBitFieldSExtract  %3  %134 %500 %502
-%503 = OpBitcast  %4  %499
-%504 = OpIMul  %4  %498 %503
-%505 = OpBitcast  %3  %504
-%506 = OpAccessChain  %70  %188 %18
-OpStore %506 %505
-%508 = OpExtInst  %4  %1 UMin %18 %28
-%509 = OpISub  %4  %28 %508
-%510 = OpExtInst  %4  %1 UMin %19 %509
-%507 = OpBitFieldSExtract  %3  %134 %508 %510
-%511 = OpBitcast  %4  %507
-%513 = OpExtInst  %4  %1 UMin %18 %28
-%514 = OpISub  %4  %28 %513
-%515 = OpExtInst  %4  %1 UMin %19 %514
-%512 = OpBitFieldSExtract  %3  %137 %513 %515
-%516 = OpBitcast  %4  %512
-%517 = OpIMul  %4  %511 %516
-%518 = OpBitcast  %3  %517
-%520 = OpAccessChain  %70  %188 %519
-OpStore %520 %518
-%521 = OpAccessChain  %70  %188 %18
-%522 = OpLoad  %3  %521
-%523 = OpAccessChain  %70  %188 %519
-%524 = OpLoad  %3  %523
-%525 = OpIAdd  %3  %522 %524
-%526 = OpBitcast  %4  %525
-%527 = OpBitcast  %4  %171
-%528 = OpAccessChain  %222  %125 %527
-OpStore %528 %526
+%451 = OpBitFieldUExtract  %4  %168 %452 %454
+%455 = OpIMul  %4  %447 %451
+%456 = OpBitcast  %4  %169
+%457 = OpAccessChain  %218  %125 %456
+OpStore %457 %455
+OpSelectionMerge %458 None
+OpBranchConditional %143 %459 %460
+%459 = OpLabel
+%461 = OpSNegate  %3  %134
+%463 = OpExtInst  %4  %1 UMin %18 %28
+%464 = OpISub  %4  %28 %463
+%465 = OpExtInst  %4  %1 UMin %19 %464
+%462 = OpBitFieldSExtract  %3  %461 %463 %465
+%466 = OpBitcast  %4  %462
+%468 = OpExtInst  %4  %1 UMin %18 %28
+%469 = OpISub  %4  %28 %468
+%470 = OpExtInst  %4  %1 UMin %19 %469
+%467 = OpBitFieldSExtract  %3  %142 %468 %470
+%471 = OpBitcast  %4  %467
+%472 = OpIMul  %4  %466 %471
+%473 = OpBitcast  %3  %472
+OpStore %186 %473
+OpBranch %458
+%460 = OpLabel
+%475 = OpExtInst  %4  %1 UMin %18 %28
+%476 = OpISub  %4  %28 %475
+%477 = OpExtInst  %4  %1 UMin %19 %476
+%474 = OpBitFieldSExtract  %3  %128 %475 %477
+%478 = OpBitcast  %4  %474
+%480 = OpExtInst  %4  %1 UMin %18 %28
+%481 = OpISub  %4  %28 %480
+%482 = OpExtInst  %4  %1 UMin %19 %481
+%479 = OpBitFieldSExtract  %3  %128 %480 %482
+%483 = OpBitcast  %4  %479
+%484 = OpIMul  %4  %478 %483
+%485 = OpBitcast  %3  %484
+OpStore %186 %485
+OpBranch %458
+%458 = OpLabel
+%486 = OpLoad  %3  %186
+%487 = OpBitcast  %4  %486
+%488 = OpBitcast  %4  %170
+%489 = OpAccessChain  %218  %125 %488
+OpStore %489 %487
+%491 = OpExtInst  %4  %1 UMin %18 %28
+%492 = OpISub  %4  %28 %491
+%493 = OpExtInst  %4  %1 UMin %19 %492
+%490 = OpBitFieldSExtract  %3  %131 %491 %493
+%494 = OpBitcast  %4  %490
+%496 = OpExtInst  %4  %1 UMin %18 %28
+%497 = OpISub  %4  %28 %496
+%498 = OpExtInst  %4  %1 UMin %19 %497
+%495 = OpBitFieldSExtract  %3  %134 %496 %498
+%499 = OpBitcast  %4  %495
+%500 = OpIMul  %4  %494 %499
+%501 = OpBitcast  %3  %500
+%502 = OpAccessChain  %70  %188 %18
+OpStore %502 %501
+%504 = OpExtInst  %4  %1 UMin %18 %28
+%505 = OpISub  %4  %28 %504
+%506 = OpExtInst  %4  %1 UMin %19 %505
+%503 = OpBitFieldSExtract  %3  %134 %504 %506
+%507 = OpBitcast  %4  %503
+%509 = OpExtInst  %4  %1 UMin %18 %28
+%510 = OpISub  %4  %28 %509
+%511 = OpExtInst  %4  %1 UMin %19 %510
+%508 = OpBitFieldSExtract  %3  %137 %509 %511
+%512 = OpBitcast  %4  %508
+%513 = OpIMul  %4  %507 %512
+%514 = OpBitcast  %3  %513
+%516 = OpAccessChain  %70  %188 %515
+OpStore %516 %514
+%517 = OpAccessChain  %70  %188 %18
+%518 = OpLoad  %3  %517
+%519 = OpAccessChain  %70  %188 %515
+%520 = OpLoad  %3  %519
+%521 = OpIAdd  %3  %518 %520
+%522 = OpBitcast  %4  %521
+%523 = OpBitcast  %4  %171
+%524 = OpAccessChain  %218  %125 %523
+OpStore %524 %522
 OpStore %191 %131
-OpStore %195 %172
-%529 = OpLoad  %3  %191
-%530 = OpAccessChain  %70  %195 %18
-%531 = OpLoad  %3  %530
-%532 = OpIAdd  %3  %529 %531
-%533 = OpBitcast  %4  %532
-%534 = OpBitcast  %4  %173
-%535 = OpAccessChain  %222  %125 %534
-OpStore %535 %533
-OpStore %197 %131
-%536 = OpLoad  %3  %197
-%537 = OpIAdd  %3  %536 %127
-OpStore %197 %537
-%538 = OpLoad  %3  %197
-%539 = OpIAdd  %3  %538 %127
-OpStore %197 %539
-%541 = OpExtInst  %4  %1 UMin %18 %28
-%542 = OpISub  %4  %28 %541
-%543 = OpExtInst  %4  %1 UMin %19 %542
-%540 = OpBitFieldSExtract  %3  %536 %541 %543
-%544 = OpBitcast  %4  %540
-%546 = OpExtInst  %4  %1 UMin %18 %28
-%547 = OpISub  %4  %28 %546
-%548 = OpExtInst  %4  %1 UMin %19 %547
-%545 = OpBitFieldSExtract  %3  %538 %546 %548
-%549 = OpBitcast  %4  %545
-%550 = OpIMul  %4  %544 %549
-%551 = OpBitcast  %3  %550
+OpStore %193 %172
+%525 = OpLoad  %3  %191
+%526 = OpAccessChain  %70  %193 %18
+%527 = OpLoad  %3  %526
+%528 = OpIAdd  %3  %525 %527
+%529 = OpBitcast  %4  %528
+%530 = OpBitcast  %4  %173
+%531 = OpAccessChain  %218  %125 %530
+OpStore %531 %529
+OpStore %195 %131
+%532 = OpLoad  %3  %195
+%533 = OpIAdd  %3  %532 %127
+OpStore %195 %533
+%534 = OpLoad  %3  %195
+%535 = OpIAdd  %3  %534 %127
+OpStore %195 %535
+%537 = OpExtInst  %4  %1 UMin %18 %28
+%538 = OpISub  %4  %28 %537
+%539 = OpExtInst  %4  %1 UMin %19 %538
+%536 = OpBitFieldSExtract  %3  %532 %537 %539
+%540 = OpBitcast  %4  %536
+%542 = OpExtInst  %4  %1 UMin %18 %28
+%543 = OpISub  %4  %28 %542
+%544 = OpExtInst  %4  %1 UMin %19 %543
+%541 = OpBitFieldSExtract  %3  %534 %542 %544
+%545 = OpBitcast  %4  %541
+%546 = OpIMul  %4  %540 %545
+%547 = OpBitcast  %3  %546
+%548 = OpBitcast  %4  %547
+%549 = OpBitcast  %4  %174
+%550 = OpAccessChain  %218  %125 %549
+OpStore %550 %548
+%551 = OpLoad  %3  %195
 %552 = OpBitcast  %4  %551
-%553 = OpBitcast  %4  %174
-%554 = OpAccessChain  %222  %125 %553
+%553 = OpBitcast  %4  %175
+%554 = OpAccessChain  %218  %125 %553
 OpStore %554 %552
-%555 = OpLoad  %3  %197
-%556 = OpBitcast  %4  %555
-%557 = OpBitcast  %4  %175
-%558 = OpAccessChain  %222  %125 %557
-OpStore %558 %556
+OpStore %197 %128
+OpBranch %555
+%555 = OpLabel
 OpStore %199 %128
+OpBranch %557
+%557 = OpLabel
+OpLoopMerge %558 %560 None
+OpBranch %568
+%568 = OpLabel
+%569 = OpLoad  %561  %567
+%570 = OpIEqual  %563  %564 %569
+%571 = OpAll  %6  %570
+OpSelectionMerge %572 None
+OpBranchConditional %571 %558 %572
+%572 = OpLabel
+%573 = OpCompositeExtract  %4  %569 1
+%574 = OpIEqual  %6  %573 %18
+%575 = OpSelect  %4  %574 %515 %18
+%576 = OpCompositeConstruct  %561  %575 %515
+%577 = OpISub  %561  %569 %576
+OpStore %567 %577
 OpBranch %559
 %559 = OpLabel
-OpStore %201 %128
-OpBranch %561
-%561 = OpLabel
-OpLoopMerge %562 %564 None
-OpBranch %572
-%572 = OpLabel
-%573 = OpLoad  %565  %571
-%574 = OpIEqual  %567  %568 %573
-%575 = OpAll  %6  %574
-OpSelectionMerge %576 None
-OpBranchConditional %575 %562 %576
-%576 = OpLabel
-%577 = OpCompositeExtract  %4  %573 1
-%578 = OpIEqual  %6  %577 %18
-%579 = OpSelect  %4  %578 %519 %18
-%580 = OpCompositeConstruct  %565  %579 %519
-%581 = OpISub  %565  %573 %580
-OpStore %571 %581
-OpBranch %563
-%563 = OpLabel
-%582 = OpLoad  %3  %201
-%583 = OpSLessThan  %6  %582 %134
-OpSelectionMerge %584 None
-OpBranchConditional %583 %584 %585
-%585 = OpLabel
-OpBranch %562
-%584 = OpLabel
-%586 = OpLoad  %3  %201
-%587 = OpIAdd  %3  %586 %127
-%589 = OpExtInst  %4  %1 UMin %18 %28
-%590 = OpISub  %4  %28 %589
-%591 = OpExtInst  %4  %1 UMin %19 %590
-%588 = OpBitFieldSExtract  %3  %587 %589 %591
-%592 = OpBitcast  %4  %588
-%594 = OpExtInst  %4  %1 UMin %18 %28
-%595 = OpISub  %4  %28 %594
-%596 = OpExtInst  %4  %1 UMin %19 %595
-%593 = OpBitFieldSExtract  %3  %131 %594 %596
-%597 = OpBitcast  %4  %593
-%598 = OpIMul  %4  %592 %597
-%599 = OpBitcast  %3  %598
-%600 = OpLoad  %3  %199
-%601 = OpIAdd  %3  %600 %599
-OpStore %199 %601
-OpBranch %564
-%564 = OpLabel
-%602 = OpLoad  %3  %201
-%603 = OpIAdd  %3  %602 %127
-OpStore %201 %603
-OpBranch %561
-%562 = OpLabel
+%578 = OpLoad  %3  %199
+%579 = OpSLessThan  %6  %578 %134
+OpSelectionMerge %580 None
+OpBranchConditional %579 %580 %581
+%581 = OpLabel
+OpBranch %558
+%580 = OpLabel
+%582 = OpLoad  %3  %199
+%583 = OpIAdd  %3  %582 %127
+%585 = OpExtInst  %4  %1 UMin %18 %28
+%586 = OpISub  %4  %28 %585
+%587 = OpExtInst  %4  %1 UMin %19 %586
+%584 = OpBitFieldSExtract  %3  %583 %585 %587
+%588 = OpBitcast  %4  %584
+%590 = OpExtInst  %4  %1 UMin %18 %28
+%591 = OpISub  %4  %28 %590
+%592 = OpExtInst  %4  %1 UMin %19 %591
+%589 = OpBitFieldSExtract  %3  %131 %590 %592
+%593 = OpBitcast  %4  %589
+%594 = OpIMul  %4  %588 %593
+%595 = OpBitcast  %3  %594
+%596 = OpLoad  %3  %197
+%597 = OpIAdd  %3  %596 %595
+OpStore %197 %597
 OpBranch %560
 %560 = OpLabel
-%604 = OpLoad  %3  %199
-%605 = OpBitcast  %4  %604
-%606 = OpBitcast  %4  %176
-%607 = OpAccessChain  %222  %125 %606
-OpStore %607 %605
-OpBranch %608
-%608 = OpLabel
-%610 = OpExtInst  %5  %1 FClamp %177 %21 %22
-%611 = OpConvertFToS  %3  %610
-%612 = OpBitcast  %4  %611
-%613 = OpBitcast  %4  %178
-OpStore %203 %613
-%614 = OpLoad  %4  %203
-OpStore %205 %614
-%615 = OpLoad  %4  %205
-%616 = OpAccessChain  %222  %125 %615
-OpStore %616 %612
-OpBranch %609
-%609 = OpLabel
+%598 = OpLoad  %3  %199
+%599 = OpIAdd  %3  %598 %127
+OpStore %199 %599
+OpBranch %557
+%558 = OpLabel
+OpBranch %556
+%556 = OpLabel
+%600 = OpLoad  %3  %197
+%601 = OpBitcast  %4  %600
+%602 = OpBitcast  %4  %176
+%603 = OpAccessChain  %218  %125 %602
+OpStore %603 %601
+OpBranch %604
+%604 = OpLabel
+%606 = OpExtInst  %5  %1 FClamp %177 %21 %22
+%607 = OpConvertFToS  %3  %606
+%608 = OpBitcast  %4  %607
+%609 = OpBitcast  %4  %178
+OpStore %201 %609
+%610 = OpLoad  %4  %201
+%611 = OpAccessChain  %218  %125 %610
+OpStore %611 %608
+OpBranch %605
+%605 = OpLabel
+%613 = OpExtInst  %4  %1 UMin %18 %28
+%614 = OpISub  %4  %28 %613
+%615 = OpExtInst  %4  %1 UMin %19 %614
+%612 = OpBitFieldSExtract  %3  %179 %613 %615
+%616 = OpBitcast  %4  %612
 %618 = OpExtInst  %4  %1 UMin %18 %28
 %619 = OpISub  %4  %28 %618
 %620 = OpExtInst  %4  %1 UMin %19 %619
-%617 = OpBitFieldSExtract  %3  %179 %618 %620
+%617 = OpBitFieldSExtract  %3  %134 %618 %620
 %621 = OpBitcast  %4  %617
-%623 = OpExtInst  %4  %1 UMin %18 %28
-%624 = OpISub  %4  %28 %623
-%625 = OpExtInst  %4  %1 UMin %19 %624
-%622 = OpBitFieldSExtract  %3  %134 %623 %625
-%626 = OpBitcast  %4  %622
-%627 = OpIMul  %4  %621 %626
-%628 = OpBitcast  %3  %627
-%629 = OpBitcast  %4  %628
-%630 = OpBitcast  %4  %180
-%631 = OpAccessChain  %222  %125 %630
-OpStore %631 %629
+%622 = OpIMul  %4  %616 %621
+%623 = OpBitcast  %3  %622
+%624 = OpBitcast  %4  %623
+%625 = OpBitcast  %4  %180
+%626 = OpAccessChain  %218  %125 %625
+OpStore %626 %624
 OpReturn
 OpFunctionEnd

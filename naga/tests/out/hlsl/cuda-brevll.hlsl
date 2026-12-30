@@ -17,8 +17,6 @@ uint64_t reverse_word(uint64_t value)
 [numthreads(64, 1, 1)]
 void reverse_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
-    uint local = (uint)0;
-
     uint count_1 = count.value;
     uint index = ((blockIdx.x * 64u) + threadIdx.x);
     if ((index >= count_1)) {
@@ -26,7 +24,5 @@ void reverse_words(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThread
     }
     uint64_t _e13 = input.Load<uint64_t>(index*8);
     const uint64_t _e14 = reverse_word(_e13);
-    local = uint((index + 4u));
-    uint _e19 = local;
-    output.Store(_e19*8, _e14);
+    output.Store(uint((index + 4u))*8, _e14);
 }

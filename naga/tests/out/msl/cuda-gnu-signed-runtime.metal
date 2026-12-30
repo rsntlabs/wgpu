@@ -54,12 +54,6 @@ kernel void gnu_signed_runtime(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
     uint counter = {};
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    int local_4 = {};
-    uint local_5 = {};
     int value = {};
     uint count_1 = count.value;
     uint lane = (blockIdx.x * 4u) + threadIdx.x;
@@ -73,29 +67,17 @@ kernel void gnu_signed_runtime(
     int _e21 = alternate_add(seed);
     output[base] = _e21;
     int _e24 = canonical_add(seed);
-    local = static_cast<uint>(base + 1u);
-    uint _e29 = local;
-    output[_e29] = _e24;
-    uint _e31 = signed_kind(_e14);
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e37 = local_1;
-    output[_e37] = static_cast<int>(_e31);
-    local_2 = static_cast<uint>(base + 3u);
-    uint _e46 = local_2;
-    output[_e46] = naga_f2i32(-(3.75));
+    output[static_cast<uint>(base + 1u)] = _e24;
+    uint _e29 = signed_kind(_e14);
+    output[static_cast<uint>(base + 2u)] = static_cast<int>(_e29);
+    output[static_cast<uint>(base + 3u)] = naga_f2i32(-(3.75));
     value = int {};
     value = seed;
-    uint _e51 = counter;
-    counter = _e51 + static_cast<uint>(1);
-    uint _e55 = counter;
-    int _e57 = value;
-    local_4 = as_type<int>(as_type<uint>(_e57) + as_type<uint>(static_cast<int>(_e55)));
-    int _e60 = local_4;
-    local_3 = static_cast<uint>(base + 4u);
-    uint _e65 = local_3;
-    output[_e65] = _e60;
-    uint _e67 = counter;
-    local_5 = static_cast<uint>(base + 5u);
-    uint _e73 = local_5;
-    output[_e73] = static_cast<int>(_e67);
+    uint _e45 = counter;
+    counter = _e45 + static_cast<uint>(1);
+    uint _e49 = counter;
+    int _e51 = value;
+    output[static_cast<uint>(base + 4u)] = as_type<int>(as_type<uint>(_e51) + as_type<uint>(static_cast<int>(_e49)));
+    uint _e57 = counter;
+    output[static_cast<uint>(base + 5u)] = static_cast<int>(_e57);
 }

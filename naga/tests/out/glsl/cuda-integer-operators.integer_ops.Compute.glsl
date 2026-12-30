@@ -21,7 +21,6 @@ layout(std140) uniform type_4_block_2Compute { type_4 _group_0_binding_2_cs; };
 void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uint bits = 0u;
-    uint local = 0u;
     int value_1 = _group_0_binding_1_cs.value;
     uint amount_1 = _group_0_binding_2_cs.value;
     int _e8 = -(3);
@@ -40,8 +39,6 @@ void main() {
     uint _e28 = bits;
     bits = (_e28 & 255u);
     uint _e31 = bits;
-    local = uint(threadIdx.x);
-    uint _e36 = local;
-    _group_0_binding_0_cs[_e36] = ~(_e31);
+    _group_0_binding_0_cs[uint(threadIdx.x)] = ~(_e31);
 }
 

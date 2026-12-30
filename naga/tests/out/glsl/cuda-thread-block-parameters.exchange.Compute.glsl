@@ -77,8 +77,6 @@ void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
     uvec3 gridDim = gl_NumWorkGroups;
-    uint local = 0u;
-    uint local_1 = 0u;
     threadIdx_1 = threadIdx;
     blockIdx_3 = blockIdx;
     gridDim_3 = gridDim;
@@ -86,11 +84,7 @@ void main() {
     uint value = (((blockIdx.x * 10u) + lane_1) + 1u);
     uint _e22 = reduce(value, 4u, blockIdx, gridDim);
     uint base = (blockIdx.x * 8u);
-    local = uint((base + lane_1));
-    uint _e29 = local;
-    _group_0_binding_0_cs[_e29] = _e22;
-    local_1 = uint(((base + 4u) + lane_1));
-    uint _e42 = local_1;
-    _group_0_binding_0_cs[_e42] = (((value * 10u) + lane_1) + 4u);
+    _group_0_binding_0_cs[uint((base + lane_1))] = _e22;
+    _group_0_binding_0_cs[uint(((base + 4u) + lane_1))] = (((value * 10u) + lane_1) + 4u);
 }
 

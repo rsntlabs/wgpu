@@ -128,10 +128,6 @@ kernel void local_arrays(
     int rhs = {};
     int local_5 = {};
     int local_6 = {};
-    uint local_7 = {};
-    uint local_8 = {};
-    uint local_9 = {};
-    uint local_10 = {};
     int _e4 = out[static_cast<uint>(0)];
     seed = _e4;
     int _e6 = seed;
@@ -191,41 +187,37 @@ kernel void local_arrays(
         float _e158 = bank_1.inner[1];
         local_1 = static_cast<uint>(8);
         uint _e164 = local_1;
-        local_7 = _e164;
-        uint _e166 = local_7;
-        out[_e166] = naga_f2i32(_e157 + _e158);
+        out[_e164] = naga_f2i32(_e157 + _e158);
     }
-    uint _e172 = bank.inner[0];
-    uint _e173 = bank.inner[1];
-    out[static_cast<uint>(9)] = static_cast<int>(_e172 + _e173);
+    uint _e170 = bank.inner[0];
+    uint _e171 = bank.inner[1];
+    out[static_cast<uint>(9)] = static_cast<int>(_e170 + _e171);
     {
-        int _e179 = seed;
-        signed_values_1.inner[0] = _e179;
-        int _e183 = seed;
-        signed_values_1.inner[1] = _e183;
-        int _e190 = signed_values_1.inner[0];
-        int _e191 = signed_values_1.inner[1];
+        int _e177 = seed;
+        signed_values_1.inner[0] = _e177;
+        int _e181 = seed;
+        signed_values_1.inner[1] = _e181;
+        int _e188 = signed_values_1.inner[0];
+        int _e189 = signed_values_1.inner[1];
         local_2 = static_cast<uint>(10);
-        uint _e196 = local_2;
-        local_8 = _e196;
-        uint _e198 = local_8;
-        out[_e198] = as_type<int>(as_type<uint>(_e190) + as_type<uint>(_e191));
+        uint _e194 = local_2;
+        out[_e194] = as_type<int>(as_type<uint>(_e188) + as_type<uint>(_e189));
     }
-    int _e202 = signed_values.inner[0];
-    out[static_cast<uint>(11)] = _e202;
+    int _e198 = signed_values.inner[0];
+    out[static_cast<uint>(11)] = _e198;
     mixed = type_2 {};
-    int _e208 = seed;
-    seed = as_type<int>(as_type<uint>(_e208) + as_type<uint>(1));
+    int _e204 = seed;
+    seed = as_type<int>(as_type<uint>(_e204) + as_type<uint>(1));
     int next = seed;
     mixed.inner[0] = next;
-    int _e214 = seed;
-    seed = as_type<int>(as_type<uint>(_e214) + as_type<uint>(1));
-    mixed.inner[1] = _e214;
-    int _e221 = mixed.inner[0];
-    int _e226 = mixed.inner[1];
-    out[static_cast<uint>(12)] = as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e221) * as_type<uint>(10))) + as_type<uint>(_e226));
-    int _e231 = seed;
-    out[static_cast<uint>(13)] = _e231;
+    int _e210 = seed;
+    seed = as_type<int>(as_type<uint>(_e210) + as_type<uint>(1));
+    mixed.inner[1] = _e210;
+    int _e217 = mixed.inner[0];
+    int _e222 = mixed.inner[1];
+    out[static_cast<uint>(12)] = as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e217) * as_type<uint>(10))) + as_type<uint>(_e222));
+    int _e227 = seed;
+    out[static_cast<uint>(13)] = _e227;
     reset_total = 0;
     {
         i = 0;
@@ -235,30 +227,30 @@ kernel void local_arrays(
             if (metal::all(loop_bound_1 == uint2(0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                int _e260 = i;
-                i = as_type<int>(as_type<uint>(_e260) + as_type<uint>(1));
+                int _e256 = i;
+                i = as_type<int>(as_type<uint>(_e256) + as_type<uint>(1));
             }
             loop_init_1 = false;
-            int _e239 = i;
-            if (_e239 < 3) {
+            int _e235 = i;
+            if (_e235 < 3) {
             } else {
                 break;
             }
             reset = type_2 {};
-            int _e244 = i;
-            if (_e244 == 1) {
+            int _e240 = i;
+            if (_e240 == 1) {
                 reset.inner[0] = 90;
                 continue;
             }
-            int _e252 = reset.inner[0];
-            int _e253 = i;
-            int _e255 = reset_total;
-            reset_total = as_type<int>(as_type<uint>(_e255) + as_type<uint>(as_type<int>(as_type<uint>(_e252) + as_type<uint>(_e253))));
+            int _e248 = reset.inner[0];
+            int _e249 = i;
+            int _e251 = reset_total;
+            reset_total = as_type<int>(as_type<uint>(_e251) + as_type<uint>(as_type<int>(as_type<uint>(_e248) + as_type<uint>(_e249))));
             reset.inner[0] = 99;
         }
     }
-    int _e263 = reset_total;
-    out[static_cast<uint>(14)] = _e263;
+    int _e259 = reset_total;
+    out[static_cast<uint>(14)] = _e259;
     total = 0;
     {
         scratch = type_2 {};
@@ -269,108 +261,104 @@ kernel void local_arrays(
             if (metal::all(loop_bound_2 == uint2(0u))) { break; }
             loop_bound_2 -= uint2(loop_bound_2.y == 0u, 1u);
             if (!loop_init_2) {
-                int _e297 = j;
-                j = as_type<int>(as_type<uint>(_e297) + as_type<uint>(1));
+                int _e293 = j;
+                j = as_type<int>(as_type<uint>(_e293) + as_type<uint>(1));
             }
             loop_init_2 = false;
-            int _e273 = j;
-            if (_e273 < 3) {
+            int _e269 = j;
+            if (_e269 < 3) {
             } else {
                 break;
             }
-            int _e276 = j;
-            int _e280 = scratch.inner[naga_mod(_e276, 2)];
-            scratch.inner[naga_mod(_e276, 2)] = as_type<int>(as_type<uint>(_e280) + as_type<uint>(1));
-            int _e283 = j;
-            if (_e283 == 1) {
+            int _e272 = j;
+            int _e276 = scratch.inner[naga_mod(_e272, 2)];
+            scratch.inner[naga_mod(_e272, 2)] = as_type<int>(as_type<uint>(_e276) + as_type<uint>(1));
+            int _e279 = j;
+            if (_e279 == 1) {
                 continue;
             }
-            int _e288 = scratch.inner[0];
-            int _e293 = scratch.inner[1];
-            int _e295 = total;
-            total = as_type<int>(as_type<uint>(_e295) + as_type<uint>(as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e288) * as_type<uint>(10))) + as_type<uint>(_e293))));
+            int _e284 = scratch.inner[0];
+            int _e289 = scratch.inner[1];
+            int _e291 = total;
+            total = as_type<int>(as_type<uint>(_e291) + as_type<uint>(as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e284) * as_type<uint>(10))) + as_type<uint>(_e289))));
         }
     }
-    int _e300 = total;
-    out[static_cast<uint>(15)] = _e300;
+    int _e296 = total;
+    out[static_cast<uint>(15)] = _e296;
     zero_samples = type_7 {};
-    float _e310 = zero_samples.inner[0];
-    float _e311 = zero_samples.inner[1];
-    out[static_cast<uint>(16)] = naga_f2i32(_e310 + _e311);
+    float _e306 = zero_samples.inner[0];
+    float _e307 = zero_samples.inner[1];
+    out[static_cast<uint>(16)] = naga_f2i32(_e306 + _e307);
     left = type_2 {};
     right = type_2 {};
     left.inner[0] = 5;
     left.inner[1] = 7;
     right.inner[0] = 11;
     right.inner[1] = 13;
-    int _e337 = left.inner[0];
-    int _e338 = right.inner[0];
-    out[static_cast<uint>(17)] = as_type<int>(as_type<uint>(_e337) + as_type<uint>(_e338));
+    int _e333 = left.inner[0];
+    int _e334 = right.inner[0];
+    out[static_cast<uint>(17)] = as_type<int>(as_type<uint>(_e333) + as_type<uint>(_e334));
     {
         temporary = type_2 {};
-        int _e345 = seed;
-        temporary.inner[0] = _e345;
+        int _e341 = seed;
+        temporary.inner[0] = _e341;
         {
             temporary_1 = type_2 {};
             temporary_1.inner[1] = 3;
-            int _e357 = temporary_1.inner[0];
-            int _e358 = temporary_1.inner[1];
+            int _e353 = temporary_1.inner[0];
+            int _e354 = temporary_1.inner[1];
             local_3 = static_cast<uint>(18);
-            uint _e363 = local_3;
-            local_9 = _e363;
-            uint _e365 = local_9;
-            out[_e365] = as_type<int>(as_type<uint>(_e357) + as_type<uint>(_e358));
+            uint _e359 = local_3;
+            out[_e359] = as_type<int>(as_type<uint>(_e353) + as_type<uint>(_e354));
         }
-        int _e369 = temporary.inner[0];
+        int _e363 = temporary.inner[0];
         local_4 = static_cast<uint>(19);
-        uint _e373 = local_4;
-        local_10 = _e373;
-        uint _e375 = local_10;
-        out[_e375] = _e369;
+        uint _e367 = local_4;
+        out[_e367] = _e363;
     }
-    int _e377 = seed;
-    bool choose = (_e377 & 1) == 0;
+    int _e369 = seed;
+    bool choose = (_e369 & 1) == 0;
     index = 0;
     rhs = 20;
-    int _e386 = rhs;
-    rhs = as_type<int>(as_type<uint>(_e386) + as_type<uint>(1));
-    int _e389 = rhs;
+    int _e378 = rhs;
+    rhs = as_type<int>(as_type<uint>(_e378) + as_type<uint>(1));
+    int _e381 = rhs;
     if (choose) {
+        int _e382 = index;
+        index = as_type<int>(as_type<uint>(_e382) + as_type<uint>(1));
+        int _e386 = left.inner[_e382];
+        left.inner[_e382] = as_type<int>(as_type<uint>(_e386) + as_type<uint>(_e381));
+        int _e388 = left.inner[_e382];
+        local_5 = _e388;
+    } else {
         int _e390 = index;
         index = as_type<int>(as_type<uint>(_e390) + as_type<uint>(1));
-        int _e394 = left.inner[_e390];
-        left.inner[_e390] = as_type<int>(as_type<uint>(_e394) + as_type<uint>(_e389));
-        int _e396 = left.inner[_e390];
+        int _e394 = right.inner[_e390];
+        right.inner[_e390] = as_type<int>(as_type<uint>(_e394) + as_type<uint>(_e381));
+        int _e396 = right.inner[_e390];
         local_5 = _e396;
-    } else {
-        int _e398 = index;
-        index = as_type<int>(as_type<uint>(_e398) + as_type<uint>(1));
-        int _e402 = right.inner[_e398];
-        right.inner[_e398] = as_type<int>(as_type<uint>(_e402) + as_type<uint>(_e389));
-        int _e404 = right.inner[_e398];
-        local_5 = _e404;
     }
-    int _e407 = local_5;
-    out[static_cast<uint>(20)] = _e407;
-    int _e411 = index;
-    out[static_cast<uint>(21)] = _e411;
-    int _e417 = left.inner[0];
-    int _e422 = right.inner[0];
-    out[static_cast<uint>(22)] = as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e417) * as_type<uint>(100))) + as_type<uint>(_e422));
+    int _e399 = local_5;
+    out[static_cast<uint>(20)] = _e399;
+    int _e403 = index;
+    out[static_cast<uint>(21)] = _e403;
+    int _e409 = left.inner[0];
+    int _e414 = right.inner[0];
+    out[static_cast<uint>(22)] = as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e409) * as_type<uint>(100))) + as_type<uint>(_e414));
     if (choose) {
         right.inner[1] = 9;
-        int _e430 = right.inner[1];
-        right.inner[1] = as_type<int>(as_type<uint>(_e430) + as_type<uint>(1));
-        local_6 = _e430;
+        int _e422 = right.inner[1];
+        right.inner[1] = as_type<int>(as_type<uint>(_e422) + as_type<uint>(1));
+        local_6 = _e422;
     } else {
         left.inner[1] = 9;
-        int _e437 = left.inner[1];
-        left.inner[1] = as_type<int>(as_type<uint>(_e437) + as_type<uint>(1));
-        local_6 = _e437;
+        int _e429 = left.inner[1];
+        left.inner[1] = as_type<int>(as_type<uint>(_e429) + as_type<uint>(1));
+        local_6 = _e429;
     }
-    int _e442 = local_6;
-    out[static_cast<uint>(23)] = _e442;
-    int _e448 = left.inner[1];
-    int _e453 = right.inner[1];
-    out[static_cast<uint>(24)] = as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e448) * as_type<uint>(100))) + as_type<uint>(_e453));
+    int _e434 = local_6;
+    out[static_cast<uint>(23)] = _e434;
+    int _e440 = left.inner[1];
+    int _e445 = right.inner[1];
+    out[static_cast<uint>(24)] = as_type<int>(as_type<uint>(as_type<int>(as_type<uint>(_e440) * as_type<uint>(100))) + as_type<uint>(_e445));
 }

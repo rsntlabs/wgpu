@@ -41,12 +41,6 @@ int naga_f2i32(float value) {
 void gnu_signed_runtime(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
     uint counter = (uint)0;
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-    uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
-    int local_4 = (int)0;
-    uint local_5 = (uint)0;
     int value = (int)0;
 
     uint count_1 = count.value;
@@ -61,29 +55,17 @@ void gnu_signed_runtime(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupT
     const int _e21 = alternate_add(seed);
     output.Store(base*4, asuint(_e21));
     const int _e24 = canonical_add(seed);
-    local = uint((base + 1u));
-    uint _e29 = local;
-    output.Store(_e29*4, asuint(_e24));
-    const uint _e31 = signed_kind(_e14);
-    local_1 = uint((base + 2u));
-    uint _e37 = local_1;
-    output.Store(_e37*4, asuint(int(_e31)));
-    local_2 = uint((base + 3u));
-    uint _e46 = local_2;
-    output.Store(_e46*4, asuint(naga_f2i32(-(3.75))));
+    output.Store(uint((base + 1u))*4, asuint(_e24));
+    const uint _e29 = signed_kind(_e14);
+    output.Store(uint((base + 2u))*4, asuint(int(_e29)));
+    output.Store(uint((base + 3u))*4, asuint(naga_f2i32(-(3.75))));
     value = ZeroValueint();
     value = seed;
-    uint _e51 = counter;
-    counter = (_e51 + uint(int(1)));
-    uint _e55 = counter;
-    int _e57 = value;
-    local_4 = asint(asuint(_e57) + asuint(int(_e55)));
-    int _e60 = local_4;
-    local_3 = uint((base + 4u));
-    uint _e65 = local_3;
-    output.Store(_e65*4, asuint(_e60));
-    uint _e67 = counter;
-    local_5 = uint((base + 5u));
-    uint _e73 = local_5;
-    output.Store(_e73*4, asuint(int(_e67)));
+    uint _e45 = counter;
+    counter = (_e45 + uint(int(1)));
+    uint _e49 = counter;
+    int _e51 = value;
+    output.Store(uint((base + 4u))*4, asuint(asint(asuint(_e51) + asuint(int(_e49)))));
+    uint _e57 = counter;
+    output.Store(uint((base + 5u))*4, asuint(int(_e57)));
 }

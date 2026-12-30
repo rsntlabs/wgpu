@@ -226,7 +226,7 @@ fn cuda_integer_precedence_matches_cpp() {
 #[test]
 fn cuda_shift_lhs_is_loaded_before_rhs_side_effects() {
     for operator in ["<<", ">>"] {
-        let (module, _) = validate(&format!("__global__ void sequencing() {{ int value = 1; int result = value {operator} (value = 2); }}"));
+        let (module, _) = validate(&format!("__global__ void sequencing(int *out) {{ int value = 1; int result = value {operator} (value = 2); out[0] = result; }}"));
         let function = &module.entry_points[0].function;
         let local = function
             .local_variables

@@ -33,13 +33,13 @@ float nearby_value(
 int nearbyintf(
     bool value_1
 ) {
-    int local_15 = {};
+    int local_3 = {};
     if (value_1) {
-        local_15 = 7;
+        local_3 = 7;
     } else {
-        local_15 = 9;
+        local_3 = 9;
     }
-    int _e6 = local_15;
+    int _e6 = local_3;
     return _e6;
 }
 
@@ -71,22 +71,10 @@ kernel void nearby_integers(
 , device type_4& output [[buffer(1)]]
 , constant _mslBufferSizes& _buffer_sizes [[buffer(2)]]
 ) {
-    uint local = {};
-    uint local_1 = {};
     int cursor = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    bool local_4 = {};
-    bool local_5 = {};
-    uint local_6 = {};
-    uint local_7 = {};
-    uint local_8 = {};
-    uint local_9 = {};
-    uint local_10 = {};
-    uint local_11 = {};
-    uint local_12 = {};
-    float local_13 = {};
-    uint local_14 = {};
+    bool local = {};
+    bool local_1 = {};
+    float local_2 = {};
     uint index = threadIdx.x + (blockIdx.x * 32u);
     if (index >= 32u) {
         return;
@@ -97,80 +85,56 @@ kernel void nearby_integers(
     uint _e18 = _naga_rintf(as_type<uint>(value_2));
     output[base] = as_type<uint>(as_type<float>(_e18));
     uint _e24 = _naga_rintf(as_type<uint>(value_2));
-    local = static_cast<uint>(base + 1u);
-    uint _e31 = local;
-    output[_e31] = as_type<uint>(as_type<float>(_e24));
-    float _e33 = nearby_value(value_2);
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e39 = local_1;
-    output[_e39] = as_type<uint>(_e33);
+    output[static_cast<uint>(base + 1u)] = as_type<uint>(as_type<float>(_e24));
+    float _e31 = nearby_value(value_2);
+    output[static_cast<uint>(base + 2u)] = as_type<uint>(_e31);
     cursor = 0;
-    int _e43 = cursor;
-    cursor = as_type<int>(as_type<uint>(_e43) + as_type<uint>(1));
-    local_3 = static_cast<uint>(index + static_cast<uint>(_e43));
-    uint _e50 = local_3;
-    uint _e52 = input[_e50];
-    float _e54 = nearby_value(as_type<float>(_e52));
-    local_2 = static_cast<uint>(base + 3u);
-    uint _e60 = local_2;
-    output[_e60] = as_type<uint>(_e54);
-    local_4 = false;
+    int _e39 = cursor;
+    cursor = as_type<int>(as_type<uint>(_e39) + as_type<uint>(1));
+    uint _e46 = input[static_cast<uint>(index + static_cast<uint>(_e39))];
+    float _e48 = nearby_value(as_type<float>(_e46));
+    output[static_cast<uint>(base + 3u)] = as_type<uint>(_e48);
+    local = false;
     if (false) {
-        int _e64 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e64) + as_type<uint>(1));
-        uint _e69 = _naga_rintf(as_type<uint>(static_cast<float>(_e64)));
-        uint _e72 = _naga_fabsf(as_type<uint>(as_type<float>(_e69)));
-        local_4 = _e72 != 0u;
+        int _e56 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e56) + as_type<uint>(1));
+        uint _e61 = _naga_rintf(as_type<uint>(static_cast<float>(_e56)));
+        uint _e64 = _naga_fabsf(as_type<uint>(as_type<float>(_e61)));
+        local = _e64 != 0u;
     }
-    local_5 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e77 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e77) + as_type<uint>(1));
-        uint _e82 = _naga_rintf(as_type<uint>(static_cast<float>(_e77)));
-        uint _e85 = _naga_fabsf(as_type<uint>(as_type<float>(_e82)));
-        local_5 = _e85 != 0u;
+        int _e69 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e69) + as_type<uint>(1));
+        uint _e74 = _naga_rintf(as_type<uint>(static_cast<float>(_e69)));
+        uint _e77 = _naga_fabsf(as_type<uint>(as_type<float>(_e74)));
+        local_1 = _e77 != 0u;
     }
-    int _e88 = cursor;
-    local_6 = static_cast<uint>(base + 4u);
-    uint _e94 = local_6;
-    output[_e94] = static_cast<uint>(_e88);
-    uint _e99 = _naga_rintf(as_type<uint>(-(0.5)));
-    local_7 = static_cast<uint>(base + 5u);
-    uint _e106 = local_7;
-    output[_e106] = as_type<uint>(as_type<float>(_e99));
-    uint _e110 = _naga_rintf(as_type<uint>(2.5));
-    local_8 = static_cast<uint>(base + 6u);
-    uint _e117 = local_8;
-    output[_e117] = as_type<uint>(as_type<float>(_e110));
-    uint _e121 = _naga_roundf(as_type<uint>(2.5));
-    local_9 = static_cast<uint>(base + 7u);
-    uint _e128 = local_9;
-    output[_e128] = as_type<uint>(as_type<float>(_e121));
-    float _e132 = nearby_value(static_cast<float>(3u));
-    local_10 = static_cast<uint>(base + 8u);
-    uint _e138 = local_10;
-    output[_e138] = as_type<uint>(_e132);
-    int _e141 = nearbyintf(true);
-    local_11 = static_cast<uint>(base + 9u);
-    uint _e147 = local_11;
-    output[_e147] = static_cast<uint>(_e141);
+    int _e80 = cursor;
+    output[static_cast<uint>(base + 4u)] = static_cast<uint>(_e80);
+    uint _e89 = _naga_rintf(as_type<uint>(-(0.5)));
+    output[static_cast<uint>(base + 5u)] = as_type<uint>(as_type<float>(_e89));
+    uint _e98 = _naga_rintf(as_type<uint>(2.5));
+    output[static_cast<uint>(base + 6u)] = as_type<uint>(as_type<float>(_e98));
+    uint _e107 = _naga_roundf(as_type<uint>(2.5));
+    output[static_cast<uint>(base + 7u)] = as_type<uint>(as_type<float>(_e107));
+    float _e116 = nearby_value(static_cast<float>(3u));
+    output[static_cast<uint>(base + 8u)] = as_type<uint>(_e116);
+    int _e123 = nearbyintf(true);
+    output[static_cast<uint>(base + 9u)] = static_cast<uint>(_e123);
     if (true) {
-        uint _e151 = _naga_rintf(as_type<uint>(value_2));
-        uint _e154 = _naga_rintf(as_type<uint>(as_type<float>(_e151)));
-        local_13 = as_type<float>(_e154);
+        uint _e131 = _naga_rintf(as_type<uint>(value_2));
+        uint _e134 = _naga_rintf(as_type<uint>(as_type<float>(_e131)));
+        local_2 = as_type<float>(_e134);
     } else {
-        int _e157 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e157) + as_type<uint>(1));
-        uint _e162 = _naga_rintf(as_type<uint>(static_cast<float>(_e157)));
-        local_13 = as_type<float>(_e162);
+        int _e137 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e137) + as_type<uint>(1));
+        uint _e142 = _naga_rintf(as_type<uint>(static_cast<float>(_e137)));
+        local_2 = as_type<float>(_e142);
     }
-    float _e166 = local_13;
-    local_12 = static_cast<uint>(base + 10u);
-    uint _e172 = local_12;
-    output[_e172] = as_type<uint>(_e166);
-    int _e174 = cursor;
-    local_14 = static_cast<uint>(base + 11u);
-    uint _e180 = local_14;
-    output[_e180] = static_cast<uint>(_e174);
+    float _e146 = local_2;
+    output[static_cast<uint>(base + 10u)] = as_type<uint>(_e146);
+    int _e152 = cursor;
+    output[static_cast<uint>(base + 11u)] = static_cast<uint>(_e152);
 }

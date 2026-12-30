@@ -31,7 +31,6 @@ struct reverse_wordsInput {
 , constant type_3& count [[buffer(2)]]
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
-    uint local = {};
     uint count_1 = count.value;
     uint index = (blockIdx.x * 64u) + threadIdx.x;
     if (index >= count_1) {
@@ -39,7 +38,5 @@ struct reverse_wordsInput {
     }
     ulong _e13 = input[index];
     ulong _e14 = reverse_word(_e13);
-    local = static_cast<uint>(index + 4u);
-    uint _e19 = local;
-    output[_e19] = _e14;
+    output[static_cast<uint>(index + 4u)] = _e14;
 }

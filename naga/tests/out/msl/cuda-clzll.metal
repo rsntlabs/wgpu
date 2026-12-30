@@ -33,7 +33,6 @@ struct leading_zero_countsInput {
 , constant type_5& count [[buffer(2)]]
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
-    uint local = {};
     uint count_1 = count.value;
     uint index = (blockIdx.x * 64u) + threadIdx.x;
     if (index >= count_1) {
@@ -41,7 +40,5 @@ struct leading_zero_countsInput {
     }
     long _e13 = input[index];
     int _e14 = leading_word(_e13);
-    local = static_cast<uint>(index + 4u);
-    uint _e19 = local;
-    output[_e19] = _e14;
+    output[static_cast<uint>(index + 4u)] = _e14;
 }

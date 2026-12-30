@@ -53,10 +53,10 @@ ret_ZeroValuearray2_uint_ ZeroValuearray2_uint_() {
 
 ReturnBundle_cuda_record_1_ record_return_empty()
 {
-    ReturnBundle_cuda_record_1_ local_72 = (ReturnBundle_cuda_record_1_)0;
+    ReturnBundle_cuda_record_1_ local_41 = (ReturnBundle_cuda_record_1_)0;
 
-    local_72 = ConstructReturnBundle_cuda_record_1_(ZeroValueReturnPair_cuda_record_0_(), ZeroValuearray2_uint_(), Constructdim3_(1u, 1u, 1u));
-    ReturnBundle_cuda_record_1_ _e8 = local_72;
+    local_41 = ConstructReturnBundle_cuda_record_1_(ZeroValueReturnPair_cuda_record_0_(), ZeroValuearray2_uint_(), Constructdim3_(1u, 1u, 1u));
+    ReturnBundle_cuda_record_1_ _e8 = local_41;
     const ReturnBundle_cuda_record_1_ returnbundle_cuda_record_1_ = _e8;
     return returnbundle_cuda_record_1_;
 }
@@ -67,31 +67,31 @@ uint ZeroValueuint() {
 
 ReturnBundle_cuda_record_1_ record_return_partial()
 {
-    ReturnBundle_cuda_record_1_ local_73 = (ReturnBundle_cuda_record_1_)0;
-    uint local_74 = (uint)0;
+    ReturnBundle_cuda_record_1_ local_42 = (ReturnBundle_cuda_record_1_)0;
+    uint local_43 = (uint)0;
 
-    local_73.pair.x = int(7);
-    local_73.pair.y = int(11);
-    local_73.values[0] = uint(int(13));
-    local_74 = 1u;
+    local_42.pair.x = int(7);
+    local_42.pair.y = int(11);
+    local_42.values[0] = uint(int(13));
+    local_43 = 1u;
     uint2 loop_bound = uint2(4294967295u, 4294967295u);
     bool loop_init = true;
     while(true) {
         if (all(loop_bound == uint2(0u, 0u))) { break; }
         loop_bound -= uint2(loop_bound.y == 0u, 1u);
         if (!loop_init) {
-            uint _e17 = local_74;
-            local_74 = (_e17 + 1u);
+            uint _e17 = local_43;
+            local_43 = (_e17 + 1u);
         }
         loop_init = false;
-        uint _e13 = local_74;
+        uint _e13 = local_43;
         if ((_e13 >= 2u)) {
             break;
         }
-        local_73.values[min(uint(_e13), 1u)] = ZeroValueuint();
+        local_42.values[min(uint(_e13), 1u)] = ZeroValueuint();
     }
-    local_73.shape = Constructdim3_(1u, 1u, 1u);
-    ReturnBundle_cuda_record_1_ _e25 = local_73;
+    local_42.shape = Constructdim3_(1u, 1u, 1u);
+    ReturnBundle_cuda_record_1_ _e25 = local_42;
     const ReturnBundle_cuda_record_1_ returnbundle_cuda_record_1_1 = _e25;
     return returnbundle_cuda_record_1_1;
 }
@@ -100,34 +100,31 @@ ReturnPair_cuda_record_0_ record_return_choose(bool flag, ReturnPair_cuda_record
 {
     ReturnPair_cuda_record_0_ a_1 = (ReturnPair_cuda_record_0_)0;
     ReturnPair_cuda_record_0_ b_1 = (ReturnPair_cuda_record_0_)0;
-    ReturnPair_cuda_record_0_ local_75 = (ReturnPair_cuda_record_0_)0;
-    ReturnPair_cuda_record_0_ local_76 = (ReturnPair_cuda_record_0_)0;
+    ReturnPair_cuda_record_0_ local_44 = (ReturnPair_cuda_record_0_)0;
 
     a_1 = a;
     b_1 = b;
     if (flag) {
         ReturnPair_cuda_record_0_ _e5 = a_1;
-        local_76 = _e5;
+        local_44 = _e5;
     } else {
         ReturnPair_cuda_record_0_ _e7 = b_1;
-        local_76 = _e7;
+        local_44 = _e7;
     }
-    ReturnPair_cuda_record_0_ _e10 = local_76;
-    local_75 = _e10;
-    ReturnPair_cuda_record_0_ _e12 = local_75;
-    const ReturnPair_cuda_record_0_ returnpair_cuda_record_0_ = _e12;
+    ReturnPair_cuda_record_0_ _e10 = local_44;
+    const ReturnPair_cuda_record_0_ returnpair_cuda_record_0_ = _e10;
     return returnpair_cuda_record_0_;
 }
 
 ReturnBundle_cuda_record_1_ record_return_copy_ReturnBundle(ReturnBundle_cuda_record_1_ value)
 {
     ReturnBundle_cuda_record_1_ value_1 = (ReturnBundle_cuda_record_1_)0;
-    ReturnBundle_cuda_record_1_ local_77 = (ReturnBundle_cuda_record_1_)0;
+    ReturnBundle_cuda_record_1_ local_45 = (ReturnBundle_cuda_record_1_)0;
 
     value_1 = value;
     ReturnBundle_cuda_record_1_ _e3 = value_1;
-    local_77 = _e3;
-    ReturnBundle_cuda_record_1_ _e4 = local_77;
+    local_45 = _e3;
+    ReturnBundle_cuda_record_1_ _e4 = local_45;
     const ReturnBundle_cuda_record_1_ returnbundle_cuda_record_1_2 = _e4;
     return returnbundle_cuda_record_1_2;
 }
@@ -150,25 +147,25 @@ ReturnPair_cuda_record_0_ ConstructReturnPair_cuda_record_0_(int arg0, int arg1)
 [numthreads(4, 1, 1)]
 void record_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
-    uint local = (uint)0;
     uint counter = (uint)0;
-    uint local_1 = (uint)0;
-    ReturnBundle_cuda_record_1_ local_2 = (ReturnBundle_cuda_record_1_)0;
+    ReturnBundle_cuda_record_1_ local = (ReturnBundle_cuda_record_1_)0;
     ReturnPair_cuda_record_0_ selected = (ReturnPair_cuda_record_0_)0;
-    ReturnPair_cuda_record_0_ local_3 = (ReturnPair_cuda_record_0_)0;
+    ReturnPair_cuda_record_0_ local_1 = (ReturnPair_cuda_record_0_)0;
     ReturnBundle_cuda_record_1_ original = (ReturnBundle_cuda_record_1_)0;
-    uint local_4 = (uint)0;
     ReturnBundle_cuda_record_1_ metadata = (ReturnBundle_cuda_record_1_)0;
-    uint local_5 = (uint)0;
     bool early = (bool)0;
-    ReturnBundle_cuda_record_1_ local_6 = (ReturnBundle_cuda_record_1_)0;
+    ReturnBundle_cuda_record_1_ local_2 = (ReturnBundle_cuda_record_1_)0;
+    uint local_3 = (uint)0;
+    uint local_4 = (uint)0;
+    uint local_5 = (uint)0;
+    uint local_6 = (uint)0;
     uint local_7 = (uint)0;
     uint local_8 = (uint)0;
-    uint local_9 = (uint)0;
+    ReturnBundle_cuda_record_1_ local_9 = (ReturnBundle_cuda_record_1_)0;
     uint local_10 = (uint)0;
     uint local_11 = (uint)0;
     uint local_12 = (uint)0;
-    ReturnBundle_cuda_record_1_ local_13 = (ReturnBundle_cuda_record_1_)0;
+    uint local_13 = (uint)0;
     uint local_14 = (uint)0;
     uint local_15 = (uint)0;
     uint local_16 = (uint)0;
@@ -195,38 +192,7 @@ void record_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Grou
     uint local_37 = (uint)0;
     uint local_38 = (uint)0;
     uint local_39 = (uint)0;
-    uint local_40 = (uint)0;
-    uint local_41 = (uint)0;
-    uint local_42 = (uint)0;
-    uint local_43 = (uint)0;
-    bool local_44 = (bool)0;
-    uint local_45 = (uint)0;
-    uint local_46 = (uint)0;
-    uint local_47 = (uint)0;
-    uint local_48 = (uint)0;
-    uint local_49 = (uint)0;
-    uint local_50 = (uint)0;
-    uint local_51 = (uint)0;
-    uint local_52 = (uint)0;
-    uint local_53 = (uint)0;
-    uint local_54 = (uint)0;
-    uint local_55 = (uint)0;
-    uint local_56 = (uint)0;
-    uint local_57 = (uint)0;
-    uint local_58 = (uint)0;
-    uint local_59 = (uint)0;
-    uint local_60 = (uint)0;
-    uint local_61 = (uint)0;
-    uint local_62 = (uint)0;
-    uint local_63 = (uint)0;
-    uint local_64 = (uint)0;
-    uint local_65 = (uint)0;
-    uint local_66 = (uint)0;
-    uint local_67 = (uint)0;
-    uint local_68 = (uint)0;
-    uint local_69 = (uint)0;
-    ReturnPair_cuda_record_0_ local_70 = (ReturnPair_cuda_record_0_)0;
-    ReturnPair_cuda_record_0_ local_71 = (ReturnPair_cuda_record_0_)0;
+    bool local_40 = (bool)0;
 
     uint count_1 = count.value;
     uint lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -255,37 +221,39 @@ void record_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Grou
         }
     }
     const ReturnBundle_cuda_record_1_ _e18 = record_return_partial();
-    local = uint((base + 1u));
-    uint _e23 = local;
     {
         ReturnBundle_cuda_record_1_ _value2 = _e18;
         {
             ReturnPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e23*28+0+0, asuint(_value3.x));
-            output.Store(_e23*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 1u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 1u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e23*28+8+0, asuint(_value3[0]));
-            output.Store(_e23*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 1u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 1u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e23*28+16+0, asuint(_value3.x));
-            output.Store(_e23*28+16+4, asuint(_value3.y));
-            output.Store(_e23*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 1u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 1u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 1u))*28+16+8, asuint(_value3.z));
         }
     }
     counter = 0u;
     early = ZeroValuebool();
-    local_6 = ZeroValueReturnBundle_cuda_record_1_();
+    local_2 = ZeroValueReturnBundle_cuda_record_1_();
+    local_3 = ZeroValueuint();
+    local_4 = ZeroValueuint();
+    local_5 = ZeroValueuint();
+    local_6 = ZeroValueuint();
     local_7 = ZeroValueuint();
     local_8 = ZeroValueuint();
-    local_9 = ZeroValueuint();
+    local_9 = ZeroValueReturnBundle_cuda_record_1_();
     local_10 = ZeroValueuint();
     local_11 = ZeroValueuint();
     local_12 = ZeroValueuint();
-    local_13 = ZeroValueReturnBundle_cuda_record_1_();
+    local_13 = ZeroValueuint();
     local_14 = ZeroValueuint();
     local_15 = ZeroValueuint();
     local_16 = ZeroValueuint();
@@ -312,285 +280,221 @@ void record_braced_return(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Grou
     local_37 = ZeroValueuint();
     local_38 = ZeroValueuint();
     local_39 = ZeroValueuint();
-    local_40 = ZeroValueuint();
-    local_41 = ZeroValueuint();
-    local_42 = ZeroValueuint();
-    local_43 = ZeroValueuint();
-    local_44 = false;
+    local_40 = false;
     uint2 loop_bound_1 = uint2(4294967295u, 4294967295u);
     while(true) {
         if (all(loop_bound_1 == uint2(0u, 0u))) { break; }
         loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
         early = ((lane & 1u) != 0u);
-        bool _e112 = early;
-        if (_e112) {
-            uint _e115 = counter;
-            local_45 = _e115;
-            uint _e117 = local_45;
-            local_20 = _e117;
-            uint _e119 = local_20;
-            counter = (_e119 + uint(int(1)));
-            uint _e123 = counter;
-            local_46 = _e123;
-            uint _e125 = local_46;
-            local_21 = _e125;
-            uint _e127 = local_21;
-            local_7 = _e127;
-            uint _e129 = local_7;
-            local_6.pair.x = int(_e129);
+        bool _e110 = early;
+        if (_e110) {
+            uint _e113 = counter;
+            local_16 = _e113;
+            uint _e115 = local_16;
+            counter = (_e115 + uint(int(1)));
+            uint _e119 = counter;
+            local_17 = _e119;
+            uint _e121 = local_17;
+            local_3 = _e121;
+            uint _e123 = local_3;
+            local_2.pair.x = int(_e123);
+            uint _e127 = counter;
+            local_18 = _e127;
+            uint _e129 = local_18;
+            counter = (_e129 + uint(int(1)));
             uint _e133 = counter;
-            local_47 = _e133;
-            uint _e135 = local_47;
-            local_22 = _e135;
-            uint _e137 = local_22;
-            counter = (_e137 + uint(int(1)));
-            uint _e141 = counter;
-            local_48 = _e141;
-            uint _e143 = local_48;
-            local_23 = _e143;
-            uint _e145 = local_23;
-            local_8 = _e145;
-            uint _e147 = local_8;
-            local_6.pair.y = int(_e147);
-            uint _e150 = counter;
-            local_49 = _e150;
-            uint _e152 = local_49;
-            local_24 = _e152;
-            uint _e154 = local_24;
-            counter = (_e154 + uint(int(1)));
-            uint _e158 = counter;
-            local_50 = _e158;
-            uint _e160 = local_50;
-            local_25 = _e160;
-            uint _e162 = local_25;
-            local_9 = _e162;
-            uint _e164 = local_9;
-            local_6.values[0] = _e164;
-            uint _e167 = counter;
-            local_51 = _e167;
-            uint _e169 = local_51;
-            local_26 = _e169;
-            uint _e171 = local_26;
-            counter = (_e171 + uint(int(1)));
-            uint _e175 = counter;
-            local_52 = _e175;
-            uint _e177 = local_52;
-            local_27 = _e177;
-            uint _e179 = local_27;
-            local_10 = _e179;
-            uint _e181 = local_10;
-            local_6.values[1] = _e181;
-            uint _e183 = counter;
-            local_53 = _e183;
-            uint _e185 = local_53;
-            local_28 = _e185;
-            uint _e187 = local_28;
-            counter = (_e187 + uint(int(1)));
-            uint _e191 = counter;
-            local_54 = _e191;
-            uint _e193 = local_54;
-            local_29 = _e193;
-            uint _e195 = local_29;
-            local_11 = _e195;
-            uint _e197 = local_11;
-            uint _e198 = counter;
-            local_55 = _e198;
-            uint _e200 = local_55;
-            local_30 = _e200;
-            uint _e202 = local_30;
-            counter = (_e202 + uint(int(1)));
-            uint _e206 = counter;
-            local_56 = _e206;
-            uint _e208 = local_56;
-            local_31 = _e208;
-            uint _e210 = local_31;
-            local_12 = _e210;
-            uint _e212 = local_12;
-            local_6.shape = Constructdim3_(_e197, _e212, 1u);
-            ReturnBundle_cuda_record_1_ _e215 = local_6;
-            local_2 = _e215;
-            local_44 = true;
+            local_19 = _e133;
+            uint _e135 = local_19;
+            local_4 = _e135;
+            uint _e137 = local_4;
+            local_2.pair.y = int(_e137);
+            uint _e140 = counter;
+            local_20 = _e140;
+            uint _e142 = local_20;
+            counter = (_e142 + uint(int(1)));
+            uint _e146 = counter;
+            local_21 = _e146;
+            uint _e148 = local_21;
+            local_5 = _e148;
+            uint _e150 = local_5;
+            local_2.values[0] = _e150;
+            uint _e153 = counter;
+            local_22 = _e153;
+            uint _e155 = local_22;
+            counter = (_e155 + uint(int(1)));
+            uint _e159 = counter;
+            local_23 = _e159;
+            uint _e161 = local_23;
+            local_6 = _e161;
+            uint _e163 = local_6;
+            local_2.values[1] = _e163;
+            uint _e165 = counter;
+            local_24 = _e165;
+            uint _e167 = local_24;
+            counter = (_e167 + uint(int(1)));
+            uint _e171 = counter;
+            local_25 = _e171;
+            uint _e173 = local_25;
+            local_7 = _e173;
+            uint _e175 = local_7;
+            uint _e176 = counter;
+            local_26 = _e176;
+            uint _e178 = local_26;
+            counter = (_e178 + uint(int(1)));
+            uint _e182 = counter;
+            local_27 = _e182;
+            uint _e184 = local_27;
+            local_8 = _e184;
+            uint _e186 = local_8;
+            local_2.shape = Constructdim3_(_e175, _e186, 1u);
+            ReturnBundle_cuda_record_1_ _e189 = local_2;
+            local = _e189;
+            local_40 = true;
             break;
         }
-        uint _e218 = counter;
-        local_57 = _e218;
-        uint _e220 = local_57;
-        counter = (_e220 + 3u);
-        uint _e225 = counter;
-        local_58 = _e225;
-        uint _e227 = local_58;
-        local_32 = _e227;
-        uint _e229 = local_32;
-        counter = (_e229 + uint(int(1)));
-        uint _e233 = counter;
-        local_59 = _e233;
-        uint _e235 = local_59;
-        local_33 = _e235;
-        uint _e237 = local_33;
-        local_14 = _e237;
-        uint _e239 = local_14;
-        local_13.pair.x = int(_e239);
+        uint _e192 = counter;
+        counter = (_e192 + 3u);
+        uint _e197 = counter;
+        local_28 = _e197;
+        uint _e199 = local_28;
+        counter = (_e199 + uint(int(1)));
+        uint _e203 = counter;
+        local_29 = _e203;
+        uint _e205 = local_29;
+        local_10 = _e205;
+        uint _e207 = local_10;
+        local_9.pair.x = int(_e207);
+        uint _e211 = counter;
+        local_30 = _e211;
+        uint _e213 = local_30;
+        counter = (_e213 + uint(int(1)));
+        uint _e217 = counter;
+        local_31 = _e217;
+        uint _e219 = local_31;
+        local_11 = _e219;
+        uint _e221 = local_11;
+        local_9.pair.y = int(_e221);
+        uint _e224 = counter;
+        local_32 = _e224;
+        uint _e226 = local_32;
+        counter = (_e226 + uint(int(1)));
+        uint _e230 = counter;
+        local_33 = _e230;
+        uint _e232 = local_33;
+        local_12 = _e232;
+        uint _e234 = local_12;
+        local_9.values[0] = _e234;
+        uint _e237 = counter;
+        local_34 = _e237;
+        uint _e239 = local_34;
+        counter = (_e239 + uint(int(1)));
         uint _e243 = counter;
-        local_60 = _e243;
-        uint _e245 = local_60;
-        local_34 = _e245;
-        uint _e247 = local_34;
-        counter = (_e247 + uint(int(1)));
-        uint _e251 = counter;
-        local_61 = _e251;
-        uint _e253 = local_61;
-        local_35 = _e253;
-        uint _e255 = local_35;
-        local_15 = _e255;
-        uint _e257 = local_15;
-        local_13.pair.y = int(_e257);
+        local_35 = _e243;
+        uint _e245 = local_35;
+        local_13 = _e245;
+        uint _e247 = local_13;
+        local_9.values[1] = _e247;
+        uint _e249 = counter;
+        local_36 = _e249;
+        uint _e251 = local_36;
+        counter = (_e251 + uint(int(1)));
+        uint _e255 = counter;
+        local_37 = _e255;
+        uint _e257 = local_37;
+        local_14 = _e257;
+        uint _e259 = local_14;
         uint _e260 = counter;
-        local_62 = _e260;
-        uint _e262 = local_62;
-        local_36 = _e262;
-        uint _e264 = local_36;
-        counter = (_e264 + uint(int(1)));
-        uint _e268 = counter;
-        local_63 = _e268;
-        uint _e270 = local_63;
-        local_37 = _e270;
-        uint _e272 = local_37;
-        local_16 = _e272;
-        uint _e274 = local_16;
-        local_13.values[0] = _e274;
-        uint _e277 = counter;
-        local_64 = _e277;
-        uint _e279 = local_64;
-        local_38 = _e279;
-        uint _e281 = local_38;
-        counter = (_e281 + uint(int(1)));
-        uint _e285 = counter;
-        local_65 = _e285;
-        uint _e287 = local_65;
-        local_39 = _e287;
-        uint _e289 = local_39;
-        local_17 = _e289;
-        uint _e291 = local_17;
-        local_13.values[1] = _e291;
-        uint _e293 = counter;
-        local_66 = _e293;
-        uint _e295 = local_66;
-        local_40 = _e295;
-        uint _e297 = local_40;
-        counter = (_e297 + uint(int(1)));
-        uint _e301 = counter;
-        local_67 = _e301;
-        uint _e303 = local_67;
-        local_41 = _e303;
-        uint _e305 = local_41;
-        local_18 = _e305;
-        uint _e307 = local_18;
-        uint _e308 = counter;
-        local_68 = _e308;
-        uint _e310 = local_68;
-        local_42 = _e310;
-        uint _e312 = local_42;
-        counter = (_e312 + uint(int(1)));
-        uint _e316 = counter;
-        local_69 = _e316;
-        uint _e318 = local_69;
-        local_43 = _e318;
-        uint _e320 = local_43;
-        local_19 = _e320;
-        uint _e322 = local_19;
-        local_13.shape = Constructdim3_(_e307, _e322, 1u);
-        ReturnBundle_cuda_record_1_ _e325 = local_13;
-        local_2 = _e325;
-        local_44 = true;
+        local_38 = _e260;
+        uint _e262 = local_38;
+        counter = (_e262 + uint(int(1)));
+        uint _e266 = counter;
+        local_39 = _e266;
+        uint _e268 = local_39;
+        local_15 = _e268;
+        uint _e270 = local_15;
+        local_9.shape = Constructdim3_(_e259, _e270, 1u);
+        ReturnBundle_cuda_record_1_ _e273 = local_9;
+        local = _e273;
+        local_40 = true;
         break;
         break;
     }
-    ReturnBundle_cuda_record_1_ _e329 = local_2;
-    local_1 = uint((base + 2u));
-    uint _e334 = local_1;
+    ReturnBundle_cuda_record_1_ _e277 = local;
     {
-        ReturnBundle_cuda_record_1_ _value2 = _e329;
+        ReturnBundle_cuda_record_1_ _value2 = _e277;
         {
             ReturnPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e334*28+0+0, asuint(_value3.x));
-            output.Store(_e334*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 2u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 2u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e334*28+8+0, asuint(_value3[0]));
-            output.Store(_e334*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 2u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 2u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e334*28+16+0, asuint(_value3.x));
-            output.Store(_e334*28+16+4, asuint(_value3.y));
-            output.Store(_e334*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 2u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 2u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 2u))*28+16+8, asuint(_value3.z));
         }
     }
-    ReturnPair_cuda_record_0_ _e342 = ConstructReturnPair_cuda_record_0_(asint(input.Load(lane*8+0)), asint(input.Load(lane*8+4)));
-    local_71 = _e342;
-    ReturnPair_cuda_record_0_ _e344 = local_71;
-    local_70 = _e344;
-    ReturnPair_cuda_record_0_ _e346 = local_70;
-    local_3.x = int(71);
-    local_3.y = int(73);
-    ReturnPair_cuda_record_0_ _e352 = local_3;
-    const ReturnPair_cuda_record_0_ _e353 = record_return_choose(((lane & 1u) != 0u), _e346, _e352);
-    selected = _e353;
-    ReturnPair_cuda_record_0_ _e355 = selected;
-    original.pair = _e355;
+    ReturnPair_cuda_record_0_ _e288 = ConstructReturnPair_cuda_record_0_(asint(input.Load(lane*8+0)), asint(input.Load(lane*8+4)));
+    local_1.x = int(71);
+    local_1.y = int(73);
+    ReturnPair_cuda_record_0_ _e294 = local_1;
+    const ReturnPair_cuda_record_0_ _e295 = record_return_choose(((lane & 1u) != 0u), _e288, _e294);
+    selected = _e295;
+    ReturnPair_cuda_record_0_ _e297 = selected;
+    original.pair = _e297;
     original.values[0] = 17u;
     original.values[1] = 19u;
     original.shape = Constructdim3_(23u, 29u, 31u);
-    ReturnBundle_cuda_record_1_ _e368 = original;
-    const ReturnBundle_cuda_record_1_ _e369 = record_return_copy_ReturnBundle(_e368);
-    local_4 = uint((base + 4u));
-    uint _e374 = local_4;
+    ReturnBundle_cuda_record_1_ _e310 = original;
+    const ReturnBundle_cuda_record_1_ _e311 = record_return_copy_ReturnBundle(_e310);
     {
-        ReturnBundle_cuda_record_1_ _value2 = _e369;
+        ReturnBundle_cuda_record_1_ _value2 = _e311;
         {
             ReturnPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e374*28+0+0, asuint(_value3.x));
-            output.Store(_e374*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 4u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 4u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e374*28+8+0, asuint(_value3[0]));
-            output.Store(_e374*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 4u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 4u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e374*28+16+0, asuint(_value3.x));
-            output.Store(_e374*28+16+4, asuint(_value3.y));
-            output.Store(_e374*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 4u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 4u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 4u))*28+16+8, asuint(_value3.z));
         }
     }
-    uint _e378 = counter;
-    metadata.pair.x = int(_e378);
+    uint _e318 = counter;
+    metadata.pair.x = int(_e318);
     metadata.pair.y = int(41);
     metadata.values[0] = 43u;
     metadata.values[1] = 47u;
     metadata.shape = Constructdim3_(53u, 59u, 61u);
-    ReturnBundle_cuda_record_1_ _e393 = metadata;
-    local_5 = uint((base + 5u));
-    uint _e398 = local_5;
+    ReturnBundle_cuda_record_1_ _e333 = metadata;
     {
-        ReturnBundle_cuda_record_1_ _value2 = _e393;
+        ReturnBundle_cuda_record_1_ _value2 = _e333;
         {
             ReturnPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e398*28+0+0, asuint(_value3.x));
-            output.Store(_e398*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 5u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 5u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e398*28+8+0, asuint(_value3[0]));
-            output.Store(_e398*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 5u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 5u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e398*28+16+0, asuint(_value3.x));
-            output.Store(_e398*28+16+4, asuint(_value3.y));
-            output.Store(_e398*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 5u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 5u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 5u))*28+16+8, asuint(_value3.z));
         }
     }
 }

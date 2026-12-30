@@ -24,16 +24,12 @@ void reduce_4_(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID, 
         values[zero_index] = (uint)0;
     }
     GroupMemoryBarrierWithGroupSync();
-    uint local = (uint)0;
     uint stride = (uint)0;
-    uint local_1 = (uint)0;
 
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
-    local = uint((base + lane));
-    uint _e9 = local;
-    uint _e12 = asuint(input.Load(_e9*4));
-    values[min(uint(lane), 3u)] = _e12;
+    uint _e10 = asuint(input.Load(uint((base + lane))*4));
+    values[min(uint(lane), 3u)] = _e10;
     DeviceMemoryBarrierWithGroupSync();
     GroupMemoryBarrierWithGroupSync();
     {
@@ -44,31 +40,29 @@ void reduce_4_(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID, 
             if (all(loop_bound == uint2(0u, 0u))) { break; }
             loop_bound -= uint2(loop_bound.y == 0u, 1u);
             if (!loop_init) {
-                uint _e29 = stride;
-                stride = (_e29 >> 1u);
+                uint _e27 = stride;
+                stride = (_e27 >> 1u);
             }
             loop_init = false;
-            uint _e17 = stride;
-            if ((_e17 > 0u)) {
+            uint _e15 = stride;
+            if ((_e15 > 0u)) {
             } else {
                 break;
             }
-            uint _e20 = stride;
-            if ((lane < _e20)) {
-                uint _e22 = stride;
-                uint _e25 = values[min(uint((lane + _e22)), 3u)];
-                uint _e27 = values[min(uint(lane), 3u)];
-                values[min(uint(lane), 3u)] = (_e27 + _e25);
+            uint _e18 = stride;
+            if ((lane < _e18)) {
+                uint _e20 = stride;
+                uint _e23 = values[min(uint((lane + _e20)), 3u)];
+                uint _e25 = values[min(uint(lane), 3u)];
+                values[min(uint(lane), 3u)] = (_e25 + _e23);
             }
             DeviceMemoryBarrierWithGroupSync();
             GroupMemoryBarrierWithGroupSync();
         }
     }
-    uint _e34 = values[int(0)];
-    const uint _e35 = adjusted_4_(_e34);
-    local_1 = uint((base + lane));
-    uint _e39 = local_1;
-    output.Store(_e39*4, asuint(_e35));
+    uint _e32 = values[int(0)];
+    const uint _e33 = adjusted_4_(_e32);
+    output.Store(uint((base + lane))*4, asuint(_e33));
 }
 
 [numthreads(4, 1, 1)]
@@ -80,16 +74,12 @@ void reduce_8_(uint3 threadIdx_1 : SV_GroupThreadID, uint3 blockIdx_1 : SV_Group
         values_1[zero_index_1] = (uint)0;
     }
     GroupMemoryBarrierWithGroupSync();
-    uint local_2 = (uint)0;
     uint stride_1 = (uint)0;
-    uint local_3 = (uint)0;
 
     uint lane_1 = threadIdx_1.x;
     uint base_1 = (blockIdx_1.x * 4u);
-    local_2 = uint((base_1 + lane_1));
-    uint _e9 = local_2;
-    uint _e12 = asuint(input_1.Load(_e9*4));
-    values_1[min(uint(lane_1), 7u)] = _e12;
+    uint _e10 = asuint(input_1.Load(uint((base_1 + lane_1))*4));
+    values_1[min(uint(lane_1), 7u)] = _e10;
     DeviceMemoryBarrierWithGroupSync();
     GroupMemoryBarrierWithGroupSync();
     {
@@ -100,29 +90,27 @@ void reduce_8_(uint3 threadIdx_1 : SV_GroupThreadID, uint3 blockIdx_1 : SV_Group
             if (all(loop_bound_1 == uint2(0u, 0u))) { break; }
             loop_bound_1 -= uint2(loop_bound_1.y == 0u, 1u);
             if (!loop_init_1) {
-                uint _e29 = stride_1;
-                stride_1 = (_e29 >> 1u);
+                uint _e27 = stride_1;
+                stride_1 = (_e27 >> 1u);
             }
             loop_init_1 = false;
-            uint _e17 = stride_1;
-            if ((_e17 > 0u)) {
+            uint _e15 = stride_1;
+            if ((_e15 > 0u)) {
             } else {
                 break;
             }
-            uint _e20 = stride_1;
-            if ((lane_1 < _e20)) {
-                uint _e22 = stride_1;
-                uint _e25 = values_1[min(uint((lane_1 + _e22)), 7u)];
-                uint _e27 = values_1[min(uint(lane_1), 7u)];
-                values_1[min(uint(lane_1), 7u)] = (_e27 + _e25);
+            uint _e18 = stride_1;
+            if ((lane_1 < _e18)) {
+                uint _e20 = stride_1;
+                uint _e23 = values_1[min(uint((lane_1 + _e20)), 7u)];
+                uint _e25 = values_1[min(uint(lane_1), 7u)];
+                values_1[min(uint(lane_1), 7u)] = (_e25 + _e23);
             }
             DeviceMemoryBarrierWithGroupSync();
             GroupMemoryBarrierWithGroupSync();
         }
     }
-    uint _e34 = values_1[int(0)];
-    const uint _e35 = adjusted_8_(_e34);
-    local_3 = uint((base_1 + lane_1));
-    uint _e39 = local_3;
-    output_1.Store(_e39*4, asuint(_e35));
+    uint _e32 = values_1[int(0)];
+    const uint _e33 = adjusted_8_(_e32);
+    output_1.Store(uint((base_1 + lane_1))*4, asuint(_e33));
 }

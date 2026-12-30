@@ -38,62 +38,56 @@ kernel void exchange(
         values = {};
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint local = {};
     uint transformed = {};
-    uint local_1 = {};
     uint mode_1 = mode.value;
     uint lane = threadIdx.x;
     uint base = blockIdx.x * 4u;
-    local = static_cast<uint>(base + lane);
-    uint _e12 = local;
-    uint _e15 = input[_e12];
-    values.inner[lane] = _e15;
+    uint _e13 = input[static_cast<uint>(base + lane)];
+    values.inner[lane] = _e13;
     if (mode_1 != 0u) {
         metal::threadgroup_barrier(metal::mem_flags::mem_device);
         metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-        uint _e25 = values.inner[naga_mod(lane + 1u, 4u)];
-        transformed = _e25 + 10u;
+        uint _e23 = values.inner[naga_mod(lane + 1u, 4u)];
+        transformed = _e23 + 10u;
     } else {
         metal::threadgroup_barrier(metal::mem_flags::mem_device);
         metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-        uint _e34 = values.inner[naga_mod(lane + 2u, 4u)];
-        transformed = _e34 + 20u;
+        uint _e32 = values.inner[naga_mod(lane + 2u, 4u)];
+        transformed = _e32 + 20u;
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_device);
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint _e39 = transformed;
-    values.inner[lane] = _e39;
+    uint _e37 = transformed;
+    values.inner[lane] = _e37;
     switch(naga_mod(blockIdx.x + mode_1, 3u)) {
         case 0u: {
             metal::threadgroup_barrier(metal::mem_flags::mem_device);
             metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-            uint _e46 = values.inner[lane];
-            values.inner[lane] = _e46 + 1u;
+            uint _e44 = values.inner[lane];
+            values.inner[lane] = _e44 + 1u;
             break;
         }
         case 1u: {
             metal::threadgroup_barrier(metal::mem_flags::mem_device);
             metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-            uint _e50 = values.inner[lane];
-            values.inner[lane] = _e50 * 2u;
+            uint _e48 = values.inner[lane];
+            values.inner[lane] = _e48 * 2u;
             metal::threadgroup_barrier(metal::mem_flags::mem_device);
             metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-            uint _e54 = values.inner[lane];
-            values.inner[lane] = _e54 + 3u;
+            uint _e52 = values.inner[lane];
+            values.inner[lane] = _e52 + 3u;
             break;
         }
         default: {
             metal::threadgroup_barrier(metal::mem_flags::mem_device);
             metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-            uint _e58 = values.inner[lane];
-            values.inner[lane] = _e58 + 3u;
+            uint _e56 = values.inner[lane];
+            values.inner[lane] = _e56 + 3u;
             break;
         }
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_device);
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint _e66 = values.inner[naga_mod(lane + 3u, 4u)];
-    local_1 = static_cast<uint>(base + lane);
-    uint _e70 = local_1;
-    output[_e70] = _e66;
+    uint _e64 = values.inner[naga_mod(lane + 3u, 4u)];
+    output[static_cast<uint>(base + lane)] = _e64;
 }

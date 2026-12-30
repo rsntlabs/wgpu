@@ -1,7 +1,7 @@
 ; SPIR-V
 ; Version: 1.1
 ; Generator: rspirv
-; Bound: 54
+; Bound: 47
 OpCapability Shader
 OpExtension "SPV_KHR_storage_buffer_storage_class"
 %1 = OpExtInstImport "GLSL.std.450"
@@ -28,8 +28,8 @@ OpDecorate %18 BuiltIn LocalInvocationId
 %3 = OpTypeFloat 32
 %4 = OpTypeStruct %3
 %5 = OpTypeRuntimeArray %3
-%6 = OpTypeInt 32 0
-%7 = OpTypeVector %6 3
+%7 = OpTypeInt 32 0
+%6 = OpTypeVector %7 3
 %9 = OpTypeStruct %4
 %10 = OpTypePointer Uniform %9
 %8 = OpVariable  %10  Uniform
@@ -39,48 +39,39 @@ OpDecorate %18 BuiltIn LocalInvocationId
 %15 = OpTypeStruct %5
 %16 = OpTypePointer StorageBuffer %15
 %14 = OpVariable  %16  StorageBuffer
-%19 = OpTypePointer Input %7
+%19 = OpTypePointer Input %6
 %18 = OpVariable  %19  Input
 %22 = OpTypeFunction %2
 %23 = OpTypePointer Uniform %4
-%24 = OpConstant  %6  0
+%24 = OpConstant  %7  0
 %26 = OpTypePointer StorageBuffer %5
 %29 = OpConstant  %3  2
 %31 = OpTypePointer Function %3
 %32 = OpConstantNull  %3
-%34 = OpTypePointer Function %6
-%35 = OpConstantNull  %6
-%37 = OpConstantNull  %6
-%39 = OpTypePointer Uniform %3
-%46 = OpTypePointer StorageBuffer %3
+%34 = OpTypePointer Uniform %3
+%40 = OpTypePointer StorageBuffer %3
 %21 = OpFunction  %2  None %22
 %17 = OpLabel
 %30 = OpVariable  %31  Function %32
-%33 = OpVariable  %34  Function %35
-%36 = OpVariable  %34  Function %37
-%20 = OpLoad  %7  %18
+%20 = OpLoad  %6  %18
 %25 = OpAccessChain  %23  %8 %24
 %27 = OpAccessChain  %26  %11 %24
 %28 = OpAccessChain  %26  %14 %24
-OpBranch %38
-%38 = OpLabel
-%40 = OpAccessChain  %39  %25 %24
-%41 = OpLoad  %3  %40
-OpStore %30 %41
-%42 = OpLoad  %3  %30
-%43 = OpFMul  %3  %42 %29
-OpStore %30 %43
-%44 = OpCompositeExtract  %6  %20 0
-OpStore %36 %44
-%45 = OpLoad  %6  %36
-%47 = OpAccessChain  %46  %27 %45
-%48 = OpLoad  %3  %47
-%49 = OpLoad  %3  %30
-%50 = OpFMul  %3  %48 %49
-%51 = OpCompositeExtract  %6  %20 0
-OpStore %33 %51
-%52 = OpLoad  %6  %33
-%53 = OpAccessChain  %46  %28 %52
-OpStore %53 %50
+OpBranch %33
+%33 = OpLabel
+%35 = OpAccessChain  %34  %25 %24
+%36 = OpLoad  %3  %35
+OpStore %30 %36
+%37 = OpLoad  %3  %30
+%38 = OpFMul  %3  %37 %29
+OpStore %30 %38
+%39 = OpCompositeExtract  %7  %20 0
+%41 = OpAccessChain  %40  %27 %39
+%42 = OpLoad  %3  %41
+%43 = OpLoad  %3  %30
+%44 = OpFMul  %3  %42 %43
+%45 = OpCompositeExtract  %7  %20 0
+%46 = OpAccessChain  %40  %28 %45
+OpStore %46 %44
 OpReturn
 OpFunctionEnd

@@ -99,7 +99,6 @@ fn vector_values() {
     var local_4: u32;
     var argument: i32;
     var captured: int3_;
-    var local_5: u32;
 
     let seed = out[u32(0i)];
     f2_ = vec2<f32>(f32(seed), 1.5f);
@@ -217,26 +216,24 @@ fn vector_values() {
         let _e307 = local_3;
         local_4 = u32(19i);
         let _e311 = local_4;
-        local_5 = _e311;
-        let _e313 = local_5;
-        out[_e313] = _e307;
+        out[_e311] = _e307;
     }
     argument = 3i;
-    let _e317 = argument;
-    let _e318 = argument;
-    argument = (_e318 + 1i);
-    let _e321 = argument;
-    captured = int3_(_e317, _e318, _e321);
-    let _e325 = captured.x;
-    let _e329 = captured.y;
-    let _e334 = captured.z;
-    out[u32(20i)] = (((_e325 * 100i) + (_e329 * 10i)) + _e334);
-    let _e339 = argument;
-    out[u32(21i)] = _e339;
-    let _e343 = f3_;
+    let _e315 = argument;
+    let _e316 = argument;
+    argument = (_e316 + 1i);
+    let _e319 = argument;
+    captured = int3_(_e315, _e316, _e319);
+    let _e323 = captured.x;
+    let _e327 = captured.y;
+    let _e332 = captured.z;
+    out[u32(20i)] = (((_e323 * 100i) + (_e327 * 10i)) + _e332);
+    let _e337 = argument;
+    out[u32(21i)] = _e337;
+    let _e341 = f3_;
     f3_.x = 9f;
-    let _e347 = pair(_e343, 4i);
-    out[u32(22i)] = _e347;
-    let _e352 = f3_.x;
-    out[u32(23i)] = i32(_e352);
+    let _e345 = pair(_e341, 4i);
+    out[u32(22i)] = _e345;
+    let _e350 = f3_.x;
+    out[u32(23i)] = i32(_e350);
 }

@@ -787,8 +787,6 @@ kernel void uniform_math_barriers(
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
     uint flags = {};
-    uint local = {};
-    uint local_1 = {};
     float value_2 = value_1.value;
     uint lane = threadIdx.x;
     shared_values.inner[lane] = lane + 1u;
@@ -866,11 +864,7 @@ kernel void uniform_math_barriers(
         flags = _e100 | 512u;
     }
     uint _e108 = shared_values.inner[(lane + 1u) & 3u];
-    local = static_cast<uint>(4u + (lane * 2u));
-    uint _e115 = local;
-    output[_e115] = _e108;
-    uint _e118 = flags;
-    local_1 = static_cast<uint>(5u + (lane * 2u));
-    uint _e125 = local_1;
-    output[_e125] = _e118;
+    output[static_cast<uint>(4u + (lane * 2u))] = _e108;
+    uint _e116 = flags;
+    output[static_cast<uint>(5u + (lane * 2u))] = _e116;
 }

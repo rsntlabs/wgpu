@@ -19,14 +19,14 @@ fn nearby_value(value: f32) -> f32 {
 }
 
 fn nearbyintf(value_1: bool) -> i32 {
-    var local_15: i32;
+    var local_3: i32;
 
     if value_1 {
-        local_15 = 7i;
+        local_3 = 7i;
     } else {
-        local_15 = 9i;
+        local_3 = 9i;
     }
-    let _e6 = local_15;
+    let _e6 = local_3;
     return _e6;
 }
 
@@ -47,22 +47,10 @@ fn gen__naga_roundf(input_bits_2: u32) -> u32 {
 
 @compute @workgroup_size(32, 1, 1)
 fn nearby_integers(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
-    var local_1: u32;
     var cursor: i32;
-    var local_2: u32;
-    var local_3: u32;
-    var local_4: bool;
-    var local_5: bool;
-    var local_6: u32;
-    var local_7: u32;
-    var local_8: u32;
-    var local_9: u32;
-    var local_10: u32;
-    var local_11: u32;
-    var local_12: u32;
-    var local_13: f32;
-    var local_14: u32;
+    var local: bool;
+    var local_1: bool;
+    var local_2: f32;
 
     let index = (threadIdx.x + (blockIdx.x * 32u));
     if (index >= 32u) {
@@ -74,80 +62,56 @@ fn nearby_integers(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(
     let _e18 = gen__naga_rintf(bitcast<u32>(value_2));
     output[base] = bitcast<u32>(bitcast<f32>(_e18));
     let _e24 = gen__naga_rintf(bitcast<u32>(value_2));
-    local = u32((base + 1u));
-    let _e31 = local;
-    output[_e31] = bitcast<u32>(bitcast<f32>(_e24));
-    let _e33 = nearby_value(value_2);
-    local_1 = u32((base + 2u));
-    let _e39 = local_1;
-    output[_e39] = bitcast<u32>(_e33);
+    output[u32((base + 1u))] = bitcast<u32>(bitcast<f32>(_e24));
+    let _e31 = nearby_value(value_2);
+    output[u32((base + 2u))] = bitcast<u32>(_e31);
     cursor = 0i;
-    let _e43 = cursor;
-    cursor = (_e43 + 1i);
-    local_3 = u32((index + u32(_e43)));
-    let _e50 = local_3;
-    let _e52 = input[_e50];
-    let _e54 = nearby_value(bitcast<f32>(_e52));
-    local_2 = u32((base + 3u));
-    let _e60 = local_2;
-    output[_e60] = bitcast<u32>(_e54);
-    local_4 = false;
+    let _e39 = cursor;
+    cursor = (_e39 + 1i);
+    let _e46 = input[u32((index + u32(_e39)))];
+    let _e48 = nearby_value(bitcast<f32>(_e46));
+    output[u32((base + 3u))] = bitcast<u32>(_e48);
+    local = false;
     if false {
-        let _e64 = cursor;
-        cursor = (_e64 + 1i);
-        let _e69 = gen__naga_rintf(bitcast<u32>(f32(_e64)));
-        let _e72 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e69)));
-        local_4 = (_e72 != 0u);
+        let _e56 = cursor;
+        cursor = (_e56 + 1i);
+        let _e61 = gen__naga_rintf(bitcast<u32>(f32(_e56)));
+        let _e64 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e61)));
+        local = (_e64 != 0u);
     }
-    local_5 = true;
+    local_1 = true;
     if true {
     } else {
-        let _e77 = cursor;
-        cursor = (_e77 + 1i);
-        let _e82 = gen__naga_rintf(bitcast<u32>(f32(_e77)));
-        let _e85 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e82)));
-        local_5 = (_e85 != 0u);
+        let _e69 = cursor;
+        cursor = (_e69 + 1i);
+        let _e74 = gen__naga_rintf(bitcast<u32>(f32(_e69)));
+        let _e77 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e74)));
+        local_1 = (_e77 != 0u);
     }
-    let _e88 = cursor;
-    local_6 = u32((base + 4u));
-    let _e94 = local_6;
-    output[_e94] = u32(_e88);
-    let _e99 = gen__naga_rintf(bitcast<u32>(-(0.5f)));
-    local_7 = u32((base + 5u));
-    let _e106 = local_7;
-    output[_e106] = bitcast<u32>(bitcast<f32>(_e99));
-    let _e110 = gen__naga_rintf(bitcast<u32>(2.5f));
-    local_8 = u32((base + 6u));
-    let _e117 = local_8;
-    output[_e117] = bitcast<u32>(bitcast<f32>(_e110));
-    let _e121 = gen__naga_roundf(bitcast<u32>(2.5f));
-    local_9 = u32((base + 7u));
-    let _e128 = local_9;
-    output[_e128] = bitcast<u32>(bitcast<f32>(_e121));
-    let _e132 = nearby_value(f32(3u));
-    local_10 = u32((base + 8u));
-    let _e138 = local_10;
-    output[_e138] = bitcast<u32>(_e132);
-    let _e141 = nearbyintf(true);
-    local_11 = u32((base + 9u));
-    let _e147 = local_11;
-    output[_e147] = u32(_e141);
+    let _e80 = cursor;
+    output[u32((base + 4u))] = u32(_e80);
+    let _e89 = gen__naga_rintf(bitcast<u32>(-(0.5f)));
+    output[u32((base + 5u))] = bitcast<u32>(bitcast<f32>(_e89));
+    let _e98 = gen__naga_rintf(bitcast<u32>(2.5f));
+    output[u32((base + 6u))] = bitcast<u32>(bitcast<f32>(_e98));
+    let _e107 = gen__naga_roundf(bitcast<u32>(2.5f));
+    output[u32((base + 7u))] = bitcast<u32>(bitcast<f32>(_e107));
+    let _e116 = nearby_value(f32(3u));
+    output[u32((base + 8u))] = bitcast<u32>(_e116);
+    let _e123 = nearbyintf(true);
+    output[u32((base + 9u))] = u32(_e123);
     if true {
-        let _e151 = gen__naga_rintf(bitcast<u32>(value_2));
-        let _e154 = gen__naga_rintf(bitcast<u32>(bitcast<f32>(_e151)));
-        local_13 = bitcast<f32>(_e154);
+        let _e131 = gen__naga_rintf(bitcast<u32>(value_2));
+        let _e134 = gen__naga_rintf(bitcast<u32>(bitcast<f32>(_e131)));
+        local_2 = bitcast<f32>(_e134);
     } else {
-        let _e157 = cursor;
-        cursor = (_e157 + 1i);
-        let _e162 = gen__naga_rintf(bitcast<u32>(f32(_e157)));
-        local_13 = bitcast<f32>(_e162);
+        let _e137 = cursor;
+        cursor = (_e137 + 1i);
+        let _e142 = gen__naga_rintf(bitcast<u32>(f32(_e137)));
+        local_2 = bitcast<f32>(_e142);
     }
-    let _e166 = local_13;
-    local_12 = u32((base + 10u));
-    let _e172 = local_12;
-    output[_e172] = bitcast<u32>(_e166);
-    let _e174 = cursor;
-    local_14 = u32((base + 11u));
-    let _e180 = local_14;
-    output[_e180] = u32(_e174);
+    let _e146 = local_2;
+    output[u32((base + 10u))] = bitcast<u32>(_e146);
+    let _e152 = cursor;
+    output[u32((base + 11u))] = u32(_e152);
 }

@@ -79,10 +79,6 @@ fn local_arrays() {
     var rhs: i32;
     var local_5: i32;
     var local_6: i32;
-    var local_7: u32;
-    var local_8: u32;
-    var local_9: u32;
-    var local_10: u32;
 
     let _e4 = out[u32(0i)];
     seed = _e4;
@@ -143,176 +139,168 @@ fn local_arrays() {
         let _e158 = bank_1[1i];
         local_1 = u32(8i);
         let _e164 = local_1;
-        local_7 = _e164;
-        let _e166 = local_7;
-        out[_e166] = i32((_e157 + _e158));
+        out[_e164] = i32((_e157 + _e158));
     }
-    let _e172 = bank[0i];
-    let _e173 = bank[1i];
-    out[u32(9i)] = i32((_e172 + _e173));
+    let _e170 = bank[0i];
+    let _e171 = bank[1i];
+    out[u32(9i)] = i32((_e170 + _e171));
     {
-        let _e179 = seed;
-        signed_values_1[0i] = _e179;
-        let _e183 = seed;
-        signed_values_1[1i] = _e183;
-        let _e190 = signed_values_1[0i];
-        let _e191 = signed_values_1[1i];
+        let _e177 = seed;
+        signed_values_1[0i] = _e177;
+        let _e181 = seed;
+        signed_values_1[1i] = _e181;
+        let _e188 = signed_values_1[0i];
+        let _e189 = signed_values_1[1i];
         local_2 = u32(10i);
-        let _e196 = local_2;
-        local_8 = _e196;
-        let _e198 = local_8;
-        out[_e198] = (_e190 + _e191);
+        let _e194 = local_2;
+        out[_e194] = (_e188 + _e189);
     }
-    let _e202 = signed_values[0i];
-    out[u32(11i)] = _e202;
+    let _e198 = signed_values[0i];
+    out[u32(11i)] = _e198;
     mixed = array<i32, 2>();
-    let _e208 = seed;
-    seed = (_e208 + 1i);
+    let _e204 = seed;
+    seed = (_e204 + 1i);
     let next = seed;
     mixed[0i] = next;
-    let _e214 = seed;
-    seed = (_e214 + 1i);
-    mixed[1i] = _e214;
-    let _e221 = mixed[0i];
-    let _e226 = mixed[1i];
-    out[u32(12i)] = ((_e221 * 10i) + _e226);
-    let _e231 = seed;
-    out[u32(13i)] = _e231;
+    let _e210 = seed;
+    seed = (_e210 + 1i);
+    mixed[1i] = _e210;
+    let _e217 = mixed[0i];
+    let _e222 = mixed[1i];
+    out[u32(12i)] = ((_e217 * 10i) + _e222);
+    let _e227 = seed;
+    out[u32(13i)] = _e227;
     reset_total = 0i;
     {
         i = 0i;
         loop {
-            let _e239 = i;
-            if (_e239 < 3i) {
+            let _e235 = i;
+            if (_e235 < 3i) {
             } else {
                 break;
             }
             reset = array<i32, 2>();
-            let _e244 = i;
-            if (_e244 == 1i) {
+            let _e240 = i;
+            if (_e240 == 1i) {
                 reset[0i] = 90i;
                 continue;
             }
-            let _e252 = reset[0i];
-            let _e253 = i;
-            let _e255 = reset_total;
-            reset_total = (_e255 + (_e252 + _e253));
+            let _e248 = reset[0i];
+            let _e249 = i;
+            let _e251 = reset_total;
+            reset_total = (_e251 + (_e248 + _e249));
             reset[0i] = 99i;
             continuing {
-                let _e260 = i;
-                i = (_e260 + 1i);
+                let _e256 = i;
+                i = (_e256 + 1i);
             }
         }
     }
-    let _e263 = reset_total;
-    out[u32(14i)] = _e263;
+    let _e259 = reset_total;
+    out[u32(14i)] = _e259;
     total = 0i;
     {
         scratch = array<i32, 2>();
         j = 0i;
         loop {
-            let _e273 = j;
-            if (_e273 < 3i) {
+            let _e269 = j;
+            if (_e269 < 3i) {
             } else {
                 break;
             }
-            let _e276 = j;
-            let _e280 = scratch[(_e276 % 2i)];
-            scratch[(_e276 % 2i)] = (_e280 + 1i);
-            let _e283 = j;
-            if (_e283 == 1i) {
+            let _e272 = j;
+            let _e276 = scratch[(_e272 % 2i)];
+            scratch[(_e272 % 2i)] = (_e276 + 1i);
+            let _e279 = j;
+            if (_e279 == 1i) {
                 continue;
             }
-            let _e288 = scratch[0i];
-            let _e293 = scratch[1i];
-            let _e295 = total;
-            total = (_e295 + ((_e288 * 10i) + _e293));
+            let _e284 = scratch[0i];
+            let _e289 = scratch[1i];
+            let _e291 = total;
+            total = (_e291 + ((_e284 * 10i) + _e289));
             continuing {
-                let _e297 = j;
-                j = (_e297 + 1i);
+                let _e293 = j;
+                j = (_e293 + 1i);
             }
         }
     }
-    let _e300 = total;
-    out[u32(15i)] = _e300;
+    let _e296 = total;
+    out[u32(15i)] = _e296;
     zero_samples = array<f32, 2>();
-    let _e310 = zero_samples[0i];
-    let _e311 = zero_samples[1i];
-    out[u32(16i)] = i32((_e310 + _e311));
+    let _e306 = zero_samples[0i];
+    let _e307 = zero_samples[1i];
+    out[u32(16i)] = i32((_e306 + _e307));
     left = array<i32, 2>();
     right = array<i32, 2>();
     left[0i] = 5i;
     left[1i] = 7i;
     right[0i] = 11i;
     right[1i] = 13i;
-    let _e337 = left[0i];
-    let _e338 = right[0i];
-    out[u32(17i)] = (_e337 + _e338);
+    let _e333 = left[0i];
+    let _e334 = right[0i];
+    out[u32(17i)] = (_e333 + _e334);
     {
         temporary = array<i32, 2>();
-        let _e345 = seed;
-        temporary[0i] = _e345;
+        let _e341 = seed;
+        temporary[0i] = _e341;
         {
             temporary_1 = array<i32, 2>();
             temporary_1[1i] = 3i;
-            let _e357 = temporary_1[0i];
-            let _e358 = temporary_1[1i];
+            let _e353 = temporary_1[0i];
+            let _e354 = temporary_1[1i];
             local_3 = u32(18i);
-            let _e363 = local_3;
-            local_9 = _e363;
-            let _e365 = local_9;
-            out[_e365] = (_e357 + _e358);
+            let _e359 = local_3;
+            out[_e359] = (_e353 + _e354);
         }
-        let _e369 = temporary[0i];
+        let _e363 = temporary[0i];
         local_4 = u32(19i);
-        let _e373 = local_4;
-        local_10 = _e373;
-        let _e375 = local_10;
-        out[_e375] = _e369;
+        let _e367 = local_4;
+        out[_e367] = _e363;
     }
-    let _e377 = seed;
-    let choose = ((_e377 & 1i) == 0i);
+    let _e369 = seed;
+    let choose = ((_e369 & 1i) == 0i);
     index = 0i;
     rhs = 20i;
-    let _e386 = rhs;
-    rhs = (_e386 + 1i);
-    let _e389 = rhs;
+    let _e378 = rhs;
+    rhs = (_e378 + 1i);
+    let _e381 = rhs;
     if choose {
+        let _e382 = index;
+        index = (_e382 + 1i);
+        let _e386 = left[_e382];
+        left[_e382] = (_e386 + _e381);
+        let _e388 = left[_e382];
+        local_5 = _e388;
+    } else {
         let _e390 = index;
         index = (_e390 + 1i);
-        let _e394 = left[_e390];
-        left[_e390] = (_e394 + _e389);
-        let _e396 = left[_e390];
+        let _e394 = right[_e390];
+        right[_e390] = (_e394 + _e381);
+        let _e396 = right[_e390];
         local_5 = _e396;
-    } else {
-        let _e398 = index;
-        index = (_e398 + 1i);
-        let _e402 = right[_e398];
-        right[_e398] = (_e402 + _e389);
-        let _e404 = right[_e398];
-        local_5 = _e404;
     }
-    let _e407 = local_5;
-    out[u32(20i)] = _e407;
-    let _e411 = index;
-    out[u32(21i)] = _e411;
-    let _e417 = left[0i];
-    let _e422 = right[0i];
-    out[u32(22i)] = ((_e417 * 100i) + _e422);
+    let _e399 = local_5;
+    out[u32(20i)] = _e399;
+    let _e403 = index;
+    out[u32(21i)] = _e403;
+    let _e409 = left[0i];
+    let _e414 = right[0i];
+    out[u32(22i)] = ((_e409 * 100i) + _e414);
     if choose {
         right[1i] = 9i;
-        let _e430 = right[1i];
-        right[1i] = (_e430 + 1i);
-        local_6 = _e430;
+        let _e422 = right[1i];
+        right[1i] = (_e422 + 1i);
+        local_6 = _e422;
     } else {
         left[1i] = 9i;
-        let _e437 = left[1i];
-        left[1i] = (_e437 + 1i);
-        local_6 = _e437;
+        let _e429 = left[1i];
+        left[1i] = (_e429 + 1i);
+        local_6 = _e429;
     }
-    let _e442 = local_6;
-    out[u32(23i)] = _e442;
-    let _e448 = left[1i];
-    let _e453 = right[1i];
-    out[u32(24i)] = ((_e448 * 100i) + _e453);
+    let _e434 = local_6;
+    out[u32(23i)] = _e434;
+    let _e440 = left[1i];
+    let _e445 = right[1i];
+    out[u32(24i)] = ((_e440 * 100i) + _e445);
 }

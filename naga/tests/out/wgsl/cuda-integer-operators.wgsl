@@ -16,7 +16,6 @@ var<uniform> amount: type_4;
 @compute @workgroup_size(1, 1, 1)
 fn integer_ops(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var bits: u32;
-    var local: u32;
 
     let value_1 = value.value;
     let amount_1 = amount.value;
@@ -35,7 +34,5 @@ fn integer_ops(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     let _e28 = bits;
     bits = (_e28 & 255u);
     let _e31 = bits;
-    local = u32(threadIdx.x);
-    let _e36 = local;
-    out[_e36] = ~(_e31);
+    out[u32(threadIdx.x)] = ~(_e31);
 }

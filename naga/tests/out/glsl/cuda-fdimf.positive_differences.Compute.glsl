@@ -73,9 +73,6 @@ void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
     uint counter = 0u;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
     float value = 0.0;
     float value_1 = 0.0;
     uint index = (threadIdx.x + (blockIdx.x * 4u));
@@ -105,19 +102,13 @@ void main() {
     uint _e59 = floatBitsToUint(_e50);
     uint _e60 = floatBitsToUint(_e58);
     uint _e69 = _naga_fadd_rn(_e59, (_e60 ^ 2147483648u));
-    local = uint((base + 1u));
-    uint _e80 = local;
-    _group_0_binding_1_cs[_e80] = floatBitsToUint(uintBitsToFloat((((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))) ? 0u : _e69)));
-    uint _e82 = counter;
-    local_1 = uint((base + 2u));
-    uint _e87 = local_1;
-    _group_0_binding_1_cs[_e87] = _e82;
-    uint _e89 = floatBitsToUint(x);
-    uint _e90 = floatBitsToUint(y);
-    uint _e99 = _naga_fadd_rn(_e89, (_e90 ^ 2147483648u));
-    uint _e105 = kind(uintBitsToFloat((((_e99 >= 2147483648u) || ((_e89 == _e90) && ((_e89 & 2147483647u) == 2139095040u))) ? 0u : _e99)));
-    local_2 = uint((base + 3u));
-    uint _e110 = local_2;
-    _group_0_binding_1_cs[_e110] = _e105;
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(uintBitsToFloat((((_e69 >= 2147483648u) || ((_e59 == _e60) && ((_e59 & 2147483647u) == 2139095040u))) ? 0u : _e69)));
+    uint _e80 = counter;
+    _group_0_binding_1_cs[uint((base + 2u))] = _e80;
+    uint _e85 = floatBitsToUint(x);
+    uint _e86 = floatBitsToUint(y);
+    uint _e95 = _naga_fadd_rn(_e85, (_e86 ^ 2147483648u));
+    uint _e101 = kind(uintBitsToFloat((((_e95 >= 2147483648u) || ((_e85 == _e86) && ((_e85 & 2147483647u) == 2139095040u))) ? 0u : _e95)));
+    _group_0_binding_1_cs[uint((base + 3u))] = _e101;
 }
 

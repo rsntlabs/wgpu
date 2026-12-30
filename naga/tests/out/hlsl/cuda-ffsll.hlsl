@@ -19,8 +19,6 @@ int first_set_word(int64_t value)
 [numthreads(64, 1, 1)]
 void first_set_positions(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_GroupThreadID)
 {
-    uint local = (uint)0;
-
     uint count_1 = count.value;
     uint index = ((blockIdx.x * 64u) + threadIdx.x);
     if ((index >= count_1)) {
@@ -28,7 +26,5 @@ void first_set_positions(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_Group
     }
     int64_t _e13 = input.Load<int64_t>(index*8);
     const int _e14 = first_set_word(_e13);
-    local = uint((index + 4u));
-    uint _e19 = local;
-    output.Store(_e19*4, asuint(_e14));
+    output.Store(uint((index + 4u))*4, asuint(_e14));
 }

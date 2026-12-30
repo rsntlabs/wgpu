@@ -33,7 +33,6 @@ uint naga_mod(uint lhs, uint rhs) {
 void integer_ops(uint3 threadIdx : SV_GroupThreadID)
 {
     uint bits = (uint)0;
-    uint local = (uint)0;
 
     int value_1 = value.value;
     uint amount_1 = amount.value;
@@ -52,7 +51,5 @@ void integer_ops(uint3 threadIdx : SV_GroupThreadID)
     uint _e28 = bits;
     bits = (_e28 & 255u);
     uint _e31 = bits;
-    local = uint(threadIdx.x);
-    uint _e36 = local;
-    out_.Store(_e36*4, asuint(~(_e31)));
+    out_.Store(uint(threadIdx.x)*4, asuint(~(_e31)));
 }

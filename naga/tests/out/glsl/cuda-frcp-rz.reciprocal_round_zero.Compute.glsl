@@ -98,13 +98,13 @@ float truncated_reciprocal(float value) {
 }
 
 int _frcp_rz(bool value_1) {
-    int local_14 = 0;
+    int local_4 = 0;
     if (value_1) {
-        local_14 = 7;
+        local_4 = 7;
     } else {
-        local_14 = 9;
+        local_4 = 9;
     }
-    int _e6 = local_14;
+    int _e6 = local_4;
     return _e6;
 }
 
@@ -209,21 +209,11 @@ uint _naga_divide_f32_(uint numerator_bits_1, uint denominator_bits_1) {
 void main() {
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
     int cursor = 0;
-    uint local_1 = 0u;
+    bool local = false;
+    bool local_1 = false;
     uint local_2 = 0u;
-    bool local_3 = false;
-    bool local_4 = false;
-    uint local_5 = 0u;
-    uint local_6 = 0u;
-    uint local_7 = 0u;
-    uint local_8 = 0u;
-    uint local_9 = 0u;
-    uint local_10 = 0u;
-    uint local_11 = 0u;
-    float local_12 = 0.0;
-    uint local_13 = 0u;
+    float local_3 = 0.0;
     uint index = (threadIdx.x + (blockIdx.x * 32u));
     if ((index >= 4096u)) {
         return;
@@ -234,74 +224,54 @@ void main() {
     uint _e20 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(value_2));
     _group_0_binding_1_cs[base] = floatBitsToUint(uintBitsToFloat(_e20));
     float _e25 = truncated_reciprocal(value_2);
-    local = uint((base + 1u));
-    uint _e31 = local;
-    _group_0_binding_1_cs[_e31] = floatBitsToUint(_e25);
+    _group_0_binding_1_cs[uint((base + 1u))] = floatBitsToUint(_e25);
     cursor = 0;
-    int _e35 = cursor;
-    cursor = (_e35 + 1);
-    local_2 = uint((index + uint(_e35)));
-    uint _e42 = local_2;
-    uint _e44 = _group_0_binding_0_cs[_e42];
-    float _e46 = truncated_reciprocal(uintBitsToFloat(_e44));
-    local_1 = uint((base + 2u));
-    uint _e52 = local_1;
-    _group_0_binding_1_cs[_e52] = floatBitsToUint(_e46);
-    local_3 = false;
+    int _e33 = cursor;
+    cursor = (_e33 + 1);
+    uint _e40 = _group_0_binding_0_cs[uint((index + uint(_e33)))];
+    float _e42 = truncated_reciprocal(uintBitsToFloat(_e40));
+    _group_0_binding_1_cs[uint((base + 2u))] = floatBitsToUint(_e42);
+    local = false;
     if (false) {
-        int _e56 = cursor;
-        cursor = (_e56 + 1);
-        uint _e63 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(float(_e56)));
-        uint _e66 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e63)));
-        local_3 = (_e66 != 0u);
+        int _e50 = cursor;
+        cursor = (_e50 + 1);
+        uint _e57 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(float(_e50)));
+        uint _e60 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e57)));
+        local = (_e60 != 0u);
     }
-    local_4 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e71 = cursor;
-        cursor = (_e71 + 1);
-        uint _e78 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(float(_e71)));
-        uint _e81 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e78)));
-        local_4 = (_e81 != 0u);
+        int _e65 = cursor;
+        cursor = (_e65 + 1);
+        uint _e72 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(float(_e65)));
+        uint _e75 = _naga_fabsf(floatBitsToUint(uintBitsToFloat(_e72)));
+        local_1 = (_e75 != 0u);
     }
-    int _e84 = cursor;
-    local_5 = uint((base + 3u));
-    uint _e90 = local_5;
-    _group_0_binding_1_cs[_e90] = uint(_e84);
-    uint _e97 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(-(0.0)));
-    local_6 = uint((base + 4u));
-    uint _e104 = local_6;
-    _group_0_binding_1_cs[_e104] = floatBitsToUint(uintBitsToFloat(_e97));
-    local_8 = 4286578688u;
-    uint _e108 = local_8;
-    uint _e113 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(uintBitsToFloat(_e108)));
-    local_7 = uint((base + 5u));
-    uint _e120 = local_7;
-    _group_0_binding_1_cs[_e120] = floatBitsToUint(uintBitsToFloat(_e113));
-    float _e124 = truncated_reciprocal(float(2u));
-    local_9 = uint((base + 6u));
-    uint _e130 = local_9;
-    _group_0_binding_1_cs[_e130] = floatBitsToUint(_e124);
-    int _e133 = _frcp_rz(true);
-    local_10 = uint((base + 7u));
-    uint _e139 = local_10;
-    _group_0_binding_1_cs[_e139] = uint(_e133);
+    int _e78 = cursor;
+    _group_0_binding_1_cs[uint((base + 3u))] = uint(_e78);
+    uint _e89 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(-(0.0)));
+    _group_0_binding_1_cs[uint((base + 4u))] = floatBitsToUint(uintBitsToFloat(_e89));
+    local_2 = 4286578688u;
+    uint _e98 = local_2;
+    uint _e103 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(uintBitsToFloat(_e98)));
+    _group_0_binding_1_cs[uint((base + 5u))] = floatBitsToUint(uintBitsToFloat(_e103));
+    float _e112 = truncated_reciprocal(float(2u));
+    _group_0_binding_1_cs[uint((base + 6u))] = floatBitsToUint(_e112);
+    int _e119 = _frcp_rz(true);
+    _group_0_binding_1_cs[uint((base + 7u))] = uint(_e119);
     if (true) {
-        uint _e145 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(value_2));
-        local_12 = uintBitsToFloat(_e145);
+        uint _e129 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(value_2));
+        local_3 = uintBitsToFloat(_e129);
     } else {
-        int _e148 = cursor;
-        cursor = (_e148 + 1);
-        uint _e155 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(float(_e148)));
-        local_12 = uintBitsToFloat(_e155);
+        int _e132 = cursor;
+        cursor = (_e132 + 1);
+        uint _e139 = _naga_divide_f32_rz(floatBitsToUint(1.0), floatBitsToUint(float(_e132)));
+        local_3 = uintBitsToFloat(_e139);
     }
-    float _e159 = local_12;
-    local_11 = uint((base + 8u));
-    uint _e165 = local_11;
-    _group_0_binding_1_cs[_e165] = floatBitsToUint(_e159);
-    uint _e170 = _naga_divide_f32_(floatBitsToUint(1.0), floatBitsToUint(value_2));
-    local_13 = uint((base + 9u));
-    uint _e177 = local_13;
-    _group_0_binding_1_cs[_e177] = floatBitsToUint(uintBitsToFloat(_e170));
+    float _e143 = local_3;
+    _group_0_binding_1_cs[uint((base + 8u))] = floatBitsToUint(_e143);
+    uint _e152 = _naga_divide_f32_(floatBitsToUint(1.0), floatBitsToUint(value_2));
+    _group_0_binding_1_cs[uint((base + 9u))] = floatBitsToUint(uintBitsToFloat(_e152));
 }
 

@@ -21,37 +21,22 @@ void main() {
     barrier();
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
-    uint local_1 = 0u;
-    uint local_2 = 0u;
-    uint local_3 = 0u;
-    uint local_4 = 0u;
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 256u);
     values[lane] = (((blockIdx.x * 2000u) + lane) + 7u);
-    local = uint((base + lane));
-    uint _e21 = local;
-    _group_0_binding_0_cs[_e21] = ((blockIdx.x * 1000u) + lane);
+    _group_0_binding_0_cs[uint((base + lane))] = ((blockIdx.x * 1000u) + lane);
     if ((lane == 0u)) {
         broadcast = ((blockIdx.x * 100u) + 11u);
     }
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
-    uint _e35 = values[(63u - lane)];
-    local_1 = uint(((base + 64u) + lane));
-    uint _e41 = local_1;
-    _group_0_binding_0_cs[_e41] = _e35;
-    uint _e44 = (lane + 1u);
-    local_3 = uint((base + (_e44 - 64u * (_e44 / 64u))));
-    uint _e50 = local_3;
-    uint _e52 = _group_0_binding_0_cs[_e50];
-    local_2 = uint(((base + 128u) + lane));
-    uint _e58 = local_2;
-    _group_0_binding_0_cs[_e58] = _e52;
-    uint _e61 = broadcast;
-    local_4 = uint(((base + 192u) + lane));
-    uint _e67 = local_4;
-    _group_0_binding_0_cs[_e67] = _e61;
+    uint _e33 = values[(63u - lane)];
+    _group_0_binding_0_cs[uint(((base + 64u) + lane))] = _e33;
+    uint _e40 = (lane + 1u);
+    uint _e46 = _group_0_binding_0_cs[uint((base + (_e40 - 64u * (_e40 / 64u))))];
+    _group_0_binding_0_cs[uint(((base + 128u) + lane))] = _e46;
+    uint _e53 = broadcast;
+    _group_0_binding_0_cs[uint(((base + 192u) + lane))] = _e53;
 }
 

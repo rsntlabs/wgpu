@@ -53,38 +53,19 @@ fn finish(lane: u32) -> u32 {
 
 @compute @workgroup_size(4, 1, 1)
 fn exchange(@builtin(local_invocation_id) threadIdx: vec3<u32>, @builtin(workgroup_id) blockIdx: vec3<u32>) {
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
-    var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
-
     let mode_2 = mode_1.value;
     let count_2 = count_1.value;
     let lane_1 = threadIdx.x;
     let base = (blockIdx.x * 12u);
-    local = u32((base + lane_1));
-    let _e21 = local;
-    output[_e21] = (((blockIdx.x * 10u) + lane_1) + 1u);
+    output[u32((base + lane_1))] = (((blockIdx.x * 10u) + lane_1) + 1u);
     synchronize();
-    local_1 = u32((base + ((lane_1 + 1u) % 4u)));
-    let _e31 = local_1;
-    let next = output[_e31];
+    let next = output[u32((base + ((lane_1 + 1u) % 4u)))];
     synchronize();
-    local_2 = u32((base + lane_1));
-    let _e39 = local_2;
-    output[_e39] = (next + 10u);
+    output[u32((base + lane_1))] = (next + 10u);
     rounds(count_2, mode_2);
-    local_4 = u32((base + ((lane_1 + 1u) % 4u)));
-    let _e48 = local_4;
-    let _e50 = output[_e48];
-    local_3 = u32(((base + 4u) + lane_1));
-    let _e56 = local_3;
-    output[_e56] = _e50;
-    let _e58 = finish(lane_1);
-    local_5 = u32(((base + 8u) + lane_1));
-    let _e64 = local_5;
-    output[_e64] = _e58;
+    let _e42 = output[u32((base + ((lane_1 + 1u) % 4u)))];
+    output[u32(((base + 4u) + lane_1))] = _e42;
+    let _e48 = finish(lane_1);
+    output[u32(((base + 8u) + lane_1))] = _e48;
     synchronize();
 }

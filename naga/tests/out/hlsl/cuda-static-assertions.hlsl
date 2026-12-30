@@ -11,11 +11,8 @@ uint verified_unsigned_4u(uint value)
 void assertions(uint3 threadIdx : SV_GroupThreadID)
 {
     uint VectorBytes = (uint)0;
-    uint local = (uint)0;
 
     VectorBytes = 12u;
     const uint _e6 = verified_unsigned_4u((threadIdx.x + 7u));
-    local = uint(threadIdx.x);
-    uint _e10 = local;
-    output.Store(_e10*4, asuint(_e6));
+    output.Store(uint(threadIdx.x)*4, asuint(_e6));
 }

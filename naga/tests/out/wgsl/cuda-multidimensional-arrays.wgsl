@@ -84,33 +84,6 @@ fn multidimensional_arrays() {
     var local_36: u32;
     var local_37: u32;
     var local_38: u32;
-    var local_39: u32;
-    var local_40: u32;
-    var local_41: u32;
-    var local_42: u32;
-    var local_43: u32;
-    var local_44: u32;
-    var local_45: u32;
-    var local_46: u32;
-    var local_47: u32;
-    var local_48: u32;
-    var local_49: u32;
-    var local_50: u32;
-    var local_51: u32;
-    var local_52: u32;
-    var local_53: u32;
-    var local_54: u32;
-    var local_55: u32;
-    var local_56: u32;
-    var local_57: u32;
-    var local_58: u32;
-    var local_59: u32;
-    var local_60: u32;
-    var local_61: u32;
-    var local_62: u32;
-    var local_63: u32;
-    var local_64: u32;
-    var local_65: u32;
 
     {
         original.x = 1i;
@@ -125,283 +98,229 @@ fn multidimensional_arrays() {
         let _e24 = points[0i][0i].y;
         local = u32(0i);
         let _e28 = local;
-        local_39 = _e28;
-        let _e30 = local_39;
-        out[_e30] = _e24;
-        let _e38 = points[1i][1i].x;
+        out[_e28] = _e24;
+        let _e36 = points[1i][1i].x;
         local_1 = u32(1i);
-        let _e42 = local_1;
-        local_40 = _e42;
-        let _e44 = local_40;
-        out[_e44] = _e38;
-        let _e51 = points[1i][1i].y;
+        let _e40 = local_1;
+        out[_e40] = _e36;
+        let _e47 = points[1i][1i].y;
         local_2 = u32(2i);
-        let _e55 = local_2;
-        local_41 = _e55;
-        let _e57 = local_41;
-        out[_e57] = _e51;
+        let _e51 = local_2;
+        out[_e51] = _e47;
     }
     {
         original_1.x = 1i;
         original_1.y = 2i;
         original_1.z = 3i;
-        let _e69 = original_1;
-        points_1[0][0] = _e69;
+        let _e63 = original_1;
+        points_1[0][0] = _e63;
         points_1[0][1] = int3_();
-        let _e74 = original_1;
-        points_1[1][0] = _e74;
+        let _e68 = original_1;
+        points_1[1][0] = _e68;
         points_1[1][1].x = 5i;
         points_1[1][1].y = i32();
         points_1[1][1].z = i32();
-        let _e87 = points_1[0i][0i].z;
+        let _e81 = points_1[0i][0i].z;
         local_3 = u32(3i);
-        let _e91 = local_3;
-        local_42 = _e91;
-        let _e93 = local_42;
-        out[_e93] = _e87;
-        let _e100 = points_1[1i][1i].x;
+        let _e85 = local_3;
+        out[_e85] = _e81;
+        let _e92 = points_1[1i][1i].x;
         local_4 = u32(4i);
-        let _e104 = local_4;
-        local_43 = _e104;
-        let _e106 = local_43;
-        out[_e106] = _e100;
-        let _e113 = points_1[1i][1i].z;
+        let _e96 = local_4;
+        out[_e96] = _e92;
+        let _e103 = points_1[1i][1i].z;
         local_5 = u32(5i);
-        let _e117 = local_5;
-        local_44 = _e117;
-        let _e119 = local_44;
-        out[_e119] = _e113;
+        let _e107 = local_5;
+        out[_e107] = _e103;
     }
     {
         original_2.x = 1i;
         original_2.y = 2i;
         original_2.z = 3i;
         original_2.w = 4i;
-        let _e133 = original_2;
-        points_2[0][0] = _e133;
+        let _e121 = original_2;
+        points_2[0][0] = _e121;
         points_2[0][1] = vec4<i32>();
-        let _e138 = original_2;
-        points_2[1][0] = _e138;
+        let _e126 = original_2;
+        points_2[1][0] = _e126;
         points_2[1][1].x = 5i;
         points_2[1][1].y = i32();
         points_2[1][1].z = i32();
         points_2[1][1].w = i32();
-        let _e153 = points_2[0i][0i].w;
+        let _e141 = points_2[0i][0i].w;
         local_6 = u32(6i);
-        let _e157 = local_6;
-        local_45 = _e157;
-        let _e159 = local_45;
-        out[_e159] = _e153;
-        let _e166 = points_2[1i][1i].x;
+        let _e145 = local_6;
+        out[_e145] = _e141;
+        let _e152 = points_2[1i][1i].x;
         local_7 = u32(7i);
-        let _e170 = local_7;
-        local_46 = _e170;
-        let _e172 = local_46;
-        out[_e172] = _e166;
-        let _e179 = points_2[1i][1i].w;
+        let _e156 = local_7;
+        out[_e156] = _e152;
+        let _e163 = points_2[1i][1i].w;
         local_8 = u32(8i);
-        let _e183 = local_8;
-        local_47 = _e183;
-        let _e185 = local_47;
-        out[_e185] = _e179;
+        let _e167 = local_8;
+        out[_e167] = _e163;
     }
     {
         original_3.x = u32(1i);
         original_3.y = u32(2i);
-        let _e197 = original_3;
-        points_3[0][0] = _e197;
+        let _e179 = original_3;
+        points_3[0][0] = _e179;
         points_3[0][1] = vec2<u32>();
-        let _e202 = original_3;
-        points_3[1][0] = _e202;
+        let _e184 = original_3;
+        points_3[1][0] = _e184;
         points_3[1][1].x = u32(5i);
         points_3[1][1].y = u32();
-        let _e214 = points_3[0i][0i].y;
+        let _e196 = points_3[0i][0i].y;
         local_9 = u32(9i);
-        let _e219 = local_9;
-        local_48 = _e219;
-        let _e221 = local_48;
-        out[_e221] = i32(_e214);
-        let _e228 = points_3[1i][1i].x;
+        let _e201 = local_9;
+        out[_e201] = i32(_e196);
+        let _e208 = points_3[1i][1i].x;
         local_10 = u32(10i);
-        let _e233 = local_10;
-        local_49 = _e233;
-        let _e235 = local_49;
-        out[_e235] = i32(_e228);
-        let _e242 = points_3[1i][1i].y;
+        let _e213 = local_10;
+        out[_e213] = i32(_e208);
+        let _e220 = points_3[1i][1i].y;
         local_11 = u32(11i);
-        let _e247 = local_11;
-        local_50 = _e247;
-        let _e249 = local_50;
-        out[_e249] = i32(_e242);
+        let _e225 = local_11;
+        out[_e225] = i32(_e220);
     }
     {
         original_4.x = u32(1i);
         original_4.y = u32(2i);
         original_4.z = u32(3i);
-        let _e264 = original_4;
-        points_4[0][0] = _e264;
+        let _e240 = original_4;
+        points_4[0][0] = _e240;
         points_4[0][1] = uint3_();
-        let _e269 = original_4;
-        points_4[1][0] = _e269;
+        let _e245 = original_4;
+        points_4[1][0] = _e245;
         points_4[1][1].x = u32(5i);
         points_4[1][1].y = u32();
         points_4[1][1].z = u32();
-        let _e283 = points_4[0i][0i].z;
+        let _e259 = points_4[0i][0i].z;
         local_12 = u32(12i);
-        let _e288 = local_12;
-        local_51 = _e288;
-        let _e290 = local_51;
-        out[_e290] = i32(_e283);
-        let _e297 = points_4[1i][1i].x;
+        let _e264 = local_12;
+        out[_e264] = i32(_e259);
+        let _e271 = points_4[1i][1i].x;
         local_13 = u32(13i);
-        let _e302 = local_13;
-        local_52 = _e302;
-        let _e304 = local_52;
-        out[_e304] = i32(_e297);
-        let _e311 = points_4[1i][1i].z;
+        let _e276 = local_13;
+        out[_e276] = i32(_e271);
+        let _e283 = points_4[1i][1i].z;
         local_14 = u32(14i);
-        let _e316 = local_14;
-        local_53 = _e316;
-        let _e318 = local_53;
-        out[_e318] = i32(_e311);
+        let _e288 = local_14;
+        out[_e288] = i32(_e283);
     }
     {
         original_5.x = u32(1i);
         original_5.y = u32(2i);
         original_5.z = u32(3i);
         original_5.w = u32(4i);
-        let _e336 = original_5;
-        points_5[0][0] = _e336;
+        let _e306 = original_5;
+        points_5[0][0] = _e306;
         points_5[0][1] = vec4<u32>();
-        let _e341 = original_5;
-        points_5[1][0] = _e341;
+        let _e311 = original_5;
+        points_5[1][0] = _e311;
         points_5[1][1].x = u32(5i);
         points_5[1][1].y = u32();
         points_5[1][1].z = u32();
         points_5[1][1].w = u32();
-        let _e357 = points_5[0i][0i].w;
+        let _e327 = points_5[0i][0i].w;
         local_15 = u32(15i);
-        let _e362 = local_15;
-        local_54 = _e362;
-        let _e364 = local_54;
-        out[_e364] = i32(_e357);
-        let _e371 = points_5[1i][1i].x;
+        let _e332 = local_15;
+        out[_e332] = i32(_e327);
+        let _e339 = points_5[1i][1i].x;
         local_16 = u32(16i);
-        let _e376 = local_16;
-        local_55 = _e376;
-        let _e378 = local_55;
-        out[_e378] = i32(_e371);
-        let _e385 = points_5[1i][1i].w;
+        let _e344 = local_16;
+        out[_e344] = i32(_e339);
+        let _e351 = points_5[1i][1i].w;
         local_17 = u32(17i);
-        let _e390 = local_17;
-        local_56 = _e390;
-        let _e392 = local_56;
-        out[_e392] = i32(_e385);
+        let _e356 = local_17;
+        out[_e356] = i32(_e351);
     }
     {
         original_6.x = f32(1i);
         original_6.y = f32(2i);
-        let _e404 = original_6;
-        points_6[0][0] = _e404;
+        let _e368 = original_6;
+        points_6[0][0] = _e368;
         points_6[0][1] = vec2<f32>();
-        let _e409 = original_6;
-        points_6[1][0] = _e409;
+        let _e373 = original_6;
+        points_6[1][0] = _e373;
         points_6[1][1].x = f32(5i);
         points_6[1][1].y = f32();
-        let _e421 = points_6[0i][0i].y;
+        let _e385 = points_6[0i][0i].y;
         local_18 = u32(18i);
-        let _e426 = local_18;
-        local_57 = _e426;
-        let _e428 = local_57;
-        out[_e428] = i32(_e421);
-        let _e435 = points_6[1i][1i].x;
+        let _e390 = local_18;
+        out[_e390] = i32(_e385);
+        let _e397 = points_6[1i][1i].x;
         local_19 = u32(19i);
-        let _e440 = local_19;
-        local_58 = _e440;
-        let _e442 = local_58;
-        out[_e442] = i32(_e435);
-        let _e449 = points_6[1i][1i].y;
+        let _e402 = local_19;
+        out[_e402] = i32(_e397);
+        let _e409 = points_6[1i][1i].y;
         local_20 = u32(20i);
-        let _e454 = local_20;
-        local_59 = _e454;
-        let _e456 = local_59;
-        out[_e456] = i32(_e449);
+        let _e414 = local_20;
+        out[_e414] = i32(_e409);
     }
     {
         original_7.x = f32(1i);
         original_7.y = f32(2i);
         original_7.z = f32(3i);
-        let _e471 = original_7;
-        points_7[0][0] = _e471;
+        let _e429 = original_7;
+        points_7[0][0] = _e429;
         points_7[0][1] = float3_();
-        let _e476 = original_7;
-        points_7[1][0] = _e476;
+        let _e434 = original_7;
+        points_7[1][0] = _e434;
         points_7[1][1].x = f32(5i);
         points_7[1][1].y = f32();
         points_7[1][1].z = f32();
-        let _e490 = points_7[0i][0i].z;
+        let _e448 = points_7[0i][0i].z;
         local_21 = u32(21i);
-        let _e495 = local_21;
-        local_60 = _e495;
-        let _e497 = local_60;
-        out[_e497] = i32(_e490);
-        let _e504 = points_7[1i][1i].x;
+        let _e453 = local_21;
+        out[_e453] = i32(_e448);
+        let _e460 = points_7[1i][1i].x;
         local_22 = u32(22i);
-        let _e509 = local_22;
-        local_61 = _e509;
-        let _e511 = local_61;
-        out[_e511] = i32(_e504);
-        let _e518 = points_7[1i][1i].z;
+        let _e465 = local_22;
+        out[_e465] = i32(_e460);
+        let _e472 = points_7[1i][1i].z;
         local_23 = u32(23i);
-        let _e523 = local_23;
-        local_62 = _e523;
-        let _e525 = local_62;
-        out[_e525] = i32(_e518);
+        let _e477 = local_23;
+        out[_e477] = i32(_e472);
     }
     {
         original_8.x = f32(1i);
         original_8.y = f32(2i);
         original_8.z = f32(3i);
         original_8.w = f32(4i);
-        let _e543 = original_8;
-        points_8[0][0] = _e543;
+        let _e495 = original_8;
+        points_8[0][0] = _e495;
         points_8[0][1] = vec4<f32>();
-        let _e548 = original_8;
-        points_8[1][0] = _e548;
+        let _e500 = original_8;
+        points_8[1][0] = _e500;
         points_8[1][1].x = f32(5i);
         points_8[1][1].y = f32();
         points_8[1][1].z = f32();
         points_8[1][1].w = f32();
-        let _e564 = points_8[0i][0i].w;
+        let _e516 = points_8[0i][0i].w;
         local_24 = u32(24i);
-        let _e569 = local_24;
-        local_63 = _e569;
-        let _e571 = local_63;
-        out[_e571] = i32(_e564);
-        let _e578 = points_8[1i][1i].x;
+        let _e521 = local_24;
+        out[_e521] = i32(_e516);
+        let _e528 = points_8[1i][1i].x;
         local_25 = u32(25i);
-        let _e583 = local_25;
-        local_64 = _e583;
-        let _e585 = local_64;
-        out[_e585] = i32(_e578);
-        let _e592 = points_8[1i][1i].w;
+        let _e533 = local_25;
+        out[_e533] = i32(_e528);
+        let _e540 = points_8[1i][1i].w;
         local_26 = u32(26i);
-        let _e597 = local_26;
-        local_65 = _e597;
-        let _e599 = local_65;
-        out[_e599] = i32(_e592);
+        let _e545 = local_26;
+        out[_e545] = i32(_e540);
     }
     changed[0][0] = 1i;
     local_27 = 1u;
     loop {
-        let _e607 = local_27;
-        if (_e607 >= 2u) {
+        let _e553 = local_27;
+        if (_e553 >= 2u) {
             break;
         }
-        changed[0][_e607] = i32();
+        changed[0][_e553] = i32();
         continuing {
-            let _e612 = local_27;
-            local_27 = (_e612 + 1u);
+            let _e558 = local_27;
+            local_27 = (_e558 + 1u);
         }
     }
     changed[0i][1i] = 9i;
@@ -409,147 +328,147 @@ fn multidimensional_arrays() {
     changed[1][1] = 3i;
     local_28 = 0u;
     loop {
-        let _e627 = local_28;
-        if (_e627 >= 2u) {
+        let _e573 = local_28;
+        if (_e573 >= 2u) {
             break;
         }
         local_29 = 0u;
         loop {
-            let _e634 = local_29;
-            if (_e634 >= 3u) {
+            let _e580 = local_29;
+            if (_e580 >= 3u) {
                 break;
             }
-            nested_empty[_e627][_e634] = i32();
+            nested_empty[_e573][_e580] = i32();
             continuing {
-                let _e639 = local_29;
-                local_29 = (_e639 + 1u);
+                let _e585 = local_29;
+                local_29 = (_e585 + 1u);
             }
         }
         continuing {
-            let _e642 = local_28;
-            local_28 = (_e642 + 1u);
+            let _e588 = local_28;
+            local_28 = (_e588 + 1u);
         }
     }
     partial[0][0] = 1i;
     local_30 = 1u;
     loop {
-        let _e651 = local_30;
-        if (_e651 >= 3u) {
+        let _e597 = local_30;
+        if (_e597 >= 3u) {
             break;
         }
-        partial[0][_e651] = i32();
+        partial[0][_e597] = i32();
         continuing {
-            let _e656 = local_30;
-            local_30 = (_e656 + 1u);
+            let _e602 = local_30;
+            local_30 = (_e602 + 1u);
         }
     }
     local_31 = 1u;
     loop {
-        let _e661 = local_31;
-        if (_e661 >= 2u) {
+        let _e607 = local_31;
+        if (_e607 >= 2u) {
             break;
         }
         local_32 = 0u;
         loop {
-            let _e667 = local_32;
-            if (_e667 >= 3u) {
+            let _e613 = local_32;
+            if (_e613 >= 3u) {
                 break;
             }
-            partial[_e661][_e667] = i32();
+            partial[_e607][_e613] = i32();
             continuing {
-                let _e672 = local_32;
-                local_32 = (_e672 + 1u);
+                let _e618 = local_32;
+                local_32 = (_e618 + 1u);
             }
         }
         continuing {
-            let _e675 = local_31;
-            local_31 = (_e675 + 1u);
+            let _e621 = local_31;
+            local_31 = (_e621 + 1u);
         }
     }
     volume[0][0][0] = 1i;
     local_33 = 1u;
     loop {
-        let _e685 = local_33;
-        if (_e685 >= 3u) {
+        let _e631 = local_33;
+        if (_e631 >= 3u) {
             break;
         }
-        volume[0][0][_e685] = i32();
+        volume[0][0][_e631] = i32();
         continuing {
-            let _e690 = local_33;
-            local_33 = (_e690 + 1u);
+            let _e636 = local_33;
+            local_33 = (_e636 + 1u);
         }
     }
     local_34 = 1u;
     loop {
-        let _e695 = local_34;
-        if (_e695 >= 2u) {
+        let _e641 = local_34;
+        if (_e641 >= 2u) {
             break;
         }
         local_35 = 0u;
         loop {
-            let _e701 = local_35;
-            if (_e701 >= 3u) {
+            let _e647 = local_35;
+            if (_e647 >= 3u) {
                 break;
             }
-            volume[0][_e695][_e701] = i32();
+            volume[0][_e641][_e647] = i32();
             continuing {
-                let _e706 = local_35;
-                local_35 = (_e706 + 1u);
+                let _e652 = local_35;
+                local_35 = (_e652 + 1u);
             }
         }
         continuing {
-            let _e709 = local_34;
-            local_34 = (_e709 + 1u);
+            let _e655 = local_34;
+            local_34 = (_e655 + 1u);
         }
     }
     local_36 = 1u;
     loop {
-        let _e714 = local_36;
-        if (_e714 >= 2u) {
+        let _e660 = local_36;
+        if (_e660 >= 2u) {
             break;
         }
         local_37 = 0u;
         loop {
-            let _e720 = local_37;
-            if (_e720 >= 2u) {
+            let _e666 = local_37;
+            if (_e666 >= 2u) {
                 break;
             }
             local_38 = 0u;
             loop {
-                let _e726 = local_38;
-                if (_e726 >= 3u) {
+                let _e672 = local_38;
+                if (_e672 >= 3u) {
                     break;
                 }
-                volume[_e714][_e720][_e726] = i32();
+                volume[_e660][_e666][_e672] = i32();
                 continuing {
-                    let _e731 = local_38;
-                    local_38 = (_e731 + 1u);
+                    let _e677 = local_38;
+                    local_38 = (_e677 + 1u);
                 }
             }
             continuing {
-                let _e734 = local_37;
-                local_37 = (_e734 + 1u);
+                let _e680 = local_37;
+                local_37 = (_e680 + 1u);
             }
         }
         continuing {
-            let _e737 = local_36;
-            local_36 = (_e737 + 1u);
+            let _e683 = local_36;
+            local_36 = (_e683 + 1u);
         }
     }
-    let _e744 = changed[0i][1i];
-    shared_values[1i][2i] = _e744;
-    let _e754 = changed[1i][0i];
-    let _e759 = changed[1i][1i];
-    shared_points[1i][0i] = float3_(f32(_e754), f32(_e759), f32(4i));
+    let _e690 = changed[0i][1i];
+    shared_values[1i][2i] = _e690;
+    let _e700 = changed[1i][0i];
+    let _e705 = changed[1i][1i];
+    shared_points[1i][0i] = float3_(f32(_e700), f32(_e705), f32(4i));
     storageBarrier();
     workgroupBarrier();
-    let _e779 = shared_values[1i][2i];
-    let _e780 = nested_empty[1i][2i];
-    let _e786 = partial[1i][2i];
-    let _e794 = volume[1i][1i][2i];
-    out[u32(27i)] = (((_e779 + _e780) + _e786) + _e794);
-    let _e804 = shared_points[1i][0i].x;
-    out[u32(28i)] = i32(_e804);
-    let _e814 = shared_points[1i][0i].y;
-    out[u32(29i)] = i32(_e814);
+    let _e725 = shared_values[1i][2i];
+    let _e726 = nested_empty[1i][2i];
+    let _e732 = partial[1i][2i];
+    let _e740 = volume[1i][1i][2i];
+    out[u32(27i)] = (((_e725 + _e726) + _e732) + _e740);
+    let _e750 = shared_points[1i][0i].x;
+    out[u32(28i)] = i32(_e750);
+    let _e760 = shared_points[1i][0i].y;
+    out[u32(29i)] = i32(_e760);
 }

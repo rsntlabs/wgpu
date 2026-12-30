@@ -44,12 +44,6 @@ kernel void inline_hint_runtime(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
     uint counter = {};
-    uint local = {};
-    uint local_1 = {};
-    int local_2 = {};
-    uint local_3 = {};
-    uint local_4 = {};
-    uint local_5 = {};
     uint count_1 = count.value;
     uint lane = (blockIdx.x * 4u) + threadIdx.x;
     if (lane >= count_1) {
@@ -61,26 +55,14 @@ kernel void inline_hint_runtime(
     int _e21 = hinted_add(static_cast<int>(seed));
     output[base] = static_cast<uint>(_e21);
     int _e26 = plain_add(static_cast<int>(seed));
-    local = static_cast<uint>(base + 1u);
-    uint _e32 = local;
-    output[_e32] = static_cast<uint>(_e26);
-    uint _e34 = counter;
-    counter = _e34 + static_cast<uint>(1);
-    uint _e38 = counter;
-    local_2 = static_cast<int>(_e38);
-    int _e41 = local_2;
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e47 = local_1;
-    output[_e47] = static_cast<uint>(_e41);
-    uint _e49 = counter;
-    local_3 = static_cast<uint>(base + 3u);
-    uint _e54 = local_3;
-    output[_e54] = _e49;
-    uint _e56 = hinted_copy_unsigned(seed);
-    local_4 = static_cast<uint>(base + 4u);
-    uint _e61 = local_4;
-    output[_e61] = _e56;
-    local_5 = static_cast<uint>(base + 5u);
-    uint _e67 = local_5;
-    output[_e67] = seed;
+    output[static_cast<uint>(base + 1u)] = static_cast<uint>(_e26);
+    uint _e32 = counter;
+    counter = _e32 + static_cast<uint>(1);
+    uint _e36 = counter;
+    output[static_cast<uint>(base + 2u)] = static_cast<uint>(static_cast<int>(_e36));
+    uint _e43 = counter;
+    output[static_cast<uint>(base + 3u)] = _e43;
+    uint _e48 = hinted_copy_unsigned(seed);
+    output[static_cast<uint>(base + 4u)] = _e48;
+    output[static_cast<uint>(base + 5u)] = seed;
 }

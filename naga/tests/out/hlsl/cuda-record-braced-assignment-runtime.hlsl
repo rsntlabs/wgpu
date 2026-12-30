@@ -69,31 +69,21 @@ void record_braced_assignment(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_
     AssignBundle_cuda_record_1_ local = (AssignBundle_cuda_record_1_)0;
     AssignBundle_cuda_record_1_ local_1 = (AssignBundle_cuda_record_1_)0;
     uint local_2 = (uint)0;
-    uint local_3 = (uint)0;
     AssignPair_cuda_record_0_ target = (AssignPair_cuda_record_0_)0;
     AssignPair_cuda_record_0_ snapshot = (AssignPair_cuda_record_0_)0;
-    AssignPair_cuda_record_0_ local_4 = (AssignPair_cuda_record_0_)0;
-    AssignBundle_cuda_record_1_ local_5 = (AssignBundle_cuda_record_1_)0;
-    uint local_6 = (uint)0;
+    AssignPair_cuda_record_0_ local_3 = (AssignPair_cuda_record_0_)0;
+    AssignBundle_cuda_record_1_ local_4 = (AssignBundle_cuda_record_1_)0;
     AssignPair_cuda_record_0_ pairs[3] = (AssignPair_cuda_record_0_[3])0;
     uint cursor = (uint)0;
     uint counter = (uint)0;
-    AssignPair_cuda_record_0_ local_7 = (AssignPair_cuda_record_0_)0;
-    int local_8 = (int)0;
-    int local_9 = (int)0;
-    AssignBundle_cuda_record_1_ local_10 = (AssignBundle_cuda_record_1_)0;
-    uint local_11 = (uint)0;
+    AssignPair_cuda_record_0_ local_5 = (AssignPair_cuda_record_0_)0;
+    AssignBundle_cuda_record_1_ local_6 = (AssignBundle_cuda_record_1_)0;
     AssignPair_cuda_record_0_ a = (AssignPair_cuda_record_0_)0;
     AssignPair_cuda_record_0_ b = (AssignPair_cuda_record_0_)0;
-    AssignPair_cuda_record_0_ local_12 = (AssignPair_cuda_record_0_)0;
-    AssignPair_cuda_record_0_ local_13 = (AssignPair_cuda_record_0_)0;
-    AssignBundle_cuda_record_1_ local_14 = (AssignBundle_cuda_record_1_)0;
-    uint local_15 = (uint)0;
+    AssignPair_cuda_record_0_ local_7 = (AssignPair_cuda_record_0_)0;
+    AssignPair_cuda_record_0_ local_8 = (AssignPair_cuda_record_0_)0;
+    AssignBundle_cuda_record_1_ local_9 = (AssignBundle_cuda_record_1_)0;
     AssignBundle_cuda_record_1_ copied = (AssignBundle_cuda_record_1_)0;
-    AssignBundle_cuda_record_1_ local_16 = (AssignBundle_cuda_record_1_)0;
-    uint local_17 = (uint)0;
-    AssignPair_cuda_record_0_ local_18 = (AssignPair_cuda_record_0_)0;
-    AssignPair_cuda_record_0_ local_19 = (AssignPair_cuda_record_0_)0;
 
     uint count_1 = count.value;
     uint lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -153,71 +143,63 @@ void record_braced_assignment(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_
     AssignBundle_cuda_record_1_ _e67 = local_1;
     value = _e67;
     AssignBundle_cuda_record_1_ _e68 = value;
-    local_3 = uint((base + 1u));
-    uint _e73 = local_3;
     {
         AssignBundle_cuda_record_1_ _value2 = _e68;
         {
             AssignPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e73*28+0+0, asuint(_value3.x));
-            output.Store(_e73*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 1u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 1u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e73*28+8+0, asuint(_value3[0]));
-            output.Store(_e73*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 1u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 1u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e73*28+16+0, asuint(_value3.x));
-            output.Store(_e73*28+16+4, asuint(_value3.y));
-            output.Store(_e73*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 1u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 1u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 1u))*28+16+8, asuint(_value3.z));
         }
     }
-    AssignPair_cuda_record_0_ _e77 = ConstructAssignPair_cuda_record_0_(asint(input.Load(lane*8+0)), asint(input.Load(lane*8+4)));
-    local_19 = _e77;
-    AssignPair_cuda_record_0_ _e79 = local_19;
-    local_18 = _e79;
-    AssignPair_cuda_record_0_ _e81 = local_18;
-    target = _e81;
-    int _e84 = target.y;
-    local_4.x = _e84;
-    int _e89 = target.x;
-    local_4.y = _e89;
-    AssignPair_cuda_record_0_ _e90 = local_4;
-    target = _e90;
-    AssignPair_cuda_record_0_ _e91 = target;
-    snapshot = _e91;
+    AssignPair_cuda_record_0_ _e75 = ConstructAssignPair_cuda_record_0_(asint(input.Load(lane*8+0)), asint(input.Load(lane*8+4)));
+    target = _e75;
+    int _e78 = target.y;
+    local_3.x = _e78;
+    int _e83 = target.x;
+    local_3.y = _e83;
+    AssignPair_cuda_record_0_ _e84 = local_3;
+    target = _e84;
+    AssignPair_cuda_record_0_ _e85 = target;
+    snapshot = _e85;
     target.x = int(99);
-    AssignPair_cuda_record_0_ _e95 = snapshot;
-    local_5.pair = _e95;
-    int _e100 = target.x;
-    local_5.values[0] = uint(_e100);
-    int _e105 = target.y;
-    local_5.values[1] = uint(_e105);
-    local_5.shape = Constructdim3_(17u, 19u, 23u);
-    AssignBundle_cuda_record_1_ _e112 = local_5;
-    value = _e112;
-    AssignBundle_cuda_record_1_ _e113 = value;
-    local_6 = uint((base + 3u));
-    uint _e118 = local_6;
+    AssignPair_cuda_record_0_ _e89 = snapshot;
+    local_4.pair = _e89;
+    int _e94 = target.x;
+    local_4.values[0] = uint(_e94);
+    int _e99 = target.y;
+    local_4.values[1] = uint(_e99);
+    local_4.shape = Constructdim3_(17u, 19u, 23u);
+    AssignBundle_cuda_record_1_ _e106 = local_4;
+    value = _e106;
+    AssignBundle_cuda_record_1_ _e107 = value;
     {
-        AssignBundle_cuda_record_1_ _value2 = _e113;
+        AssignBundle_cuda_record_1_ _value2 = _e107;
         {
             AssignPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e118*28+0+0, asuint(_value3.x));
-            output.Store(_e118*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 3u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 3u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e118*28+8+0, asuint(_value3[0]));
-            output.Store(_e118*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 3u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 3u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e118*28+16+0, asuint(_value3.x));
-            output.Store(_e118*28+16+4, asuint(_value3.y));
-            output.Store(_e118*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 3u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 3u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 3u))*28+16+8, asuint(_value3.z));
         }
     }
     pairs[0].x = int(31);
@@ -229,132 +211,120 @@ void record_braced_assignment(uint3 blockIdx : SV_GroupID, uint3 threadIdx : SV_
     cursor = 0u;
     counter = 0u;
     cursor = 1u;
-    uint _e141 = counter;
-    counter = (_e141 + uint(int(1)));
-    uint _e145 = counter;
-    local_8 = int(_e145);
-    int _e148 = local_8;
-    local_7.x = _e148;
-    uint _e152 = counter;
-    counter = (_e152 + uint(int(1)));
-    uint _e156 = counter;
-    local_9 = int(_e156);
-    int _e159 = local_9;
-    local_7.y = _e159;
-    AssignPair_cuda_record_0_ _e160 = local_7;
-    uint _e161 = cursor;
-    cursor = (_e161 + uint(int(1)));
-    pairs[min(uint(_e161), 2u)] = _e160;
-    AssignPair_cuda_record_0_ _e168 = pairs[int(0)];
-    local_10.pair = _e168;
-    int _e175 = pairs[int(1)].x;
-    local_10.values[0] = uint(_e175);
-    int _e182 = pairs[int(1)].y;
-    local_10.values[1] = uint(_e182);
-    uint _e185 = cursor;
-    uint _e186 = counter;
-    int _e190 = pairs[int(2)].x;
-    local_10.shape = Constructdim3_(_e185, _e186, uint(_e190));
-    AssignBundle_cuda_record_1_ _e193 = local_10;
-    value = _e193;
-    AssignBundle_cuda_record_1_ _e194 = value;
-    local_11 = uint((base + 4u));
-    uint _e199 = local_11;
+    uint _e133 = counter;
+    counter = (_e133 + uint(int(1)));
+    uint _e137 = counter;
+    local_5.x = int(_e137);
+    uint _e142 = counter;
+    counter = (_e142 + uint(int(1)));
+    uint _e146 = counter;
+    local_5.y = int(_e146);
+    AssignPair_cuda_record_0_ _e148 = local_5;
+    uint _e149 = cursor;
+    cursor = (_e149 + uint(int(1)));
+    pairs[min(uint(_e149), 2u)] = _e148;
+    AssignPair_cuda_record_0_ _e156 = pairs[int(0)];
+    local_6.pair = _e156;
+    int _e163 = pairs[int(1)].x;
+    local_6.values[0] = uint(_e163);
+    int _e170 = pairs[int(1)].y;
+    local_6.values[1] = uint(_e170);
+    uint _e173 = cursor;
+    uint _e174 = counter;
+    int _e178 = pairs[int(2)].x;
+    local_6.shape = Constructdim3_(_e173, _e174, uint(_e178));
+    AssignBundle_cuda_record_1_ _e181 = local_6;
+    value = _e181;
+    AssignBundle_cuda_record_1_ _e182 = value;
     {
-        AssignBundle_cuda_record_1_ _value2 = _e194;
+        AssignBundle_cuda_record_1_ _value2 = _e182;
         {
             AssignPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e199*28+0+0, asuint(_value3.x));
-            output.Store(_e199*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 4u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 4u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e199*28+8+0, asuint(_value3[0]));
-            output.Store(_e199*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 4u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 4u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e199*28+16+0, asuint(_value3.x));
-            output.Store(_e199*28+16+4, asuint(_value3.y));
-            output.Store(_e199*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 4u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 4u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 4u))*28+16+8, asuint(_value3.z));
         }
     }
     a.x = int(3);
     a.y = int(7);
     b.x = int(11);
     b.y = int(13);
-    local_12.x = int(17);
-    local_12.y = int(19);
-    AssignPair_cuda_record_0_ _e216 = local_12;
-    b = _e216;
-    AssignPair_cuda_record_0_ _e217 = b;
-    a = _e217;
+    local_7.x = int(17);
+    local_7.y = int(19);
+    AssignPair_cuda_record_0_ _e202 = local_7;
+    b = _e202;
+    AssignPair_cuda_record_0_ _e203 = b;
+    a = _e203;
     a.x = int(23);
-    local_13.x = int(29);
-    local_13.y = int(31);
-    AssignPair_cuda_record_0_ _e225 = local_13;
+    local_8.x = int(29);
+    local_8.y = int(31);
+    AssignPair_cuda_record_0_ _e211 = local_8;
     if (((lane & 1u) != 0u)) {
-        a = _e225;
+        a = _e211;
     } else {
-        b = _e225;
+        b = _e211;
     }
-    AssignPair_cuda_record_0_ _e230 = a;
-    local_14.pair = _e230;
-    int _e235 = b.x;
-    local_14.values[0] = uint(_e235);
-    int _e240 = b.y;
-    local_14.values[1] = uint(_e240);
-    local_14.shape = Constructdim3_(1u, 1u, 1u);
-    AssignBundle_cuda_record_1_ _e247 = local_14;
-    value = _e247;
-    AssignBundle_cuda_record_1_ _e248 = value;
-    local_15 = uint((base + 5u));
-    uint _e253 = local_15;
+    AssignPair_cuda_record_0_ _e216 = a;
+    local_9.pair = _e216;
+    int _e221 = b.x;
+    local_9.values[0] = uint(_e221);
+    int _e226 = b.y;
+    local_9.values[1] = uint(_e226);
+    local_9.shape = Constructdim3_(1u, 1u, 1u);
+    AssignBundle_cuda_record_1_ _e233 = local_9;
+    value = _e233;
+    AssignBundle_cuda_record_1_ _e234 = value;
     {
-        AssignBundle_cuda_record_1_ _value2 = _e248;
+        AssignBundle_cuda_record_1_ _value2 = _e234;
         {
             AssignPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e253*28+0+0, asuint(_value3.x));
-            output.Store(_e253*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 5u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 5u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e253*28+8+0, asuint(_value3[0]));
-            output.Store(_e253*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 5u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 5u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e253*28+16+0, asuint(_value3.x));
-            output.Store(_e253*28+16+4, asuint(_value3.y));
-            output.Store(_e253*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 5u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 5u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 5u))*28+16+8, asuint(_value3.z));
         }
     }
     copied = ConstructAssignBundle_cuda_record_1_(ZeroValueAssignPair_cuda_record_0_(), ZeroValuearray2_uint_(), Constructdim3_(1u, 1u, 1u));
-    AssignBundle_cuda_record_1_ _e263 = value;
-    local_16 = _e263;
-    AssignBundle_cuda_record_1_ _e265 = local_16;
-    copied = _e265;
+    AssignBundle_cuda_record_1_ _e247 = value;
+    copied = _e247;
     value.pair.x = int(101);
-    AssignBundle_cuda_record_1_ _e269 = copied;
-    local_17 = uint((base + 6u));
-    uint _e274 = local_17;
+    AssignBundle_cuda_record_1_ _e251 = copied;
     {
-        AssignBundle_cuda_record_1_ _value2 = _e269;
+        AssignBundle_cuda_record_1_ _value2 = _e251;
         {
             AssignPair_cuda_record_0_ _value3 = _value2.pair;
-            output.Store(_e274*28+0+0, asuint(_value3.x));
-            output.Store(_e274*28+0+4, asuint(_value3.y));
+            output.Store(uint((base + 6u))*28+0+0, asuint(_value3.x));
+            output.Store(uint((base + 6u))*28+0+4, asuint(_value3.y));
         }
         {
             uint _value3[2] = _value2.values;
-            output.Store(_e274*28+8+0, asuint(_value3[0]));
-            output.Store(_e274*28+8+4, asuint(_value3[1]));
+            output.Store(uint((base + 6u))*28+8+0, asuint(_value3[0]));
+            output.Store(uint((base + 6u))*28+8+4, asuint(_value3[1]));
         }
         {
             dim3_ _value3 = _value2.shape;
-            output.Store(_e274*28+16+0, asuint(_value3.x));
-            output.Store(_e274*28+16+4, asuint(_value3.y));
-            output.Store(_e274*28+16+8, asuint(_value3.z));
+            output.Store(uint((base + 6u))*28+16+0, asuint(_value3.x));
+            output.Store(uint((base + 6u))*28+16+4, asuint(_value3.y));
+            output.Store(uint((base + 6u))*28+16+8, asuint(_value3.z));
         }
     }
 }

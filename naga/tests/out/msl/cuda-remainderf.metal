@@ -113,9 +113,6 @@ kernel void nearest_remainders(
 , constant _mslBufferSizes& _buffer_sizes [[buffer(3)]]
 ) {
     uint counter = {};
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
     float value = {};
     float value_1 = {};
     uint count_1 = count.value;
@@ -142,16 +139,10 @@ kernel void nearest_remainders(
     counter = _e44 + static_cast<uint>(1);
     float _e48 = value_1;
     uint _e51 = _naga_remainderf(as_type<uint>(_e40), as_type<uint>(_e48));
-    local = static_cast<uint>(base + 1u);
-    uint _e58 = local;
-    output[_e58] = as_type<uint>(as_type<float>(_e51));
-    uint _e60 = counter;
-    local_1 = static_cast<uint>(base + 2u);
-    uint _e65 = local_1;
-    output[_e65] = _e60;
-    uint _e69 = _naga_remainderf(as_type<uint>(x), as_type<uint>(y));
-    uint _e71 = kind(as_type<float>(_e69));
-    local_2 = static_cast<uint>(base + 3u);
-    uint _e76 = local_2;
-    output[_e76] = _e71;
+    output[static_cast<uint>(base + 1u)] = as_type<uint>(as_type<float>(_e51));
+    uint _e58 = counter;
+    output[static_cast<uint>(base + 2u)] = _e58;
+    uint _e65 = _naga_remainderf(as_type<uint>(x), as_type<uint>(y));
+    uint _e67 = kind(as_type<float>(_e65));
+    output[static_cast<uint>(base + 3u)] = _e67;
 }

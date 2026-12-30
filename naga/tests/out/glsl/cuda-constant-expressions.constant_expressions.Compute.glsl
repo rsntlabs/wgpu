@@ -24,13 +24,13 @@ layout(std430) buffer type_5_block_1Compute { uint _group_0_binding_1_cs[]; };
 int accumulate(int runtime) {
     int runtime_1 = 0;
     int Size_1 = 0;
-    int local_12 = 0;
-    int local_13[3] = int[3](0, 0, 0);
+    int local_1 = 0;
+    int local_2[3] = int[3](0, 0, 0);
     int total = 0;
     int i_1 = 0;
     runtime_1 = runtime;
     Size_1 = 3;
-    local_13 = int[3](0, 0, 0);
+    local_2 = int[3](0, 0, 0);
     total = 0;
     {
         i_1 = 0;
@@ -50,9 +50,9 @@ int accumulate(int runtime) {
             int _e18 = runtime_1;
             int _e19 = i_1;
             int _e16 = i_1;
-            local_13[_e16] = (_e18 + _e19);
+            local_2[_e16] = (_e18 + _e19);
             int _e21 = i_1;
-            int _e23 = local_13[_e21];
+            int _e23 = local_2[_e21];
             int _e24 = total;
             total = (_e24 + _e23);
         }
@@ -63,39 +63,28 @@ int accumulate(int runtime) {
 
 void main() {
     int Chosen = 0;
-    int local = 0;
     int Size = 0;
     int values[5] = int[5](0, 0, 0, 0, 0);
     int SignedHigh = 0;
-    uint local_1 = 0u;
     int Negative = 0;
-    uint local_2 = 0u;
     uint All = 0u;
     uint Wrapped = 0u;
-    uint local_3 = 0u;
     uint TruncatedZero = 0u;
     int Minimum = 0;
     uint Large = 0u;
     bool Ready = false;
     int Comma = 0;
     int Lazy = 0;
-    int local_4 = 0;
     bool Skipped = false;
-    bool local_5 = false;
     bool Yes = false;
-    bool local_6 = false;
     int VectorCount = 0;
     float3_ vectors[2] = float3_[2](float3_(0.0, 0.0, 0.0), float3_(0.0, 0.0, 0.0));
     int Base[2] = int[2](0, 0);
-    uint local_7 = 0u;
+    uint local = 0u;
     int i = 0;
     int Count = 0;
     int scratch[3] = int[3](0, 0, 0);
-    uint local_8 = 0u;
     int Safe = 0;
-    int local_9 = 0;
-    uint local_10 = 0u;
-    uint local_11 = 0u;
     int runtime_2 = _group_0_binding_0_cs[uint(0)];
     Chosen = 3;
     Size = 4;
@@ -164,46 +153,40 @@ void main() {
     {
         Base = int[2](0, 0);
         int _e177 = Base[1];
-        local_7 = uint(23);
-        uint _e182 = local_7;
-        local_10 = _e182;
-        uint _e184 = local_10;
-        _group_0_binding_1_cs[_e184] = uint(_e177);
+        local = uint(23);
+        uint _e182 = local;
+        _group_0_binding_1_cs[_e182] = uint(_e177);
     }
     {
         i = 0;
         bool loop_init_1 = true;
         while(true) {
             if (!loop_init_1) {
-                int _e212 = i;
-                i = (_e212 + 1);
+                int _e206 = i;
+                i = (_e206 + 1);
             }
             loop_init_1 = false;
-            int _e188 = i;
-            if ((_e188 < 3)) {
+            int _e186 = i;
+            if ((_e186 < 3)) {
             } else {
                 break;
             }
             Count = 3;
             scratch = int[3](0, 0, 0);
-            int _e197 = scratch[2];
-            int _e199 = i;
-            local_8 = uint((24 + _e199));
-            uint _e204 = local_8;
-            local_11 = _e204;
-            uint _e206 = local_11;
-            _group_0_binding_1_cs[_e206] = uint(_e197);
-            int _e208 = i;
-            scratch[2] = (runtime_2 + _e208);
+            int _e195 = scratch[2];
+            int _e197 = i;
+            _group_0_binding_1_cs[uint((24 + _e197))] = uint(_e195);
+            int _e202 = i;
+            scratch[2] = (runtime_2 + _e202);
         }
     }
-    int _e218 = _group_0_binding_0_cs[uint(1)];
-    int _e219 = accumulate(_e218);
-    _group_0_binding_1_cs[uint(27)] = uint(_e219);
+    int _e212 = _group_0_binding_0_cs[uint(1)];
+    int _e213 = accumulate(_e212);
+    _group_0_binding_1_cs[uint(27)] = uint(_e213);
     _group_0_binding_1_cs[uint(28)] = uint(Second);
     Safe = 3;
-    int _e234 = _group_0_binding_0_cs[uint(1)];
-    int _e236 = Safe;
-    _group_0_binding_1_cs[uint(29)] = uint((((runtime_2 + _e234) + _e236) - 3));
+    int _e228 = _group_0_binding_0_cs[uint(1)];
+    int _e230 = Safe;
+    _group_0_binding_1_cs[uint(29)] = uint((((runtime_2 + _e228) + _e230) - 3));
 }
 

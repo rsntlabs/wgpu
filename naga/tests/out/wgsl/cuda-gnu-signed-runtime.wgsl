@@ -28,12 +28,6 @@ fn signed_copy_int(value_4: i32) -> i32 {
 @compute @workgroup_size(4, 1, 1)
 fn gnu_signed_runtime(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var counter: u32;
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
-    var local_3: u32;
-    var local_4: i32;
-    var local_5: u32;
     var value: i32;
 
     let count_1 = count.value;
@@ -48,29 +42,17 @@ fn gnu_signed_runtime(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local
     let _e21 = alternate_add(seed);
     output[base] = _e21;
     let _e24 = canonical_add(seed);
-    local = u32((base + 1u));
-    let _e29 = local;
-    output[_e29] = _e24;
-    let _e31 = signed_kind(copy);
-    local_1 = u32((base + 2u));
-    let _e37 = local_1;
-    output[_e37] = i32(_e31);
-    local_2 = u32((base + 3u));
-    let _e46 = local_2;
-    output[_e46] = i32(-(3.75f));
+    output[u32((base + 1u))] = _e24;
+    let _e29 = signed_kind(copy);
+    output[u32((base + 2u))] = i32(_e29);
+    output[u32((base + 3u))] = i32(-(3.75f));
     value = i32();
     value = seed;
-    let _e51 = counter;
-    counter = (_e51 + u32(1i));
-    let _e55 = counter;
-    let _e57 = value;
-    local_4 = (_e57 + i32(_e55));
-    let _e60 = local_4;
-    local_3 = u32((base + 4u));
-    let _e65 = local_3;
-    output[_e65] = _e60;
-    let _e67 = counter;
-    local_5 = u32((base + 5u));
-    let _e73 = local_5;
-    output[_e73] = i32(_e67);
+    let _e45 = counter;
+    counter = (_e45 + u32(1i));
+    let _e49 = counter;
+    let _e51 = value;
+    output[u32((base + 4u))] = (_e51 + i32(_e49));
+    let _e57 = counter;
+    output[u32((base + 5u))] = i32(_e57);
 }

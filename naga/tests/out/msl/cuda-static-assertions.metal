@@ -25,10 +25,7 @@ struct assertionsInput {
 , constant _mslBufferSizes& _buffer_sizes [[buffer(1)]]
 ) {
     uint VectorBytes = {};
-    uint local = {};
     VectorBytes = 12u;
     uint _e6 = verified_unsigned_4u(threadIdx.x + 7u);
-    local = static_cast<uint>(threadIdx.x);
-    uint _e10 = local;
-    output[_e10] = _e6;
+    output[static_cast<uint>(threadIdx.x)] = _e6;
 }

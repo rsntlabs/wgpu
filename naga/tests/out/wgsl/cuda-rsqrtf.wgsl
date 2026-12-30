@@ -178,14 +178,14 @@ fn inverse_root_3(value_4: bool) -> f32 {
 }
 
 fn rsqrtf(value_5: bool) -> i32 {
-    var local_17: i32;
+    var local_15: i32;
 
     if value_5 {
-        local_17 = 7i;
+        local_15 = 7i;
     } else {
-        local_17 = 9i;
+        local_15 = 9i;
     }
-    let _e6 = local_17;
+    let _e6 = local_15;
     return _e6;
 }
 
@@ -223,9 +223,7 @@ fn inverse_roots() {
     var right: f32;
     var iteration: i32;
     var local_13: u32;
-    var local_14: f32;
-    var local_15: bool;
-    var local_16: u32;
+    var local_14: bool;
 
     let _e2 = gen__naga_sqrtf(bitcast<u32>(0f));
     let _e7 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e2)));
@@ -425,37 +423,33 @@ fn inverse_roots() {
             let _e557 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e552)));
             local_13 = u32(43i);
             let _e563 = local_13;
-            local_16 = _e563;
-            let _e565 = local_16;
-            out[_e565] = bitcast<u32>(bitcast<f32>(_e557));
+            out[_e563] = bitcast<u32>(bitcast<f32>(_e557));
             continuing {
-                let _e567 = iteration;
-                iteration = (_e567 + 1i);
+                let _e565 = iteration;
+                iteration = (_e565 + 1i);
             }
         }
     }
-    let _e570 = value;
-    out[u32(44i)] = bitcast<u32>(_e570);
-    let _e575 = value;
-    value = (_e575 + f32(1i));
-    let _e580 = gen__naga_sqrtf(bitcast<u32>(_e575));
-    let _e585 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e580)));
-    local_14 = bitcast<f32>(_e585);
-    let _e588 = local_14;
-    out[u32(45i)] = bitcast<u32>(_e588);
-    let _e593 = value;
-    out[u32(46i)] = bitcast<u32>(_e593);
-    local_15 = true;
+    let _e568 = value;
+    out[u32(44i)] = bitcast<u32>(_e568);
+    let _e573 = value;
+    value = (_e573 + f32(1i));
+    let _e578 = gen__naga_sqrtf(bitcast<u32>(_e573));
+    let _e583 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e578)));
+    out[u32(45i)] = bitcast<u32>(bitcast<f32>(_e583));
+    let _e589 = value;
+    out[u32(46i)] = bitcast<u32>(_e589);
+    local_14 = true;
     if true {
-        let _e600 = value;
-        value = (_e600 + f32(1i));
-        let _e605 = gen__naga_sqrtf(bitcast<u32>(_e600));
-        let _e610 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e605)));
-        let _e613 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e610)));
-        local_15 = (_e613 != 0u);
+        let _e596 = value;
+        value = (_e596 + f32(1i));
+        let _e601 = gen__naga_sqrtf(bitcast<u32>(_e596));
+        let _e606 = gen__naga_divide_f32_(bitcast<u32>(1f), bitcast<u32>(bitcast<f32>(_e601)));
+        let _e609 = gen__naga_fabsf(bitcast<u32>(bitcast<f32>(_e606)));
+        local_14 = (_e609 != 0u);
     }
-    let _e616 = local_15;
-    out[u32(47i)] = u32(_e616);
-    let _e621 = value;
-    out[u32(48i)] = bitcast<u32>(_e621);
+    let _e612 = local_14;
+    out[u32(47i)] = u32(_e612);
+    let _e617 = value;
+    out[u32(48i)] = bitcast<u32>(_e617);
 }

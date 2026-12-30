@@ -30,13 +30,6 @@ fn kind_3(value_3: u64) -> u32 {
 @compute @workgroup_size(4, 1, 1)
 fn stdint64_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var cursor: u32;
-    var local: u32;
-    var local_1: u32;
-    var local_2: u32;
-    var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
-    var local_6: u32;
 
     let count_1 = count.value;
     let lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -50,30 +43,16 @@ fn stdint64_words(@builtin(workgroup_id) blockIdx: vec3<u32>, @builtin(local_inv
     let u = unsigned_input[lane];
     let base = (2u + (lane * 8u));
     output[base] = u64(s);
-    local = u32((base + 1u));
-    let _e33 = local;
-    output[_e33] = u;
-    let _e35 = kind(s);
-    local_1 = u32((base + 2u));
-    let _e41 = local_1;
-    output[_e41] = u64(_e35);
-    let _e43 = kind_1(u);
-    local_2 = u32((base + 3u));
-    let _e49 = local_2;
-    output[_e49] = u64(_e43);
-    let _e51 = kind_2(s);
-    local_3 = u32((base + 4u));
-    let _e57 = local_3;
-    output[_e57] = u64(_e51);
-    let _e59 = kind_3(u);
-    local_4 = u32((base + 5u));
-    let _e65 = local_4;
-    output[_e65] = u64(_e59);
-    local_5 = u32((base + 6u));
-    let _e81 = local_5;
-    output[_e81] = u64((s < (((-(9223372036854775807li) - 1li) + 9223372036854775807li) + 1li)));
-    let _e83 = cursor;
-    local_6 = u32((base + 7u));
-    let _e89 = local_6;
-    output[_e89] = u64(_e83);
+    output[u32((base + 1u))] = u;
+    let _e33 = kind(s);
+    output[u32((base + 2u))] = u64(_e33);
+    let _e39 = kind_1(u);
+    output[u32((base + 3u))] = u64(_e39);
+    let _e45 = kind_2(s);
+    output[u32((base + 4u))] = u64(_e45);
+    let _e51 = kind_3(u);
+    output[u32((base + 5u))] = u64(_e51);
+    output[u32((base + 6u))] = u64((s < (((-(9223372036854775807li) - 1li) + 9223372036854775807li) + 1li)));
+    let _e71 = cursor;
+    output[u32((base + 7u))] = u64(_e71);
 }

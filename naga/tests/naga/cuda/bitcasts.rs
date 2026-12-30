@@ -126,25 +126,26 @@ fn cuda_bitcasts_preserve_numeric_conversion_before_reinterpretation() {
             {
                 match function.expressions[expr] {
                     naga::Expression::Load { pointer } => Some(pointer),
+                    // Single-assignment scratch locals are promoted, so the
+                    // operand may be the conversion of the runtime load.
+                    naga::Expression::As { expr: inner, .. }
+                        if matches!(function.expressions[inner], naga::Expression::Load { .. }) =>
+                    {
+                        Some(expr)
+                    }
                     _ => panic!("float-result bitcast needs a runtime operand"),
                 }
             }
             _ => None,
         })
         .unwrap();
-    assert!(function.body.iter().any(|statement| match *statement {
-        naga::Statement::Store {
-            pointer: stored,
-            value,
-        } if stored == pointer => matches!(
-            function.expressions[value],
-            naga::Expression::As {
-                target: naga::Scalar::U32,
-                ..
-            }
-        ),
-        _ => false,
-    }));
+    assert!(matches!(
+        function.expressions[pointer],
+        naga::Expression::As {
+            target: naga::Scalar::U32,
+            ..
+        }
+    ));
 }
 
 #[test]

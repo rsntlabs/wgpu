@@ -1,4 +1,4 @@
-struct type_3 {
+struct type_2 {
     int value;
     int _end_pad_0;
     int _end_pad_1;
@@ -6,7 +6,7 @@ struct type_3 {
 };
 
 RWByteAddressBuffer out_ : register(u0);
-cbuffer n : register(b1) { type_3 n; }
+cbuffer n : register(b1) { type_2 n; }
 
 [numthreads(1, 1, 1)]
 void loops(uint3 threadIdx : SV_GroupThreadID)
@@ -14,7 +14,6 @@ void loops(uint3 threadIdx : SV_GroupThreadID)
     int sum = (int)0;
     int i = (int)0;
     int i_1 = (int)0;
-    uint local = (uint)0;
 
     int n_1 = n.value;
     sum = int(0);
@@ -89,7 +88,5 @@ void loops(uint3 threadIdx : SV_GroupThreadID)
         }
     }
     int _e46 = sum;
-    local = uint(threadIdx.x);
-    uint _e50 = local;
-    out_.Store(_e50*4, asuint(_e46));
+    out_.Store(uint(threadIdx.x)*4, asuint(_e46));
 }

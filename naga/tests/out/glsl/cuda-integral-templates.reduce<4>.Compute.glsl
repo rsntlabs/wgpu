@@ -28,15 +28,11 @@ void main() {
     barrier();
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
     uint stride = 0u;
-    uint local_1 = 0u;
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
-    local = uint((base + lane));
-    uint _e9 = local;
-    uint _e12 = _group_0_binding_1_cs[_e9];
-    values[lane] = _e12;
+    uint _e10 = _group_0_binding_1_cs[uint((base + lane))];
+    values[lane] = _e10;
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
@@ -45,31 +41,29 @@ void main() {
         bool loop_init = true;
         while(true) {
             if (!loop_init) {
-                uint _e29 = stride;
-                stride = (_e29 >> 1u);
+                uint _e27 = stride;
+                stride = (_e27 >> 1u);
             }
             loop_init = false;
-            uint _e17 = stride;
-            if ((_e17 > 0u)) {
+            uint _e15 = stride;
+            if ((_e15 > 0u)) {
             } else {
                 break;
             }
-            uint _e20 = stride;
-            if ((lane < _e20)) {
-                uint _e22 = stride;
-                uint _e25 = values[(lane + _e22)];
-                uint _e27 = values[lane];
-                values[lane] = (_e27 + _e25);
+            uint _e18 = stride;
+            if ((lane < _e18)) {
+                uint _e20 = stride;
+                uint _e23 = values[(lane + _e20)];
+                uint _e25 = values[lane];
+                values[lane] = (_e25 + _e23);
             }
             memoryBarrierBuffer();
             memoryBarrierShared();
             barrier();
         }
     }
-    uint _e34 = values[0];
-    uint _e35 = adjusted_4_(_e34);
-    local_1 = uint((base + lane));
-    uint _e39 = local_1;
-    _group_0_binding_0_cs[_e39] = _e35;
+    uint _e32 = values[0];
+    uint _e33 = adjusted_4_(_e32);
+    _group_0_binding_0_cs[uint((base + lane))] = _e33;
 }
 

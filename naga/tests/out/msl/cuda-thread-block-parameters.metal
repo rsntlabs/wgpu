@@ -98,8 +98,6 @@ kernel void exchange(
         values = {};
     }
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    uint local = {};
-    uint local_1 = {};
     threadIdx_1 = threadIdx;
     blockIdx_3 = blockIdx;
     gridDim_3 = gridDim;
@@ -107,10 +105,6 @@ kernel void exchange(
     uint value = ((blockIdx.x * 10u) + lane_1) + 1u;
     uint _e22 = reduce(value, 4u, blockIdx, gridDim, threadIdx_1, values);
     uint base = blockIdx.x * 8u;
-    local = static_cast<uint>(base + lane_1);
-    uint _e29 = local;
-    output[_e29] = _e22;
-    local_1 = static_cast<uint>((base + 4u) + lane_1);
-    uint _e42 = local_1;
-    output[_e42] = ((value * 10u) + lane_1) + 4u;
+    output[static_cast<uint>(base + lane_1)] = _e22;
+    output[static_cast<uint>((base + 4u) + lane_1)] = ((value * 10u) + lane_1) + 4u;
 }

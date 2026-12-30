@@ -26,30 +26,12 @@ float copied_float(float value_1) {
 void main() {
     uvec3 blockIdx_1 = gl_WorkGroupID;
     uvec3 threadIdx_1 = gl_LocalInvocationID;
-    uint local_6 = 0u;
-    uint local_7 = 0u;
-    float local_8 = 0.0;
-    uint local_9 = 0u;
-    float local_10 = 0.0;
-    uint local_11 = 0u;
     uint count_2 = _group_0_binding_2_cs.value;
     uint index = ((blockIdx_1.x * 4u) + threadIdx_1.x);
     if ((index < count_2)) {
-        local_7 = index;
-        uint _e12 = local_7;
-        local_9 = _e12;
-        uint _e14 = local_9;
-        float _e17 = _group_0_binding_1_cs[_e14];
-        local_10 = _e17;
-        float _e19 = local_10;
-        local_8 = _e19;
-        float _e21 = local_8;
-        float _e22 = copied_float(_e21);
-        local_6 = index;
-        uint _e24 = local_6;
-        local_11 = _e24;
-        uint _e26 = local_11;
-        _group_0_binding_0_cs[_e26] = _e22;
+        float _e13 = _group_0_binding_1_cs[index];
+        float _e14 = copied_float(_e13);
+        _group_0_binding_0_cs[index] = _e14;
     }
 }
 

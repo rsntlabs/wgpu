@@ -639,8 +639,6 @@ fn gen__naga_trigonometry(input_bits_5: u32, cosine: u32) -> u32 {
 @compute @workgroup_size(4, 1, 1)
 fn uniform_math_barriers(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var flags: u32;
-    var local: u32;
-    var local_1: u32;
 
     let value_2 = value_1.value;
     let lane = threadIdx.x;
@@ -719,11 +717,7 @@ fn uniform_math_barriers(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
         flags = (_e100 | 512u);
     }
     let _e108 = shared_values[((lane + 1u) & 3u)];
-    local = u32((4u + (lane * 2u)));
-    let _e115 = local;
-    output[_e115] = _e108;
-    let _e118 = flags;
-    local_1 = u32((5u + (lane * 2u)));
-    let _e125 = local_1;
-    output[_e125] = _e118;
+    output[u32((4u + (lane * 2u)))] = _e108;
+    let _e116 = flags;
+    output[u32((5u + (lane * 2u)))] = _e116;
 }

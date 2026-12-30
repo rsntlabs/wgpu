@@ -89,9 +89,6 @@ void exchange(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID, u
         values[zero_index] = (uint)0;
     }
     GroupMemoryBarrierWithGroupSync();
-    uint local = (uint)0;
-    uint local_1 = (uint)0;
-
     threadIdx_1 = threadIdx;
     blockIdx_3 = blockIdx;
     gridDim_3 = uint3(_NagaConstants.first_vertex, _NagaConstants.first_instance, _NagaConstants.other);
@@ -99,10 +96,6 @@ void exchange(uint3 threadIdx : SV_GroupThreadID, uint3 blockIdx : SV_GroupID, u
     uint value = (((blockIdx.x * 10u) + lane_1) + 1u);
     const uint _e22 = reduce(value, 4u, blockIdx, uint3(_NagaConstants.first_vertex, _NagaConstants.first_instance, _NagaConstants.other));
     uint base = (blockIdx.x * 8u);
-    local = uint((base + lane_1));
-    uint _e29 = local;
-    output.Store(_e29*4, asuint(_e22));
-    local_1 = uint(((base + 4u) + lane_1));
-    uint _e42 = local_1;
-    output.Store(_e42*4, asuint((((value * 10u) + lane_1) + 4u)));
+    output.Store(uint((base + lane_1))*4, asuint(_e22));
+    output.Store(uint(((base + 4u) + lane_1))*4, asuint((((value * 10u) + lane_1) + 4u)));
 }

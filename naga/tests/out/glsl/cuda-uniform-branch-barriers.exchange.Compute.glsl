@@ -25,75 +25,69 @@ void main() {
     barrier();
     uvec3 threadIdx = gl_LocalInvocationID;
     uvec3 blockIdx = gl_WorkGroupID;
-    uint local = 0u;
     uint transformed = 0u;
-    uint local_1 = 0u;
     uint mode_1 = _group_0_binding_2_cs.value;
     uint lane = threadIdx.x;
     uint base = (blockIdx.x * 4u);
-    local = uint((base + lane));
-    uint _e12 = local;
-    uint _e15 = _group_0_binding_0_cs[_e12];
-    values[lane] = _e15;
+    uint _e13 = _group_0_binding_0_cs[uint((base + lane))];
+    values[lane] = _e13;
     if ((mode_1 != 0u)) {
         memoryBarrierBuffer();
         memoryBarrierShared();
         barrier();
-        uint _e21 = (lane + 1u);
-        uint _e25 = values[(_e21 - 4u * (_e21 / 4u))];
-        transformed = (_e25 + 10u);
+        uint _e19 = (lane + 1u);
+        uint _e23 = values[(_e19 - 4u * (_e19 / 4u))];
+        transformed = (_e23 + 10u);
     } else {
         memoryBarrierBuffer();
         memoryBarrierShared();
         barrier();
-        uint _e30 = (lane + 2u);
-        uint _e34 = values[(_e30 - 4u * (_e30 / 4u))];
-        transformed = (_e34 + 20u);
+        uint _e28 = (lane + 2u);
+        uint _e32 = values[(_e28 - 4u * (_e28 / 4u))];
+        transformed = (_e32 + 20u);
     }
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
-    uint _e39 = transformed;
-    values[lane] = _e39;
-    uint _e42 = (blockIdx.x + mode_1);
-    switch((_e42 - 3u * (_e42 / 3u))) {
+    uint _e37 = transformed;
+    values[lane] = _e37;
+    uint _e40 = (blockIdx.x + mode_1);
+    switch((_e40 - 3u * (_e40 / 3u))) {
         case 0u: {
             memoryBarrierBuffer();
             memoryBarrierShared();
             barrier();
-            uint _e46 = values[lane];
-            values[lane] = (_e46 + 1u);
+            uint _e44 = values[lane];
+            values[lane] = (_e44 + 1u);
             break;
         }
         case 1u: {
             memoryBarrierBuffer();
             memoryBarrierShared();
             barrier();
-            uint _e50 = values[lane];
-            values[lane] = (_e50 * 2u);
+            uint _e48 = values[lane];
+            values[lane] = (_e48 * 2u);
             memoryBarrierBuffer();
             memoryBarrierShared();
             barrier();
-            uint _e54 = values[lane];
-            values[lane] = (_e54 + 3u);
+            uint _e52 = values[lane];
+            values[lane] = (_e52 + 3u);
             break;
         }
         default: {
             memoryBarrierBuffer();
             memoryBarrierShared();
             barrier();
-            uint _e58 = values[lane];
-            values[lane] = (_e58 + 3u);
+            uint _e56 = values[lane];
+            values[lane] = (_e56 + 3u);
             break;
         }
     }
     memoryBarrierBuffer();
     memoryBarrierShared();
     barrier();
-    uint _e62 = (lane + 3u);
-    uint _e66 = values[(_e62 - 4u * (_e62 / 4u))];
-    local_1 = uint((base + lane));
-    uint _e70 = local_1;
-    _group_0_binding_1_cs[_e70] = _e66;
+    uint _e60 = (lane + 3u);
+    uint _e64 = values[(_e60 - 4u * (_e60 / 4u))];
+    _group_0_binding_1_cs[uint((base + lane))] = _e64;
 }
 

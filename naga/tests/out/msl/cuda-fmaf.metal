@@ -183,13 +183,13 @@ int fmaf(
     bool second_1,
     bool third_1
 ) {
-    int local_19 = {};
+    int local_3 = {};
     if (first_1) {
-        local_19 = 7;
+        local_3 = 7;
     } else {
-        local_19 = 9;
+        local_3 = 9;
     }
-    int _e6 = local_19;
+    int _e6 = local_3;
     return _e6;
 }
 
@@ -209,125 +209,77 @@ kernel void plain_fused(
 , device type_4& output [[buffer(1)]]
 , constant _mslBufferSizes& _buffer_sizes [[buffer(2)]]
 ) {
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
-    uint local_3 = {};
     int cursor = {};
-    uint local_4 = {};
-    uint local_5 = {};
-    uint local_6 = {};
-    uint local_7 = {};
-    bool local_8 = {};
-    bool local_9 = {};
-    uint local_10 = {};
-    uint local_11 = {};
-    uint local_12 = {};
-    uint local_13 = {};
-    uint local_14 = {};
-    uint local_15 = {};
-    float local_16 = {};
-    uint local_17 = {};
-    uint local_18 = {};
+    bool local = {};
+    bool local_1 = {};
+    float local_2 = {};
     uint index = threadIdx.x + (blockIdx.x * 32u);
     if (index >= 4096u) {
         return;
     }
     uint base = 4u + (index * 11u);
-    local = static_cast<uint>(index * 3u);
-    uint _e17 = local;
-    uint _e20 = input[_e17];
-    float first_2 = as_type<float>(_e20);
-    local_1 = static_cast<uint>((index * 3u) + 1u);
-    uint _e28 = local_1;
-    uint _e30 = input[_e28];
-    float second_2 = as_type<float>(_e30);
-    local_2 = static_cast<uint>((index * 3u) + 2u);
-    uint _e38 = local_2;
-    uint _e40 = input[_e38];
-    float third_2 = as_type<float>(_e40);
-    uint _e45 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(second_2), as_type<uint>(third_2));
-    output[base] = as_type<uint>(as_type<float>(_e45));
-    float _e50 = plain_fused_value(first_2, second_2, third_2);
-    local_3 = static_cast<uint>(base + 1u);
-    uint _e56 = local_3;
-    output[_e56] = as_type<uint>(_e50);
+    uint _e18 = input[static_cast<uint>(index * 3u)];
+    float first_2 = as_type<float>(_e18);
+    uint _e26 = input[static_cast<uint>((index * 3u) + 1u)];
+    float second_2 = as_type<float>(_e26);
+    uint _e34 = input[static_cast<uint>((index * 3u) + 2u)];
+    float third_2 = as_type<float>(_e34);
+    uint _e39 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(second_2), as_type<uint>(third_2));
+    output[base] = as_type<uint>(as_type<float>(_e39));
+    float _e44 = plain_fused_value(first_2, second_2, third_2);
+    output[static_cast<uint>(base + 1u)] = as_type<uint>(_e44);
     cursor = 0;
-    int _e62 = cursor;
-    cursor = as_type<int>(as_type<uint>(_e62) + as_type<uint>(1));
-    local_5 = static_cast<uint>((index * 3u) + static_cast<uint>(_e62));
-    uint _e69 = local_5;
-    uint _e71 = input[_e69];
-    int _e75 = cursor;
-    cursor = as_type<int>(as_type<uint>(_e75) + as_type<uint>(1));
-    local_6 = static_cast<uint>((index * 3u) + static_cast<uint>(_e75));
-    uint _e82 = local_6;
-    uint _e84 = input[_e82];
-    int _e88 = cursor;
-    cursor = as_type<int>(as_type<uint>(_e88) + as_type<uint>(1));
-    local_7 = static_cast<uint>((index * 3u) + static_cast<uint>(_e88));
-    uint _e95 = local_7;
-    uint _e97 = input[_e95];
-    float _e99 = plain_fused_value(as_type<float>(_e71), as_type<float>(_e84), as_type<float>(_e97));
-    local_4 = static_cast<uint>(base + 2u);
-    uint _e105 = local_4;
-    output[_e105] = as_type<uint>(_e99);
-    local_8 = false;
+    int _e54 = cursor;
+    cursor = as_type<int>(as_type<uint>(_e54) + as_type<uint>(1));
+    uint _e61 = input[static_cast<uint>((index * 3u) + static_cast<uint>(_e54))];
+    int _e65 = cursor;
+    cursor = as_type<int>(as_type<uint>(_e65) + as_type<uint>(1));
+    uint _e72 = input[static_cast<uint>((index * 3u) + static_cast<uint>(_e65))];
+    int _e76 = cursor;
+    cursor = as_type<int>(as_type<uint>(_e76) + as_type<uint>(1));
+    uint _e83 = input[static_cast<uint>((index * 3u) + static_cast<uint>(_e76))];
+    float _e85 = plain_fused_value(as_type<float>(_e61), as_type<float>(_e72), as_type<float>(_e83));
+    output[static_cast<uint>(base + 2u)] = as_type<uint>(_e85);
+    local = false;
     if (false) {
-        int _e109 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e109) + as_type<uint>(1));
-        uint _e116 = _naga_fmaf_rn(as_type<uint>(static_cast<float>(_e109)), as_type<uint>(first_2), as_type<uint>(second_2));
-        uint _e119 = _naga_fabsf(as_type<uint>(as_type<float>(_e116)));
-        local_8 = _e119 != 0u;
+        int _e93 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e93) + as_type<uint>(1));
+        uint _e100 = _naga_fmaf_rn(as_type<uint>(static_cast<float>(_e93)), as_type<uint>(first_2), as_type<uint>(second_2));
+        uint _e103 = _naga_fabsf(as_type<uint>(as_type<float>(_e100)));
+        local = _e103 != 0u;
     }
-    local_9 = true;
+    local_1 = true;
     if (true) {
     } else {
-        int _e124 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e124) + as_type<uint>(1));
-        uint _e131 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(static_cast<float>(_e124)), as_type<uint>(second_2));
-        uint _e134 = _naga_fabsf(as_type<uint>(as_type<float>(_e131)));
-        local_9 = _e134 != 0u;
+        int _e108 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e108) + as_type<uint>(1));
+        uint _e115 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(static_cast<float>(_e108)), as_type<uint>(second_2));
+        uint _e118 = _naga_fabsf(as_type<uint>(as_type<float>(_e115)));
+        local_1 = _e118 != 0u;
     }
-    int _e137 = cursor;
-    local_10 = static_cast<uint>(base + 3u);
-    uint _e143 = local_10;
-    output[_e143] = static_cast<uint>(_e137);
-    uint _e153 = _naga_fmaf_rn(as_type<uint>(-(0.0)), as_type<uint>(1.0), as_type<uint>(-(0.0)));
-    local_11 = static_cast<uint>(base + 4u);
-    uint _e160 = local_11;
-    output[_e160] = as_type<uint>(as_type<float>(_e153));
-    uint _e169 = _naga_fmaf_rn(as_type<uint>(-(0.0)), as_type<uint>(1.0), as_type<uint>(0.0));
-    local_12 = static_cast<uint>(base + 5u);
-    uint _e176 = local_12;
-    output[_e176] = as_type<uint>(as_type<float>(_e169));
-    float _e184 = plain_fused_value(static_cast<float>(2), static_cast<float>(3u), static_cast<float>(4));
-    local_13 = static_cast<uint>(base + 6u);
-    uint _e190 = local_13;
-    output[_e190] = as_type<uint>(_e184);
-    int _e195 = fmaf(true, false, true);
-    local_14 = static_cast<uint>(base + 7u);
-    uint _e201 = local_14;
-    output[_e201] = static_cast<uint>(_e195);
+    int _e121 = cursor;
+    output[static_cast<uint>(base + 3u)] = static_cast<uint>(_e121);
+    uint _e135 = _naga_fmaf_rn(as_type<uint>(-(0.0)), as_type<uint>(1.0), as_type<uint>(-(0.0)));
+    output[static_cast<uint>(base + 4u)] = as_type<uint>(as_type<float>(_e135));
+    uint _e149 = _naga_fmaf_rn(as_type<uint>(-(0.0)), as_type<uint>(1.0), as_type<uint>(0.0));
+    output[static_cast<uint>(base + 5u)] = as_type<uint>(as_type<float>(_e149));
+    float _e162 = plain_fused_value(static_cast<float>(2), static_cast<float>(3u), static_cast<float>(4));
+    output[static_cast<uint>(base + 6u)] = as_type<uint>(_e162);
+    int _e171 = fmaf(true, false, true);
+    output[static_cast<uint>(base + 7u)] = static_cast<uint>(_e171);
     if (true) {
-        uint _e207 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(second_2), as_type<uint>(third_2));
-        local_16 = as_type<float>(_e207);
+        uint _e181 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(second_2), as_type<uint>(third_2));
+        local_2 = as_type<float>(_e181);
     } else {
-        int _e210 = cursor;
-        cursor = as_type<int>(as_type<uint>(_e210) + as_type<uint>(1));
-        uint _e217 = _naga_fmaf_rn(as_type<uint>(static_cast<float>(_e210)), as_type<uint>(first_2), as_type<uint>(second_2));
-        local_16 = as_type<float>(_e217);
+        int _e184 = cursor;
+        cursor = as_type<int>(as_type<uint>(_e184) + as_type<uint>(1));
+        uint _e191 = _naga_fmaf_rn(as_type<uint>(static_cast<float>(_e184)), as_type<uint>(first_2), as_type<uint>(second_2));
+        local_2 = as_type<float>(_e191);
     }
-    float _e221 = local_16;
-    local_15 = static_cast<uint>(base + 8u);
-    uint _e227 = local_15;
-    output[_e227] = as_type<uint>(_e221);
-    int _e229 = cursor;
-    local_17 = static_cast<uint>(base + 9u);
-    uint _e235 = local_17;
-    output[_e235] = static_cast<uint>(_e229);
-    uint _e240 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(second_2), as_type<uint>(third_2));
-    local_18 = static_cast<uint>(base + 10u);
-    uint _e247 = local_18;
-    output[_e247] = as_type<uint>(as_type<float>(_e240));
+    float _e195 = local_2;
+    output[static_cast<uint>(base + 8u)] = as_type<uint>(_e195);
+    int _e201 = cursor;
+    output[static_cast<uint>(base + 9u)] = static_cast<uint>(_e201);
+    uint _e210 = _naga_fmaf_rn(as_type<uint>(first_2), as_type<uint>(second_2), as_type<uint>(third_2));
+    output[static_cast<uint>(base + 10u)] = as_type<uint>(as_type<float>(_e210));
 }

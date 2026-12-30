@@ -6,30 +6,17 @@ var<storage> input: array<i32>;
 @compute @workgroup_size(4, 1, 1)
 fn void_casts(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
     var value: i32;
-    var local: i32;
-    var local_1: i32;
-    var local_2: u32;
-    var local_3: u32;
     var index: i32;
-    var local_4: u32;
-    var local_5: u32;
-    var local_6: u32;
-    var local_7: u32;
-    var local_8: u32;
+    var local: u32;
+    var local_1: u32;
     var turn: i32;
-    var local_9: u32;
     var Count: i32;
     var array_: array<i32, 3>;
-    var local_10: u32;
     var step_: i32;
     var previous: i32;
-    var local_11: i32;
-    var local_12: i32;
     var step_1: i32;
     var previous_1: i32;
-    var local_13: i32;
-    var local_14: i32;
-    var local_15: i32;
+    var local_2: i32;
 
     let lane = threadIdx.x;
     let base = (4u + (lane * 8u));
@@ -48,93 +35,66 @@ fn void_casts(@builtin(local_invocation_id) threadIdx: vec3<u32>) {
         previous = i32();
         step_ = 3i;
         let _e32 = value;
-        local_11 = _e32;
-        let _e34 = local_11;
-        previous = _e34;
-        let _e36 = step_;
-        let _e37 = value;
-        local_12 = _e37;
-        let _e39 = local_12;
-        value = (_e39 + _e36);
-        let _e41 = previous;
-        local = _e41;
+        previous = _e32;
+        let _e34 = step_;
+        let _e35 = value;
+        value = (_e35 + _e34);
     } else {
         step_1 = i32();
         previous_1 = i32();
         step_1 = 7i;
-        let _e49 = value;
-        local_13 = _e49;
-        let _e51 = local_13;
-        previous_1 = _e51;
-        let _e53 = step_1;
-        let _e54 = value;
-        local_14 = _e54;
-        let _e56 = local_14;
-        value = (_e56 + _e53);
-        let _e58 = previous_1;
-        local_1 = _e58;
+        let _e43 = value;
+        previous_1 = _e43;
+        let _e45 = step_1;
+        let _e46 = value;
+        value = (_e46 + _e45);
     }
-    let _e60 = value;
-    local_2 = u32((base + 1u));
-    let _e65 = local_2;
-    output[_e65] = _e60;
-    let _e67 = value;
-    value = (_e67 + 1i);
-    let _e70 = value;
-    value = (_e70 + 1i);
-    let _e73 = value;
-    local_3 = u32((base + 2u));
-    let _e78 = local_3;
-    output[_e78] = _e73;
+    let _e48 = value;
+    output[u32((base + 1u))] = _e48;
+    let _e53 = value;
+    value = (_e53 + 1i);
+    let _e56 = value;
+    value = (_e56 + 1i);
+    let _e59 = value;
+    output[u32((base + 2u))] = _e59;
     index = 0i;
-    let _e82 = index;
-    index = (_e82 + 1i);
-    local_4 = u32(_e82);
-    let _e87 = index;
-    index = (_e87 + 1i);
-    local_5 = u32(_e87);
-    let _e92 = index;
-    local_6 = u32((base + 3u));
-    let _e97 = local_6;
-    output[_e97] = _e92;
-    let _e103 = input[u32(0i)];
-    local_7 = u32((base + 4u));
-    let _e108 = local_7;
-    output[_e108] = _e103;
-    local_15 = i32();
-    let _e112 = value;
-    local_15 = _e112;
-    let _e114 = local_15;
-    value = (_e114 + 1i);
-    let _e117 = value;
-    local_8 = u32((base + 5u));
-    let _e122 = local_8;
-    output[_e122] = _e117;
+    let _e66 = index;
+    index = (_e66 + 1i);
+    local = u32(_e66);
+    let _e71 = index;
+    index = (_e71 + 1i);
+    local_1 = u32(_e71);
+    let _e76 = index;
+    output[u32((base + 3u))] = _e76;
+    let _e85 = input[u32(0i)];
+    output[u32((base + 4u))] = _e85;
+    local_2 = i32();
+    let _e92 = value;
+    local_2 = _e92;
+    let _e94 = local_2;
+    value = (_e94 + 1i);
+    let _e97 = value;
+    output[u32((base + 5u))] = _e97;
     {
         turn = 0i;
         loop {
-            let _e126 = turn;
-            if (_e126 < 2i) {
+            let _e104 = turn;
+            if (_e104 < 2i) {
             } else {
                 break;
             }
-            let _e129 = value;
-            value = (_e129 + 1i);
+            let _e107 = value;
+            value = (_e107 + 1i);
             continuing {
-                let _e132 = turn;
-                turn = (_e132 + 1i);
+                let _e110 = turn;
+                turn = (_e110 + 1i);
             }
         }
     }
-    let _e135 = value;
-    local_9 = u32((base + 6u));
-    let _e140 = local_9;
-    output[_e140] = _e135;
-    let runtime = input[u32(1i)];
+    let _e113 = value;
+    output[u32((base + 6u))] = _e113;
     Count = 3i;
     array_ = array<i32, 3>();
-    let _e152 = array_[2i];
-    local_10 = u32((base + 7u));
-    let _e157 = local_10;
-    output[_e157] = _e152;
+    let _e124 = array_[2i];
+    output[u32((base + 7u))] = _e124;
 }

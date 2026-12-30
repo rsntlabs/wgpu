@@ -14,7 +14,7 @@ struct float3_ {
     float z;
 };
 typedef float type_1[1];
-struct type_3 {
+struct type_2 {
     float3_ inner[8];
 };
 
@@ -43,7 +43,7 @@ kernel void shared_vectors(
 , metal::uint3 blockIdx [[threadgroup_position_in_grid]]
 , uint __local_invocation_index [[thread_index_in_threadgroup]]
 , device type_1& output [[user(fake0)]]
-, threadgroup type_3& values
+, threadgroup type_2& values
 , threadgroup float3_& broadcast
 , constant _mslBufferSizes& _buffer_sizes [[user(fake0)]]
 ) {
@@ -54,14 +54,6 @@ kernel void shared_vectors(
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
     float3_ copied = {};
     int offset = {};
-    uint local = {};
-    uint local_1 = {};
-    uint local_2 = {};
-    uint local_3 = {};
-    uint local_4 = {};
-    uint local_5 = {};
-    uint local_6 = {};
-    uint local_7 = {};
     uint lane = threadIdx.x;
     uint group = blockIdx.x;
     float base = static_cast<float>((group * 16u) + lane);
@@ -98,37 +90,21 @@ kernel void shared_vectors(
     float _e70 = copied.x;
     output[row] = _e70;
     float _e74 = copied.y;
-    local = static_cast<uint>(row + 1u);
-    uint _e79 = local;
-    output[_e79] = _e74;
-    float _e82 = copied.z;
-    local_1 = static_cast<uint>(row + 2u);
-    uint _e87 = local_1;
-    output[_e87] = _e82;
+    output[static_cast<uint>(row + 1u)] = _e74;
+    float _e80 = copied.z;
+    output[static_cast<uint>(row + 2u)] = _e80;
     metal::threadgroup_barrier(metal::mem_flags::mem_device);
     metal::threadgroup_barrier(metal::mem_flags::mem_threadgroup);
-    float _e91 = values.inner[next].x;
-    local_2 = static_cast<uint>(row + 3u);
-    uint _e96 = local_2;
-    output[_e96] = _e91;
-    float _e100 = values.inner[next].y;
-    local_3 = static_cast<uint>(row + 4u);
-    uint _e105 = local_3;
-    output[_e105] = _e100;
-    float _e109 = values.inner[next].z;
-    local_4 = static_cast<uint>(row + 5u);
-    uint _e114 = local_4;
-    output[_e114] = _e109;
-    float _e117 = broadcast.x;
-    local_5 = static_cast<uint>(row + 6u);
-    uint _e122 = local_5;
-    output[_e122] = _e117;
-    float _e125 = broadcast.y;
-    local_6 = static_cast<uint>(row + 7u);
-    uint _e130 = local_6;
-    output[_e130] = _e125;
-    float _e133 = broadcast.z;
-    local_7 = static_cast<uint>(row + 8u);
-    uint _e138 = local_7;
-    output[_e138] = _e133;
+    float _e87 = values.inner[next].x;
+    output[static_cast<uint>(row + 3u)] = _e87;
+    float _e94 = values.inner[next].y;
+    output[static_cast<uint>(row + 4u)] = _e94;
+    float _e101 = values.inner[next].z;
+    output[static_cast<uint>(row + 5u)] = _e101;
+    float _e107 = broadcast.x;
+    output[static_cast<uint>(row + 6u)] = _e107;
+    float _e113 = broadcast.y;
+    output[static_cast<uint>(row + 7u)] = _e113;
+    float _e119 = broadcast.z;
+    output[static_cast<uint>(row + 8u)] = _e119;
 }

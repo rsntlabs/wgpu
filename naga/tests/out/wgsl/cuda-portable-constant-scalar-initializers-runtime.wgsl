@@ -17,15 +17,10 @@ fn portable_initializers_int(@builtin(workgroup_id) blockIdx: vec3<u32>, @builti
     var direct: u32;
     var signed_value: i32;
     var unsigned_value: u32;
-    var local: u32;
     var flag: i32;
-    var local_1: u32;
-    var local_2: u32;
+    var local: u32;
     var stamp: u32;
     var sequence: u32;
-    var local_3: u32;
-    var local_4: u32;
-    var local_5: u32;
 
     let count_2 = count.value;
     let lane = ((blockIdx.x * 4u) + threadIdx.x);
@@ -42,35 +37,25 @@ fn portable_initializers_int(@builtin(workgroup_id) blockIdx: vec3<u32>, @builti
     signed_value = -3i;
     unsigned_value = 11u;
     let _e35 = signed_value;
-    local = u32((base + 1u));
-    let _e44 = local;
-    output[_e44][u32(0i)] = (_e35 + 5i);
+    output[u32((base + 1u))][u32(0i)] = (_e35 + 5i);
     flag = 1i;
-    let _e49 = flag;
-    if (_e49 != 0i) {
-        let _e52 = unsigned_value;
-        let _e53 = flag;
-        local_1 = u32((base + 1u));
-        local_2 = u32(1i);
-        let _e64 = local_1;
-        local_5 = _e64;
-        let _e66 = local_5;
-        let _e68 = local_2;
-        output[_e66][_e68] = i32((_e52 + u32(_e53)));
+    let _e47 = flag;
+    if (_e47 != 0i) {
+        let _e50 = unsigned_value;
+        let _e51 = flag;
+        local = u32(1i);
+        let _e62 = local;
+        output[u32((base + 1u))][_e62] = i32((_e50 + u32(_e51)));
     }
     stamp = (lane + 1u);
-    let _e73 = stamp;
-    stamp = (_e73 * 4u);
+    let _e67 = stamp;
+    stamp = (_e67 * 4u);
     sequence = 20u;
-    let _e78 = sequence;
-    let _e79 = stamp;
-    local_3 = u32((base + 2u));
-    let _e88 = local_3;
-    output[_e88][u32(0i)] = i32((_e78 + _e79));
-    let _e91 = stamp;
-    local_4 = u32((base + 2u));
-    let _e99 = local_4;
-    output[_e99][u32(1i)] = i32(_e91);
+    let _e72 = sequence;
+    let _e73 = stamp;
+    output[u32((base + 2u))][u32(0i)] = i32((_e72 + _e73));
+    let _e83 = stamp;
+    output[u32((base + 2u))][u32(1i)] = i32(_e83);
 }
 
 @compute @workgroup_size(4, 1, 1)
@@ -79,15 +64,10 @@ fn portable_initializers_unsigned(@builtin(workgroup_id) blockIdx_1: vec3<u32>, 
     var direct_1: u32;
     var signed_value_1: i32;
     var unsigned_value_1: u32;
-    var local_6: u32;
     var flag_1: i32;
-    var local_7: u32;
-    var local_8: u32;
+    var local_1: u32;
     var stamp_1: u32;
     var sequence_1: u32;
-    var local_9: u32;
-    var local_10: u32;
-    var local_11: u32;
 
     let count_3 = count_1.value;
     let lane_1 = ((blockIdx_1.x * 4u) + threadIdx_1.x);
@@ -104,33 +84,23 @@ fn portable_initializers_unsigned(@builtin(workgroup_id) blockIdx_1: vec3<u32>, 
     signed_value_1 = -3i;
     unsigned_value_1 = 11u;
     let _e35 = signed_value_1;
-    local_6 = u32((base_1 + 1u));
-    let _e45 = local_6;
-    output_1[_e45][u32(0i)] = u32((_e35 + 5i));
+    output_1[u32((base_1 + 1u))][u32(0i)] = u32((_e35 + 5i));
     flag_1 = 1i;
-    let _e50 = flag_1;
-    if (_e50 != 0i) {
-        let _e53 = unsigned_value_1;
-        let _e54 = flag_1;
-        local_7 = u32((base_1 + 1u));
-        local_8 = u32(1i);
-        let _e64 = local_7;
-        local_11 = _e64;
-        let _e66 = local_11;
-        let _e68 = local_8;
-        output_1[_e66][_e68] = (_e53 + u32(_e54));
+    let _e48 = flag_1;
+    if (_e48 != 0i) {
+        let _e51 = unsigned_value_1;
+        let _e52 = flag_1;
+        local_1 = u32(1i);
+        let _e62 = local_1;
+        output_1[u32((base_1 + 1u))][_e62] = (_e51 + u32(_e52));
     }
     stamp_1 = (lane_1 + 1u);
-    let _e73 = stamp_1;
-    stamp_1 = (_e73 * 4u);
+    let _e67 = stamp_1;
+    stamp_1 = (_e67 * 4u);
     sequence_1 = 20u;
-    let _e78 = sequence_1;
-    let _e79 = stamp_1;
-    local_9 = u32((base_1 + 2u));
-    let _e87 = local_9;
-    output_1[_e87][u32(0i)] = (_e78 + _e79);
-    let _e90 = stamp_1;
-    local_10 = u32((base_1 + 2u));
-    let _e97 = local_10;
-    output_1[_e97][u32(1i)] = _e90;
+    let _e72 = sequence_1;
+    let _e73 = stamp_1;
+    output_1[u32((base_1 + 2u))][u32(0i)] = (_e72 + _e73);
+    let _e82 = stamp_1;
+    output_1[u32((base_1 + 2u))][u32(1i)] = _e82;
 }
