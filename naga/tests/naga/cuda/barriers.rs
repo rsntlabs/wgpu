@@ -94,7 +94,9 @@ fn cuda_syncthreads_accepts_general_uniform_placements() {
         "int i = 0; while (i < 8) { __syncthreads(); i++; }",
         "while (blockDim.x > 0u) { __syncthreads(); break; }",
     ] {
-        validate(&format!("__global__ void sync(int *out) {{ {statement} out[0] = 1; }}"));
+        validate(&format!(
+            "__global__ void sync(int *out) {{ {statement} out[0] = 1; }}"
+        ));
     }
     // A divergent break makes the barrier reachable only on some paths.
     for statement in [
