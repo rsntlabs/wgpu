@@ -3619,8 +3619,16 @@ generated.
 ## Further increments
 
 Add each capability with a failing acceptance test and rejection tests before
-changing the parser or lowering. Useful next increments are more device-function
-signatures, mixed-type dynamic shared views, and more general barrier placement. Each
-increment must preserve validation and backend compatibility; CUDA-specific
-features need an explicit portable representation or an unsupported-feature
-diagnostic.
+changing the parser or lowering. Each increment must preserve validation and
+backend compatibility; CUDA-specific features need an explicit portable
+representation or an unsupported-feature diagnostic.
+
+Completed increments: post-parse cleanup that promotes single-assignment scratch
+locals so backend output reads like standard WGSL, and heterogeneous `i32` /
+`u32` / `f32` dynamic shared views aliased on one `array<u32>` workgroup backing.
+Barrier placement is accepted in any proved-uniform control flow; only genuinely
+divergent placements are rejected. Device-helper signatures cover the broad
+supported matrix; function-pointer parameters and pointer or reference returns
+have no portable Naga IR representation and are rejected with a diagnostic.
+Remaining ideas: atomics on heterogeneous shared views, wider shared view
+element types, and indirect calls through function pointers.

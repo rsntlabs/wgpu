@@ -177,6 +177,7 @@ mod scalar_promotion;
 mod selection_declaration_conditions;
 mod shared;
 mod shared_vectors;
+mod signature_matrix;
 mod signed;
 mod signed_saturating_arithmetic;
 mod single_component_vectors;

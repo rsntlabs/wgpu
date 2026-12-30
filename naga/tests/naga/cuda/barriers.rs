@@ -79,6 +79,33 @@ fn cuda_syncthreads_rejects_prior_potential_returns() {
     }
 }
 
+/// Barriers are accepted in any proved-uniform control flow: uniform
+/// conditionals, loops whose trip count is uniform even when the body has
+/// divergent computation, switches on uniform selectors, and uniform
+/// builtins. Only genuinely divergent placements are rejected.
+#[test]
+fn cuda_syncthreads_accepts_general_uniform_placements() {
+    for statement in [
+        "if (blockIdx.x == 0u) { __syncthreads(); }",
+        "if (blockDim.x > 0u) { __syncthreads(); } else { __syncthreads(); }",
+        "switch (blockIdx.x) { case 0u: __syncthreads(); break; default: __syncthreads(); }",
+        "for (int i = 0; i < 8; i++) { __syncthreads(); }",
+        "for (int i = 0; i < 8; i++) { if (out[i] > 0) { out[i] = 1; } __syncthreads(); }",
+        "int i = 0; while (i < 8) { __syncthreads(); i++; }",
+        "while (blockDim.x > 0u) { __syncthreads(); break; }",
+    ] {
+        validate(&format!("__global__ void sync(int *out) {{ {statement} out[0] = 1; }}"));
+    }
+    // A divergent break makes the barrier reachable only on some paths.
+    for statement in [
+        "for (int i = 0; i < 8; i++) { if (threadIdx.x == 1u) break; __syncthreads(); }",
+        "for (int i = 0; i < 8; i++) { __syncthreads(); if (threadIdx.x == 1u) break; }",
+        "for (int i = 0; i < 8; i++) { if (threadIdx.x == 1u) continue; __syncthreads(); }",
+    ] {
+        assert_placement_error(statement);
+    }
+}
+
 fn assert_placement_error(statement: &str) {
     let source = format!("__global__ void sync() {{ {statement} }}");
     let error = parse_str(&source, &Options::default()).unwrap_err();
