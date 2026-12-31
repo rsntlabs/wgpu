@@ -16,11 +16,28 @@ use crate::{Block, Expression, FastHashMap, Function, LocalVariable, Module, Sta
 
 /// Clean every function and entry point in `module`.
 pub(super) fn clean_module(module: &mut Module) {
+    // Compaction keeps volatile reads even when they appear only in `Emit`
+    // ranges, so liveness here must account for them too. Compute the effects
+    // up front, while the module is still immutably borrowed.
+    let mut effects = Vec::new();
+    for (_, function) in module.functions.iter() {
+        effects.push(crate::proc::ExpressionEffects::new(
+            function,
+            &module.global_variables,
+        ));
+    }
+    for entry_point in module.entry_points.iter() {
+        effects.push(crate::proc::ExpressionEffects::new(
+            &entry_point.function,
+            &module.global_variables,
+        ));
+    }
+    let mut effects = effects.into_iter();
     for (_, function) in module.functions.iter_mut() {
-        clean_function(function);
+        clean_function(function, &effects.next().unwrap());
     }
     for entry_point in module.entry_points.iter_mut() {
-        clean_function(&mut entry_point.function);
+        clean_function(&mut entry_point.function, &effects.next().unwrap());
     }
 }
 
@@ -39,7 +56,7 @@ struct StoreSite {
     value: Handle<Expression>,
 }
 
-fn clean_function(function: &mut Function) {
+fn clean_function(function: &mut Function, effects: &crate::proc::ExpressionEffects) {
     let stores = collect_stores(function);
     if stores.is_empty() {
         return;
@@ -151,11 +168,12 @@ fn clean_function(function: &mut Function) {
     remove_promoted_stores(&mut function.body, &promotions, &function.expressions);
 
     // Rebuild the local variable arena without the promoted locals. A local is
-    // kept only if a live expression (one reachable from a non-`Emit`
-    // statement) still references it. Only live expressions are remapped;
-    // dead expressions left behind by removed stores keep stale handles, and
-    // the module compaction that follows parsing drops them.
-    let live = live_expressions(function);
+    // kept only if a live expression still references it. Liveness matches what
+    // the module compaction that follows parsing will keep: expressions
+    // reachable from non-`Emit` statements, plus volatile reads that appear
+    // only in `Emit` ranges. Only live expressions are remapped; other dead
+    // expressions keep stale handles, and compaction drops them.
+    let live = live_expressions(function, effects);
     let old_named = core::mem::take(&mut function.named_expressions);
     for (handle, name) in old_named {
         let handle = remap.get(&handle).copied().unwrap_or(handle);
@@ -185,14 +203,24 @@ fn clean_function(function: &mut Function) {
     }
 }
 
-/// The expressions reachable from the function's non-`Emit` statements.
-fn live_expressions(function: &Function) -> Vec<Handle<Expression>> {
+/// The expressions compaction will keep: those reachable from non-`Emit`
+/// statements, plus volatile reads appearing only in `Emit` ranges.
+fn live_expressions(
+    function: &Function,
+    effects: &crate::proc::ExpressionEffects,
+) -> Vec<Handle<Expression>> {
     let mut live = Vec::new();
     let mut stack = Vec::new();
     let mut path = Vec::new();
     walk_statements(&function.body, &mut path, &mut |_, _, statement| {
         match *statement {
-            Statement::Emit(_) => {}
+            Statement::Emit(ref range) => {
+                for handle in range.clone() {
+                    if effects.must_evaluate(handle) {
+                        stack.push(handle);
+                    }
+                }
+            }
             _ => statement_expressions(statement, &mut stack),
         }
         true
